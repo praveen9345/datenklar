@@ -1,0 +1,15 @@
+{
+  "templates": {
+    "request_received": "Request received",
+    "more_info_required": "More information required",
+    "secure_transfer_required": "Secure transfer method required",
+    "sample_unsuitable": "Sample unreadable or unsuitable",
+    "feasibility_confirmed": "Feasibility confirmed",
+    "quotation_ready": "Quotation ready",
+    "delivery_available": "Delivery available",
+    "upcoming_deletion": "Upcoming deletion notice",
+    "deletion_confirmed": "Deletion confirmation",
+    "project_closed": "Project closed"
+  },
+  "previewDisclaimer": "Preview mode – automated email delivery is disabled in development. File contents are never included in emails."
+}

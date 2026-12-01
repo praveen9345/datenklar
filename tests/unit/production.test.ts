@@ -1,0 +1,90 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { buildCanonicalUrl, isProductionOriginValid, normalizeOrigin } from '../../src/config/domain';
+import { getFeatureFlags } from '../../src/config/featureFlags';
+import { getMolliePaymentLink, hasAnyMolliePaymentLink } from '../../src/config/payments';
+import { evaluateProductionReadiness, evaluatePublicConfigurationStatus } from '../../src/domain/productionReadiness';
+import { buildLocalizedSitemapXml, validateHreflangAndCanonical } from '../../src/i18n/sitemapAndHreflang';
+
+describe('Netlify Static Production: Domain, Sitemap & Hreflang', () => {
+  it('validates canonical HTTPS production origins and rejects placeholder/localhost domains', () => {
+    expect(normalizeOrigin('HTTPS://TabKlar.DE/')).toBe('https://tabklar.de');
+    expect(isProductionOriginValid('https://tabklar.de')).toBe(true);
+    expect(isProductionOriginValid('http://tabklar.de')).toBe(false);
+    expect(isProductionOriginValid('https://localhost:3000')).toBe(false);
+    expect(isProductionOriginValid('https://example.invalid')).toBe(false);
+    expect(buildCanonicalUrl('https://tabklar.de/', '/en/pdf-to-excel/')).toBe(
+      'https://tabklar.de/en/pdf-to-excel'
+    );
+  });
+
+  it('builds localized sitemap XML with symmetric de-DE/en-GB hreflang links including workspace and excluding thankYou', () => {
+    const origin = 'https://tabklar.de';
+    const xml = buildLocalizedSitemapXml(origin, '2026-11-27');
+    const validation = validateHreflangAndCanonical(origin, xml);
+
+    expect(validation.valid).toBe(true);
+    expect(validation.errors).toEqual([]);
+    expect(validation.routePairCount).toBe(18);
+    expect(validation.urlCount).toBe(36);
+    expect(xml).toContain('<loc>https://tabklar.de/de/pdf-in-excel</loc>');
+    expect(xml).toContain('<loc>https://tabklar.de/en/workspace</loc>');
+    expect(xml).toContain('<loc>https://tabklar.de/de/werkzeug</loc>');
+    expect(xml).toContain('hreflang="en-GB" href="https://tabklar.de/en/pdf-to-excel"');
+    expect(xml).toContain('hreflang="x-default" href="https://tabklar.de/de/pdf-in-excel"');
+    expect(xml).not.toContain('/admin');
+    expect(xml).not.toContain('/danke');
+    expect(xml).not.toContain('/thank-you');
+  });
+});
+
+describe('Netlify Static Production: Readiness, Netlify Drop Files & Mollie Config', () => {
+  it('surfaces blocking warnings across legal, operator, and language when incomplete', () => {
+    const report = evaluateProductionReadiness({
+      translationParityOk: false,
+      unresolvedPlaceholdersCount: 2,
+      legalReviewConfirmed: false,
+      configuredOrigin: '',
+      hreflangValid: false,
+    });
+
+    expect(report.ready).toBe(false);
+    expect(report.blockedCategories).toEqual(expect.arrayContaining(['legal', 'operator', 'language']));
+    expect(report.blockingCount).toBeGreaterThanOrEqual(5);
+
+    const publicReport = evaluatePublicConfigurationStatus();
+    expect(publicReport.ready).toBe(false);
+    expect(publicReport.blockedCategories).toContain('legal');
+    expect(publicReport.blockedCategories).toContain('operator');
+    expect(publicReport.blockedCategories).toContain('language');
+  });
+
+  it('includes Netlify config files, keeps .env.example free of secrets, and validates Mollie links', () => {
+    const root = process.cwd();
+    const envExample = fs.readFileSync(path.join(root, '.env.example'), 'utf-8');
+    expect(envExample).not.toContain('SESSION_SECRET');
+    expect(envExample).not.toContain('GEMINI_API_KEY');
+    expect(envExample).toContain('VITE_PRODUCTION_DOMAIN');
+
+    expect(fs.existsSync(path.join(root, 'netlify.toml'))).toBe(true);
+    const redirects = fs.readFileSync(path.join(root, 'public/_redirects'), 'utf-8');
+    expect(redirects).toContain('/* /index.html 200');
+    const headers = fs.readFileSync(path.join(root, 'public/_headers'), 'utf-8');
+    expect(headers).toContain('Strict-Transport-Security');
+    expect(headers).toContain('X-Content-Type-Options: nosniff');
+
+    const indexHtml = fs.readFileSync(path.join(root, 'index.html'), 'utf-8');
+    expect(indexHtml).toContain('name="tabklar-assessment"');
+    expect(indexHtml).toContain('data-netlify="true"');
+
+    const flags = getFeatureFlags();
+    expect(flags.ENABLE_LOCAL_PROCESSING).toBe(true);
+    expect(flags.ENABLE_ANALYTICS).toBe(false);
+    expect(flags.ENABLE_MARKETING_COOKIES).toBe(false);
+
+    expect(hasAnyMolliePaymentLink()).toBe(false);
+    expect(getMolliePaymentLink('pro')).toBeNull();
+    expect(getMolliePaymentLink('team')).toBeNull();
+  });
+});

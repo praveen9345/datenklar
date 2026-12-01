@@ -1,0 +1,16 @@
+{
+  "unsupportedFileType": "This file type is not supported or was rejected for security reasons.",
+  "fileTooLarge": "The selected file exceeds the maximum limit of {{maxMb}} MB.",
+  "uploadsDisabled": "Direct file uploads are currently disabled. If required, you will receive a secure transfer method after submitting your request.",
+  "serverUnavailable": "The server is temporarily unavailable. Please try again shortly.",
+  "rateLimitReached": "Too many requests in a short period. Please wait a moment and try again.",
+  "formValidationFailed": "Some fields could not be validated. Please review the highlighted items.",
+  "authFailed": "Authentication failed. Please check your credentials.",
+  "sessionExpired": "Your session has expired. Please sign in again.",
+  "requestNotFound": "The requested project record could not be found.",
+  "deletionFailed": "The deletion action could not be completed.",
+  "emailUnavailable": "Automated email delivery is currently disabled.",
+  "malformedUrlLanguage": "Unrecognised URL language prefix – redirected to a supported locale.",
+  "missingTranslation": "Missing translation key",
+  "localProgressRestoreFailed": "Saved local progress could not be restored; default values were loaded."
+}

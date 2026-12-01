@@ -1,0 +1,96 @@
+{
+  "title": "Transparent, Fair Pricing — Cancel Anytime",
+  "subtitle": "Start free directly in your browser. Upgrade seamlessly to Pro Pass or Team & Custom whenever you process up to 100,000 rows, multi-page PDFs or shared team workflows.",
+  "bindingNotice": "100% local inside your browser (GDPR-friendly) · Cancel monthly anytime · Save 20% with annual billing.",
+  "billingToggle": {
+    "label": "Choose billing interval",
+    "monthly": "Monthly",
+    "annual": "Annual (-20%)"
+  },
+  "perMonthSuffix": "/ month",
+  "vatFooterNote": "All prices excl. applicable VAT · Pay via SEPA Direct Debit, card or company invoice (Team) · Cancel anytime with zero lock-in.",
+  "workspaceBanner": {
+    "title": "Start immediately in your browser — €0",
+    "description": "Clean up to 1,000 Excel/CSV rows, convert up to 5 PDF pages and consolidate up to 5 monthly files locally for free.",
+    "cta": "Open Workspace"
+  },
+  "recommendedBadge": "Most popular",
+  "licenseBox": {
+    "heading": "Activate a Pro or Team key",
+    "description": "Already received an activation key after subscribing? Paste it below to unlock expanded browser limits immediately on this device.",
+    "activeTitle": "{{tier}} active on this device",
+    "activeDetail": "Key {{key}} · Up to 100,000 rows, unlimited PDF pages & consolidations unlocked.",
+    "placeholder": "TKPRO-XXXX-XXXX-XXXX",
+    "activateButton": "Activate Key",
+    "deactivateButton": "Remove key",
+    "invalidKey": "Invalid license key format. Please check the full key (e.g. TKPRO-XXXX-XXXX-XXXX).",
+    "activatedNotice": "Pro limits unlocked locally on this device."
+  },
+  "plans": {
+    "free": {
+      "name": "FREE",
+      "price": "€0",
+      "cycle": "Free forever · No account",
+      "audience": "Built for everyday file cleanups and quick checks",
+      "features": [
+        "Excel & CSV Cleanup up to 1,000 rows per file",
+        "PDF to Excel up to 5 pages per document",
+        "Monthly Report consolidation up to 5 source files",
+        "Cent-accurate control-total check & Excel export",
+        "100% local execution inside your browser"
+      ],
+      "cta": "Launch free in browser"
+    },
+    "pro": {
+      "name": "PRO PASS",
+      "price": "€5",
+      "annualPrice": "€4",
+      "cycle": "Monthly rolling · Cancel anytime",
+      "annualCycle": "€48 billed annually (-20%)",
+      "audience": "For finance teams, e-commerce sellers & SMEs handling month-end closes and long PDFs",
+      "features": [
+        "Up to 100,000 rows per file processed locally",
+        "Unlimited PDF pages including batch local OCR (DE & EN)",
+        "Unlimited source files per monthly consolidation",
+        "Save & load reusable report recipes (.json)",
+        "All continuous engine & format updates included"
+      ],
+      "cta": "Get Pro Pass (€5 / month)",
+      "fallbackCta": "Get Pro Pass (€5 / month)"
+    },
+    "team": {
+      "name": "TEAM & CUSTOM",
+      "price": "€29",
+      "annualPrice": "€23",
+      "cycle": "Monthly rolling · Up to 5 seats & invoicing",
+      "annualCycle": "€276 billed annually (-20%) · Up to 5 seats",
+      "audience": "For German & European teams needing shared report recipes, custom templates and company invoicing",
+      "features": [
+        "Up to 5 Pro seats for your team",
+        "Custom report recipes & Power Query setup built from your exports",
+        "Ongoing maintenance when supplier or ERP columns change",
+        "B2B invoice billing with proper VAT details & DPA docs",
+        "Priority English & German email support"
+      ],
+      "cta": "Request Team & Custom setup",
+      "mollieCta": "Subscribe Team via Mollie"
+    }
+  },
+  "assurance": {
+    "heading": "Built for European & German B2B clarity",
+    "points": [
+      {
+        "title": "Low €5/mo barrier, zero lock-in",
+        "text": "At €5 per month for Pro Pass, every finance or operations team saves hours at month-end and can cancel monthly with zero minimum contract."
+      },
+      {
+        "title": "Strict GDPR architecture",
+        "text": "All three engines still execute 100% inside your own browser — zero spreadsheet files, customer names or invoices are ever uploaded."
+      },
+      {
+        "title": "Invoice billing & EU VAT ready",
+        "text": "Team & Custom (€29 / month) supports up to 5 seats, tailored recipe maintenance, SEPA Direct Debit and compliant B2B VAT invoicing."
+      }
+    ]
+  }
+}

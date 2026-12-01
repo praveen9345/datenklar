@@ -1,0 +1,42 @@
+{
+  "title": "Lösungen & Werkzeuge im Überblick",
+  "subtitle": "Alle drei automatisierten Werkzeuge laufen direkt lokal in Ihrem Browser – ohne Datei-Upload und sofort einsatzbereit.",
+  "comparisonHeading": "Welcher Baustein passt zu Ihrem Arbeitsablauf?",
+  "cards": {
+    "excelCleanup": {
+      "label": "Werkzeug 01 · Sofort im Browser",
+      "title": "Excel- und CSV-Bereinigung",
+      "summary": "Saubere Tabellen, einheitliche Datums- und Zahlenformate, dokumentierte Duplikatprüfung und Prüfliste für unklare Zeilen.",
+      "tag": ".xlsx · .csv · .txt",
+      "linkText": "Details zu Excel-Bereinigung"
+    },
+    "pdfToExcel": {
+      "label": "Werkzeug 02 · Digitale PDFs & OCR",
+      "title": "PDF-zu-Excel mit Regelprüfung",
+      "summary": "Strukturierte Tabellenübertragung aus digitalen oder gescannten PDFs – mit Kontrollsummen und Markierung unsicherer Erkennungen.",
+      "tag": ".pdf · Lokal-OCR",
+      "linkText": "Details zu PDF in Excel"
+    },
+    "reportAutomation": {
+      "label": "Werkzeug 03 · Kernlösung",
+      "title": "Automatisierung wiederkehrender Monatsberichte",
+      "summary": "Mehrere Excel- oder CSV-Exporte über ein Berichtsrezept zu einem konsolidierten Bericht mit Kennzahlen und SUMME-Formeln verbinden.",
+      "tag": "Mehrdatei · Rezepte",
+      "linkText": "Details zur Monatsbericht-Automatisierung"
+    }
+  },
+  "segmentsHeading": "Typische Einsatzbereiche",
+  "segments": [
+    "Shopify- und WooCommerce-Händler",
+    "eBay- und Marktplatz-Verkäufer",
+    "Onlinehändler und Großhändler",
+    "Hausverwaltungen",
+    "Weiterbildungsanbieter und Verbände",
+    "Handwerksbetriebe mit Büroverwaltung",
+    "Kleine Logistikunternehmen",
+    "Agenturen mit wiederkehrenden Kundenberichten"
+  ],
+  "ctaHeading": "Direkt testen oder Team-Vorlage anfragen?",
+  "ctaText": "Starten Sie sofort kostenlos im lokalen Datenwerkzeug oder fragen Sie eine maßgeschneiderte Team-Vorlage an.",
+  "ctaButton": "Team-Einrichtung anfragen"
+}

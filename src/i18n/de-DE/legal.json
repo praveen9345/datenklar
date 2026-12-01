@@ -1,0 +1,34 @@
+{
+  "editorWarning": "Rechtstexte, Übersetzungen und Betreiberangaben müssen vor Veröffentlichung fachlich geprüft werden.",
+  "configBlocker": {
+    "heading": "Veröffentlichung noch blockiert: Pflichtkonfiguration unvollständig",
+    "body": "Mindestens einer der folgenden Bereiche muss vor einem Live-Betrieb vollständig gepflegt und bestätigt werden:",
+    "categories": {
+      "legal": "Rechts- & USt-Angaben sowie Freigabe",
+      "operator": "Betreiber- und Kontaktdaten",
+      "language": "Kanonische HTTPS-Domain & hreflang"
+    }
+  },
+  "terms": {
+    "title": "AGB-Hinweise & Leistungsabgrenzung",
+    "subtitle": "Unverbindliche Übersicht über Struktur und Abgrenzung der angebotenen Datenservices.",
+    "sections": [
+      {
+        "heading": "1. Charakter der Leistung",
+        "body": "TabKlar erbringt technische und organisatorische Leistungen zur Datenbereinigung, PDF-Tabellenübertragung und Erstellung aktualisierbarer Berichte. Eine Steuer-, Rechts- oder Buchhaltungsberatung wird ausdrücklich nicht erbracht."
+      },
+      {
+        "heading": "2. Unverbindliche Ersteinschätzung vs. verbindliches Angebot",
+        "body": "Ergebnisse der Online-Ersteinschätzung stellen eine unverbindliche technische Orientierung dar. Ein verbindlicher Festpreis für individuelle Team-Vorlagen wird erst nach Sichtung einer anonymisierten Beispieldatei bestätigt."
+      },
+      {
+        "heading": "3. Mitwirkung und Prüfschritte",
+        "body": "Mehrdeutige Werte werden nicht stillschweigend geraten, sondern in einer Prüfliste zur Kontrolle durch den Auftraggeber ausgewiesen. Kontrollsummen werden verwendet, sofern geeignete Quellsummen vorliegen."
+      },
+      {
+        "heading": "4. Abgrenzung bei Wartung und Quelländerungen",
+        "body": "Bei wesentlichen Änderungen an Quelldateien, neuen Quellsystemen oder zusätzlichen Kennzahlen kann eine gesonderte Beauftragung erforderlich sein."
+      }
+    ]
+  }
+}

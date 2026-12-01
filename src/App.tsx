@@ -1,0 +1,306 @@
+import React, { Suspense, useEffect } from 'react';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import type { SupportedLocale } from './config/business';
+import { AssessmentProvider } from './context/AssessmentContext';
+import { Layout } from './components/Layout';
+import { setActiveLocale } from './i18n/index';
+import { persistLocalePreference, resolveInitialLocale } from './i18n/localeConfig';
+import { ROUTE_MAP } from './i18n/routeMap';
+
+// Route-level code splitting so admin code is never loaded on public pages
+const HomePage = React.lazy(() => import('./pages/HomePage'));
+const ServicesOverviewPage = React.lazy(() => import('./pages/ServicesOverviewPage'));
+const ServiceDetailPage = React.lazy(() => import('./pages/ServiceDetailPage'));
+const AssessmentWizardPage = React.lazy(() => import('./pages/AssessmentWizardPage'));
+const PricingPage = React.lazy(() => import('./pages/PricingPage'));
+const ExamplePage = React.lazy(() => import('./pages/ExamplePage'));
+const LegalPage = React.lazy(() => import('./pages/LegalPages'));
+const ThankYouPage = React.lazy(() => import('./pages/ThankYouPage'));
+const WorkspacePage = React.lazy(() => import('./pages/WorkspacePage'));
+const GuidesPage = React.lazy(() => import('./pages/GuidesPage'));
+const ArticlePage = React.lazy(() => import('./pages/ArticlePage'));
+
+function LocaleSync({ locale, children }: { locale: SupportedLocale; children: React.ReactNode }) {
+  useEffect(() => {
+    void setActiveLocale(locale);
+  }, [locale]);
+  return <Layout locale={locale}>{children}</Layout>;
+}
+
+function RootRedirect({ fromUnknownPath = false }: { fromUnknownPath?: boolean }) {
+  const location = useLocation();
+  const targetLocale = resolveInitialLocale();
+
+  useEffect(() => {
+    persistLocalePreference(targetLocale);
+  }, [targetLocale]);
+
+  return (
+    <Navigate
+      to={`${ROUTE_MAP.home[targetLocale]}${location.search}`}
+      state={fromUnknownPath ? { malformedUrlRedirect: true } : undefined}
+      replace
+    />
+  );
+}
+
+function LoadingFallback() {
+  const { t } = useTranslation('common');
+  return (
+    <div className="py-20 text-center text-sm text-slate-600" role="status">
+      {t('loading')}
+    </div>
+  );
+}
+
+export function AppRoutes() {
+  return (
+    <Suspense fallback={<LoadingFallback />}>
+      <Routes>
+        <Route path="/" element={<RootRedirect />} />
+
+        {/* German Routes */}
+        <Route
+          path="/de"
+          element={
+            <LocaleSync locale="de-DE">
+              <HomePage locale="de-DE" />
+            </LocaleSync>
+          }
+        />
+        <Route
+          path="/de/leistungen"
+          element={
+            <LocaleSync locale="de-DE">
+              <ServicesOverviewPage locale="de-DE" />
+            </LocaleSync>
+          }
+        />
+        <Route
+          path="/de/excel-bereinigung"
+          element={
+            <LocaleSync locale="de-DE">
+              <ServiceDetailPage locale="de-DE" serviceType="excelCleanup" />
+            </LocaleSync>
+          }
+        />
+        <Route
+          path="/de/pdf-in-excel"
+          element={
+            <LocaleSync locale="de-DE">
+              <ServiceDetailPage locale="de-DE" serviceType="pdfToExcel" />
+            </LocaleSync>
+          }
+        />
+        <Route
+          path="/de/monatsreport-automatisierung"
+          element={
+            <LocaleSync locale="de-DE">
+              <ServiceDetailPage locale="de-DE" serviceType="reportAutomation" />
+            </LocaleSync>
+          }
+        />
+        <Route
+          path="/de/werkzeug"
+          element={
+            <LocaleSync locale="de-DE">
+              <WorkspacePage locale="de-DE" />
+            </LocaleSync>
+          }
+        />
+        <Route
+          path="/de/ratgeber"
+          element={
+            <LocaleSync locale="de-DE">
+              <GuidesPage locale="de-DE" />
+            </LocaleSync>
+          }
+        />
+        <Route
+          path="/de/ratgeber/:slug"
+          element={
+            <LocaleSync locale="de-DE">
+              <ArticlePage locale="de-DE" />
+            </LocaleSync>
+          }
+        />
+        <Route
+          path="/de/dateipruefung"
+          element={
+            <LocaleSync locale="de-DE">
+              <AssessmentWizardPage locale="de-DE" />
+            </LocaleSync>
+          }
+        />
+        <Route
+          path="/de/preise"
+          element={
+            <LocaleSync locale="de-DE">
+              <PricingPage locale="de-DE" />
+            </LocaleSync>
+          }
+        />
+        <Route
+          path="/de/beispiel"
+          element={
+            <LocaleSync locale="de-DE">
+              <ExamplePage locale="de-DE" />
+            </LocaleSync>
+          }
+        />
+        <Route
+          path="/de/datenschutz"
+          element={
+            <LocaleSync locale="de-DE">
+              <LegalPage locale="de-DE" kind="privacy" />
+            </LocaleSync>
+          }
+        />
+        <Route
+          path="/de/agb-hinweise"
+          element={
+            <LocaleSync locale="de-DE">
+              <LegalPage locale="de-DE" kind="terms" />
+            </LocaleSync>
+          }
+        />
+        <Route
+          path="/de/danke"
+          element={
+            <LocaleSync locale="de-DE">
+              <ThankYouPage locale="de-DE" />
+            </LocaleSync>
+          }
+        />
+
+        {/* English Routes */}
+        <Route
+          path="/en"
+          element={
+            <LocaleSync locale="en-GB">
+              <HomePage locale="en-GB" />
+            </LocaleSync>
+          }
+        />
+        <Route
+          path="/en/services"
+          element={
+            <LocaleSync locale="en-GB">
+              <ServicesOverviewPage locale="en-GB" />
+            </LocaleSync>
+          }
+        />
+        <Route
+          path="/en/excel-cleanup"
+          element={
+            <LocaleSync locale="en-GB">
+              <ServiceDetailPage locale="en-GB" serviceType="excelCleanup" />
+            </LocaleSync>
+          }
+        />
+        <Route
+          path="/en/pdf-to-excel"
+          element={
+            <LocaleSync locale="en-GB">
+              <ServiceDetailPage locale="en-GB" serviceType="pdfToExcel" />
+            </LocaleSync>
+          }
+        />
+        <Route
+          path="/en/monthly-report-automation"
+          element={
+            <LocaleSync locale="en-GB">
+              <ServiceDetailPage locale="en-GB" serviceType="reportAutomation" />
+            </LocaleSync>
+          }
+        />
+        <Route
+          path="/en/workspace"
+          element={
+            <LocaleSync locale="en-GB">
+              <WorkspacePage locale="en-GB" />
+            </LocaleSync>
+          }
+        />
+        <Route
+          path="/en/guides"
+          element={
+            <LocaleSync locale="en-GB">
+              <GuidesPage locale="en-GB" />
+            </LocaleSync>
+          }
+        />
+        <Route
+          path="/en/guides/:slug"
+          element={
+            <LocaleSync locale="en-GB">
+              <ArticlePage locale="en-GB" />
+            </LocaleSync>
+          }
+        />
+        <Route
+          path="/en/file-assessment"
+          element={
+            <LocaleSync locale="en-GB">
+              <AssessmentWizardPage locale="en-GB" />
+            </LocaleSync>
+          }
+        />
+        <Route
+          path="/en/pricing"
+          element={
+            <LocaleSync locale="en-GB">
+              <PricingPage locale="en-GB" />
+            </LocaleSync>
+          }
+        />
+        <Route
+          path="/en/example"
+          element={
+            <LocaleSync locale="en-GB">
+              <ExamplePage locale="en-GB" />
+            </LocaleSync>
+          }
+        />
+        <Route
+          path="/en/privacy"
+          element={
+            <LocaleSync locale="en-GB">
+              <LegalPage locale="en-GB" kind="privacy" />
+            </LocaleSync>
+          }
+        />
+        <Route
+          path="/en/terms-notice"
+          element={
+            <LocaleSync locale="en-GB">
+              <LegalPage locale="en-GB" kind="terms" />
+            </LocaleSync>
+          }
+        />
+        <Route
+          path="/en/thank-you"
+          element={
+            <LocaleSync locale="en-GB">
+              <ThankYouPage locale="en-GB" />
+            </LocaleSync>
+          }
+        />
+
+        {/* Fallback for malformed language prefixes */}
+        <Route path="*" element={<RootRedirect fromUnknownPath />} />
+      </Routes>
+    </Suspense>
+  );
+}
+
+export default function App() {
+  return (
+    <AssessmentProvider>
+      <BrowserRouter>
+        <AppRoutes />
+      </BrowserRouter>
+    </AssessmentProvider>
+  );
+}

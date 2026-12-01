@@ -1,0 +1,132 @@
+{
+  "hero": {
+    "headline": "Wiederkehrende Excel-Berichte ohne monatliches Kopieren und Einfügen",
+    "supporting": "Bereinigen Sie fehlerhafte Excel- und CSV-Exporte, übertragen Sie PDF-Tabellen und konsolidieren Sie Monatsberichte direkt im Browser – sofort, 100 % lokal auf Ihrem Gerät und mit Cent-genauen Kontrollsummen.",
+    "primaryCta": "Datenwerkzeug jetzt öffnen",
+    "secondaryCta": "Vorher-Nachher-Beispiel ansehen",
+    "customCta": "Team-Vorlage anfragen",
+    "trustLine": "100 % lokal im Browser · Keine Server-Uploads · Kostenlos bis 1.000 Zeilen starten · Keine Registrierung",
+    "flowLabel": "Live-Vorschau der Automatisierung",
+    "flowSteps": [
+      "PDF / Excel / CSV lokal ablegen",
+      "Spalten, Daten & Beträge bereinigen",
+      "Ausnahmen & Kontrollsummen prüfen",
+      "Prüffähige Excel-Mappe exportieren"
+    ]
+  },
+  "problem": {
+    "heading": "Schluss mit monatlichem Tabellen-Chaos",
+    "cards": [
+      "Exporte aus mehreren Quellen manuell zusammensuchen",
+      "Spalten mühsam kopieren, umbenennen und sortieren",
+      "Vermischte Datums- und Kommaformate von Hand korrigieren",
+      "Pivot-Tabellen und Summen jeden Monat neu prüfen"
+    ],
+    "result": "Mit TabKlar: Quelldateien lokal in den Browser ziehen, Kontrollsummen prüfen und fertige Excel-Mappe herunterladen."
+  },
+  "servicesSection": {
+    "heading": "Drei automatisierte Werkzeuge – sofort im Browser nutzbar",
+    "subtitle": "Alle drei Kernfunktionen laufen direkt lokal auf Ihrem Gerät – ohne Datei-Upload, ohne Konto und ohne Wartezeit.",
+    "cards": {
+      "excelCleanup": {
+        "title": "Excel- und CSV-Bereinigung",
+        "text": "Erkennt Trennzeichen automatisch, normiert Datumsformate (DE/EN/ISO) sowie Beträge auf den Cent genau, isoliert Duplikate und erzeugt eine saubere Prüfliste.",
+        "tag": "XLSX · CSV · TXT",
+        "cta": "Im Werkzeug starten"
+      },
+      "pdfToExcel": {
+        "title": "PDF in Excel",
+        "text": "Überträgt Tabellen aus digitalen PDFs per präziser Koordinaten-Erkennung oder optional per lokaler Texterkennung (OCR) direkt in Ihrem Browser.",
+        "tag": "Digital-PDF · Lokal-OCR",
+        "cta": "Im Werkzeug starten"
+      },
+      "reportAutomation": {
+        "badge": "Kernfunktion",
+        "title": "Monatsbericht-Automatisierung",
+        "text": "Führt mehrere monatliche CSV- und Excel-Exporte per Berichtsrezept zusammen und berechnet Brutto-, Retouren- und Nettoumsätze samt SUMME-Formeln.",
+        "tag": "Mehrdatei · Rezepte",
+        "cta": "Im Werkzeug starten"
+      }
+    }
+  },
+  "howItWorks": {
+    "heading": "In vier klaren Schritten zum geprüften Ergebnis",
+    "anonymiseNote": "Ihre Dateien verlassen beim Einsatz im Browser-Werkzeug zu keinem Zeitpunkt Ihr Gerät. Für den Start genügt ein Klick ohne Registrierung.",
+    "steps": [
+      {
+        "step": "01",
+        "title": "Quelldateien lokal auswählen",
+        "description": "Ziehen Sie Excel-, CSV- oder PDF-Dateien direkt in das Browser-Werkzeug oder starten Sie mit einem Beispieldatensatz."
+      },
+      {
+        "step": "02",
+        "title": "Automatische Normierung",
+        "description": "Spalten, Trennzeichen, Datumsformate und Währungsbeträge werden nach festen Regeln erkannt und vereinheitlicht."
+      },
+      {
+        "step": "03",
+        "title": "Kontrollsummen & Prüfliste",
+        "description": "Mehrdeutige Werte oder Duplikate werden nie still geraten, sondern mit Auflösungsvorschlägen isoliert."
+      },
+      {
+        "step": "04",
+        "title": "Fertige Arbeitsmappe exportieren",
+        "description": "Laden Sie eine saubere Excel-Datei (.xlsx) oder formelsichere CSV inklusive Kontrollsummen-Abgleich herunter."
+      },
+      {
+        "step": "05",
+        "title": "Rezept speichern & wiederholen",
+        "description": "Speichern Sie Ihre Spalten- und Gruppierungsregeln als JSON-Rezept, damit jeder künftige Monatsabschluss identisch läuft."
+      }
+    ]
+  },
+  "differentiators": {
+    "heading": "Gebaut für verlässliche Finanz- und Betriebsdaten",
+    "subtitle": "Keine undurchsichtige KI-Blackbox – sondern feste, nachvollziehbare Regeln mit Cent-genauer Abstimmung.",
+    "items": [
+      {
+        "title": "Korrekte Zahlen- & Datumsformate",
+        "text": "Werte wie 1.250,50 €, 1,250.50 oder mehrdeutige Daten wie 01/02/2026 werden sauber getrennt statt fehlerhaft konvertiert."
+      },
+      {
+        "title": "Cent-genaue Kontrollsummen",
+        "text": "Quellsumme, geprüfte Ausgabesumme und zurückgestellte Ausnahmen werden automatisch auf den Cent genau abgeglichen."
+      },
+      {
+        "title": "Separate Prüfliste statt Datenverlust",
+        "text": "Fehlende IDs, ungültige E-Mails oder Formatkonflikte landen in einer eigenen Prüfliste und lassen sich direkt auflösen."
+      },
+      {
+        "title": "100 % lokale Verarbeitung im Browser",
+        "text": "Alle Berechnungen laufen lokal in Ihrem Browser direkt auf Ihrem Gerät – ohne Server-Uploads, Tracking oder KI-Training."
+      },
+      {
+        "title": "Wiederverwendbare Berichtsrezepte",
+        "text": "Speichern Sie Ihre Gruppierungs- und Zuordnungsregeln als JSON-Rezept für identische Monatsabschlüsse."
+      },
+      {
+        "title": "Formelsicherer Excel- & CSV-Export",
+        "text": "Schützt vor CSV-Formel-Injection und erzeugt strukturierte Excel-Mappen mit Live-SUMME-Formeln."
+      }
+    ]
+  },
+  "privacyPreview": {
+    "heading": "DSGVO-Schutz ab Werk – direkt in Ihrem Browser",
+    "lead": "Sensible Finanz- und Kundendaten bleiben auf Ihrem eigenen Computer – und erreichen keinen fremden Server.",
+    "points": [
+      "100 % lokale Verarbeitung von Excel-, CSV- und PDF-Dateien direkt in Ihrem Browser",
+      "Kein Datei-Upload auf Drittserver beim Arbeiten im Datenwerkzeug",
+      "Kein Training von KI-Modellen und keine Analyse- oder Werbe-Cookies",
+      "Optionale Berichtsrezepte (.json) bleiben vollständig unter Ihrer Kontrolle",
+      "Bei optionaler Team-Anfrage: sparsame Datenerhebung ohne Pflicht-Upload",
+      "Statisches Hosting ohne verstecktes Datenbank-Tracking"
+    ],
+    "linkText": "Datenschutzhinweise im Detail lesen"
+  },
+  "finalCta": {
+    "heading": "Testen Sie Ihre eigenen Dateien direkt im Browser.",
+    "text": "Starten Sie sofort kostenlos bis 1.000 Zeilen im lokalen Datenwerkzeug – ohne Registrierung und ohne Vertragsbindung.",
+    "button": "Datenwerkzeug öffnen",
+    "secondaryButton": "Preise & Pro-Pass ansehen"
+  }
+}

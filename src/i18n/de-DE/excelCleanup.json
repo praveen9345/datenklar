@@ -1,0 +1,63 @@
+{
+  "title": "Excel- und CSV-Bereinigung",
+  "subtitle": "Strukturierte Bereinigung fehlerhafter Exporte – mit Änderungsprotokoll und Prüfliste für unklare Zeilen.",
+  "startingPriceLabel": "Browser-Tarif (Kostenlos)",
+  "startingPriceValue": "bis 1.000 Zeilen kostenlos · unbegrenzt mit Pro-Pass",
+  "problemHeading": "Typische Ausgangsprobleme",
+  "problems": [
+    "Doppelte Produkt- oder Kundendatensätze",
+    "Gemischte Datumsformate (z. B. 26.11.2026, 2026-11-26, 01/02/2026)",
+    "Vermischte Dezimaltrennzeichen (1.250,50 € vs. 1,250.50)",
+    "CSV-Importprobleme durch Trennzeichen oder Zeilenumbrüche",
+    "Uneinheitliche Artikelnummern",
+    "Mehrere monatliche Einzeldateien mit abweichender Spaltenfolge",
+    "Defekte Auswahllisten oder Formelfehler",
+    "Uneinheitliche Adress- und Ortsschreibweisen",
+    "Fehlende Pflichtfelder",
+    "Zeichensatz- und Kodierungsfehler (Umlaute)"
+  ],
+  "exceptionRuleNotice": "Bereinigung bedeutet nicht automatisch, dass fachlich unklare Werte gelöscht werden. Solche Fälle kommen in eine Prüfliste.",
+  "suitableHeading": "Wann dieser Service geeignet ist",
+  "suitableCases": [
+    "CSV- oder Excel-Exporte aus Shopsystemen, Warenwirtschaft oder Marktplätzen",
+    "Einmalige Bereinigung historischer Stammdaten oder Artikellisten",
+    "Vorbereitung von Importdateien mit klaren Formatvorgaben"
+  ],
+  "unsuitableHeading": "Wann ein anderer Weg besser ist",
+  "unsuitableCases": [
+    "Zeilenweise Ermessenskorrekturen ohne klare Regel",
+    "Steuerliche oder buchhalterische Kontierungsentscheidungen",
+    "Passwortgeschützte Arbeitsmappen oder nicht dokumentierte Alt-Makros ohne Vorabprüfung"
+  ],
+  "deliverablesHeading": "Enthalten in jeder Bereinigung",
+  "deliverables": [
+    "Automatische Trennzeichen- und Spaltenerkennung (.xlsx, .csv, .txt)",
+    "EU-/UK-Datums- und Betragsnormierung nach ISO & Cent",
+    "Separates Tabellenblatt „Exceptions“ für unklare Werte & Duplikate",
+    "Tabellenblatt „Control_Totals“ für Cent-genauen Summenabgleich",
+    "Formelsicherer Export ohne Überschreiben Ihrer Originaldatei"
+  ],
+  "exclusionsHeading": "Klare Abgrenzung",
+  "exclusions": [
+    "Keine Steuer-, Rechts- oder Buchhaltungsberatung",
+    "Keine unbegrenzten Korrekturschleifen",
+    "Keine stillschweigende Schätzung mehrdeutiger Beträge oder Datumsangaben"
+  ],
+  "processHeading": "Umsetzungsablauf",
+  "processSteps": [
+    "Datei lokal im Browser-Werkzeug ablegen (oder Beispieldaten laden)",
+    "Erkannte Spaltenzuordnung und Duplikat-Schlüssel prüfen",
+    "Markierte Ausnahmen direkt in der Prüfliste auflösen",
+    "Bereinigte Excel-Mappe (.xlsx) oder sichere CSV herunterladen"
+  ],
+  "quoteRequirementsHeading": "Welche Angaben wir für ein Angebot benötigen",
+  "quoteRequirements": [
+    "Dateiformat (.xlsx, .xls, .csv) und ungefähre Zeilenzahl",
+    "Pflichtspalten und Kriterien für Duplikate",
+    "Gewünschtes Datums- und Zahlenformat",
+    "Ob Kontrollsummen vorliegen"
+  ],
+  "privacyNote": "Bitte entfernen oder anonymisieren Sie unnötige personenbezogene Angaben vor dem Versand einer Beispieldatei.",
+  "ctaButton": "Team-Einrichtung anfragen",
+  "ctaSecondary": "Preise & Pro-Pass ansehen"
+}

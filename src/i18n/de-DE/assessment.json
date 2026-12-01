@@ -1,0 +1,262 @@
+{
+  "title": "Team-Paket, Kauf auf Rechnung & individuelle Vorlage",
+  "subtitle": "Sie benötigen einen Pro-/Team-Schlüssel auf Rechnung, eine feste Unternehmensvorlage oder ein individuelles Power-Query-Setup? Beschreiben Sie Ihren Ablauf auf einer kompakten Seite.",
+  "workspaceShortcut": {
+    "title": "Sie möchten Ihre Datei einfach sofort bereinigen?",
+    "description": "Sie müssen dieses Formular nicht ausfüllen, um die Werkzeuge zu nutzen – alle drei Engines laufen direkt lokal in Ihrem Browser.",
+    "cta": "Direkt ins Datenwerkzeug"
+  },
+  "localProgressSaved": "Ihr Fortschritt wird lokal in diesem Browser zwischengespeichert. Ein Sprachwechsel behält Ihre Eingaben bei.",
+  "stepProgress": "Schritt {{current}} von {{total}}",
+  "steps": {
+    "1": "Ziel",
+    "2": "Ablauf",
+    "3": "Dateien",
+    "4": "Zielergebnis",
+    "5": "Datenschutz",
+    "6": "Beispieldatei",
+    "7": "Kontakt",
+    "8": "Ergebnis"
+  },
+  "step1": {
+    "question": "Was möchten Sie erreichen?",
+    "options": {
+      "excel_cleanup": "Excel- oder CSV-Datei bereinigen",
+      "pdf_to_excel": "PDF-Tabelle in Excel übertragen",
+      "report_automation": "Wiederkehrenden Monatsbericht automatisieren",
+      "unsure": "Ich bin noch nicht sicher"
+    }
+  },
+  "step2": {
+    "heading": "Aktueller Prozess",
+    "frequencyLabel": "Wie häufig fällt diese Auswertung an?",
+    "frequencies": {
+      "one_off": "einmalig",
+      "weekly": "wöchentlich",
+      "monthly": "monatlich",
+      "quarterly": "quartalsweise",
+      "irregular": "unregelmäßig"
+    },
+    "timeSpentLabel": "Aktueller Zeitaufwand pro Durchlauf",
+    "times": {
+      "under_30m": "unter 30 Minuten",
+      "30_to_60m": "30–60 Minuten",
+      "1_to_3h": "1–3 Stunden",
+      "3_to_8h": "3–8 Stunden",
+      "over_8h": "mehr als 8 Stunden"
+    },
+    "recipientCountLabel": "Wie viele Personen nutzen das Ergebnis?",
+    "currentOutputLabel": "Wie sieht das aktuelle Ergebnis aus (z. B. Excel-Monatsbericht, Kundenübersicht)?",
+    "manualStepsCountLabel": "Anzahl manueller Arbeitsschritte heute",
+    "recurringProblemsCountLabel": "Anzahl wiederkehrender Fehlerquellen"
+  },
+  "step3": {
+    "heading": "Dateimerkmale",
+    "fileTypeLabel": "Hauptdateityp",
+    "fileTypes": {
+      "xlsx": "Excel-Arbeitsmappe (.xlsx)",
+      "xls": "Ältere Excel-Datei (.xls)",
+      "csv": "CSV-Textdatei (.csv)",
+      "pdf": "PDF-Dokument (.pdf)",
+      "image": "Bilddatei / Scan (.png, .jpg)",
+      "other": "Sonstiges Format"
+    },
+    "fileCountLabel": "Anzahl Dateien pro Durchlauf",
+    "pageCountLabel": "Ungefähre Seitenzahl (bei PDFs)",
+    "rowCountLabel": "Ungefähre Zeilenzahl gesamt",
+    "layoutCountLabel": "Anzahl unterschiedlicher Layouts / Vorlagen",
+    "flags": {
+      "repeatingStructure": "Die Struktur wiederholt sich pro Zeitraum weitgehend identisch",
+      "repeatingColumns": "Spaltennamen bleiben wiederkehrend gleich",
+      "isScannedPdf": "PDF ist gescannt (nicht direkt markierbarer Text)",
+      "hasHandwriting": "Handschriftliche Eintragungen sind enthalten",
+      "poorScanQuality": "Schwache oder schiefe Scan-Qualität",
+      "isPasswordProtected": "Datei ist passwortgeschützt",
+      "multiPageTables": "Tabellen laufen über mehrere Seiten",
+      "irregularLayout": "Unregelmäßiges oder verschachteltes Layout",
+      "sourceTotalsAvailable": "Geeignete Quellsummen / Kontrollsummen sind vorhanden",
+      "containsPersonalData": "Personenbezogene Daten sind in der Quelldatei enthalten",
+      "canAnonymiseSample": "Beispieldatei kann vor Versand anonymisiert werden",
+      "hasLegacyMacros": "Bestehende Arbeitsmappe enthält Makros (VBA)",
+      "hasExternalDbLinks": "Externe Datenbankverknüpfungen vorhanden",
+      "crossFileMatching": "Abgleich über mehrere Dateien hinweg erforderlich",
+      "unclearDuplicateRules": "Duplikatregeln sind noch nicht eindeutig definiert",
+      "reconstructFormulas": "Bestehende Formeln müssen rekonstruiert werden",
+      "unpredictableFormatChanges": "Quellformat ändert sich unvorhersehbar",
+      "subjectiveInterpretation": "Wichtige Felder erfordern fachliche Einzelfallauslegung"
+    }
+  },
+  "step4": {
+    "heading": "Gewünschtes Ergebnis",
+    "outputFormatLabel": "Gewünschtes Zielformat",
+    "outputFormats": {
+      "xlsx": "Bereinigte Excel-Datei (.xlsx)",
+      "csv": "Bereinigte CSV-Datei (.csv)",
+      "both": "Excel und CSV",
+      "power_query_workbook": "Aktualisierbare Excel-Arbeitsmappe (Power Query)"
+    },
+    "requiredColumnsLabel": "Wichtige Zielspalten (kommagetrennt, optional)",
+    "kpiNamesLabel": "Bis zu fünf gewünschte Kennzahlen (KPIs)",
+    "kpiPlaceholder": "Kennzahl {{index}}",
+    "addKpi": "Weitere Kennzahl hinzufügen",
+    "desiredChartsLabel": "Gewünschte Diagramme (optional)",
+    "sourceSystemsCountLabel": "Anzahl beteiligter Quellsysteme",
+    "toolsHeading": "Vorhandene Umgebung & Anforderungen",
+    "existingExcel": "Microsoft Excel im Einsatz",
+    "existingPowerQuery": "Power Query bereits bekannt oder genutzt",
+    "existingPowerBi": "Power BI vorhanden",
+    "otherToolsLabel": "Weitere beteiligte Systeme oder Werkzeuge (optional)",
+    "advancedFlags": {
+      "clearOutputRequirements": "Zielaufbau und gewünschte Kennzahlen sind klar definierbar",
+      "repeatableBusinessRules": "Regeln für Zuordnung und Bereinigung sind wiederholbar",
+      "sourceFieldsChangeMonthly": "Quellspalten ändern sich monatlich",
+      "manualCorrectionsRequired": "Aktuelles Ergebnis erfordert manuelle Korrekturen",
+      "rowByRowJudgement": "Zeilen müssen einzeln nach Ermessen beurteilt werden",
+      "unclearSourceOwnership": "Verantwortlichkeit für Quelldaten ist unklar",
+      "inconsistentIdentifiers": "Bestell- oder Artikel-IDs sind uneinheitlich",
+      "needsLiveApi": "Direkte Live-Schnittstelle (API) gewünscht",
+      "needsAccountingWriteAccess": "Schreibzugriff auf Buchhaltungssystem erforderlich",
+      "needsRealTime": "Echtzeit-Berichte benötigt",
+      "needsComplexPermissions": "Komplexe rollenbasierte Berechtigungen erforderlich",
+      "needsForecasting": "Prognoserechnungen gewünscht",
+      "needsLegalTaxInterpretation": "Steuerliche, rechtliche oder buchhalterische Auslegung erforderlich"
+    }
+  },
+  "step5": {
+    "heading": "Datenschutz-Prüfung vor Weiterleitung",
+    "checkboxes": {
+      "anonymised": "Ich habe unnötige personenbezogene Daten entfernt oder anonymisiert.",
+      "minimalData": "Ich stelle nur die für die Prüfung erforderlichen Beispieldaten bereit.",
+      "readPrivacy": "Ich habe die Hinweise zur Datenverarbeitung gelesen."
+    },
+    "personalDataWarningTitle": "Hinweis zu angegebenen personenbezogenen Daten",
+    "personalDataWarningBody": "Sie haben angegeben, dass personenbezogene Daten vorkommen. Vor einer späteren Dateiübermittlung empfehlen wir dringend:",
+    "personalDataRecommendations": [
+      "Namen von Personen oder Ansprechpartnern entfernen",
+      "E-Mail-Adressen entfernen oder durch Platzhalter ersetzen",
+      "Bank- und Kontonummern entfernen",
+      "Personalnummern entfernen",
+      "Kundennummern nach Möglichkeit durch anonymisierte IDs ersetzen"
+    ],
+    "personalDataConfirmLabel": "Ich bestätige, dass ich vor einer Dateiübermittlung unnötige personenbezogene Daten entfernen bzw. anonymisieren werde."
+  },
+  "step6": {
+    "heading": "Optionale Beispieldatei",
+    "optionalNotice": "Dieser Schritt ist optional. Sie können Ihre Anfrage jederzeit auch ohne Datei absenden.",
+    "disabledBanner": "Nach Ihrer Anfrage erhalten Sie bei Bedarf einen sicheren Übertragungsweg.",
+    "disabledDetails": "Über dieses Anfrageformular werden keine Dateien auf Server hochgeladen. Nutzen Sie unsere Werkzeuge direkt lokal im Browser oder teilen Sie bei Rückfrage eine anonymisierte Beispieldatei über einen separaten sicheren Link.",
+    "allowedInfo": "Zulässige Formate bei aktiviertem Upload: .xlsx, .xls, .csv, .pdf (max. 10 MB, keine Makro-Dateien wie .xlsm, keine Archive, keine Passwortsperre).",
+    "selectFileLabel": "Beispieldatei auswählen (optional)",
+    "retentionPreview": "Geplantes Löschdatum bei Übermittlung: {{date}}"
+  },
+  "step7": {
+    "heading": "Kontaktdaten für die Rückmeldung",
+    "submitButton": "Unverbindliche Anfrage absenden",
+    "submitting": "Anfrage wird geprüft und gespeichert…"
+  },
+  "step8": {
+    "heading": "Vorläufige technische Ersteinschätzung",
+    "disclaimer": "Dies ist eine unverbindliche technische Ersteinschätzung und kein verbindliches Angebot.",
+    "labels": {
+      "selectedService": "Gewählte Leistung",
+      "frequency": "Prozesshäufigkeit",
+      "complexity": "Geschätzte Komplexität",
+      "starterPackage": "Empfohlenes Einrichtungspaket",
+      "suitabilityTitle": "Automatisierungseignung",
+      "suitabilityDisclaimer": "Orientierungswert auf Basis Ihrer Angaben",
+      "riskFlags": "Erkannte Risikohinweise",
+      "noRisks": "Keine besonderen Risikofaktoren auf Basis der aktuellen Angaben.",
+      "missingInfo": "Noch fehlende Angaben für ein Festpreisangebot",
+      "nextStep": "Vorgeschlagener nächster Schritt",
+      "deletionDate": "Geplantes Löschdatum (falls Dateien übermittelt werden)",
+      "preferredLanguage": "Bevorzugte Kommunikationssprache"
+    },
+    "complexity": {
+      "simple": "Einfach",
+      "medium": "Mittel",
+      "individual_review": "Individuelle Prüfung erforderlich"
+    },
+    "suitabilityBands": {
+      "individual_analysis": "Individuelle Analyse erforderlich",
+      "partially_automatable": "Teilweise automatisierbar",
+      "strong_candidate": "Guter Kandidat für einen wiederholbaren Ablauf"
+    },
+    "factorsPositiveTitle": "Eignung steigernde Faktoren",
+    "factorsNegativeTitle": "Eignung mindernde Faktoren",
+    "factors": {
+      "recurring_frequency": "Wiederkehrender Turnus",
+      "stable_file_structure": "Weitgehend stabile Dateistruktur",
+      "recurring_column_names": "Gleichbleibende Spaltennamen",
+      "measurable_manual_time": "Messbarer manueller Zeitaufwand",
+      "clear_output_requirements": "Klar beschreibbares Zielergebnis",
+      "available_control_totals": "Vorhandene Kontrollsummen",
+      "repeatable_business_rules": "Wiederholbare Verarbeitungsregeln",
+      "low_exceptional_layouts": "Geringe Anzahl abweichender Layouts",
+      "handwriting_detected": "Handschriftliche Einträge vorhanden",
+      "frequent_layout_changes": "Häufige oder unvorhersehbare Layoutänderungen",
+      "undefined_kpis_or_output": "Zielergebnis oder Kennzahlen noch unklar",
+      "many_data_sources": "Viele verschiedene Quelldateien oder Systeme",
+      "row_by_row_judgement": "Zeilenweise Ermessensentscheidungen nötig",
+      "unclear_source_ownership": "Unklare Zuständigkeit für Quelldaten",
+      "missing_control_totals": "Keine Kontrollsummen vorhanden",
+      "inconsistent_identifiers": "Uneinheitliche Kennungen / IDs"
+    },
+    "risks": {
+      "over_10k_rows": "Mehr als 10.000 Zeilen zu verarbeiten",
+      "over_3_files": "Mehr als drei Quelldateien pro Durchlauf",
+      "cross_file_matching": "Abgleich über mehrere Dateien erforderlich",
+      "unclear_duplicate_rules": "Duplikatregeln noch abzustimmen",
+      "formula_reconstruction": "Bestehende Formeln müssen rekonstruiert werden",
+      "over_100k_rows": "Sehr hohe Zeilenzahl (> 100.000 Zeilen)",
+      "protected_workbook": "Passwortgeschützte Arbeitsmappe",
+      "legacy_macros": "Vorhandene Makros (VBA) in Arbeitsmappe",
+      "external_db_links": "Externe Datenbankverknüpfungen",
+      "sensitive_personal_data_not_anonymisable": "Sensible Daten nicht direkt anonymisierbar",
+      "unpredictable_source_changes": "Unvorhersehbare Formatänderungen der Quelle",
+      "scanned_pdf_ocr": "Gescanntes PDF erfordert OCR und Stichproben",
+      "over_20_pages": "Mehr als 20 PDF-Seiten",
+      "multi_page_tables": "Mehrseitige Tabellen mit Seitenumbrüchen",
+      "irregular_layout": "Unregelmäßiges PDF-Layout",
+      "multiple_pdf_layouts": "Mehrere verschiedene PDF-Layouts",
+      "handwriting_present": "Handschriftliche Bestandteile vorhanden",
+      "poor_scan_quality": "Geringe Scan-Qualität",
+      "password_protected_pdf": "Passwortgeschütztes PDF",
+      "over_5_layouts": "Mehr als fünf Layout-Varianten",
+      "personal_data_anonymisation_unclear": "Personenbezogene Daten mit unklarer Anonymisierung",
+      "subjective_field_interpretation": "Pflichtfelder erfordern subjektive Auslegung",
+      "multiple_sources": "Mehrere Quellsysteme einzubinden",
+      "over_5_kpis": "Mehr als fünf Kennzahlen gewünscht",
+      "monthly_changing_fields": "Monatlich wechselnde Quellfelder",
+      "manual_corrections_dependency": "Abhängigkeit von manuellen Zwischenkorrekturen",
+      "live_api_required": "Direkte Live-Schnittstelle (API) gewünscht (außerhalb Standard-Paket)",
+      "accounting_write_access_required": "Schreibzugriff auf Buchhaltungssystem (außerhalb Standard-Paket)",
+      "real_time_reporting_required": "Echtzeit-Berichte gewünscht (außerhalb Standard-Paket)",
+      "complex_permissions_required": "Komplexe Berechtigungsstrukturen",
+      "forecasting_requested": "Prognoserechnungen gewünscht (gesonderte Prüfung)",
+      "legal_tax_interpretation_excluded": "Steuer-/Rechts-/Buchhaltungsauslegung ausgeschlossen",
+      "over_3_source_systems": "Mehr als drei Quellsysteme"
+    },
+    "missingItems": {
+      "define_duplicate_key_rule": "Eindeutiges Kriterium für Duplikate festlegen",
+      "describe_target_output": "Beschreibung des gewünschten Zielberichts ergänzen",
+      "clarify_control_totals": "Prüfen, welche Kontrollsummen herangezogen werden können",
+      "clarify_primary_goal": "Primäres Ziel (Bereinigung, PDF oder Monatsbericht) konkretisieren",
+      "list_required_kpis": "Gewünschte Kennzahlen benennen",
+      "provide_anonymised_sample_file": "Anonymisierte Beispieldatei für verbindliche Prüfung bereitstellen"
+    },
+    "nextSteps": {
+      "schedule_scope_review_with_anonymised_sample": "Individuelle Vorprüfung anhand einer anonymisierten Beispieldatei und klarer Abgrenzung der Ausnahmen.",
+      "send_anonymised_sample_for_fixed_quote": "Senden Sie Ihre Anfrage ab und stellen Sie bei Rückfrage eine anonymisierte Beispieldatei für ein Festpreisangebot bereit."
+    }
+  },
+  "thankYou": {
+    "heading": "Anfrage gespeichert",
+    "confirmation": "Vielen Dank. Ihre Anfrage wurde unter der Referenz {{projectId}} gespeichert. Sie erhalten in der Regel innerhalb von zwei Werktagen eine Rückmeldung zur Machbarkeit und zu noch benötigten Angaben.",
+    "detailsHeading": "Zusammenfassung Ihrer Anfrage",
+    "referenceLabel": "Vorgangsreferenz",
+    "languageLabel": "Kommunikationssprache",
+    "retentionLabel": "Geplantes Löschdatum (falls Dateien übermittelt werden)",
+    "backHome": "Zur Startseite",
+    "viewExample": "Vorher-Nachher-Beispiel ansehen"
+  }
+}

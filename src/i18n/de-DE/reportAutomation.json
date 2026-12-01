@@ -1,0 +1,86 @@
+{
+  "title": "Automatisierung wiederkehrender Monatsberichte",
+  "subtitle": "Unsere Kernleistung: Verbinden Sie wiederkehrende Quelldateien mit einem aktualisierbaren Bericht – ohne monatliches Kopieren und Einfügen.",
+  "startingPriceLabel": "Browser-Tarif (Kostenlos)",
+  "startingPriceValue": "bis 5 Dateien kostenlos · unbegrenzt mit Pro-Pass",
+  "problemHeading": "Was jeden Monat Zeit kostet",
+  "problems": [
+    "Mehrere Exporte aus Shop, Marktplatz, Buchhaltungsexport oder Zeiterfassung",
+    "Manuelles Kopieren, Formatieren und Nachbauen von Pivot-Tabellen",
+    "Fehleranfällige Formeln, die nach neuen Zeilen brechen",
+    "Keine systematische Kontrolle, ob Umsätze oder Retouren vollständig erfasst wurden"
+  ],
+  "beforeAfterHeading": "Der Ablauf vor und nach der Umsetzung",
+  "beforeTitle": "Vorher: Manueller Monatsablauf",
+  "beforeSteps": [
+    "Einzeldateien herunterladen",
+    "Spalten kopieren",
+    "Werte einfügen",
+    "Datums- und Zahlenformate anpassen",
+    "Defekte Formeln reparieren",
+    "Pivot-Tabellen manuell aktualisieren",
+    "PDF erzeugen",
+    "Bericht per E-Mail versenden"
+  ],
+  "afterTitle": "Nachher: Strukturierter Ablauf",
+  "afterSteps": [
+    "Neue Dateien im definierten Ordner ablegen",
+    "Abfrage in Excel aktualisieren",
+    "Prüfliste kontrollieren",
+    "Fertigen Bericht versenden"
+  ],
+  "toolsHeading": "Mögliche Werkzeuge je nach Anforderung",
+  "toolsSubtitle": "Nicht jedes Projekt benötigt alle Werkzeuge. Wir wählen die einfachste nachhaltig wartbare Lösung für Ihre Umgebung.",
+  "tools": [
+    { "name": "Excel Power Query", "note": "Standard für wiederholbare Importe und Zusammenführungen direkt in Excel." },
+    { "name": "Strukturierte Excel-Formeln", "note": "Nachvollziehbare Kennzahlenlogik ohne versteckte Makros." },
+    { "name": "Pivot-Tabellen", "note": "Übersichtliche Auswertungen nach Monaten, Produkten oder Kanälen." },
+    { "name": "Kontrollierte Datenverarbeitung (Python)", "note": "Bei größeren Datenmengen oder komplexen Vorprüfungen nach Vereinbarung." },
+    { "name": "Microsoft Power Automate", "note": "Sofern passende Lizenzen und klare Abläufe vorhanden sind." },
+    { "name": "Power BI", "note": "Nur bei gesonderter Vereinbarung außerhalb der Standard-Pakete." }
+  ],
+  "suitableHeading": "Geeignet für",
+  "suitableCases": [
+    "Monatliche Shop-, Marktplatz-, Logistik- oder Agenturberichte aus wiederkehrenden Exporten",
+    "Unternehmen mit 5–50 Mitarbeitenden ohne eigenes Daten- oder IT-Team",
+    "Bestehende Excel-Berichte, die stabil aktualisierbar werden sollen"
+  ],
+  "unsuitableHeading": "Grenzen der Standard-Automatisierung",
+  "unsuitableCases": [
+    "Direkte Live-Schnittstellen (APIs) oder Echtzeit-Berichte",
+    "Schreibzugriff auf Buchhaltungs- oder ERP-Systeme",
+    "Prognoserechnungen oder komplexe Benutzerrechte ohne gesonderte Vereinbarung"
+  ],
+  "deliverablesHeading": "Im Monatsbericht-Werkzeug enthalten",
+  "deliverables": [
+    "Paralleles Einlesen mehrerer CSV- und Excel-Exporte",
+    "Spaltenbasierte Berechnung von Bruttoumsatz, Retouren und Nettoerlös",
+    "Gruppierung nach Artikel-ID, Kategorie, Quelldatei oder Monat",
+    "Eingebaute Datenqualitätsprüfungen und Kontrollsummen",
+    "Exportierbares Berichtsrezept (.json) für Folgemonate",
+    "Excel-Export mit Live-SUMME-Formeln im KPI-Blatt"
+  ],
+  "exclusionsHeading": "Klare Abgrenzung",
+  "exclusions": [
+    "Keine Steuer-, Rechts- oder Buchhaltungsberatung",
+    "Keine direkten Live-Schnittstellen (APIs)",
+    "Keine Veröffentlichung in Power BI ohne gesonderte Vereinbarung"
+  ],
+  "processHeading": "Ablauf im Datenwerkzeug",
+  "processSteps": [
+    "Monatliche CSV-/XLSX-Dateien gemeinsam im Browser ablegen",
+    "Gruppierung wählen oder gespeichertes Berichtsrezept (.json) laden",
+    "Kennzahlen, Ausnahmen und Kontrollsumme sofort prüfen",
+    "Fertige Excel-Mappe (.xlsx) herunterladen & Rezept sichern"
+  ],
+  "quoteRequirementsHeading": "Bei gewünschter Team-Vorlage hilfreich",
+  "quoteRequirements": [
+    "Anzahl und Format der monatlichen Quelldateien",
+    "Gewünschte Kennzahlen und Gruppierungen",
+    "Vorhandene Excel-/Microsoft-365-Umgebung",
+    "Ob geeignete Kontrollsummen aus den Quellen vorliegen"
+  ],
+  "privacyNote": "Bitte anonymisieren Sie personenbezogene Kundendaten in Beispieldateien vor dem Versand.",
+  "ctaButton": "Team-Einrichtung anfragen",
+  "ctaSecondary": "Fiktives Beispiel ansehen"
+}

@@ -1,0 +1,33 @@
+{
+  "mainNavLabel": "Hauptnavigation",
+  "mobileNavLabel": "Mobiles Menü",
+  "openMenu": "Menü öffnen",
+  "closeMenu": "Menü schließen",
+  "links": {
+    "services": "Lösungen",
+    "reportAutomation": "Monatsbericht",
+    "excelCleanup": "Excel & CSV bereinigen",
+    "pdfToExcel": "PDF in Excel",
+    "workspace": "Datenwerkzeug",
+    "guides": "Ratgeber",
+    "pricing": "Preise",
+    "example": "Beispiel"
+  },
+  "primaryCta": "Werkzeug öffnen",
+  "footer": {
+    "servicesHeading": "Werkzeuge & Lösungen",
+    "companyHeading": "Produkt & Preise",
+    "legalHeading": "Rechtliches",
+    "services": "Lösungen im Überblick",
+    "workspace": "Datenwerkzeug",
+    "guides": "Ratgeber & Anleitungen",
+    "pricing": "Preise",
+    "example": "Live-Beispiel",
+    "assessment": "Team- & Individualanfrage",
+    "privacy": "Datenschutz",
+    "terms": "AGB-Hinweise"
+  },
+  "breadcrumbs": {
+    "home": "Startseite"
+  }
+}

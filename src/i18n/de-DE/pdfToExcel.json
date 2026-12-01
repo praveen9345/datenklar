@@ -1,0 +1,110 @@
+{
+  "title": "PDF in Excel mit Regelprüfung",
+  "subtitle": "Tabellen aus textbasierten oder gescannten PDF-Dokumenten in nutzbare Excel-Strukturen übertragen – mit Markierung unsicherer Werte.",
+  "startingPriceLabel": "Browser-Tarif (Kostenlos)",
+  "startingPriceValue": "bis 5 Seiten kostenlos · unbegrenzt mit Pro-Pass",
+  "problemHeading": "Warum Blindkonvertierung bei PDFs oft scheitert",
+  "problems": [
+    "Zahlen werden als Text gespeichert und lassen sich nicht summieren",
+    "Mehrseitige Tabellen verrutschen beim Kopieren zwischen den Spalten",
+    "Deutsche und englische Dezimaltrennzeichen werden falsch interpretiert",
+    "Gescannte Belege enthalten Erkennungsfehler ohne Hinweis"
+  ],
+  "categoriesHeading": "Drei PDF-Kategorien und ihr Prüfbedarf",
+  "categories": [
+    {
+      "name": "1. Textbasiertes PDF",
+      "description": "Direkt aus Software erzeugte PDFs mit auswählbarem Text. Gut geeignet für strukturierte Extraktion und Summenprüfung."
+    },
+    {
+      "name": "2. Gescanntes PDF mit Texterkennung (OCR)",
+      "description": "Eingescannte Dokumente nutzen lokale Texterkennung (OCR) und automatische Konfidenzschwellen. Werte mit geringer Sicherheit werden automatisch markiert."
+    },
+    {
+      "name": "3. Komplexes oder wechselndes Layout",
+      "description": "Verschachtelte Tabellen, Handschrift oder mehrere Layout-Varianten erfordern immer eine individuelle Prüfung anhand einer Beispieldatei."
+    }
+  ],
+  "comparisonHeading": "Leistungsstufen im Vergleich",
+  "comparisonHeaders": {
+    "aspect": "Merkmal",
+    "simple": "Einfache Konvertierung",
+    "verified": "Geprüfte Übertragung",
+    "repeatable": "Wiederholbarer Ablauf"
+  },
+  "comparisonRows": [
+    {
+      "aspect": "Echte Zahlen- & Datumsformate",
+      "simple": "Oft Textfelder",
+      "verified": "Ja, nach Zahlen- und Datumsformat geprüft",
+      "repeatable": "Ja, standardisiert"
+    },
+    {
+      "aspect": "Unsicherheits-Markierung",
+      "simple": "Nein",
+      "verified": "Ja, in Prüfliste markiert",
+      "repeatable": "Ja, mit automatischen Prüfregeln"
+    },
+    {
+      "aspect": "Quellseiten-Referenz",
+      "simple": "Nein",
+      "verified": "Ja, sofern sinnvoll",
+      "repeatable": "Ja, pro Datensatz"
+    },
+    {
+      "aspect": "Kontrollsummen-Abgleich",
+      "simple": "Nein",
+      "verified": "Ja, bei vorhandenen Summen",
+      "repeatable": "Ja, fester Prüfschritt"
+    },
+    {
+      "aspect": "Ausnahmen- und Konfidenzprüfung",
+      "simple": "Nein",
+      "verified": "Ja, automatische Regel- & Konfidenzprüfung",
+      "repeatable": "Ja, bei jeder Abweichung"
+    }
+  ],
+  "suitableHeading": "Geeignete Einsatzfälle",
+  "suitableCases": [
+    "Lieferantenlisten, Preislisten, Abrechnungsanhänge oder Auftragsübersichten als PDF",
+    "Wiederkehrende PDF-Berichte mit gleichbleibendem Layout",
+    "Dokumente, bei denen Prüfsummen und Nachvollziehbarkeit wichtig sind"
+  ],
+  "unsuitableHeading": "Nicht geeignet ohne Einzelfallprüfung",
+  "unsuitableCases": [
+    "Handschriftliche Dokumente ohne vorherige Einschätzung",
+    "Passwortgeschützte PDFs ohne ungesperrte Kopie",
+    "Erwartung einer blinden 100-%-Automatik für beliebige Layouts"
+  ],
+  "deliverablesHeading": "In jeder PDF-Extraktion enthalten",
+  "deliverables": [
+    "Tabellenerkennung aus digitalen PDFs per präziser Koordinaten-Erkennung",
+    "Optionales lokales Browser-OCR für gescannte Seiten (Deutsch & Englisch)",
+    "Automatische Format-, Konfidenz- und Plausibilitätsprüfung",
+    "Markierung unsicherer Werte inkl. Quellseiten-Referenz",
+    "Export als strukturierte Excel-Arbeitsmappe (.xlsx) mit 3 Blättern"
+  ],
+  "exclusionsHeading": "Klare Abgrenzung",
+  "exclusions": [
+    "Keine Buchhaltungs- oder Steuerberatung",
+    "Keine Zusage, dass sich jedes beliebige PDF-Layout umsetzen lässt",
+    "Scans und komplexe Layouts nur nach Vorprüfung einer anonymisierten Beispieldatei"
+  ],
+  "processHeading": "Ablauf",
+  "processSteps": [
+    "PDF-Datei lokal in das Browser-Werkzeug laden (oder Beispiel-PDF testen)",
+    "Bei gescannten Seiten optional lokales Browser-OCR aktivieren",
+    "Extrahierte Tabelle sowie markierte Prüfzellen kontrollieren",
+    "Strukturierte Excel-Mappe (.xlsx) herunterladen"
+  ],
+  "quoteRequirementsHeading": "Angaben für ein Angebot",
+  "quoteRequirements": [
+    "Textbasiert oder gescannt, ungefähre Seitenzahl",
+    "Anzahl unterschiedlicher Layouts",
+    "Ob Seitenumbrüche innerhalb von Tabellen vorkommen",
+    "Ob Gesamtsummen auf dem Dokument ausgewiesen sind"
+  ],
+  "privacyNote": "Die Machbarkeit wird anhand einer anonymisierten Beispieldatei geprüft. Unsichere Werte werden zur Kontrolle markiert.",
+  "ctaButton": "Team-Einrichtung anfragen",
+  "ctaSecondary": "Beispiel ansehen"
+}

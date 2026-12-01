@@ -1,0 +1,15 @@
+{
+  "templates": {
+    "request_received": "Eingangsbestätigung",
+    "more_info_required": "Rückfrage zu weiteren Angaben",
+    "secure_transfer_required": "Sicherer Übertragungsweg",
+    "sample_unsuitable": "Beispieldatei nicht geeignet / unleserlich",
+    "feasibility_confirmed": "Machbarkeit bestätigt",
+    "quotation_ready": "Angebot liegt vor",
+    "delivery_available": "Ergebnisse bereit",
+    "upcoming_deletion": "Hinweis auf bevorstehende Löschung",
+    "deletion_confirmed": "Löschbestätigung",
+    "project_closed": "Vorgang abgeschlossen"
+  },
+  "previewDisclaimer": "Entwurfsansicht – automatischer E-Mail-Versand ist im Entwicklungsmodus deaktiviert. Es werden niemals Dateiinhalte versendet."
+}

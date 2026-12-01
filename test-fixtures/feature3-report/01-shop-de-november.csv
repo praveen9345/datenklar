@@ -1,0 +1,3 @@
+Buchungstag;Rechnungsnummer;Kunde;Email;Stadt;Artikelnummer;Warengruppe;Gesamtbetrag
+02.11.2026;RPT-9001;Musterbau Nord GmbH;einkauf@musterbau.example;hamburg;NL-104;Drinkware;1.000,00 €
+05.11.2026;RPT-9002;Alpenlogistik AG;buchhaltung@alpen.example;MÜNCHEN;NL-209;Workspace;500,00 €

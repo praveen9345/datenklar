@@ -1,0 +1,31 @@
+{
+  "title": "Privacy Policy & Deletion Schedule",
+  "editorWarning": "Legal texts, translations and operator information must be professionally reviewed before publication.",
+  "lead": "Confidential handling under clear rules: minimal data collection, restricted access and an agreed deletion date.",
+  "sections": [
+    {
+      "heading": "1. Data controller (draft placeholder)",
+      "body": "The entity responsible for processing is the designated operator of this platform. Complete statutory contact and operator details must be populated and reviewed before live operation. Note: this English page is provided for bilingual parity and is not an independent legal translation until professionally reviewed."
+    },
+    {
+      "heading": "2. Data minimisation and sample anonymisation",
+      "body": "Please remove or anonymise unnecessary personal data (such as names, email addresses, bank account numbers or personnel IDs) before sharing any sample file. Submit only the minimum extract required for feasibility assessment."
+    },
+    {
+      "heading": "3. Purpose limitation and AI training exclusion",
+      "body": "Enquiry details and sample files are used exclusively to assess feasibility and deliver the agreed data-preparation service. Customer files are never used to train public AI models and are never reused across unrelated engagements."
+    },
+    {
+      "heading": "4. Retention period and deletion schedule",
+      "body": "Files are processed according to the agreed deletion schedule. A default retention deadline of 14 days is calculated upon submission. Early deletion can be requested at any time, and deletion events are recorded in an audit log without retaining deleted file contents."
+    },
+    {
+      "heading": "5. Restricted access and subprocessors",
+      "body": "Project access is restricted strictly to authorised personnel. Processing locations, hosting providers and any subprocessors are disclosed transparently prior to production use."
+    },
+    {
+      "heading": "6. Cookies and analytics",
+      "body": "By default, this application uses no advertising pixels, no behavioural tracking and no marketing cookies. Your selected language preference is stored strictly to keep your chosen interface language consistent."
+    }
+  ]
+}

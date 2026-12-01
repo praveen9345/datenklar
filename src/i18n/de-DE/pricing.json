@@ -1,0 +1,96 @@
+{
+  "title": "Klare, faire Preise — monatlich kündbar",
+  "subtitle": "Starten Sie kostenlos direkt im Browser. Für große Exporte bis 100.000 Zeilen, mehrseitige PDFs oder maßgeschneiderte Team-Vorlagen wählen Sie flexibel Pro-Pass oder Team & Vorlage.",
+  "bindingNotice": "100 % lokal im Browser (DSGVO-konform) · Jederzeit monatlich kündbar · 20 % Rabatt bei jährlicher Abrechnung.",
+  "billingToggle": {
+    "label": "Abrechnungsintervall wählen",
+    "monthly": "Monatlich",
+    "annual": "Jährlich (-20 %)"
+  },
+  "perMonthSuffix": "/ Monat",
+  "vatFooterNote": "Alle Preisangaben zzgl. gesetzl. USt. · Zahlung per SEPA-Lastschrift, Kreditkarte oder Kauf auf Rechnung (Team) · Jederzeit zum Laufzeitende kündbar.",
+  "workspaceBanner": {
+    "title": "Sofort kostenlos im Browser starten (0 €)",
+    "description": "Excel-/CSV-Bereinigung bis 1.000 Zeilen, PDF-Tabellen bis 5 Seiten und Monatsberichte bis 5 Dateien laufen lokal ohne Anmeldung.",
+    "cta": "Datenwerkzeug öffnen"
+  },
+  "recommendedBadge": "Am beliebtesten",
+  "licenseBox": {
+    "heading": "Pro- oder Team-Schlüssel aktivieren",
+    "description": "Sie haben bereits einen Aktivierungsschlüssel nach Ihrer Buchung erhalten? Geben Sie ihn hier ein, um alle Browser-Limits auf diesem Gerät sofort freizuschalten.",
+    "activeTitle": "{{tier}} auf diesem Gerät aktiv",
+    "activeDetail": "Schlüssel {{key}} · Bis 100.000 Zeilen, unbegrenzte PDF-Seiten & Berichte freigeschaltet.",
+    "placeholder": "TKPRO-XXXX-XXXX-XXXX",
+    "activateButton": "Schlüssel aktivieren",
+    "deactivateButton": "Schlüssel entfernen",
+    "invalidKey": "Ungültiger Schlüssel. Bitte prüfen Sie die vollständige Schreibweise (z. B. TKPRO-XXXX-XXXX-XXXX).",
+    "activatedNotice": "Pro-Funktionen wurden lokal auf diesem Gerät freigeschaltet."
+  },
+  "plans": {
+    "free": {
+      "name": "KOSTENLOS",
+      "price": "0 €",
+      "cycle": "Dauerhaft kostenlos · Ohne Konto",
+      "audience": "Ideal für tägliche Prüfungen und kleine bis mittlere Exporte",
+      "features": [
+        "Excel- & CSV-Bereinigung bis 1.000 Zeilen pro Datei",
+        "PDF-zu-Excel bis 5 Seiten pro Dokument",
+        "Monatsbericht-Konsolidierung bis 5 Quelldateien",
+        "Cent-genauer Kontrollsummen-Abgleich & Excel-Export",
+        "100 % lokale Verarbeitung im Browser"
+      ],
+      "cta": "Kostenlos im Browser starten"
+    },
+    "pro": {
+      "name": "PRO-PASS",
+      "price": "5 €",
+      "annualPrice": "4 €",
+      "cycle": "Monatlich kündbar · Keine Mindestlaufzeit",
+      "annualCycle": "48 € jährlich (-20 %) · 2 Monate geschenkt",
+      "audience": "Für Buchhaltung, E-Commerce & KMU mit großen Monatsabschlüssen und langen PDFs",
+      "features": [
+        "Bis zu 100.000 Zeilen pro Datei lokal im Browser",
+        "Unbegrenzte PDF-Seiten inkl. lokalem Stapel-OCR (DE & EN)",
+        "Unbegrenzte Quelldateien für Monatsberichte",
+        "Wiederverwendbare Berichtsrezepte (.json) speichern & laden",
+        "Alle laufenden Engine-Updates & Formate inklusive"
+      ],
+      "cta": "Pro-Pass buchen (5 € / Monat)",
+      "fallbackCta": "Pro-Pass buchen (5 € / Monat)"
+    },
+    "team": {
+      "name": "TEAM & VORLAGE",
+      "price": "29 €",
+      "annualPrice": "23 €",
+      "cycle": "Monatlich kündbar · Bis zu 5 Arbeitsplätze & Rechnungskauf",
+      "annualCycle": "276 € jährlich (-20 %) · Bis zu 5 Arbeitsplätze",
+      "audience": "Für Teams in DACH & EU mit gemeinsamen Berichtsrezepten, DATEV-Exporten & Vorlagenpflege",
+      "features": [
+        "Bis zu 5 Pro-Arbeitsplätze für Ihr Team",
+        "Individuelle Berichtsrezepte & Power-Query-Vorlagen eingerichtet",
+        "Laufende Anpassung bei geänderten Lieferanten- oder Shop-Spalten",
+        "Kauf auf Rechnung mit ausgewiesener USt. & AVV-Unterlagen",
+        "Direkter E-Mail-Support auf Deutsch & Englisch"
+      ],
+      "cta": "Team & Vorlage auf Rechnung anfragen",
+      "mollieCta": "Team-Tarif direkt online buchen"
+    }
+  },
+  "assurance": {
+    "heading": "Warum unser Monatstarif optimal für Unternehmen in DACH & Europa passt",
+    "points": [
+      {
+        "title": "Minimaler Einstieg, volle Planbarkeit",
+        "text": "Mit 5 € im Monat im Pro-Pass bleibt TabKlar günstiger als jede klassische Bürosoftware – jederzeit mit einem Klick zum Monatsende kündbar."
+      },
+      {
+        "title": "DSGVO-Sicherheit ohne Cloud-Upload",
+        "text": "Alle drei Engines rechnen weiterhin zu 100 % lokal in Ihrem Browser. Kein Drittserver sieht Ihre Kundendaten, Rechnungen oder Umsätze."
+      },
+      {
+        "title": "Kauf auf Rechnung & USt.-Ausweis für Teams",
+        "text": "Im Tarif Team & Vorlage (29 € / Monat) erhalten Sie bis zu 5 Arbeitsplätze, individuelle Vorlagenpflege und ordentliche B2B-Rechnungen."
+      }
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "companyName": {
+    "label": "Company / organisation",
+    "hint": "Name of your business or organisation."
+  },
+  "contactPerson": {
+    "label": "Contact person",
+    "hint": "Full name for follow-up correspondence."
+  },
+  "businessEmail": {
+    "label": "Business email address",
+    "hint": "We will send the feasibility assessment to this address."
+  },
+  "telephone": {
+    "label": "Telephone (optional)",
+    "hint": "Only if you prefer a phone follow-up."
+  },
+  "city": {
+    "label": "City (optional)",
+    "hint": "Optional."
+  },
+  "country": {
+    "label": "Country",
+    "options": {
+      "DE": "Germany",
+      "AT": "Austria",
+      "CH": "Switzerland",
+      "GB": "United Kingdom",
+      "NL": "Netherlands",
+      "FR": "France",
+      "BE": "Belgium",
+      "LU": "Luxembourg",
+      "OTHER_EU": "Other EU country"
+    }
+  },
+  "preferredLanguage": {
+    "label": "Preferred communication language",
+    "options": {
+      "de-DE": "German",
+      "en-GB": "English"
+    }
+  },
+  "preferredContactMethod": {
+    "label": "Preferred contact method",
+    "options": {
+      "email": "Email",
+      "phone": "Telephone",
+      "video_call": "Short video call"
+    }
+  },
+  "projectNote": {
+    "label": "Brief project note (optional)",
+    "hint": "Please do not include sensitive personal data or passwords here."
+  }
+}

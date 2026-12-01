@@ -1,0 +1,3 @@
+Order Date	Order ID	Customer	Email	City	SKU	Category	Amount
+26.11.2026	  TSV-401  	  Hanse Kontor GmbH  	info@hanse.example	  lübeck  	nl-104	Logistics	CHF 1.250.000
+27.11.2026	TSV-402	  Zürich AG  	fin@zuerich.example	zürich	nl-209	Logistics	250.00

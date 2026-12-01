@@ -1,0 +1,211 @@
+import dotenv from 'dotenv';
+dotenv.config();
+
+import fs from 'node:fs';
+import path from 'node:path';
+import React from 'react';
+import ReactDOMServer from 'react-dom/server';
+import { I18nextProvider } from 'react-i18next';
+import { StaticRouter, Route, Routes } from 'react-router-dom';
+
+import i18n, { setActiveLocale } from '../src/i18n/index';
+import deFaq from '../src/i18n/de-DE/faq.json';
+import enFaq from '../src/i18n/en-GB/faq.json';
+
+import { AssessmentProvider } from '../src/context/AssessmentContext';
+import { Layout } from '../src/components/Layout';
+import { normalizeOrigin } from '../src/config/domain';
+import { computeSeoHeadData, type FaqItem } from '../src/config/seoMetadata';
+import { getArticleFromPath, getRouteKeyFromPath, type PublicRouteKey } from '../src/i18n/routeMap';
+import { getIndexableSitemapEntries } from '../src/i18n/sitemapAndHreflang';
+import type { SupportedLocale } from '../src/config/business';
+
+import HomePage from '../src/pages/HomePage';
+import ServicesOverviewPage from '../src/pages/ServicesOverviewPage';
+import ServiceDetailPage from '../src/pages/ServiceDetailPage';
+import AssessmentWizardPage from '../src/pages/AssessmentWizardPage';
+import PricingPage from '../src/pages/PricingPage';
+import ExamplePage from '../src/pages/ExamplePage';
+import LegalPage from '../src/pages/LegalPages';
+import WorkspacePage from '../src/pages/WorkspacePage';
+import GuidesPage from '../src/pages/GuidesPage';
+import ArticlePage from '../src/pages/ArticlePage';
+
+function escapeHtmlAttr(val: string): string {
+  return val
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function getVisibleFaqForRoute(routeKey: PublicRouteKey, locale: SupportedLocale): readonly FaqItem[] | undefined {
+  if (
+    routeKey === 'home' ||
+    routeKey === 'excelCleanup' ||
+    routeKey === 'pdfToExcel' ||
+    routeKey === 'reportAutomation'
+  ) {
+    return (locale === 'de-DE' ? deFaq : enFaq).items;
+  }
+  return undefined;
+}
+
+function routeEl(
+  routePath: string,
+  locale: SupportedLocale,
+  node: React.ReactElement
+): React.ReactElement {
+  return React.createElement(Route, {
+    key: routePath,
+    path: routePath,
+    element: React.createElement(Layout, { locale, children: node }),
+  });
+}
+
+function SsrRouterTree() {
+  const routes: React.ReactElement[] = [
+    routeEl('/de', 'de-DE', React.createElement(HomePage, { locale: 'de-DE' })),
+    routeEl('/de/leistungen', 'de-DE', React.createElement(ServicesOverviewPage, { locale: 'de-DE' })),
+    routeEl('/de/excel-bereinigung', 'de-DE', React.createElement(ServiceDetailPage, { locale: 'de-DE', serviceType: 'excelCleanup' })),
+    routeEl('/de/pdf-in-excel', 'de-DE', React.createElement(ServiceDetailPage, { locale: 'de-DE', serviceType: 'pdfToExcel' })),
+    routeEl('/de/monatsreport-automatisierung', 'de-DE', React.createElement(ServiceDetailPage, { locale: 'de-DE', serviceType: 'reportAutomation' })),
+    routeEl('/de/werkzeug', 'de-DE', React.createElement(WorkspacePage, { locale: 'de-DE' })),
+    routeEl('/de/ratgeber', 'de-DE', React.createElement(GuidesPage, { locale: 'de-DE' })),
+    routeEl('/de/ratgeber/:slug', 'de-DE', React.createElement(ArticlePage, { locale: 'de-DE' })),
+    routeEl('/de/dateipruefung', 'de-DE', React.createElement(AssessmentWizardPage, { locale: 'de-DE' })),
+    routeEl('/de/preise', 'de-DE', React.createElement(PricingPage, { locale: 'de-DE' })),
+    routeEl('/de/beispiel', 'de-DE', React.createElement(ExamplePage, { locale: 'de-DE' })),
+    routeEl('/de/datenschutz', 'de-DE', React.createElement(LegalPage, { locale: 'de-DE', kind: 'privacy' })),
+    routeEl('/de/agb-hinweise', 'de-DE', React.createElement(LegalPage, { locale: 'de-DE', kind: 'terms' })),
+
+    routeEl('/en', 'en-GB', React.createElement(HomePage, { locale: 'en-GB' })),
+    routeEl('/en/services', 'en-GB', React.createElement(ServicesOverviewPage, { locale: 'en-GB' })),
+    routeEl('/en/excel-cleanup', 'en-GB', React.createElement(ServiceDetailPage, { locale: 'en-GB', serviceType: 'excelCleanup' })),
+    routeEl('/en/pdf-to-excel', 'en-GB', React.createElement(ServiceDetailPage, { locale: 'en-GB', serviceType: 'pdfToExcel' })),
+    routeEl('/en/monthly-report-automation', 'en-GB', React.createElement(ServiceDetailPage, { locale: 'en-GB', serviceType: 'reportAutomation' })),
+    routeEl('/en/workspace', 'en-GB', React.createElement(WorkspacePage, { locale: 'en-GB' })),
+    routeEl('/en/guides', 'en-GB', React.createElement(GuidesPage, { locale: 'en-GB' })),
+    routeEl('/en/guides/:slug', 'en-GB', React.createElement(ArticlePage, { locale: 'en-GB' })),
+    routeEl('/en/file-assessment', 'en-GB', React.createElement(AssessmentWizardPage, { locale: 'en-GB' })),
+    routeEl('/en/pricing', 'en-GB', React.createElement(PricingPage, { locale: 'en-GB' })),
+    routeEl('/en/example', 'en-GB', React.createElement(ExamplePage, { locale: 'en-GB' })),
+    routeEl('/en/privacy', 'en-GB', React.createElement(LegalPage, { locale: 'en-GB', kind: 'privacy' })),
+    routeEl('/en/terms-notice', 'en-GB', React.createElement(LegalPage, { locale: 'en-GB', kind: 'terms' })),
+  ];
+  return React.createElement(Routes, null, ...routes);
+}
+
+async function main() {
+  const distDir = path.resolve(process.cwd(), 'dist');
+  const templatePath = path.join(distDir, 'index.html');
+  if (!fs.existsSync(templatePath)) {
+    throw new Error(`Missing built dist/index.html at ${templatePath}. Run vite build first.`);
+  }
+
+  const templateHtml = fs.readFileSync(templatePath, 'utf-8');
+  const origin =
+    normalizeOrigin(process.env.VITE_PRODUCTION_DOMAIN || process.env.PRODUCTION_DOMAIN || process.env.APP_URL || '') ||
+    'https://tabklar.example';
+
+  const entries = getIndexableSitemapEntries(origin);
+  let count = 0;
+
+  for (const entry of entries) {
+    const pathname = new URL(entry.loc).pathname;
+    await setActiveLocale(entry.locale);
+
+    const article = getArticleFromPath(pathname) ?? undefined;
+    const routeKey: PublicRouteKey = article ? 'guides' : getRouteKeyFromPath(pathname) ?? 'home';
+    const visibleFaq = getVisibleFaqForRoute(routeKey, entry.locale);
+
+    const seo = computeSeoHeadData({
+      routeKey,
+      locale: entry.locale,
+      origin,
+      article,
+      visibleFaqItems: visibleFaq,
+    });
+
+    const appHtml = ReactDOMServer.renderToString(
+      React.createElement(
+        I18nextProvider,
+        { i18n },
+        React.createElement(
+          AssessmentProvider,
+          null,
+          React.createElement(
+            StaticRouter,
+            { location: pathname },
+            React.createElement(SsrRouterTree)
+          )
+        )
+      )
+    );
+
+    const headInjection = [
+      `<link rel="canonical" href="${escapeHtmlAttr(seo.canonicalUrl)}" />`,
+      `<link rel="alternate" hreflang="de-DE" href="${escapeHtmlAttr(seo.deUrl)}" />`,
+      `<link rel="alternate" hreflang="en-GB" href="${escapeHtmlAttr(seo.enUrl)}" />`,
+      `<link rel="alternate" hreflang="x-default" href="${escapeHtmlAttr(seo.xDefaultUrl)}" />`,
+      `<meta property="og:locale" content="${escapeHtmlAttr(seo.ogLocale)}" />`,
+      `<meta property="og:locale:alternate" content="${escapeHtmlAttr(seo.ogLocaleAlternate)}" />`,
+      `<meta property="og:url" content="${escapeHtmlAttr(seo.canonicalUrl)}" />`,
+      ...(seo.publishedIso ? [`<meta property="article:published_time" content="${escapeHtmlAttr(seo.publishedIso)}" />`] : []),
+      ...(seo.modifiedIso ? [`<meta property="article:modified_time" content="${escapeHtmlAttr(seo.modifiedIso)}" />`] : []),
+      ...seo.jsonLdScripts.map(
+        (schema) => `<script type="application/ld+json" data-tabklar-ld="true">${JSON.stringify(schema)}</script>`
+      ),
+    ].join('\n    ');
+
+    let html = templateHtml
+      .replace(/<html lang="[^"]*">/, `<html lang="${seo.lang}">`)
+      .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtmlAttr(seo.title)}</title>`)
+      .replace(
+        /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/,
+        `<meta name="description" content="${escapeHtmlAttr(seo.description)}" />`
+      )
+      .replace(
+        /<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/,
+        `<meta property="og:title" content="${escapeHtmlAttr(seo.title)}" />`
+      )
+      .replace(
+        /<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/,
+        `<meta property="og:description" content="${escapeHtmlAttr(seo.description)}" />`
+      )
+      .replace(
+        /<meta\s+property="og:type"\s+content="[^"]*"\s*\/?>/,
+        `<meta property="og:type" content="${seo.ogType}" />`
+      )
+      .replace(
+        /<meta\s+property="og:image"\s+content="[^"]*"\s*\/?>/,
+        `<meta property="og:image" content="${escapeHtmlAttr(seo.ogImageUrl)}" />`
+      )
+      .replace(
+        /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/,
+        `<meta name="twitter:title" content="${escapeHtmlAttr(seo.title)}" />`
+      )
+      .replace(
+        /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/,
+        `<meta name="twitter:description" content="${escapeHtmlAttr(seo.description)}" />`
+      )
+      .replace(
+        /<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/,
+        `<meta name="twitter:image" content="${escapeHtmlAttr(seo.ogImageUrl)}" />`
+      )
+      .replace('</head>', `    ${headInjection}\n  </head>`)
+      .replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`);
+
+    const outDir = path.join(distDir, pathname.replace(/^\/+/, ''));
+    fs.mkdirSync(outDir, { recursive: true });
+    fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf-8');
+    count += 1;
+  }
+
+  console.log(`Static SEO pre-rendering complete: ${count} localized HTML pages generated in dist/.`);
+}
+
+main().catch((err) => {
+  console.error('Static pre-rendering failed:', err);
+  process.exit(1);
+});

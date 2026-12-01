@@ -1,0 +1,63 @@
+{
+  "title": "Excel and CSV Data Cleanup",
+  "subtitle": "Structured cleanup for messy exports – delivered with a change log and a separate exception sheet for unclear rows.",
+  "startingPriceLabel": "Free browser tier",
+  "startingPriceValue": "free up to 1,000 rows · unlimited with Pro",
+  "problemHeading": "Common source data problems",
+  "problems": [
+    "Duplicate product or customer records",
+    "Inconsistent date formats (e.g. 26.11.2026, 2026-11-26, 01/02/2026)",
+    "Mixed decimal separators (1.250,50 € vs 1,250.50)",
+    "CSV import issues caused by delimiters or line breaks",
+    "Inconsistent product codes (SKUs)",
+    "Multiple monthly files with slightly shifted columns",
+    "Broken dropdown lists or formula errors",
+    "Inconsistent addresses and town names",
+    "Empty mandatory fields",
+    "Character encoding issues"
+  ],
+  "exceptionRuleNotice": "Cleanup does not mean that unclear values are automatically deleted. Those cases are placed in a separate exception list.",
+  "suitableHeading": "Suitable use cases",
+  "suitableCases": [
+    "CSV or Excel exports from online shops, ERP systems or marketplaces",
+    "One-off cleanup of historical product catalogues or contact lists",
+    "Preparing structured import files against clear column specifications"
+  ],
+  "unsuitableHeading": "Unsuitable use cases",
+  "unsuitableCases": [
+    "Judgement-based edits row by row with no clear rule",
+    "Accounting classification, bookkeeping or tax decisions",
+    "Password-protected workbooks or undocumented legacy macros without prior review"
+  ],
+  "deliverablesHeading": "Included in every cleanup run",
+  "deliverables": [
+    "Automatic delimiter and column header detection (.xlsx, .csv, .txt)",
+    "EU/UK date & currency normalisation into ISO dates and exact cents",
+    "Dedicated Exceptions worksheet for ambiguous rows & duplicates",
+    "Control_Totals worksheet for cent-accurate reconciliation",
+    "Formula-safe export with zero changes to your original file"
+  ],
+  "exclusionsHeading": "Clear exclusions",
+  "exclusions": [
+    "No tax, legal or accounting advice",
+    "No unlimited revision rounds",
+    "No silent guessing of ambiguous dates or monetary amounts"
+  ],
+  "processHeading": "Implementation process",
+  "processSteps": [
+    "Drop your export locally into the browser Workspace (or load sample data)",
+    "Verify auto-detected column mapping and duplicate matching key",
+    "Resolve flagged exceptions inline in one click",
+    "Download your cleaned .xlsx workbook or formula-safe CSV"
+  ],
+  "quoteRequirementsHeading": "Information required for a quote",
+  "quoteRequirements": [
+    "File type (.xlsx, .xls, .csv) and approximate row count",
+    "Mandatory columns and criteria for matching duplicates",
+    "Desired date and number formats",
+    "Whether source control totals are available"
+  ],
+  "privacyNote": "Please remove or anonymise unnecessary personal data before providing a sample file.",
+  "ctaButton": "Request Team setup",
+  "ctaSecondary": "View Pricing & Pro Pass"
+}

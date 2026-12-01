@@ -1,0 +1,110 @@
+{
+  "title": "PDF to Excel with Validation Checks",
+  "subtitle": "Transfer tables from text-based or scanned PDFs into structured Excel workbooks – with uncertain values clearly flagged.",
+  "startingPriceLabel": "Free browser tier",
+  "startingPriceValue": "free up to 5 pages · unlimited with Pro",
+  "problemHeading": "Why blind PDF conversion fails in practice",
+  "problems": [
+    "Monetary values paste as text and cannot be summed reliably",
+    "Multi-page tables shift columns across page breaks",
+    "European and UK decimal separators are misread without warning",
+    "Scanned documents introduce text-recognition errors without any warning"
+  ],
+  "categoriesHeading": "Three PDF categories and their review requirements",
+  "categories": [
+    {
+      "name": "1. Text-based PDF",
+      "description": "Digitally generated PDFs with selectable text. Well suited for structured extraction and checking totals."
+    },
+    {
+      "name": "2. Scanned PDF with text recognition (OCR)",
+      "description": "Scanned pages use local text recognition (OCR) with confidence thresholds. Low-confidence or ambiguous values are automatically flagged."
+    },
+    {
+      "name": "3. Complex or changing layout",
+      "description": "Nested tables, handwriting or multiple layouts always require an individual sample assessment."
+    }
+  ],
+  "comparisonHeading": "Workflow levels compared",
+  "comparisonHeaders": {
+    "aspect": "Feature",
+    "simple": "Simple conversion",
+    "verified": "Verified conversion",
+    "repeatable": "Repeatable workflow"
+  },
+  "comparisonRows": [
+    {
+      "aspect": "Usable number & date types",
+      "simple": "Often text strings",
+      "verified": "Yes, checked for number and date format",
+      "repeatable": "Yes, standardised"
+    },
+    {
+      "aspect": "Uncertainty flags",
+      "simple": "No",
+      "verified": "Yes, flagged for review",
+      "repeatable": "Yes, with automated validation rules"
+    },
+    {
+      "aspect": "Source-page references",
+      "simple": "No",
+      "verified": "Yes, where practical",
+      "repeatable": "Yes, per record"
+    },
+    {
+      "aspect": "Totals validation",
+      "simple": "No",
+      "verified": "Yes, where totals exist",
+      "repeatable": "Yes, built-in check step"
+    },
+    {
+      "aspect": "Exception & confidence checks",
+      "simple": "No",
+      "verified": "Yes, automated rule & confidence flags",
+      "repeatable": "Yes, on exceptions"
+    }
+  ],
+  "suitableHeading": "Suitable use cases",
+  "suitableCases": [
+    "Supplier catalogues, price lists, statements or order schedules in PDF form",
+    "Recurring monthly PDF reports with a consistent layout",
+    "Documents where source-to-output control totals matter"
+  ],
+  "unsuitableHeading": "Not suitable without individual review",
+  "unsuitableCases": [
+    "Handwritten documents without prior assessment",
+    "Password-protected PDFs without an unlocked copy",
+    "Expectation of blind 100% automation across any layout"
+  ],
+  "deliverablesHeading": "Included in every PDF extraction",
+  "deliverables": [
+    "Digital table extraction using coordinate clustering",
+    "Optional local browser OCR for scanned pages (English & German)",
+    "Automated format, confidence and plausibility checks",
+    "Uncertain values flagged with source-page references",
+    "Structured 3-sheet .xlsx workbook export"
+  ],
+  "exclusionsHeading": "Clear exclusions",
+  "exclusions": [
+    "No accounting, bookkeeping or tax advice",
+    "No guarantee that every PDF layout can be converted",
+    "Scans and complex layouts require sample assessment first"
+  ],
+  "processHeading": "Process",
+  "processSteps": [
+    "Drop your PDF locally into the browser Workspace (or load the sample PDF)",
+    "Enable local OCR if scanned pages without selectable text are detected",
+    "Inspect extracted rows and any flagged cells needing confirmation",
+    "Download the finished Excel workbook (.xlsx)"
+  ],
+  "quoteRequirementsHeading": "Information required for a quote",
+  "quoteRequirements": [
+    "Whether PDFs are text-based or scanned, and approximate page count",
+    "Number of distinct document layouts",
+    "Whether tables span multiple pages",
+    "Whether source control totals appear in the document"
+  ],
+  "privacyNote": "Feasibility is assessed using an anonymised sample file. Uncertain values are marked for review.",
+  "ctaButton": "Assess a PDF",
+  "ctaSecondary": "View example"
+}

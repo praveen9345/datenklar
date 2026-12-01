@@ -1,0 +1,6 @@
+{
+  "name": "DatenKlar",
+  "description": "Bilingual B2B data service for Excel and CSV cleanup, verified PDF-to-Excel conversion, and recurring monthly report automation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,59 @@
+{
+  "siteName": "TabKlar",
+  "serviceName": "TabKlar – Structured Excel, CSV and PDF Business Data Service",
+  "serviceDescription": "Structured business-data service for automated Excel and CSV cleanup, PDF-to-Excel conversion with validation checks, and refreshable monthly report automation.",
+  "pages": {
+    "home": {
+      "title": "TabKlar – Recurring Excel reports without copy-and-paste",
+      "description": "We clean Excel and CSV files, transfer tables from PDF documents and turn recurring data into refreshable monthly reports for small businesses."
+    },
+    "services": {
+      "title": "Services – Excel Cleanup, PDF to Excel & Monthly Reports | TabKlar",
+      "description": "Three connected B2B data services with clear starter scopes, validation checks and practical handover documentation."
+    },
+    "excelCleanup": {
+      "title": "Excel & CSV Data Cleanup Service with Change Log | TabKlar",
+      "description": "Standardise date and number formats, isolate duplicates and restructure columns with documented change tracking."
+    },
+    "pdfToExcel": {
+      "title": "PDF Table to Excel Conversion with Validation Checks | TabKlar",
+      "description": "Transfer tables from text-based or scanned PDFs into structured Excel workbooks. Uncertain values are automatically flagged."
+    },
+    "reportAutomation": {
+      "title": "Monthly Excel Report Automation with Power Query | TabKlar",
+      "description": "Connect recurring exports, verify control totals and build refreshable monthly reports without manual copy-and-paste."
+    },
+    "workspace": {
+      "title": "TabKlar Workspace – Automated Browser Data Tools | TabKlar",
+      "description": "Clean Excel and CSV spreadsheets, extract PDF tables and build monthly reports directly inside your browser."
+    },
+    "guides": {
+      "title": "Guides: EU CSVs, PDF to Excel & GDPR | TabKlar",
+      "description": "Practical guides for European SMEs: clean DATEV & UK CSVs, convert confidential PDFs to Excel locally, automate closes and prevent CSV injection."
+    },
+    "assessment": {
+      "title": "Free File Assessment & Feasibility Request | TabKlar",
+      "description": "Describe your current files and process in a structured assessment to receive a non-binding technical feasibility summary."
+    },
+    "pricing": {
+      "title": "Pricing & Monthly Plans | TabKlar",
+      "description": "Start free up to 1,000 rows & 5 PDF pages, unlock up to 100k rows with Pro Pass (€5 / month) or choose Team & Custom (€29 / month) — cancel anytime."
+    },
+    "example": {
+      "title": "Before-and-After Example & Interactive Data Checks | TabKlar",
+      "description": "Fictional Nordlicht Handel GmbH case study, sample cleanup demonstration, control-total designer and change-impact check."
+    },
+    "privacy": {
+      "title": "Privacy Policy & Deletion Schedule | TabKlar",
+      "description": "Details on data minimisation, sample anonymisation, agreed deletion schedules and confidential processing."
+    },
+    "terms": {
+      "title": "Terms Notice & Scope Boundaries | TabKlar",
+      "description": "Information on starter package boundaries, review steps and exclusions regarding tax, legal or accounting advice."
+    },
+    "thankYou": {
+      "title": "Request Saved – Thank You | TabKlar",
+      "description": "Your reference ID has been recorded. You will normally receive a response within two working days."
+    }
+  }
+}

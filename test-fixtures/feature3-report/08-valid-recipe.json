@@ -1,0 +1,12 @@
+{
+  "recipeVersion": 1,
+  "recipeName": "Monthly Category Consolidation",
+  "requiredLogicalFields": [
+    "date",
+    "orderId",
+    "amount"
+  ],
+  "groupByField": "category",
+  "dedupeKey": "order_date_amount",
+  "toleranceCents": 0
+}

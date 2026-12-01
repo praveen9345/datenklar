@@ -1,0 +1,55 @@
+{
+  "companyName": {
+    "label": "Unternehmen / Organisation",
+    "hint": "Name Ihres Betriebs oder Ihrer Organisation."
+  },
+  "contactPerson": {
+    "label": "Ansprechperson",
+    "hint": "Vor- und Nachname für Rückfragen."
+  },
+  "businessEmail": {
+    "label": "Geschäftliche E-Mail-Adresse",
+    "hint": "An diese Adresse senden wir die Machbarkeitseinschätzung."
+  },
+  "telephone": {
+    "label": "Telefonnummer (optional)",
+    "hint": "Nur falls eine telefonische Rückfrage gewünscht ist."
+  },
+  "city": {
+    "label": "Ort (optional)",
+    "hint": "Optional für regionale Zuordnung."
+  },
+  "country": {
+    "label": "Land",
+    "options": {
+      "DE": "Deutschland",
+      "AT": "Österreich",
+      "CH": "Schweiz",
+      "GB": "Vereinigtes Königreich",
+      "NL": "Niederlande",
+      "FR": "Frankreich",
+      "BE": "Belgien",
+      "LU": "Luxemburg",
+      "OTHER_EU": "Anderes EU-Land"
+    }
+  },
+  "preferredLanguage": {
+    "label": "Bevorzugte Kommunikationssprache",
+    "options": {
+      "de-DE": "Deutsch",
+      "en-GB": "Englisch"
+    }
+  },
+  "preferredContactMethod": {
+    "label": "Bevorzugter Kontaktweg",
+    "options": {
+      "email": "E-Mail",
+      "phone": "Telefon",
+      "video_call": "Kurzes Online-Gespräch"
+    }
+  },
+  "projectNote": {
+    "label": "Kurze Projektbeschreibung (optional)",
+    "hint": "Bitte hier keine sensiblen personenbezogenen Daten oder Passwörter eintragen."
+  }
+}

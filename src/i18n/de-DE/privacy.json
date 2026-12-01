@@ -1,0 +1,31 @@
+{
+  "title": "Datenschutzhinweise & Löschkonzept",
+  "editorWarning": "Rechtstexte, Übersetzungen und Betreiberangaben müssen vor Veröffentlichung fachlich geprüft werden.",
+  "lead": "Vertrauliche Bearbeitung nach klaren Regeln: sparsame Datenabfrage, eingeschränkter Zugriff und festes Löschdatum.",
+  "sections": [
+    {
+      "heading": "1. Verantwortliche Stelle (Entwurfsplatzhalter)",
+      "body": "Verantwortlich für die Datenverarbeitung im Sinne der Datenschutzgrundsätze ist der benannte Betreiber der Plattform. Die vollständigen Betreiber- und Kontaktangaben werden vor dem Produktivstart hinterlegt."
+    },
+    {
+      "heading": "2. Lokale Verarbeitung im Browser (Kein Datei-Upload)",
+      "body": "Die Werkzeuge zur Excel-/CSV-Bereinigung, PDF-Extraktion und Monatskonsolidierung laufen vollständig lokal in Ihrem Browser. Ihre Dateien verlassen zu keinem Zeitpunkt Ihr Endgerät und werden weder an eigene Server noch an Dritte übertragen."
+    },
+    {
+      "heading": "3. Zweckbindung und Ausschluss von KI-Training",
+      "body": "Es werden weder Dateien für KI-Training verwendet noch automatisiert an Sprachmodelle gesendet. Bei freiwilligen Team- oder Rechnungsanfragen anonymisieren Sie etwaige Beispielausschnitte bitte vorab und übermitteln Sie nur erforderliche Spalten."
+    },
+    {
+      "heading": "4. Aufbewahrungsfrist und Löschkonzept",
+      "body": "Für freiwillige Projektanfragen gilt unser Löschkonzept mit standardmäßig 14 Tagen Aufbewahrungsfrist. Eine vorzeitige Löschung kann jederzeit angefordert werden. Löschvorgänge werden ohne Speicherung gelöschter Dateiinhalte protokolliert."
+    },
+    {
+      "heading": "5. Zugriffsbeschränkung und Auftragsverarbeitung",
+      "body": "Bei rein lokaler Nutzung im Browser findet keine Auftragsverarbeitung auf fremden Servern statt. Für optionale Team-Anfragen oder individuelle Vorlagenprojekte werden Speicherorte und etwaige Auftragsverarbeiter vor Beauftragung transparent offengelegt."
+    },
+    {
+      "heading": "6. Cookies und Webanalyse",
+      "body": "Diese Anwendung verwendet standardmäßig keine Werbe-Pixel, kein Nutzungsverhalten-Tracking und keine Marketing-Cookies. Ihre Sprachauswahl wird ausschließlich lokal gespeichert, um die gewählte Sprache beizubehalten."
+    }
+  ]
+}

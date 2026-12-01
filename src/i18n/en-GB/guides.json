@@ -1,0 +1,40 @@
+{
+  "kicker": "DACH & European SME Knowledge Base",
+  "title": "Practical Guides for Excel, CSV, PDF & GDPR Workflows",
+  "subtitle": "Step-by-step engineering and accounting guides: fixing DATEV EXTF and European CSV exports, extracting PDF tables locally, automating monthly closes and hardening security.",
+  "heroNote": "Every workflow covered below can be run immediately in your browser up to 1,000 rows free — zero sign-up and zero uploads.",
+  "heroCta": "Launch Browser Workspace",
+  "categories": {
+    "all": "All topics",
+    "excel": "Excel & CSV",
+    "pdf": "PDF & OCR",
+    "reports": "Monthly Reports",
+    "privacy": "GDPR & Security"
+  },
+  "categoryLabels": {
+    "excel": "Excel & CSV",
+    "pdf": "PDF & OCR",
+    "reports": "Monthly Reports",
+    "privacy": "GDPR & Security"
+  },
+  "featuredHeading": "Featured Guide",
+  "allArticlesHeading": "All Technical Guides",
+  "readArticle": "Read guide",
+  "minutesRead": "{{count}} min read",
+  "publishedLabel": "Published",
+  "updatedLabel": "Updated",
+  "backToGuides": "Back to all guides",
+  "tryWorkspaceBannerTitle": "Try this workflow locally on your own export",
+  "tryWorkspaceBannerText": "Run up to 1,000 rows free directly inside your browser — zero server uploads and zero account required.",
+  "tryWorkspaceCta": "Open in Browser Workspace",
+  "relatedHeading": "Related Guides",
+  "verificationNote": "Verified against the active TabKlar browser engine · Sheet names, row/page limits and behaviours reflect real client-side functionality (not tax, legal or accounting advice).",
+  "notFoundTitle": "Guide article not found",
+  "notFoundBody": "We could not find the requested article. Browse all available spreadsheet, PDF and GDPR guides below.",
+  "ctaSection": {
+    "heading": "Ready to automate your recurring exports?",
+    "text": "Start free inside your browser or upgrade anytime to Pro Pass (€5 / month) or Team & Custom (€29 / month) for 100k rows and shared recipes.",
+    "primaryCta": "Open Browser Workspace",
+    "secondaryCta": "View Pricing & Plans"
+  }
+}

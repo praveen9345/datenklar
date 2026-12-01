@@ -1,0 +1,10 @@
+{
+  "summaryTitle": "Please review the highlighted fields",
+  "requiredField": "This field is required.",
+  "invalidEmail": "Please enter a valid business email address.",
+  "minLength": "Please enter at least {{min}} characters.",
+  "maxLength": "Maximum {{max}} characters allowed.",
+  "privacyConsentRequired": "Please confirm all three privacy acknowledgements before continuing.",
+  "personalDataConfirmRequired": "Because personal data was declared, please confirm the anonymisation notice.",
+  "minCompletionTime": "Please take a moment to review your answers before submitting."
+}

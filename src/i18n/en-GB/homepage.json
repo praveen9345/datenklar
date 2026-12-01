@@ -1,0 +1,132 @@
+{
+  "hero": {
+    "headline": "Recurring Excel reports without monthly copy-and-paste",
+    "supporting": "Clean messy Excel and CSV exports, extract PDF tables and consolidate recurring monthly reports directly in your browser — instant, 100% local on your device and reconciled to the cent.",
+    "primaryCta": "Open Browser Workspace",
+    "secondaryCta": "View before-and-after example",
+    "customCta": "Request team setup",
+    "trustLine": "100% local in your browser · Zero file uploads · Free up to 1,000 rows · No account required",
+    "flowLabel": "Live automation pipeline",
+    "flowSteps": [
+      "Drop PDF / Excel / CSV locally",
+      "Auto-normalise columns, dates & amounts",
+      "Reconcile control totals & exceptions",
+      "Export audit-ready Excel workbook"
+    ]
+  },
+  "problem": {
+    "heading": "End the monthly spreadsheet scramble",
+    "cards": [
+      "Downloading mismatched exports from multiple platforms",
+      "Manually copying, renaming and reordering columns",
+      "Fixing mixed EU/UK decimals and ambiguous dates by hand",
+      "Rebuilding PivotTables and checking totals from scratch"
+    ],
+    "result": "With TabKlar: drop your exports locally in the browser, verify the control total and download a clean workbook."
+  },
+  "servicesSection": {
+    "heading": "Three automated tools — ready to run right in your browser",
+    "subtitle": "All three engines execute directly on your computer with zero file uploads, zero sign-up barriers and instant output.",
+    "cards": {
+      "excelCleanup": {
+        "title": "Excel and CSV Cleanup",
+        "text": "Auto-detects delimiters, normalises EU/UK dates and currency values into ISO/cents, isolates duplicates and flags ambiguous rows.",
+        "tag": "XLSX · CSV · TXT",
+        "cta": "Launch in Workspace"
+      },
+      "pdfToExcel": {
+        "title": "PDF to Excel",
+        "text": "Extracts structured tables from digital PDFs using coordinate clustering, with optional local browser OCR for scanned pages.",
+        "tag": "Digital PDF · Local OCR",
+        "cta": "Launch in Workspace"
+      },
+      "reportAutomation": {
+        "badge": "Core tool",
+        "title": "Monthly Report Automation",
+        "text": "Combines recurring CSV and Excel exports via a reusable recipe, computes gross, refund and net KPIs and exports live SUM formulas.",
+        "tag": "Multi-file · Recipes",
+        "cta": "Launch in Workspace"
+      }
+    }
+  },
+  "howItWorks": {
+    "heading": "From raw export to reconciled workbook in four steps",
+    "anonymiseNote": "Files processed inside the Workspace never leave your device. Start immediately with one click — no sign-up required.",
+    "steps": [
+      {
+        "step": "01",
+        "title": "Select source files locally",
+        "description": "Drop your Excel, CSV or PDF files directly into the browser workbench — or load a sample dataset in one click."
+      },
+      {
+        "step": "02",
+        "title": "Deterministic normalisation",
+        "description": "Delimiters, column headers, EU/UK dates and currency amounts are standardised using strict rules."
+      },
+      {
+        "step": "03",
+        "title": "Control totals & exception list",
+        "description": "Ambiguous dates, decimals or duplicates are never silently guessed; they are isolated for inline resolution."
+      },
+      {
+        "step": "04",
+        "title": "Export clean workbooks",
+        "description": "Download structured .xlsx sheets or formula-safe CSV files complete with a Control_Totals reconciliation tab."
+      },
+      {
+        "step": "05",
+        "title": "Save recipe & repeat",
+        "description": "Save your grouping and mapping settings as a portable .json recipe so every future monthly close stays identical."
+      }
+    ]
+  },
+  "differentiators": {
+    "heading": "Built for reliable operational and financial data",
+    "subtitle": "No opaque AI guesswork — deterministic rules paired with verifiable cent-level reconciliation.",
+    "items": [
+      {
+        "title": "Strict number & date parsing",
+        "text": "Mixed formats like €1,250.50, 1.250,50 € or ambiguous inputs like 01/02/2026 are cleanly separated instead of silently misread."
+      },
+      {
+        "title": "Cent-accurate control totals",
+        "text": "Source totals, verified output totals and excluded exception amounts are reconciled down to the cent automatically."
+      },
+      {
+        "title": "Inline exception resolution",
+        "text": "Duplicates, invalid emails or ambiguous rows stay visible in a dedicated exception tab so nothing goes missing."
+      },
+      {
+        "title": "100% local browser execution",
+        "text": "All parsing and processing runs inside local browser Web Workers — zero server uploads and zero AI model training."
+      },
+      {
+        "title": "Reusable report recipes",
+        "text": "Save your grouping dimensions and rules as a portable JSON recipe for consistent month-end closes."
+      },
+      {
+        "title": "Formula-safe Excel & CSV exports",
+        "text": "Neutralises CSV formula-injection payloads and writes multi-tab .xlsx workbooks with live SUM formulas."
+      }
+    ]
+  },
+  "privacyPreview": {
+    "heading": "Privacy by architecture, not just policy",
+    "lead": "Your business spreadsheets stay on your own computer — never uploaded to third-party servers.",
+    "points": [
+      "100% client-side processing for Excel, CSV and PDF files in your browser",
+      "Zero server uploads when working inside the TabKlar Workspace",
+      "Zero AI model training and zero analytics or marketing cookies",
+      "Portable report recipes (.json) remain completely under your control",
+      "Optional team setup enquiries use minimal data with zero file uploads",
+      "Static hosting architecture with no hidden database tracking"
+    ],
+    "linkText": "Read full privacy and retention details"
+  },
+  "finalCta": {
+    "heading": "Try your own exports directly in your browser.",
+    "text": "Start free up to 1,000 rows immediately in the local Workspace — no account and no long-term lock-in.",
+    "button": "Open Workspace",
+    "secondaryButton": "View pricing & Pro Pass"
+  }
+}

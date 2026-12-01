@@ -1,0 +1,69 @@
+{
+  "heading": "Häufige Fragen zur Datenaufbereitung",
+  "items": [
+    {
+      "q": "Welche Dateien können direkt im Browser verarbeitet werden?",
+      "a": "Im Browser-Werkzeug werden Excel-Dateien (.xlsx), CSV-Exporte (.csv, .txt) und PDF-Dokumente (.pdf) lokal ausgewertet. Makro-Dateien (.xlsm) und ausführbare Dateien werden aus Sicherheitsgründen blockiert."
+    },
+    {
+      "q": "Funktioniert jede PDF-Datei?",
+      "a": "Nein. Textbasierte PDFs mit klarer Tabellenstruktur werden per präziser Koordinaten-Erkennung sehr genau ausgelesen. Bei eingescannten Belegen hilft optionales lokales Browser-OCR; handschriftliche oder stark verschachtelte Layouts müssen im Einzelfall geprüft werden."
+    },
+    {
+      "q": "Können gescannte PDFs verarbeitet werden?",
+      "a": "Gescannte PDFs werden direkt lokal im Browser per Texterkennung (OCR) und automatischer Konfidenzprüfung ausgelesen. Werte mit geringer Erkennungssicherheit werden automatisch zur Bestätigung markiert."
+    },
+    {
+      "q": "Was passiert mit meinen Dateien?",
+      "a": "Alle Bereinigungen, PDF-Extraktionen und Monatsberichte laufen zu 100 % lokal auf Ihrem eigenen Gerät im Browser. Keine Datei wird an einen Server übertragen. Nur bei freiwilligen Team-Anfragen gilt unsere 14-tägige Löschfrist für übermittelte Hinweise."
+    },
+    {
+      "q": "Was ist dauerhaft kostenlos und wofür gibt es den Pro-Pass?",
+      "a": "Excel-/CSV-Bereinigung bis 1.000 Zeilen, PDF-Extraktion bis 5 Seiten und Monatsberichte bis 5 Quelldateien sind dauerhaft kostenlos – ohne Konto. Wer größere Exporte bis 100.000 Zeilen, mehrseitige PDFs oder individuelle Team-Vorlagen benötigt, wählt den Pro-Pass (5 € / Monat) oder Team & Vorlage (29 € / Monat) – beide monatlich kündbar."
+    },
+    {
+      "q": "Muss ich Microsoft 365 besitzen?",
+      "a": "Für die erzeugten .xlsx- und .csv-Dateien reicht jede aktuelle Tabellenkalkulation (Excel, LibreOffice Calc, Google Sheets). Für aktualisierbare Power-Query-Teamvorlagen wird Microsoft Excel (Microsoft 365 oder Excel 2019/2021) empfohlen."
+    },
+    {
+      "q": "Was geschieht, wenn sich eine Spalte in meiner Quelldatei ändert?",
+      "a": "Im Browser-Werkzeug können Sie erkannte Spalten jederzeit neu zuordnen und Ihr geändertes Berichtsrezept (.json) mit einem Klick neu exportieren."
+    },
+    {
+      "q": "Kann ein bestehender Excel-Bericht übernommen werden?",
+      "a": "Ja, im Team-&-Vorlage-Paket prüfen wir anhand einer anonymisierten Mustervorlage, wie sich Ihre bestehenden Kennzahlen und Spalten sauber als wiederverwendbares Rezept abbilden lassen."
+    },
+    {
+      "q": "Sind Buchhaltung oder Steuerberatung enthalten?",
+      "a": "Nein. TabKlar bietet ausschließlich technische Datenaufbereitung und Strukturprüfung. Eine steuerliche, rechtliche oder buchhalterische Beratung findet nicht statt."
+    },
+    {
+      "q": "Wie schnell erfolgt eine Rückmeldung bei Team-Anfragen?",
+      "a": "Nach Absenden einer Team- oder Individualanfrage erhalten Sie in der Regel innerhalb von zwei Werktagen eine Rückmeldung."
+    },
+    {
+      "q": "Erhalte ich die Original- und Ergebnisdateien?",
+      "a": "Ja. Ihre Originaldatei wird niemals überschrieben; Sie laden immer eine neue saubere Excel-Mappe (.xlsx) oder formelsichere CSV-Datei inklusive Prüfliste herunter."
+    },
+    {
+      "q": "Gibt es Mindestlaufzeiten oder versteckte Zusatzkosten?",
+      "a": "Nein. Der kostenlose Tarif bleibt dauerhaft 0 €. Sowohl der Pro-Pass (5 € / Monat) als auch Team & Vorlage (29 € / Monat) sind jederzeit monatlich kündbar – ohne Mindestlaufzeit oder versteckte Gebühren. Bei jährlicher Zahlung sparen Sie 20 %."
+    },
+    {
+      "q": "Was ist eine Kontrollsumme?",
+      "a": "Eine Kontrollsumme vergleicht eine Gesamtzahl oder einen Gesamtbetrag aus der Quelldatei mit der verarbeiteten Zieltabelle (z. B. Umsatzsumme oder Anzahl Datensätze) auf den Cent genau."
+    },
+    {
+      "q": "Werden Kundendaten für KI-Training verwendet?",
+      "a": "Nein. Es findet weder ein Datei-Upload noch ein Training öffentlicher KI-Modelle statt. Alle Regeln arbeiten regelbasiert und nachvollziehbar lokal in Ihrem Browser."
+    },
+    {
+      "q": "Was bedeutet automatische Ausnahmen-Markierung?",
+      "a": "Unklare Werte, mehrdeutige Datumsformate oder OCR-Erkennungen mit geringer Sicherheit werden nicht stillschweigend geraten, sondern automatisch in einer getrennten Prüfliste mit dem Hinweis „Bestätigung erforderlich“ ausgewiesen."
+    },
+    {
+      "q": "Welche Werte gelten als mehrdeutig?",
+      "a": "Beispiele sind Datumsangaben wie 01/02/2026 (1. Februar vs. 2. Januar), zweistellige Jahreszahlen wie 10.11.12 oder Zahlen ohne eindeutiges Dezimaltrennzeichen wie 1.250 oder 1,250."
+    }
+  ]
+}

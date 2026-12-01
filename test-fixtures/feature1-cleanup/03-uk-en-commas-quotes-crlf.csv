@@ -1,0 +1,5 @@
+Order Date,Order ID,Customer,Email,City,SKU,Category,Amount
+26/11/2026,UK-301,"Nordlicht, GmbH",ops@nordlicht.example,london,NL-104,Drinkware,"1,250.50"
+11/26/2026,US-302,"Studio, Berlin",team@studio.example,berlin,NL-209,Workspace,"£840.25"
+05/05/2026,UK-303,Harbour Ltd,pay@harbour.example,bristol,NL-315,Workspace,"(450.25)"
+2026-11-27T14:22:00Z,ISO-304,Thames Co,fin@thames.example,oxford,NL-104,Drinkware,"$ 49.99"

@@ -1,0 +1,221 @@
+{
+  "pageTitle": "Vorher-Nachher-Beispiel & interaktive Datenprüfung",
+  "pageSubtitle": "Alle gezeigten Beispiele nutzen ausschließlich fiktive Beispieldaten. Es werden keine Dateien hochgeladen.",
+  "beforeAfter": {
+    "heading": "Vorher-Nachher-Beispiel mit fiktiven Daten",
+    "subtitle": "12 fiktive Datensätze zeigen typische Bereinigungsregeln, Kontrollsummen und den Umgang mit mehrdeutigen Werten.",
+    "tabs": {
+      "raw": "Unbereinigte Daten",
+      "cleaned": "Bereinigte Daten",
+      "exceptions": "Prüfliste",
+      "report": "Monatsbericht"
+    },
+    "columns": {
+      "row": "Zeile",
+      "date": "Bestelldatum",
+      "orderId": "Bestell-Nr.",
+      "customer": "Kunde",
+      "email": "E-Mail",
+      "city": "Stadt",
+      "sku": "Artikel-ID",
+      "amount": "Betrag",
+      "status": "Status",
+      "note": "Hinweis"
+    },
+    "exceptionReasons": {
+      "duplicate_row": "Doppelte Bestellzeile erkannt (ORD-1041) – zur Bestätigung markiert",
+      "invalid_email": "Ungültiges E-Mail-Format (doppeltes @)",
+      "missing_product_id": "Fehlende Artikel-ID – Pflichtfeld leer",
+      "refund_negative": "Erstattung als negativer Wert übernommen",
+      "ambiguous_date_and_number": "Bestätigung erforderlich: Mehrdeutiges Datum (01/02/2026) und Zahl ohne eindeutiges Dezimaltrennzeichen (1.250)"
+    },
+    "reconciliationBox": {
+      "heading": "Kontrollsummen-Abgleich (fiktives Beispiel)",
+      "sourceLabel": "Quellsumme (eindeutig interpretierbare Zeilen)",
+      "outputLabel": "Ergebnissumme (geprüfte Zeilen)",
+      "excludedLabel": "Zurückgestellte Zeilen in Prüfliste",
+      "status": "Bereinigte Positionen abgeglichen; unklare Zeile (ORD-1046) und Duplikat (Zeile 2) getrennt in der Prüfliste ausgewiesen."
+    },
+    "textEquivalent": "Textzusammenfassung: Aus 12 Rohzeilen werden 8 eindeutig geprüfte Buchungen (darunter 1 Erstattung mit -89,90 €), 1 Duplikat-Kandidat sowie 3 Ausnahmezeilen mit fehlender Artikel-ID, ungültiger E-Mail bzw. mehrdeutigen Datums- und Zahlenangaben."
+  },
+  "caseStudy": {
+    "heading": "Fallstudie: Nordlicht Handel GmbH",
+    "intro": "Fiktiver Onlinehändler mit drei monatlichen Quelldateien, gemischten Datumsformaten und getrennt exportierten Retouren.",
+    "inputsLabel": "Eingangsdateien",
+    "problemTitle": "Ausgangssituation",
+    "problems": [
+      "Drei monatliche Exporte (shop-orders.csv, marketplace-orders.xlsx, refunds.csv)",
+      "Gemischte Datumsformate zwischen Shop und Marktplatz",
+      "Retouren in separater Datei ohne direkte Zuordnung",
+      "Marktplatzgebühren nicht einheitlich kategorisiert",
+      "Rund vier Stunden manuelle Aufbereitung pro Monat"
+    ],
+    "solutionTitle": "Umgesetzte Lösung",
+    "solutions": [
+      "Definierte Ordnerstruktur für monatliche Exporte",
+      "Strukturierter Power-Query-Import",
+      "Vereinheitlichte Bestell-IDs",
+      "Zuordnung von Retouren zu Verkäufen",
+      "Kategorisierte Gebühren",
+      "Separates Tabellenblatt „Prüfliste“",
+      "Übersichtsbericht mit Kontrollsummen",
+      "Kompakte Aktualisierungsanleitung"
+    ],
+    "resultTitle": "Fiktives Ergebnis",
+    "results": [
+      "Bearbeitungszeit von ca. vier Stunden auf ca. 35 Minuten reduziert",
+      "27 doppelte Bestellzeilen identifiziert",
+      "8 nicht zuordenbare Retouren in die Prüfliste verschoben",
+      "Quell- und Berichtssummen vollständig abgestimmt"
+    ],
+    "monthSelectorLabel": "Fiktiven Berichtsmonat wählen",
+    "kpis": {
+      "revenue": "Umsatz",
+      "orders": "Bestellungen",
+      "refunds": "Retouren",
+      "fees": "Gebühren",
+      "netRevenue": "Nettoerlös",
+      "dataIssues": "Datenprobleme"
+    },
+    "controlTotalsLabel": "Monatlicher Kontrollsummen-Abgleich",
+    "sourceTotal": "Quellsumme",
+    "outputTotal": "Berichtssumme",
+    "topProductsHeading": "Top-Produkte",
+    "transactionsHeading": "Beispiel-Transaktionen",
+    "exceptionsHeading": "Prüfliste (Ausnahmen)",
+    "chartHeading": "Umsatz vs. Nettoerlös nach Produkt (fiktive Daten)",
+    "chartTextSummary": "Textalternative zum Diagramm: Top-Produkte und deren Umsatzbeitrag im ausgewählten Monat werden in der nebenstehenden Tabelle exakt in Euro ausgewiesen.",
+    "products": {
+      "product_thermal_flask": "Isolierflasche Nord 750ml",
+      "product_desk_organiser": "Schreibtisch-Organizer Eiche",
+      "product_cable_sleeve": "Kabelkanal Filz Grau",
+      "product_modular_tray": "Modulare Ablageschale"
+    },
+    "exceptionIssues": {
+      "duplicate_order_line": "Doppelte Bestellzeile",
+      "unmatched_refund_id": "Retoure ohne passende Bestell-ID",
+      "mixed_date_format": "Abweichendes Datumsformat",
+      "decimal_separator_conflict": "Dezimaltrennzeichen-Konflikt"
+    }
+  },
+  "dataQualityPreview": {
+    "heading": "Beispiel-Prüfbericht",
+    "subtitle": "Wählen Sie typische Datenprobleme aus, um einen Beispiel-Prüfbericht zu erzeugen und als CSV oder JSON herunterzuladen.",
+    "issues": {
+      "duplicates": "Duplikate",
+      "missing_ids": "Fehlende IDs",
+      "inconsistent_dates": "Uneinheitliche Datumsformate",
+      "decimal_conflicts": "Dezimaltrennzeichen-Konflikte",
+      "blank_mandatory": "Leere Pflichtfelder",
+      "invalid_emails": "Ungültige E-Mail-Adressen",
+      "unmatched_skus": "Nicht zugeordnete Artikelcodes",
+      "unexpected_columns": "Unerwartete Spalten",
+      "total_mismatch": "Abweichung zwischen Quell- und Zielsumme"
+    },
+    "headers": {
+      "issue": "Problem",
+      "affectedRows": "Betroffene Zeilen",
+      "severity": "Schweregrad",
+      "treatment": "Vorgeschlagene Behandlung",
+      "confirmationRequired": "Kundenfreigabe nötig"
+    },
+    "severities": {
+      "low": "Niedrig",
+      "medium": "Mittel",
+      "high": "Hoch"
+    },
+    "treatments": {
+      "treat_duplicates": "Duplikat-Kandidat in Prüfliste auslagern",
+      "treat_missing_ids": "Datensatz zurückhalten und ID nachfordern",
+      "treat_inconsistent_dates": "Eindeutige Datumsangaben vereinheitlichen; mehrdeutige markieren",
+      "treat_decimal_conflicts": "Ohne eindeutiges Dezimaltrennzeichen nicht schätzen – Bestätigung erforderlich",
+      "treat_blank_mandatory": "Pflichtfeldverletzung getrennt ausweisen",
+      "treat_invalid_emails": "Als fehlerhaft markieren; Originalzeile beibehalten",
+      "treat_unmatched_skus": "Gegen Stammdatenliste prüfen und in Prüfliste melden",
+      "treat_unexpected_columns": "Spalte dokumentieren und außerhalb der Kernausgabe parken",
+      "treat_total_mismatch": "Ausgabe blockieren, bis Differenzursache geklärt ist"
+    },
+    "emptyState": "Bitte wählen Sie mindestens ein Datenproblem aus, um den Beispiel-Prüfbericht anzuzeigen."
+  },
+  "controlTotalDesigner": {
+    "heading": "Kontrollsummen-Designer (Lernbeispiel)",
+    "subtitle": "Prüfen Sie anhand eines Beispiels auf den Cent genau ohne Rundungsfehler, wie Quell- und Ergebnissummen abgeglichen werden.",
+    "metricLabel": "Welche Kontrollsumme wird geprüft?",
+    "metrics": {
+      "invoice_total": "Rechnungssumme",
+      "order_value_sum": "Summe der Bestellwerte",
+      "record_count": "Anzahl Datensätze",
+      "quantity_total": "Stückzahl gesamt",
+      "unique_order_ids": "Anzahl eindeutiger Bestell-IDs"
+    },
+    "sourceLabel": "Quelle",
+    "outputLabel": "Ergebnis",
+    "recordsUnit": "Datensätze",
+    "validRecordsUnit": "gültige Datensätze",
+    "exceptionRecordsUnit": "Datensätze in der Prüfliste",
+    "excludedInputLabel": "Begründet ausgeschlossener Betrag (€)",
+    "toleranceInputLabel": "Zulässige Rundungstoleranz (€)",
+    "statuses": {
+      "reconciled_with_exceptions": "Betrag stimmt; drei Datensätze befinden sich in der Prüfliste.",
+      "reconciled_exact": "Quelle und Ergebnis stimmen exakt überein.",
+      "difference_exceeds_tolerance": "Abweichung überschreitet die zulässige Toleranz – Prüfung erforderlich."
+    }
+  },
+  "changeImpact": {
+    "heading": "Was passiert, wenn sich Ihre Quelldatei ändert?",
+    "subtitle": "Wählen Sie eine typische Änderung in einem Export, um voraussichtliche Auswirkung und empfohlene Reaktion zu sehen.",
+    "selectLabel": "Änderung an der Quelldatei",
+    "changes": {
+      "column_renamed": "Spalte umbenannt",
+      "optional_column_added": "Optionale Spalte ergänzt",
+      "required_column_removed": "Pflichtspalte entfernt",
+      "date_format_changed": "Datumsformat geändert",
+      "decimal_separator_changed": "Dezimaltrennzeichen geändert",
+      "worksheet_name_changed": "Tabellenblattname geändert",
+      "new_pdf_layout": "Völlig neues PDF-Layout",
+      "encoding_changed": "Dateikodierung (Zeichensatz) geändert",
+      "duplicate_rule_changed": "Duplikatregel geändert"
+    },
+    "impacts": {
+      "no_material_change": "Keine wesentliche Auswirkung",
+      "mapping_update_required": "Zuordnungsanpassung erforderlich",
+      "validation_warning": "Prüfwarnung wird ausgelöst",
+      "workflow_repair_required": "Ablauf-Anpassung erforderlich",
+      "new_feasibility_assessment_required": "Neue Machbarkeitsprüfung erforderlich"
+    },
+    "labels": {
+      "impact": "Voraussichtliche Auswirkung",
+      "reason": "Begründung",
+      "action": "Empfohlene Maßnahme",
+      "classification": "Mögliche Wartungseinstufung"
+    },
+    "reasons": {
+      "reason_column_renamed": "Power Query oder Importskript findet den erwarteten Spaltennamen nicht mehr.",
+      "reason_optional_column_added": "Solange Spaltenzuordnungen explizit nach Namen arbeiten, werden optionale Zusatzspalten ignoriert.",
+      "reason_required_column_removed": "Pflichtfelder für Kennzahlen oder Kontrollsummen fehlen in der Eingabe.",
+      "reason_date_format_changed": "Plausible Datumsprüfung erkennt abweichendes Format und verhindert stilles Vertauschen von Tag und Monat.",
+      "reason_decimal_separator_changed": "Wechsel zwischen Komma und Punkt kann Beträge um Faktor 100 verzerren und wird abgefangen.",
+      "reason_worksheet_name_changed": "Der Zugriff auf ein benanntes Arbeitsblatt schlägt fehl, wenn der Blattname verändert wurde.",
+      "reason_new_pdf_layout": "Tabellenpositionen, Kopfzeilen und Seitenumbrüche entsprechen nicht mehr der geprüften Vorlage.",
+      "reason_encoding_changed": "Umlaute oder Sonderzeichen (z. B. UTF-8 vs. Windows-1252) werden sonst fehlerhaft eingelesen.",
+      "reason_duplicate_rule_changed": "Eine geänderte Geschäftsregel verändert, welche Zeilen als Duplikat in die Prüfliste gelangen."
+    },
+    "actions": {
+      "action_column_renamed": "Spaltenzuordnung aktualisieren und Beispieldatei gegenprüfen.",
+      "action_optional_column_added": "Keine Änderung nötig; neue Spalte optional im Änderungsprotokoll vermerken.",
+      "action_required_column_removed": "Exportkonfiguration im Quellsystem prüfen oder alternative Quellspalte festlegen.",
+      "action_date_format_changed": "Datumsregel beim Import anpassen und Ausnahmen gegenprüfen.",
+      "action_decimal_separator_changed": "Zahlen- und Datumsformat beim Import festlegen und Kontrollsumme abgleichen.",
+      "action_worksheet_name_changed": "Blattnamen in der Importabfrage aktualisieren.",
+      "action_new_pdf_layout": "Anonymisiertes Beispiel des neuen PDF-Layouts zur Machbarkeitsprüfung einreichen.",
+      "action_encoding_changed": "Dateikodierung im Importprofil umstellen.",
+      "action_duplicate_rule_changed": "Neue Schlüsselspalte definieren und Bereinigungsregel dokumentiert anpassen."
+    },
+    "classifications": {
+      "class_report_care": "Im Rahmen des Team-&-Vorlage-Pakets abdeckbar (kleinere Zuordnungsanpassung)",
+      "class_no_cost": "Kein Eingriff erforderlich",
+      "class_separate_quote_if_structural": "Nach Umfang im Team-&-Vorlage-Paket oder per Einzelangebot",
+      "class_new_assessment": "Neue Machbarkeitsprüfung und gesondertes Angebot erforderlich"
+    }
+  }
+}

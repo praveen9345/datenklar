@@ -1,0 +1,4 @@
+Date,Order No,Customer,Email,City,SKU,Category,Total
+2026-11-02,rpt-9001,Musterbau Nord GmbH,einkauf@musterbau.example,Hamburg,NL-104,Drinkware,1000.00
+2026-11-12,RPT-9003,Hanse Versand GmbH,versand@hanse.example,Lübeck,NL-104,Drinkware,250.00
+2026-11-14,RPT-9004,Delta Co,bad@@email,Berlin,NL-315,Workspace,1.250

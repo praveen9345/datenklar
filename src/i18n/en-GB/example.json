@@ -1,0 +1,221 @@
+{
+  "pageTitle": "Before-and-After Example & Interactive Data Checks",
+  "pageSubtitle": "All examples below use fictional sample data only. No files are uploaded or sent.",
+  "beforeAfter": {
+    "heading": "Before-and-after example using fictional data",
+    "subtitle": "12 fictional rows showing standard cleanup rules, control totals and explicit flagging of ambiguous values.",
+    "tabs": {
+      "raw": "Raw data",
+      "cleaned": "Cleaned data",
+      "exceptions": "Exception list",
+      "report": "Monthly report"
+    },
+    "columns": {
+      "row": "Row",
+      "date": "Order date",
+      "orderId": "Order ID",
+      "customer": "Customer",
+      "email": "Email",
+      "city": "City",
+      "sku": "Product ID",
+      "amount": "Amount",
+      "status": "Status",
+      "note": "Note"
+    },
+    "exceptionReasons": {
+      "duplicate_row": "Duplicate order row detected (ORD-1041) – flagged for confirmation",
+      "invalid_email": "Invalid email format (double @)",
+      "missing_product_id": "Missing product ID – required field empty",
+      "refund_negative": "Refund recorded as a negative value",
+      "ambiguous_date_and_number": "Needs confirmation: Ambiguous date (01/02/2026) and separator-ambiguous number (1.250)"
+    },
+    "reconciliationBox": {
+      "heading": "Source-to-output control total (fictional example)",
+      "sourceLabel": "Source total (unambiguously parsed lines)",
+      "outputLabel": "Output total (verified lines)",
+      "excludedLabel": "Lines held in exception list",
+      "status": "Cleaned lines reconcile; ambiguous row (ORD-1046) and duplicate candidate (Row 2) are isolated in the exception list."
+    },
+    "textEquivalent": "Text summary: From 12 raw rows, 8 rows pass verification cleanly (including 1 refund at -€89.90), 1 duplicate candidate is isolated, and 3 exception rows highlight a missing product ID, an invalid email, and ambiguous date/number formats."
+  },
+  "caseStudy": {
+    "heading": "Case Study: Nordlicht Handel GmbH",
+    "intro": "Fictional online retailer working with three monthly exports, mixed date formats and separately stored refund rows.",
+    "inputsLabel": "Input files",
+    "problemTitle": "Initial problem",
+    "problems": [
+      "Three monthly exports (shop-orders.csv, marketplace-orders.xlsx, refunds.csv)",
+      "Mixed date formats across shop and marketplace files",
+      "Refunds stored separately without direct order linkage",
+      "Marketplace fees not normalised into consistent categories",
+      "Approximately four hours of manual preparation each month"
+    ],
+    "solutionTitle": "Implemented solution",
+    "solutions": [
+      "Controlled folder structure for monthly exports",
+      "Structured Power Query import",
+      "Normalised order IDs",
+      "Refunds matched to original sales",
+      "Categorised marketplace fees",
+      "Separate exception-list worksheet",
+      "Summary report with control totals",
+      "Written refresh instructions"
+    ],
+    "resultTitle": "Fictional result",
+    "results": [
+      "Process reduced from approximately four hours to approximately 35 minutes",
+      "27 duplicate order rows identified",
+      "8 unmatched refund records moved to review",
+      "Source and report totals reconciled"
+    ],
+    "monthSelectorLabel": "Select fictional reporting month",
+    "kpis": {
+      "revenue": "Revenue",
+      "orders": "Orders",
+      "refunds": "Refunds",
+      "fees": "Fees",
+      "netRevenue": "Net revenue",
+      "dataIssues": "Data issues"
+    },
+    "controlTotalsLabel": "Monthly control-total reconciliation",
+    "sourceTotal": "Source total",
+    "outputTotal": "Report total",
+    "topProductsHeading": "Top products",
+    "transactionsHeading": "Sample transactions",
+    "exceptionsHeading": "Exception list",
+    "chartHeading": "Revenue vs. net revenue by product (fictional data)",
+    "chartTextSummary": "Text alternative: Top products and their exact euro contributions for the selected month are listed in the adjacent table.",
+    "products": {
+      "product_thermal_flask": "Nord Insulated Bottle 750ml",
+      "product_desk_organiser": "Oak Desk Organiser",
+      "product_cable_sleeve": "Felt Cable Sleeve Grey",
+      "product_modular_tray": "Modular Storage Tray"
+    },
+    "exceptionIssues": {
+      "duplicate_order_line": "Duplicate order line",
+      "unmatched_refund_id": "Unmatched refund order ID",
+      "mixed_date_format": "Inconsistent date format",
+      "decimal_separator_conflict": "Decimal separator conflict"
+    }
+  },
+  "dataQualityPreview": {
+    "heading": "Example validation report",
+    "subtitle": "Select common data issues to generate a sample validation report and download it as CSV or JSON.",
+    "issues": {
+      "duplicates": "Duplicates",
+      "missing_ids": "Missing IDs",
+      "inconsistent_dates": "Inconsistent dates",
+      "decimal_conflicts": "Decimal-separator conflicts",
+      "blank_mandatory": "Blank mandatory fields",
+      "invalid_emails": "Invalid email addresses",
+      "unmatched_skus": "Unmatched product codes",
+      "unexpected_columns": "Unexpected columns",
+      "total_mismatch": "Source and output totals differ"
+    },
+    "headers": {
+      "issue": "Issue",
+      "affectedRows": "Affected rows",
+      "severity": "Severity",
+      "treatment": "Proposed treatment",
+      "confirmationRequired": "Customer confirmation needed"
+    },
+    "severities": {
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High"
+    },
+    "treatments": {
+      "treat_duplicates": "Isolate duplicate candidate in exception list",
+      "treat_missing_ids": "Hold record and request missing identifier",
+      "treat_inconsistent_dates": "Standardise clear dates cleanly; flag ambiguous values",
+      "treat_decimal_conflicts": "Do not guess without clear decimal separators – needs confirmation",
+      "treat_blank_mandatory": "Report mandatory-field violation separately",
+      "treat_invalid_emails": "Flag invalid format; retain original row",
+      "treat_unmatched_skus": "Check against master list and flag in exceptions",
+      "treat_unexpected_columns": "Document column and exclude from core table",
+      "treat_total_mismatch": "Hold release until total variance is explained"
+    },
+    "emptyState": "Select at least one data issue above to preview the sample validation report."
+  },
+  "controlTotalDesigner": {
+    "heading": "Control-total designer (educational example)",
+    "subtitle": "Explore how source and output totals reconcile with cent-accurate calculations and explicit exception tracking.",
+    "metricLabel": "Which source total is being reconciled?",
+    "metrics": {
+      "invoice_total": "Invoice total",
+      "order_value_sum": "Sum of order values",
+      "record_count": "Record count",
+      "quantity_total": "Quantity total",
+      "unique_order_ids": "Number of unique order IDs"
+    },
+    "sourceLabel": "Source",
+    "outputLabel": "Output",
+    "recordsUnit": "records",
+    "validRecordsUnit": "valid records",
+    "exceptionRecordsUnit": "records in the exception list",
+    "excludedInputLabel": "Legitimately excluded amount (€)",
+    "toleranceInputLabel": "Acceptable rounding tolerance (€)",
+    "statuses": {
+      "reconciled_with_exceptions": "Amount reconciles; three records are in the exception list.",
+      "reconciled_exact": "Source and output reconcile exactly.",
+      "difference_exceeds_tolerance": "Difference exceeds acceptable tolerance – review required."
+    }
+  },
+  "changeImpact": {
+    "heading": "What happens if your source file changes?",
+    "subtitle": "Select a common export change to inspect the likely workflow impact and recommended response.",
+    "selectLabel": "Source file change",
+    "changes": {
+      "column_renamed": "Column renamed",
+      "optional_column_added": "Optional column added",
+      "required_column_removed": "Required column removed",
+      "date_format_changed": "Date format changed",
+      "decimal_separator_changed": "Decimal separator changed",
+      "worksheet_name_changed": "Worksheet name changed",
+      "new_pdf_layout": "Completely new PDF layout",
+      "encoding_changed": "File encoding changed",
+      "duplicate_rule_changed": "Duplicate rule changed"
+    },
+    "impacts": {
+      "no_material_change": "No material change",
+      "mapping_update_required": "Mapping update required",
+      "validation_warning": "Validation warning",
+      "workflow_repair_required": "Workflow repair required",
+      "new_feasibility_assessment_required": "New feasibility assessment required"
+    },
+    "labels": {
+      "impact": "Likely impact",
+      "reason": "Reason",
+      "action": "Recommended action",
+      "classification": "Possible maintenance classification"
+    },
+    "reasons": {
+      "reason_column_renamed": "Power Query or the import script can no longer locate the expected header name.",
+      "reason_optional_column_added": "When mappings reference explicit header names, extra optional columns are safely ignored.",
+      "reason_required_column_removed": "Mandatory fields needed for KPIs or control totals are missing from the source.",
+      "reason_date_format_changed": "Validation rules catch the format shift to prevent silent day/month inversion.",
+      "reason_decimal_separator_changed": "Switching between commas and dots can distort values by 100x and is flagged immediately.",
+      "reason_worksheet_name_changed": "Queries targeting a specific worksheet tab fail when that tab is renamed.",
+      "reason_new_pdf_layout": "Table boundaries, headers and page breaks no longer match the assessed PDF structure.",
+      "reason_encoding_changed": "Special characters may corrupt unless the import encoding profile matches the export.",
+      "reason_duplicate_rule_changed": "Altering the matching rule changes which rows move to the exception sheet."
+    },
+    "actions": {
+      "action_column_renamed": "Update the column mapping and verify against a sample export.",
+      "action_optional_column_added": "No workflow fix needed; optionally note the new column in the change log.",
+      "action_required_column_removed": "Restore the field in the source export or agree on an alternative field.",
+      "action_date_format_changed": "Update the date format rule on import and review flagged rows.",
+      "action_decimal_separator_changed": "Set the number format explicitly on import and verify control totals.",
+      "action_worksheet_name_changed": "Update the worksheet reference in the import query.",
+      "action_new_pdf_layout": "Submit an anonymised sample of the new PDF layout for feasibility review.",
+      "action_encoding_changed": "Update the character encoding parameter in the import definition.",
+      "action_duplicate_rule_changed": "Define the revised duplicate key and update the documented cleanup rule."
+    },
+    "classifications": {
+      "class_report_care": "Covered under Report Care (minor mapping adjustment)",
+      "class_no_cost": "No intervention required",
+      "class_separate_quote_if_structural": "Covered in Report Care or separate quotation depending on scope",
+      "class_new_assessment": "New feasibility assessment and separate quotation required"
+    }
+  }
+}

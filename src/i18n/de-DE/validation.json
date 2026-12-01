@@ -1,0 +1,10 @@
+{
+  "summaryTitle": "Bitte prüfen Sie Ihre Eingaben",
+  "requiredField": "Dieses Feld ist erforderlich.",
+  "invalidEmail": "Bitte geben Sie eine gültige geschäftliche E-Mail-Adresse ein.",
+  "minLength": "Bitte geben Sie mindestens {{min}} Zeichen ein.",
+  "maxLength": "Maximal {{max}} Zeichen erlaubt.",
+  "privacyConsentRequired": "Bitte bestätigen Sie alle drei Datenschutz-Hinweise, um fortzufahren.",
+  "personalDataConfirmRequired": "Da personenbezogene Daten angegeben wurden, bestätigen Sie bitte den Hinweis zur Anonymisierung.",
+  "minCompletionTime": "Bitte nehmen Sie sich einen Moment Zeit zum Ausfüllen, bevor Sie absenden."
+}

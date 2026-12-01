@@ -1,0 +1,33 @@
+{
+  "mainNavLabel": "Main navigation",
+  "mobileNavLabel": "Mobile menu",
+  "openMenu": "Open menu",
+  "closeMenu": "Close menu",
+  "links": {
+    "services": "Solutions",
+    "reportAutomation": "Monthly report",
+    "excelCleanup": "Excel cleanup",
+    "pdfToExcel": "PDF to Excel",
+    "workspace": "Workspace",
+    "guides": "Guides",
+    "pricing": "Pricing",
+    "example": "Example"
+  },
+  "primaryCta": "Open Workspace",
+  "footer": {
+    "servicesHeading": "Tools & Solutions",
+    "companyHeading": "Product & Pricing",
+    "legalHeading": "Legal",
+    "services": "Solutions overview",
+    "workspace": "Workspace",
+    "guides": "Guides & Articles",
+    "pricing": "Pricing",
+    "example": "Live example",
+    "assessment": "Custom setup request",
+    "privacy": "Privacy",
+    "terms": "Terms Notice"
+  },
+  "breadcrumbs": {
+    "home": "Home"
+  }
+}

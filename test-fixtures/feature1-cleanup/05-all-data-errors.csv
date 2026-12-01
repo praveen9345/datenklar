@@ -1,0 +1,8 @@
+Order Date;Order ID;Customer;Email;City;SKU;Category;Amount
+26.11.2026;ERR-501;Sauber GmbH;sauber@example.de;hamburg;NL-104;Drinkware;100,00 €
+2026-11-26;err-501;Sauber GmbH;sauber@example.de;hamburg;NL-104;Drinkware;100.00
+01/02/2026;ERR-502;Ambiguous Kunde;ambig@example.de;berlin;NL-209;Workspace;1.250
+10.11.12;ERR-503;Short Year GmbH;short@example.de;köln;NL-315;Workspace;1,250
+31.02.2026;ERR-504;Bad Date AG;bad@@mail.de;bremen;NL-104;Drinkware;TBD
+28.11.2026;;No ID Kunde;ok@example.de;bonn;;Misc;
+28.11.2026;ERR-506;=CMD("calc");sec@example.de;-2+3;@SUM(A1);+HYPERLINK("http://evil");250,00 €

@@ -1,0 +1,16 @@
+{
+  "unsupportedFileType": "Dieser Dateityp wird nicht unterstützt oder wurde aus Sicherheitsgründen abgelehnt.",
+  "fileTooLarge": "Die ausgewählte Datei überschreitet das zulässige Limit von {{maxMb}} MB.",
+  "uploadsDisabled": "Direkte Datei-Uploads sind derzeit deaktiviert. Nach Ihrer Anfrage erhalten Sie bei Bedarf einen sicheren Übertragungsweg.",
+  "serverUnavailable": "Der Server ist vorübergehend nicht erreichbar. Bitte versuchen Sie es in Kürze erneut.",
+  "rateLimitReached": "Zu viele Anfragen in kurzer Zeit. Bitte warten Sie einen Moment und versuchen Sie es erneut.",
+  "formValidationFailed": "Einige Angaben konnten nicht validiert werden. Bitte prüfen Sie die markierten Felder.",
+  "authFailed": "Anmeldung fehlgeschlagen. Bitte prüfen Sie Ihre Zugangsdaten.",
+  "sessionExpired": "Ihre Sitzung ist abgelaufen. Bitte melden Sie sich erneut an.",
+  "requestNotFound": "Der angeforderte Vorgang wurde nicht gefunden.",
+  "deletionFailed": "Der Löschvorgang konnte nicht abgeschlossen werden.",
+  "emailUnavailable": "Der automatische E-Mail-Versand ist derzeit deaktiviert.",
+  "malformedUrlLanguage": "Unbekanntes Sprachpräfix in der URL – Weiterleitung auf die passende Sprache.",
+  "missingTranslation": "Übersetzungsschlüssel fehlt",
+  "localProgressRestoreFailed": "Zwischengespeicherter Fortschritt konnte nicht geladen werden; Standardwerte wurden verwendet."
+}

@@ -1,0 +1,347 @@
+import { businessConfig, type SupportedLocale } from './business';
+import { buildCanonicalUrl, normalizeOrigin } from './domain';
+import { GUIDE_ARTICLES, getGuidePath, type GuideArticle } from '../content/articles';
+import { ROUTE_MAP, type PublicRouteKey } from '../i18n/routeMap';
+import deMetadata from '../i18n/de-DE/metadata.json';
+import enMetadata from '../i18n/en-GB/metadata.json';
+import deNavigation from '../i18n/de-DE/navigation.json';
+import enNavigation from '../i18n/en-GB/navigation.json';
+
+export interface FaqItem {
+  q: string;
+  a: string;
+}
+
+export interface ComputedSeoHead {
+  lang: SupportedLocale;
+  title: string;
+  description: string;
+  keywords: string[];
+  robots: string;
+  canonicalUrl: string;
+  deUrl: string;
+  enUrl: string;
+  xDefaultUrl: string;
+  ogType: 'website' | 'article';
+  ogLocale: string;
+  ogLocaleAlternate: string;
+  ogImageUrl: string;
+  publishedIso?: string;
+  modifiedIso?: string;
+  jsonLdScripts: Array<Record<string, unknown>>;
+}
+
+export function computeSeoHeadData(params: {
+  routeKey: PublicRouteKey;
+  locale: SupportedLocale;
+  origin: string;
+  visibleFaqItems?: readonly FaqItem[];
+  article?: GuideArticle;
+  noindex?: boolean;
+}): ComputedSeoHead {
+  const { routeKey, locale, origin, visibleFaqItems, article, noindex = false } = params;
+  const cleanOrigin = normalizeOrigin(origin) || 'https://example.invalid';
+  const meta = locale === 'de-DE' ? deMetadata : enMetadata;
+  const nav = locale === 'de-DE' ? deNavigation : enNavigation;
+  const isDe = locale === 'de-DE';
+
+  const articleLoc = article?.locales[locale];
+  const title = articleLoc ? articleLoc.seoTitle : meta.pages[routeKey].title;
+  const description = articleLoc ? articleLoc.metaDescription : meta.pages[routeKey].description;
+  const keywords = articleLoc
+    ? articleLoc.keywords
+    : isDe
+      ? [
+          'Excel CSV bereinigen',
+          'PDF in Excel umwandeln',
+          'DATEV CSV Bereinigung',
+          'Monatsbericht automatisieren',
+          'DSGVO Datenaufbereitung lokal',
+          'TabKlar',
+        ]
+      : [
+          'Excel CSV cleanup',
+          'PDF to Excel converter GDPR',
+          'automate monthly Excel reports',
+          'client-side spreadsheet cleanup',
+          'TabKlar',
+        ];
+
+  const isNoindex = noindex || routeKey === 'thankYou';
+  const robots = isNoindex
+    ? 'noindex, nofollow'
+    : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1';
+
+  const dePath = article ? getGuidePath(article, 'de-DE') : ROUTE_MAP[routeKey]['de-DE'];
+  const enPath = article ? getGuidePath(article, 'en-GB') : ROUTE_MAP[routeKey]['en-GB'];
+  const currentPath = locale === 'de-DE' ? dePath : enPath;
+
+  const canonicalUrl = buildCanonicalUrl(cleanOrigin, currentPath);
+  const deUrl = buildCanonicalUrl(cleanOrigin, dePath);
+  const enUrl = buildCanonicalUrl(cleanOrigin, enPath);
+  const xDefaultUrl = deUrl;
+  const ogImageUrl = buildCanonicalUrl(cleanOrigin, '/og-image.jpg');
+
+  const orgId = `${cleanOrigin}/#organization`;
+  const appId = `${cleanOrigin}/#software`;
+
+  const organizationSchema: Record<string, unknown> = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': orgId,
+    name: businessConfig.brandName,
+    url: buildCanonicalUrl(cleanOrigin, ROUTE_MAP.home[locale]),
+    description: meta.serviceDescription,
+    areaServed: ['DE', 'AT', 'CH', 'EU', 'GB'],
+    knowsLanguage: ['de-DE', 'en-GB'],
+  };
+
+  const softwareSchema: Record<string, unknown> = {
+    '@context': 'https://schema.org',
+    '@type': ['SoftwareApplication', 'WebApplication'],
+    '@id': appId,
+    name: meta.serviceName,
+    applicationCategory: 'BusinessApplication',
+    applicationSubCategory: 'Spreadsheet Cleanup, PDF Table Extraction & Financial Reporting',
+    operatingSystem: 'All (Windows, macOS, Linux, Modern Web Browsers)',
+    browserRequirements: 'Requires HTML5 & WebAssembly support',
+    inLanguage: ['de-DE', 'en-GB'],
+    url: canonicalUrl,
+    publisher: { '@id': orgId },
+    description: meta.serviceDescription,
+    featureList: isDe
+      ? [
+          'Automatische Excel- und CSV-Bereinigung bis 100.000 Zeilen im Browser',
+          'DATEV EXTF/DTVF-Kopfzeilen & deutsche/internationale Zahlenformate',
+          'PDF-zu-Excel mit Vektor-Linien-, Koordinaten-Erkennung & lokalem DE/EN-OCR',
+          'Mehrdatei-Monatsbericht-Automatisierung mit Berichtsrezepten (.json)',
+          'Cent-genauer Kontrollsummen-Abgleich & formelsicherer Export',
+          '100 % lokale Verarbeitung ohne Server-Upload (DSGVO)',
+        ]
+      : [
+          'Automated Excel & CSV cleanup up to 100,000 rows locally in browser',
+          'DATEV EXTF/DTVF headers & mixed EU/UK/Swiss/US decimal handling',
+          'PDF-to-Excel table extraction using vector lattice, stream clustering & local DE/EN OCR',
+          'Multi-file monthly report consolidation with portable .json recipes',
+          'Cent-accurate Control_Totals reconciliation & formula-safe exports',
+          '100% client-side GDPR execution with zero cloud uploads',
+        ],
+    offers: [
+      {
+        '@type': 'Offer',
+        name: isDe ? 'TabKlar Kostenlos (0 €)' : 'TabKlar Free (€0)',
+        price: '0.00',
+        priceCurrency: 'EUR',
+        availability: 'https://schema.org/InStock',
+        url: buildCanonicalUrl(cleanOrigin, ROUTE_MAP.workspace[locale]),
+      },
+      {
+        '@type': 'Offer',
+        name: isDe ? 'TabKlar Pro-Pass (5 € / Monat)' : 'TabKlar Pro Pass (€5 / month)',
+        price: '5.00',
+        priceCurrency: 'EUR',
+        availability: 'https://schema.org/InStock',
+        priceSpecification: {
+          '@type': 'UnitPriceSpecification',
+          price: '5.00',
+          priceCurrency: 'EUR',
+          billingDuration: 1,
+          unitCode: 'MON',
+        },
+        url: buildCanonicalUrl(cleanOrigin, ROUTE_MAP.pricing[locale]),
+      },
+      {
+        '@type': 'Offer',
+        name: isDe ? 'TabKlar Team & Vorlage (29 € / Monat)' : 'TabKlar Team & Custom (€29 / month)',
+        price: '29.00',
+        priceCurrency: 'EUR',
+        availability: 'https://schema.org/InStock',
+        priceSpecification: {
+          '@type': 'UnitPriceSpecification',
+          price: '29.00',
+          priceCurrency: 'EUR',
+          billingDuration: 1,
+          unitCode: 'MON',
+        },
+        url: buildCanonicalUrl(cleanOrigin, ROUTE_MAP.pricing[locale]),
+      },
+    ],
+  };
+
+  const breadcrumbItems: Array<Record<string, unknown>> = [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: nav.breadcrumbs.home,
+      item: buildCanonicalUrl(cleanOrigin, ROUTE_MAP.home[locale]),
+    },
+  ];
+
+  if (article && articleLoc) {
+    breadcrumbItems.push(
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: nav.links.guides,
+        item: buildCanonicalUrl(cleanOrigin, ROUTE_MAP.guides[locale]),
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: articleLoc.title,
+        item: canonicalUrl,
+      }
+    );
+  } else if (routeKey !== 'home') {
+    breadcrumbItems.push({
+      '@type': 'ListItem',
+      position: 2,
+      name: title.split(' | ')[0],
+      item: canonicalUrl,
+    });
+  }
+
+  const breadcrumbSchema: Record<string, unknown> = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbItems,
+  };
+
+  const SOFTWARE_ROUTE_KEYS = new Set<PublicRouteKey>([
+    'home',
+    'services',
+    'excelCleanup',
+    'pdfToExcel',
+    'reportAutomation',
+    'workspace',
+    'pricing',
+    'example',
+  ]);
+
+  const jsonLdScripts: Array<Record<string, unknown>> = [
+    organizationSchema,
+    breadcrumbSchema,
+  ];
+
+  if (!article && SOFTWARE_ROUTE_KEYS.has(routeKey)) {
+    jsonLdScripts.push(softwareSchema);
+  }
+
+  if (routeKey === 'home') {
+    jsonLdScripts.push({
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: businessConfig.brandName,
+      url: buildCanonicalUrl(cleanOrigin, ROUTE_MAP.home[locale]),
+      inLanguage: ['de-DE', 'en-GB'],
+      publisher: { '@id': orgId },
+    });
+  }
+
+  if (routeKey === 'guides' && !article) {
+    jsonLdScripts.push({
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: title.split(' | ')[0],
+      description,
+      url: canonicalUrl,
+      inLanguage: locale,
+      publisher: { '@id': orgId },
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: GUIDE_ARTICLES.map((item, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          url: buildCanonicalUrl(cleanOrigin, getGuidePath(item, locale)),
+          name: item.locales[locale].title,
+        })),
+      },
+    });
+  }
+
+  if (article && articleLoc) {
+    jsonLdScripts.push({
+      '@context': 'https://schema.org',
+      '@type': 'TechArticle',
+      headline: articleLoc.title,
+      description: articleLoc.metaDescription,
+      abstract: articleLoc.directAnswer,
+      inLanguage: locale,
+      isAccessibleForFree: true,
+      datePublished: article.publishedIso,
+      dateModified: article.updatedIso,
+      keywords: articleLoc.keywords.join(', '),
+      image: [ogImageUrl],
+      about: { '@id': appId },
+      author: {
+        '@type': 'Organization',
+        name: businessConfig.brandName,
+        url: buildCanonicalUrl(cleanOrigin, ROUTE_MAP.home[locale]),
+      },
+      publisher: { '@id': orgId },
+      mainEntityOfPage: {
+        '@type': 'WebPage',
+        '@id': canonicalUrl,
+      },
+    });
+
+    if (article.emitHowToSchema && articleLoc.howToSteps.length > 0) {
+      jsonLdScripts.push({
+        '@context': 'https://schema.org',
+        '@type': 'HowTo',
+        name: articleLoc.howToTitle,
+        description: articleLoc.directAnswer,
+        inLanguage: locale,
+        totalTime: article.howToDurationIso || 'PT3M',
+        tool: [
+          {
+            '@type': 'HowToTool',
+            name: businessConfig.brandName,
+          },
+        ],
+        step: articleLoc.howToSteps.map((st, idx) => ({
+          '@type': 'HowToStep',
+          position: idx + 1,
+          name: st.name,
+          text: st.text,
+          url: `${canonicalUrl}#step-${idx + 1}`,
+        })),
+      });
+    }
+  }
+
+  const effectiveFaqs = articleLoc?.faqs?.length ? articleLoc.faqs : visibleFaqItems;
+  if (effectiveFaqs && effectiveFaqs.length > 0) {
+    jsonLdScripts.push({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: effectiveFaqs.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.a,
+        },
+      })),
+    });
+  }
+
+  return {
+    lang: locale,
+    title,
+    description,
+    keywords,
+    robots,
+    canonicalUrl,
+    deUrl,
+    enUrl,
+    xDefaultUrl,
+    ogType: article ? 'article' : 'website',
+    ogLocale: locale.replace('-', '_'),
+    ogLocaleAlternate: locale === 'de-DE' ? 'en_GB' : 'de_DE',
+    ogImageUrl,
+    publishedIso: article?.publishedIso,
+    modifiedIso: article?.updatedIso,
+    jsonLdScripts,
+  };
+}

@@ -1,0 +1,5 @@
+Bestelldatum;Bestellnummer;Kunde;E-Mail;Stadt;Artikelnummer;Warengruppe;Gesamtbetrag
+26.11.2026;DE-1001;Bäckerei Groß GmbH;einkauf@gross.example;münchen;NL-104;Drinkware;1.250,50 €
+27.11.2026;DE-1002;Straße & Hof KG;order@strassehof.example;KÖLN;NL-209;Workspace;499,50 EUR
+28.11.2026;DE-1003;Elbhandel OHG;buchhaltung@elbhandel.example;hamburg;NL-104;Drinkware;-89,90 €
+28.11.2026;DE-1004;Alpenlogistik AG;rechnungen@alpen.example;bad homburg;NL-315;Workspace;0,00 €

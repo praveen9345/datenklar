@@ -1,0 +1,86 @@
+{
+  "title": "Recurring Monthly Report Automation",
+  "subtitle": "Our core service: connect recurring source files to a refreshable workbook without monthly copy-and-paste.",
+  "startingPriceLabel": "Free browser tier",
+  "startingPriceValue": "free up to 5 files · unlimited with Pro",
+  "problemHeading": "What consumes time every month",
+  "problems": [
+    "Multiple exports from shops, marketplaces, billing systems or time tracking",
+    "Manual copying, formatting and rebuilding PivotTables from scratch",
+    "Fragile formulas that break whenever row counts change",
+    "No systematic check confirming that orders and refunds reconcile"
+  ],
+  "beforeAfterHeading": "Process before and after implementation",
+  "beforeTitle": "Before: Manual monthly routine",
+  "beforeSteps": [
+    "Download individual files",
+    "Copy columns",
+    "Paste values",
+    "Fix date and number formats",
+    "Repair broken formulas",
+    "Refresh PivotTables manually",
+    "Export a PDF",
+    "Email the report"
+  ],
+  "afterTitle": "After: Controlled refresh workflow",
+  "afterSteps": [
+    "Save new files in the defined folder",
+    "Refresh the report in Excel",
+    "Check the exception sheet",
+    "Send the finished report"
+  ],
+  "toolsHeading": "Possible implementation tools",
+  "toolsSubtitle": "Not every project requires all tools. We choose the simplest maintainable approach suited to your team.",
+  "tools": [
+    { "name": "Excel Power Query", "note": "Standard choice for repeatable imports and merges directly inside Excel." },
+    { "name": "Structured Excel formulas", "note": "Transparent KPI calculations without opaque legacy macros." },
+    { "name": "PivotTables", "note": "Clear summaries by month, product SKU or sales channel." },
+    { "name": "Controlled Python processing", "note": "Used by agreement for larger files or pre-validation steps." },
+    { "name": "Microsoft Power Automate", "note": "Where suitable licensing and clear triggers exist." },
+    { "name": "Power BI", "note": "Only where separately agreed outside starter packages." }
+  ],
+  "suitableHeading": "Suitable for",
+  "suitableCases": [
+    "Monthly e-commerce, marketplace, logistics or agency reports built from recurring exports",
+    "Businesses with 5–50 employees without an internal data or IT team",
+    "Existing Excel reports that need reliable refresh mechanics and error checks"
+  ],
+  "unsuitableHeading": "Outside standard browser automation",
+  "unsuitableCases": [
+    "Direct live API connections or live real-time reporting",
+    "Write access to accounting or ERP systems",
+    "Financial forecasting or complex user permissions without separate agreement"
+  ],
+  "deliverablesHeading": "Included in Monthly Report Automation",
+  "deliverables": [
+    "Multi-file consolidation across CSV and Excel exports",
+    "Columnar gross revenue, refund and net revenue rollups",
+    "Grouping by SKU, Category, Source File or Month",
+    "Built-in data-quality checks and control totals",
+    "Portable .json report recipe export for repeatable monthly closes",
+    "Excel workbook export with live SUM formulas"
+  ],
+  "exclusionsHeading": "Clear exclusions",
+  "exclusions": [
+    "No tax, legal or accounting advice",
+    "No direct live API connections",
+    "No Power BI publishing unless separately agreed"
+  ],
+  "processHeading": "Workspace workflow",
+  "processSteps": [
+    "Drop multiple monthly CSV/XLSX files together in the browser",
+    "Choose your grouping dimension or load a saved .json recipe",
+    "Review revenue KPIs, exception rows and control totals immediately",
+    "Download the reconciled .xlsx workbook & save your recipe"
+  ],
+  "quoteRequirementsHeading": "Helpful if requesting a Team setup",
+  "quoteRequirements": [
+    "Number and format of monthly source files",
+    "Desired KPIs and grouping dimensions",
+    "Existing Excel / Microsoft 365 setup",
+    "Whether suitable source control totals exist"
+  ],
+  "privacyNote": "Please anonymise personal customer data in sample files prior to sharing.",
+  "ctaButton": "Assess a monthly process",
+  "ctaSecondary": "View fictional case study"
+}

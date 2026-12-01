@@ -1,0 +1,69 @@
+{
+  "heading": "Frequently asked questions",
+  "items": [
+    {
+      "q": "Which files can be processed in the browser?",
+      "a": "TabKlar processes Excel workbooks (.xlsx), CSV/text exports (.csv, .txt) and PDF documents (.pdf) locally in your browser. Macro-enabled files (.xlsm) and executables are blocked for safety."
+    },
+    {
+      "q": "Does every PDF work?",
+      "a": "No. Digital text-based PDFs with clear tables extract with high precision via coordinate clustering. Scanned documents can use optional local browser OCR; handwriting or irregular nested layouts may require custom handling."
+    },
+    {
+      "q": "Can scanned PDFs be processed?",
+      "a": "Scanned PDFs are processed directly in the browser using local text recognition (OCR) with automated confidence checks. Any values below threshold are automatically flagged for confirmation."
+    },
+    {
+      "q": "What happens to my files?",
+      "a": "All cleanup, PDF extraction and monthly consolidation runs 100% locally inside your browser. Zero files leave your computer. For optional team setup requests, any submitted enquiry notes follow a 14-day retention schedule."
+    },
+    {
+      "q": "What is free forever and what does the Pro Pass unlock?",
+      "a": "Excel/CSV Cleanup up to 1,000 rows, PDF extraction up to 5 pages and Monthly Consolidation up to 5 source files are free forever with no account. For exports up to 100,000 rows, multi-page PDFs or tailored team setups, choose Pro Pass (€5 / month) or Team & Custom (€29 / month) — both cancel anytime."
+    },
+    {
+      "q": "Do I need Microsoft 365?",
+      "a": "Cleaned .xlsx and .csv exports open in any modern spreadsheet tool (Excel, LibreOffice Calc, Google Sheets). For tailored Power Query team templates, desktop Microsoft Excel (Microsoft 365 or Excel 2019/2021) is recommended."
+    },
+    {
+      "q": "What happens if a column header changes in my export?",
+      "a": "Inside the Workspace, you can remap any detected column immediately and export your updated .json report recipe in one click."
+    },
+    {
+      "q": "Can an existing Excel report template be adapted?",
+      "a": "Yes. Under Team & Custom, we review an anonymised template sample to map your existing KPIs and worksheets into a clean, repeatable setup."
+    },
+    {
+      "q": "Does the service include accounting or tax advice?",
+      "a": "No. We provide technical data preparation and structural validation only. Tax, legal and accounting advice are excluded."
+    },
+    {
+      "q": "How quickly do you respond to team setup requests?",
+      "a": "After submitting a team or custom setup request, you will normally receive a response within two working days."
+    },
+    {
+      "q": "Will my original files remain intact?",
+      "a": "Yes. Your original input is never modified, and you download a brand-new .xlsx workbook or formula-safe CSV complete with exceptions and control totals."
+    },
+    {
+      "q": "Are there minimum contract terms or hidden fees?",
+      "a": "No. The Free tier stays €0 forever. Both Pro Pass (€5 / month) and Team & Custom (€29 / month) are monthly rolling plans you can cancel anytime with zero minimum term or hidden add-ons, or save 20% with annual billing."
+    },
+    {
+      "q": "What is a control total?",
+      "a": "A control total reconciles your source dataset sum (e.g. gross revenue or row count) against verified output and held exceptions down to the exact cent."
+    },
+    {
+      "q": "Are customer files used to train AI models?",
+      "a": "No. Zero files are uploaded and no AI models are trained. All processing runs deterministically inside your own browser."
+    },
+    {
+      "q": "What does automated exception flagging mean?",
+      "a": "Ambiguous formats, unclear separators and low-confidence OCR cells are never guessed silently; they are isolated automatically in the exception list with a clear \"Needs confirmation\" marker."
+    },
+    {
+      "q": "Which values are considered ambiguous?",
+      "a": "Examples include slash dates like 01/02/2026 (1 February vs 2 January), short dates like 10.11.12, or numbers without decimal context such as 1.250 or 1,250."
+    }
+  ]
+}

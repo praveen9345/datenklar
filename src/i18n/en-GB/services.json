@@ -1,0 +1,42 @@
+{
+  "title": "Solutions & Tools Overview",
+  "subtitle": "All three automated engines run locally right inside your browser — zero server uploads and instant output.",
+  "comparisonHeading": "Which tool fits your workflow?",
+  "cards": {
+    "excelCleanup": {
+      "label": "Tool 01 · Instant in browser",
+      "title": "Excel and CSV Data Cleanup",
+      "summary": "Clean columns, consistent EU/UK date and number formats, duplicate isolation and inline exception resolution.",
+      "tag": ".xlsx · .csv · .txt",
+      "linkText": "View Excel cleanup details"
+    },
+    "pdfToExcel": {
+      "label": "Tool 02 · Digital PDFs & OCR",
+      "title": "PDF-to-Excel Conversion with Validation Checks",
+      "summary": "Structured table extraction from digital or scanned PDFs — with sum totals and clear flags for uncertain values.",
+      "tag": ".pdf · Local OCR",
+      "linkText": "View PDF to Excel details"
+    },
+    "reportAutomation": {
+      "label": "Tool 03 · Core solution",
+      "title": "Recurring Monthly Report Automation",
+      "summary": "Combine recurring Excel or CSV exports using a reusable report recipe with live SUM formulas and reconciliation tabs.",
+      "tag": "Multi-file · Recipes",
+      "linkText": "View report automation details"
+    }
+  },
+  "segmentsHeading": "Typical business profiles",
+  "segments": [
+    "Shopify and WooCommerce stores",
+    "eBay and marketplace sellers",
+    "Online retailers and wholesalers",
+    "Property-management companies",
+    "Training providers and associations",
+    "Trades and craft businesses managing office admin",
+    "Small logistics businesses",
+    "Agencies producing recurring client reports"
+  ],
+  "ctaHeading": "Test locally now or request a team setup?",
+  "ctaText": "Launch the free browser Workspace immediately or request a tailored team recipe and setup.",
+  "ctaButton": "Request team setup"
+}
