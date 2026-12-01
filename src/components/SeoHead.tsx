@@ -78,11 +78,20 @@ export function SeoHead({ routeKey, locale, visibleFaqItems, article, noindex = 
     upsertMeta('property', 'og:locale:alternate', seo.ogLocaleAlternate);
     upsertMeta('property', 'og:url', seo.canonicalUrl);
     upsertMeta('property', 'og:image', seo.ogImageUrl);
+    upsertMeta('property', 'og:image:type', 'image/jpeg');
+    upsertMeta('property', 'og:image:width', '1376');
+    upsertMeta('property', 'og:image:height', '768');
     upsertMeta('property', 'og:image:alt', seo.title);
     upsertMeta('name', 'twitter:card', 'summary_large_image');
     upsertMeta('name', 'twitter:title', seo.title);
     upsertMeta('name', 'twitter:description', seo.description);
     upsertMeta('name', 'twitter:image', seo.ogImageUrl);
+
+    const envMeta = (import.meta as unknown as { env?: Record<string, string | undefined> })?.env;
+    const googleVerif = envMeta?.VITE_GOOGLE_SITE_VERIFICATION?.trim();
+    const bingVerif = envMeta?.VITE_BING_SITE_VERIFICATION?.trim();
+    if (googleVerif) upsertMeta('name', 'google-site-verification', googleVerif);
+    if (bingVerif) upsertMeta('name', 'msvalidate.01', bingVerif);
 
     if (seo.publishedIso) {
       upsertMeta('property', 'article:published_time', seo.publishedIso);
@@ -95,6 +104,7 @@ export function SeoHead({ routeKey, locale, visibleFaqItems, article, noindex = 
     upsertLink('alternate', seo.deUrl, { hreflang: 'de-DE' });
     upsertLink('alternate', seo.enUrl, { hreflang: 'en-GB' });
     upsertLink('alternate', seo.xDefaultUrl, { hreflang: 'x-default' });
+    upsertLink('sitemap', `${origin}/sitemap.xml`, { type: 'application/xml', title: 'Sitemap' });
     upsertLink('alternate', `${origin}/llms.txt`, { type: 'text/plain', title: 'LLM Context Index' });
 
     document.head.querySelectorAll('script[data-tabklar-ld="true"]').forEach((node) => node.remove());

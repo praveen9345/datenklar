@@ -23,8 +23,8 @@ async function main() {
     const text = await res.text();
     const ok =
       res.status === 200 &&
-      text.includes('Allow: /de') &&
-      text.includes('Allow: /en') &&
+      text.includes('Allow: /') &&
+      text.includes('Disallow: /de/danke') &&
       text.includes('Sitemap:');
     record('GET /robots.txt', ok, `status=${res.status}`);
   } catch (err) {

@@ -4,56 +4,56 @@
   "serviceDescription": "Structured business-data service for automated Excel and CSV cleanup, PDF-to-Excel conversion with validation checks, and refreshable monthly report automation.",
   "pages": {
     "home": {
-      "title": "TabKlar – Recurring Excel reports without copy-and-paste",
-      "description": "We clean Excel and CSV files, transfer tables from PDF documents and turn recurring data into refreshable monthly reports for small businesses."
+      "title": "TabKlar – Clean Excel, CSV & PDF Files Locally",
+      "description": "Clean Excel and CSV files, extract PDF tables with local OCR, and automate monthly reports in your browser — GDPR-compliant with zero file uploads."
     },
     "services": {
-      "title": "Services – Excel Cleanup, PDF to Excel & Monthly Reports | TabKlar",
-      "description": "Three connected B2B data services with clear starter scopes, validation checks and practical handover documentation."
+      "title": "Solutions: Excel, PDF & Monthly Reports | TabKlar",
+      "description": "Explore three client-side business data tools: deterministic CSV/DATEV cleanup, PDF-to-Excel table extraction, and automated monthly reporting."
     },
     "excelCleanup": {
-      "title": "Excel & CSV Data Cleanup Service with Change Log | TabKlar",
-      "description": "Standardise date and number formats, isolate duplicates and restructure columns with documented change tracking."
+      "title": "Excel & CSV Cleanup with Change Log | TabKlar",
+      "description": "Standardise EU/UK dates and decimals, isolate duplicates, prevent formula injection, and verify cent-accurate control totals directly in your browser."
     },
     "pdfToExcel": {
-      "title": "PDF Table to Excel Conversion with Validation Checks | TabKlar",
-      "description": "Transfer tables from text-based or scanned PDFs into structured Excel workbooks. Uncertain values are automatically flagged."
+      "title": "PDF Table to Excel with Validation | TabKlar",
+      "description": "Extract tables from digital or scanned PDFs into structured Excel workbooks inside your browser. Uncertain values are automatically flagged."
     },
     "reportAutomation": {
-      "title": "Monthly Excel Report Automation with Power Query | TabKlar",
-      "description": "Connect recurring exports, verify control totals and build refreshable monthly reports without manual copy-and-paste."
+      "title": "Monthly Excel Report Automation | TabKlar",
+      "description": "Combine recurring CSV and Excel exports with portable JSON recipes, verify control totals, and build refreshable monthly reports without manual work."
     },
     "workspace": {
-      "title": "TabKlar Workspace – Automated Browser Data Tools | TabKlar",
-      "description": "Clean Excel and CSV spreadsheets, extract PDF tables and build monthly reports directly inside your browser."
+      "title": "Browser Workspace: Excel, CSV & PDF | TabKlar",
+      "description": "Run automated Excel cleanup, PDF-to-Excel conversion with local DE/EN OCR, and monthly report consolidation in your browser — free up to 1,000 rows."
     },
     "guides": {
       "title": "Guides: EU CSVs, PDF to Excel & GDPR | TabKlar",
       "description": "Practical guides for European SMEs: clean DATEV & UK CSVs, convert confidential PDFs to Excel locally, automate closes and prevent CSV injection."
     },
     "assessment": {
-      "title": "Free File Assessment & Feasibility Request | TabKlar",
-      "description": "Describe your current files and process in a structured assessment to receive a non-binding technical feasibility summary."
+      "title": "Custom Setup & Team Invoice Request | TabKlar",
+      "description": "Request a Team & Custom licence by invoice or a tailored Power Query setup — share your file workflow in a brief technical assessment."
     },
     "pricing": {
       "title": "Pricing & Monthly Plans | TabKlar",
       "description": "Start free up to 1,000 rows & 5 PDF pages, unlock up to 100k rows with Pro Pass (€5 / month) or choose Team & Custom (€29 / month) — cancel anytime."
     },
     "example": {
-      "title": "Before-and-After Example & Interactive Data Checks | TabKlar",
-      "description": "Fictional Nordlicht Handel GmbH case study, sample cleanup demonstration, control-total designer and change-impact check."
+      "title": "Before-and-After Example & Data Checks | TabKlar",
+      "description": "Explore the fictional Nordlicht Handel GmbH case study with sample Excel cleanup, control-total reconciliation, and exception-list verification."
     },
     "privacy": {
       "title": "Privacy Policy & Deletion Schedule | TabKlar",
-      "description": "Details on data minimisation, sample anonymisation, agreed deletion schedules and confidential processing."
+      "description": "Details on zero-upload local browser execution, sample anonymisation, 14-day retention schedules, and GDPR privacy-by-design across TabKlar."
     },
     "terms": {
       "title": "Terms Notice & Scope Boundaries | TabKlar",
-      "description": "Information on starter package boundaries, review steps and exclusions regarding tax, legal or accounting advice."
+      "description": "Information on Free, Pro Pass, and Team & Custom boundaries, validation steps, and clear exclusions regarding tax, legal, or accounting advice."
     },
     "thankYou": {
       "title": "Request Saved – Thank You | TabKlar",
-      "description": "Your reference ID has been recorded. You will normally receive a response within two working days."
+      "description": "Your reference ID has been recorded locally. We normally reply to Team & Custom requests or invoice enquiries within two working days."
     }
   }
 }

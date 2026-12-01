@@ -27,6 +27,7 @@ import AssessmentWizardPage from '../src/pages/AssessmentWizardPage';
 import PricingPage from '../src/pages/PricingPage';
 import ExamplePage from '../src/pages/ExamplePage';
 import LegalPage from '../src/pages/LegalPages';
+import ThankYouPage from '../src/pages/ThankYouPage';
 import WorkspacePage from '../src/pages/WorkspacePage';
 import GuidesPage from '../src/pages/GuidesPage';
 import ArticlePage from '../src/pages/ArticlePage';
@@ -78,6 +79,7 @@ function SsrRouterTree() {
     routeEl('/de/beispiel', 'de-DE', React.createElement(ExamplePage, { locale: 'de-DE' })),
     routeEl('/de/datenschutz', 'de-DE', React.createElement(LegalPage, { locale: 'de-DE', kind: 'privacy' })),
     routeEl('/de/agb-hinweise', 'de-DE', React.createElement(LegalPage, { locale: 'de-DE', kind: 'terms' })),
+    routeEl('/de/danke', 'de-DE', React.createElement(ThankYouPage, { locale: 'de-DE' })),
 
     routeEl('/en', 'en-GB', React.createElement(HomePage, { locale: 'en-GB' })),
     routeEl('/en/services', 'en-GB', React.createElement(ServicesOverviewPage, { locale: 'en-GB' })),
@@ -92,6 +94,7 @@ function SsrRouterTree() {
     routeEl('/en/example', 'en-GB', React.createElement(ExamplePage, { locale: 'en-GB' })),
     routeEl('/en/privacy', 'en-GB', React.createElement(LegalPage, { locale: 'en-GB', kind: 'privacy' })),
     routeEl('/en/terms-notice', 'en-GB', React.createElement(LegalPage, { locale: 'en-GB', kind: 'terms' })),
+    routeEl('/en/thank-you', 'en-GB', React.createElement(ThankYouPage, { locale: 'en-GB' })),
   ];
   return React.createElement(Routes, null, ...routes);
 }
@@ -105,26 +108,43 @@ async function main() {
 
   const templateHtml = fs.readFileSync(templatePath, 'utf-8');
   const origin =
-    normalizeOrigin(process.env.VITE_PRODUCTION_DOMAIN || process.env.PRODUCTION_DOMAIN || process.env.APP_URL || '') ||
-    'https://tabklar.example';
+    normalizeOrigin(
+      process.env.VITE_PRODUCTION_DOMAIN || process.env.PRODUCTION_DOMAIN || process.env.URL || ''
+    ) || 'https://tabklar.com';
 
   const entries = getIndexableSitemapEntries(origin);
-  let count = 0;
-
-  for (const entry of entries) {
+  const renderTargets: Array<{
+    pathname: string;
+    locale: SupportedLocale;
+    routeKey: PublicRouteKey;
+    article?: ReturnType<typeof getArticleFromPath> extends infer R ? Exclude<R, null> : never;
+    noindex?: boolean;
+  }> = entries.map((entry) => {
     const pathname = new URL(entry.loc).pathname;
-    await setActiveLocale(entry.locale);
-
     const article = getArticleFromPath(pathname) ?? undefined;
     const routeKey: PublicRouteKey = article ? 'guides' : getRouteKeyFromPath(pathname) ?? 'home';
-    const visibleFaq = getVisibleFaqForRoute(routeKey, entry.locale);
+    return { pathname, locale: entry.locale, routeKey, article };
+  });
+
+  // Also pre-render thank-you pages with explicit noindex so direct crawler hits never index them
+  renderTargets.push(
+    { pathname: '/de/danke', locale: 'de-DE', routeKey: 'thankYou', noindex: true },
+    { pathname: '/en/thank-you', locale: 'en-GB', routeKey: 'thankYou', noindex: true }
+  );
+
+  let count = 0;
+
+  for (const target of renderTargets) {
+    await setActiveLocale(target.locale);
+    const visibleFaq = getVisibleFaqForRoute(target.routeKey, target.locale);
 
     const seo = computeSeoHeadData({
-      routeKey,
-      locale: entry.locale,
+      routeKey: target.routeKey,
+      locale: target.locale,
       origin,
-      article,
+      article: target.article,
       visibleFaqItems: visibleFaq,
+      noindex: target.noindex,
     });
 
     const appHtml = ReactDOMServer.renderToString(
@@ -136,7 +156,7 @@ async function main() {
           null,
           React.createElement(
             StaticRouter,
-            { location: pathname },
+            { location: target.pathname },
             React.createElement(SsrRouterTree)
           )
         )
@@ -151,6 +171,7 @@ async function main() {
       `<meta property="og:locale" content="${escapeHtmlAttr(seo.ogLocale)}" />`,
       `<meta property="og:locale:alternate" content="${escapeHtmlAttr(seo.ogLocaleAlternate)}" />`,
       `<meta property="og:url" content="${escapeHtmlAttr(seo.canonicalUrl)}" />`,
+      `<meta property="og:image:alt" content="${escapeHtmlAttr(seo.title)}" />`,
       ...(seo.publishedIso ? [`<meta property="article:published_time" content="${escapeHtmlAttr(seo.publishedIso)}" />`] : []),
       ...(seo.modifiedIso ? [`<meta property="article:modified_time" content="${escapeHtmlAttr(seo.modifiedIso)}" />`] : []),
       ...seo.jsonLdScripts.map(
@@ -158,9 +179,13 @@ async function main() {
       ),
     ].join('\n    ');
 
-    let html = templateHtml
+    const html = templateHtml
       .replace(/<html lang="[^"]*">/, `<html lang="${seo.lang}">`)
       .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtmlAttr(seo.title)}</title>`)
+      .replace(
+        /<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/,
+        `<meta name="robots" content="${escapeHtmlAttr(seo.robots)}" />`
+      )
       .replace(
         /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/,
         `<meta name="description" content="${escapeHtmlAttr(seo.description)}" />`
@@ -193,14 +218,39 @@ async function main() {
         /<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/,
         `<meta name="twitter:image" content="${escapeHtmlAttr(seo.ogImageUrl)}" />`
       )
+      .replace(
+        /<link\s+rel="sitemap"[^>]*>/,
+        `<link rel="sitemap" type="application/xml" title="Sitemap" href="${escapeHtmlAttr(`${origin}/sitemap.xml`)}" />`
+      )
       .replace('</head>', `    ${headInjection}\n  </head>`)
       .replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`);
 
-    const outDir = path.join(distDir, pathname.replace(/^\/+/, ''));
+    const outDir = path.join(distDir, target.pathname.replace(/^\/+/, ''));
     fs.mkdirSync(outDir, { recursive: true });
     fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf-8');
     count += 1;
   }
+
+  // Enrich root dist/index.html with canonical + hreflang hints pointing to /de and /en
+  const rootHomeSeo = computeSeoHeadData({ routeKey: 'home', locale: 'de-DE', origin });
+  const rootHeadInjection = [
+    `<link rel="canonical" href="${escapeHtmlAttr(rootHomeSeo.deUrl)}" />`,
+    `<link rel="alternate" hreflang="de-DE" href="${escapeHtmlAttr(rootHomeSeo.deUrl)}" />`,
+    `<link rel="alternate" hreflang="en-GB" href="${escapeHtmlAttr(rootHomeSeo.enUrl)}" />`,
+    `<link rel="alternate" hreflang="x-default" href="${escapeHtmlAttr(rootHomeSeo.xDefaultUrl)}" />`,
+    `<meta property="og:locale" content="de_DE" />`,
+    `<meta property="og:locale:alternate" content="en_GB" />`,
+    `<meta property="og:url" content="${escapeHtmlAttr(rootHomeSeo.deUrl)}" />`,
+  ].join('\n    ');
+  const updatedRootHtml = templateHtml
+    .replace(/<meta\s+property="og:image"\s+content="[^"]*"\s*\/?>/, `<meta property="og:image" content="${escapeHtmlAttr(rootHomeSeo.ogImageUrl)}" />`)
+    .replace(/<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/, `<meta name="twitter:image" content="${escapeHtmlAttr(rootHomeSeo.ogImageUrl)}" />`)
+    .replace(
+      /<link\s+rel="sitemap"[^>]*>/,
+      `<link rel="sitemap" type="application/xml" title="Sitemap" href="${escapeHtmlAttr(`${origin}/sitemap.xml`)}" />`
+    )
+    .replace('</head>', `    ${rootHeadInjection}\n  </head>`);
+  fs.writeFileSync(templatePath, updatedRootHtml, 'utf-8');
 
   console.log(`Static SEO pre-rendering complete: ${count} localized HTML pages generated in dist/.`);
 }

@@ -4,56 +4,56 @@
   "serviceDescription": "Strukturierte Datenaufbereitung für Unternehmen: automatisierte Excel- und CSV-Bereinigung, PDF-zu-Excel mit Regelprüfung und aktualisierbare Monatsberichte.",
   "pages": {
     "home": {
-      "title": "TabKlar – Wiederkehrende Excel-Berichte ohne Kopieren und Einfügen",
-      "description": "Wir bereinigen Excel- und CSV-Dateien, übertragen Tabellen aus PDF-Dokumenten und automatisieren daraus aktualisierbare Monatsberichte für KMU."
+      "title": "TabKlar – Excel, CSV & PDF direkt im Browser bereinigen",
+      "description": "Excel- und CSV-Dateien bereinigen, PDF-Tabellen extrahieren und Monatsberichte lokal im Browser automatisieren – DSGVO-konform für KMU in DACH & EU."
     },
     "services": {
-      "title": "Leistungen – Excel-Bereinigung, PDF-zu-Excel & Monatsberichte | TabKlar",
-      "description": "Drei aufeinander abgestimmte B2B-Datenservices mit klaren Festpreispaketen, Prüfschritten und verständlicher Übergabe."
+      "title": "Lösungen: Excel, PDF-zu-Excel & Monatsberichte | TabKlar",
+      "description": "Drei automatisierte Datenwerkzeuge für KMU: CSV/DATEV-Bereinigung, PDF-Tabellenextraktion und wiederkehrende Monatsberichte mit Kontrollsummen."
     },
     "excelCleanup": {
-      "title": "Excel- und CSV-Datei bereinigen lassen mit Prüfprotokoll | TabKlar",
-      "description": "Duplikate prüfen, Datums- und Zahlenformate vereinheitlichen und Spalten sauber strukturieren – inkl. Änderungsprotokoll."
+      "title": "Excel & CSV bereinigen mit Prüfprotokoll | TabKlar",
+      "description": "DATEV-, Shop- und Bank-CSVs im Browser bereinigen: Zahlen- und Datumsformate normieren, Duplikate prüfen und cent-genaue Kontrollsummen abgleichen."
     },
     "pdfToExcel": {
-      "title": "PDF-Tabelle in Excel übertragen mit Regelprüfung | TabKlar",
-      "description": "Textbasierte und gescannte PDFs strukturiert in Excel übertragen. Unsichere Erkennungen werden automatisch markiert."
+      "title": "PDF-Tabelle in Excel umwandeln mit Prüfung | TabKlar",
+      "description": "Textbasierte und gescannte PDFs lokal im Browser in strukturierte Excel-Tabellen übertragen. Unsichere Werte werden mit Rechenprobe markiert."
     },
     "reportAutomation": {
-      "title": "Excel-Monatsbericht automatisieren mit Power Query | TabKlar",
-      "description": "Wiederkehrende Exporte verbinden, Kontrollsummen prüfen und aktualisierbare Monatsberichte ohne Kopieraufwand erstellen."
+      "title": "Excel-Monatsbericht automatisieren | TabKlar",
+      "description": "Wiederkehrende CSV- und Excel-Exporte per Berichtsrezept verbinden, Kontrollsummen prüfen und aktualisierbare Monatsberichte ohne Kopieren erstellen."
     },
     "workspace": {
-      "title": "TabKlar Werkzeug – Excel-, CSV- & PDF-Aufbereitung im Browser | TabKlar",
-      "description": "Excel- und CSV-Dateien bereinigen, PDF-Tabellen extrahieren und Monatsberichte direkt lokal im Browser erstellen."
+      "title": "Browser-Werkzeug: Excel, CSV & PDF lokal | TabKlar",
+      "description": "Starten Sie Excel-Bereinigung, PDF-zu-Excel mit lokalem OCR und Monatskonsolidierung sofort direkt im Browser – kostenlos bis 1.000 Zeilen testen."
     },
     "guides": {
       "title": "Ratgeber: Excel, CSV, PDF & DSGVO | TabKlar",
       "description": "Praxisanleitungen für KMU in DACH & EU: DATEV-CSVs bereinigen, PDF-Tabellen lokal auslesen, Monatsberichte automatisieren und DSGVO einhalten."
     },
     "assessment": {
-      "title": "Team-Anfrage, Kauf auf Rechnung & individuelle Vorlage | TabKlar",
-      "description": "Fordern Sie eine Team-Lizenz auf Rechnung oder ein individuelles Power-Query-Setup an – mit unverbindlicher technischer Ersteinschätzung."
+      "title": "Team-Anfrage & Kauf auf Rechnung | TabKlar",
+      "description": "Fordern Sie eine Team-Lizenz auf Rechnung oder ein individuelles Power-Query-Setup an – inklusive unverbindlicher technischer Ersteinschätzung."
     },
     "pricing": {
       "title": "Preise & Monatstarife | TabKlar",
       "description": "Kostenlos starten bis 1.000 Zeilen & 5 PDF-Seiten, Pro-Pass für 5 € / Monat oder Team & Vorlage für 29 € / Monat – monatlich kündbar."
     },
     "example": {
-      "title": "Vorher-Nachher-Beispiel & interaktive Datenprüfung | TabKlar",
-      "description": "Fiktive Fallstudie Nordlicht Handel GmbH, Beispiel-Datenbereinigung, Kontrollsummen-Designer und Änderungsprüfung."
+      "title": "Vorher-Nachher-Beispiel & Datenprüfung | TabKlar",
+      "description": "Interaktive Fallstudie Nordlicht Handel GmbH: Live-Datenbereinigung, Kontrollsummen-Abgleich und Änderungsprüfung Schritt für Schritt nachvollziehen."
     },
     "privacy": {
       "title": "Datenschutzhinweise & Löschkonzept | TabKlar",
-      "description": "Informationen zu Datensparsamkeit, Anonymisierung von Beispieldateien, Aufbewahrungsfristen und Datenverarbeitung."
+      "description": "Transparente Angaben zu lokaler Browser-Verarbeitung ohne Cloud-Upload, Datensparsamkeit, Anonymisierung und 14-Tage-Löschkonzept bei Anfragen."
     },
     "terms": {
       "title": "AGB-Hinweise & Leistungsabgrenzung | TabKlar",
-      "description": "Hinweise zu Leistungsumfang, Mitwirkungspflichten, Prüfschritten und Abgrenzung von Steuer- und Rechtsberatung."
+      "description": "Klare Informationen zu Leistungsumfang, kostenlosem Testlimit, Pro- und Team-Tarifen, Prüfschritten und Abgrenzung von Steuer- und Rechtsberatung."
     },
     "thankYou": {
       "title": "Anfrage gespeichert – Vielen Dank | TabKlar",
-      "description": "Ihre Vorgangsnummer wurde gespeichert. Sie erhalten in der Regel innerhalb von zwei Werktagen eine Rückmeldung."
+      "description": "Ihre Vorgangsnummer wurde lokal erfasst. Sie erhalten zu Ihrer Team- oder Vorlagenanfrage in der Regel innerhalb von zwei Werktagen Rückmeldung."
     }
   }
 }

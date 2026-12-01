@@ -170,7 +170,8 @@ test.describe('TabKlar Full E2E Verification', () => {
     const robotsRes = await request.get('/robots.txt');
     expect(robotsRes.status()).toBe(200);
     const robotsText = await robotsRes.text();
-    expect(robotsText).toContain('Allow: /de');
+    expect(robotsText).toContain('Allow: /');
+    expect(robotsText).toContain('Disallow: /de/danke');
     expect(robotsText).toContain('OAI-SearchBot');
     expect(robotsText).toContain('ClaudeBot');
     expect(robotsText).toContain('Google-Extended');

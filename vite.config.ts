@@ -7,23 +7,42 @@ import { normalizeOrigin } from './src/config/domain';
 import { buildLlmsFullTxt, buildLlmsTxt } from './src/i18n/llmsTxt';
 import { buildLocalizedSitemapXml } from './src/i18n/sitemapAndHreflang';
 
+function escapeAttr(val: string): string {
+  return val.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
 function buildRobotsTxt(origin: string): string {
   return [
     'User-agent: *',
-    'Allow: /de',
-    'Allow: /en',
-    'Allow: /llms.txt',
-    'Allow: /llms-full.txt',
+    'Allow: /',
     'Disallow: /de/danke',
     'Disallow: /en/thank-you',
     '',
     'User-agent: Googlebot',
     'Allow: /',
     '',
+    'User-agent: Googlebot-Image',
+    'Allow: /',
+    '',
+    'User-agent: Google-Extended',
+    'Allow: /',
+    '',
     'User-agent: Bingbot',
     'Allow: /',
     '',
     'User-agent: DuckDuckBot',
+    'Allow: /',
+    '',
+    'User-agent: Slurp',
+    'Allow: /',
+    '',
+    'User-agent: Applebot',
+    'Allow: /',
+    '',
+    'User-agent: Applebot-Extended',
+    'Allow: /',
+    '',
+    'User-agent: YandexBot',
     'Allow: /',
     '',
     'User-agent: OAI-SearchBot',
@@ -35,10 +54,10 @@ function buildRobotsTxt(origin: string): string {
     'User-agent: ChatGPT-User',
     'Allow: /',
     '',
-    'User-agent: Google-Extended',
+    'User-agent: ClaudeBot',
     'Allow: /',
     '',
-    'User-agent: ClaudeBot',
+    'User-agent: Claude-SearchBot',
     'Allow: /',
     '',
     'User-agent: anthropic-ai',
@@ -47,11 +66,12 @@ function buildRobotsTxt(origin: string): string {
     'User-agent: PerplexityBot',
     'Allow: /',
     '',
-    'User-agent: Applebot',
+    'User-agent: CCBot',
     'Allow: /',
     '',
     `Sitemap: ${origin}/sitemap.xml`,
     `# AI Context: ${origin}/llms.txt`,
+    `# Full AI Context: ${origin}/llms-full.txt`,
     '',
   ].join('\n');
 }
@@ -59,8 +79,11 @@ function buildRobotsTxt(origin: string): string {
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
   const buildOrigin =
-    normalizeOrigin(env.VITE_PRODUCTION_DOMAIN || env.PRODUCTION_DOMAIN || env.APP_URL || '') ||
-    'https://tabklar.example';
+    normalizeOrigin(env.VITE_PRODUCTION_DOMAIN || env.PRODUCTION_DOMAIN || env.URL || '') ||
+    'https://tabklar.com';
+  const googleVerification = env.VITE_GOOGLE_SITE_VERIFICATION?.trim() || '';
+  const bingVerification = env.VITE_BING_SITE_VERIFICATION?.trim() || '';
+  const indexNowKey = env.VITE_INDEXNOW_KEY?.trim() || '';
 
   return {
     plugins: [
@@ -69,6 +92,16 @@ export default defineConfig(({ mode }) => {
       // Serves localized sitemap.xml, robots.txt, llms.txt & llms-full.txt in dev and emits them into dist/
       {
         name: 'netlify-static-export-assets',
+        transformIndexHtml(html: string): string {
+          const tags: string[] = [];
+          if (googleVerification) {
+            tags.push(`<meta name="google-site-verification" content="${escapeAttr(googleVerification)}" />`);
+          }
+          if (bingVerification) {
+            tags.push(`<meta name="msvalidate.01" content="${escapeAttr(bingVerification)}" />`);
+          }
+          return tags.length > 0 ? html.replace('</head>', `    ${tags.join('\n    ')}\n  </head>`) : html;
+        },
         configureServer(server: {
           middlewares: {
             use: (
@@ -86,11 +119,12 @@ export default defineConfig(({ mode }) => {
               pathOnly === '/sitemap.xml' ||
               pathOnly === '/robots.txt' ||
               pathOnly === '/llms.txt' ||
-              pathOnly === '/llms-full.txt'
+              pathOnly === '/llms-full.txt' ||
+              (indexNowKey && /^[A-Za-z0-9-]{8,128}$/.test(indexNowKey) && pathOnly === `/${indexNowKey}.txt`)
             ) {
               const host = typeof req.headers?.host === 'string' ? req.headers.host : '127.0.0.1:3000';
               const origin =
-                normalizeOrigin(env.VITE_PRODUCTION_DOMAIN || env.PRODUCTION_DOMAIN || '') ||
+                normalizeOrigin(env.VITE_PRODUCTION_DOMAIN || env.PRODUCTION_DOMAIN || env.URL || '') ||
                 `http://${host}`;
 
               if (pathOnly === '/sitemap.xml') {
@@ -117,6 +151,12 @@ export default defineConfig(({ mode }) => {
                 res.end(buildLlmsFullTxt(origin));
                 return;
               }
+              if (indexNowKey && pathOnly === `/${indexNowKey}.txt`) {
+                res.statusCode = 200;
+                res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+                res.end(indexNowKey);
+                return;
+              }
             }
             next();
           });
@@ -131,6 +171,9 @@ export default defineConfig(({ mode }) => {
             fs.writeFileSync(path.join(distDir, 'robots.txt'), buildRobotsTxt(buildOrigin), 'utf-8');
             fs.writeFileSync(path.join(distDir, 'llms.txt'), buildLlmsTxt(buildOrigin), 'utf-8');
             fs.writeFileSync(path.join(distDir, 'llms-full.txt'), buildLlmsFullTxt(buildOrigin), 'utf-8');
+            if (indexNowKey && /^[A-Za-z0-9-]{8,128}$/.test(indexNowKey)) {
+              fs.writeFileSync(path.join(distDir, `${indexNowKey}.txt`), indexNowKey, 'utf-8');
+            }
           }
         },
       },

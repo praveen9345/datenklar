@@ -1,17 +1,25 @@
 import dotenv from 'dotenv';
 dotenv.config();
 
+import fs from 'node:fs';
+import path from 'node:path';
 import { isProductionOriginValid, normalizeOrigin } from '../src/config/domain';
 import { ROUTE_MAP } from '../src/i18n/routeMap';
-import { buildLocalizedSitemapXml, validateHreflangAndCanonical } from '../src/i18n/sitemapAndHreflang';
+import {
+  buildLocalizedSitemapXml,
+  getIndexableSitemapEntries,
+  validateHreflangAndCanonical,
+} from '../src/i18n/sitemapAndHreflang';
 
 const args = process.argv.slice(2);
 const strict = args.includes('--strict');
 const originArgIndex = args.indexOf('--origin');
 const cliOrigin = originArgIndex !== -1 ? args[originArgIndex + 1] : undefined;
 
-const candidateOrigin = normalizeOrigin(cliOrigin || process.env.PRODUCTION_DOMAIN || process.env.APP_URL || '');
-const origin = candidateOrigin || 'https://preview.example';
+const candidateOrigin = normalizeOrigin(
+  cliOrigin || process.env.VITE_PRODUCTION_DOMAIN || process.env.PRODUCTION_DOMAIN || process.env.URL || ''
+);
+const origin = candidateOrigin || 'https://tabklar.com';
 
 if (strict && !isProductionOriginValid(candidateOrigin)) {
   console.error(
@@ -35,6 +43,38 @@ for (const [key, paths] of Object.entries(ROUTE_MAP)) {
   }
   seenDe.add(paths['de-DE']);
   seenEn.add(paths['en-GB']);
+}
+
+// Verify pre-rendered dist/ artifacts when dist/ exists
+const distDir = path.resolve(process.cwd(), 'dist');
+if (fs.existsSync(distDir)) {
+  for (const requiredFile of ['sitemap.xml', 'robots.txt', 'llms.txt', 'llms-full.txt', 'site.webmanifest', 'og-image.jpg']) {
+    if (!fs.existsSync(path.join(distDir, requiredFile))) {
+      report.errors.push(`Missing built SEO/GEO artifact in dist/: ${requiredFile}`);
+    }
+  }
+  const builtSitemap = fs.existsSync(path.join(distDir, 'sitemap.xml'))
+    ? fs.readFileSync(path.join(distDir, 'sitemap.xml'), 'utf-8')
+    : '';
+  if (builtSitemap && !builtSitemap.includes(`<loc>${origin}/de</loc>`)) {
+    report.errors.push(`Built dist/sitemap.xml does not match expected canonical origin (${origin})`);
+  }
+  const entries = getIndexableSitemapEntries(origin);
+  for (const entry of entries) {
+    const pathname = new URL(entry.loc).pathname.replace(/^\/+/, '');
+    const htmlPath = path.join(distDir, pathname, 'index.html');
+    if (!fs.existsSync(htmlPath)) {
+      report.errors.push(`Missing pre-rendered HTML for sitemap URL: /${pathname}`);
+    } else {
+      const html = fs.readFileSync(htmlPath, 'utf-8');
+      if (!html.includes('rel="canonical"')) {
+        report.errors.push(`Pre-rendered HTML missing rel="canonical": /${pathname}`);
+      }
+      if (!html.includes('application/ld+json')) {
+        report.errors.push(`Pre-rendered HTML missing JSON-LD structured data: /${pathname}`);
+      }
+    }
+  }
 }
 
 if (!report.valid || report.errors.length > 0) {
