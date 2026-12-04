@@ -4,8 +4,8 @@
   "serviceDescription": "Structured business-data service for automated Excel and CSV cleanup, PDF-to-Excel conversion with validation checks, and refreshable monthly report automation.",
   "pages": {
     "home": {
-      "title": "TabKlar – Clean Excel, CSV & PDF Files Locally",
-      "description": "Clean Excel and CSV files, extract PDF tables with local OCR, and automate monthly reports in your browser — GDPR-compliant with zero file uploads."
+      "title": "TabKlar – Clean Excel, CSV & PDF Free in Your Browser",
+      "description": "Clean Excel & CSV up to 100k rows, extract 250 PDF pages & automate monthly reports temporarily free (€0) — 100% local in browser with zero uploads."
     },
     "services": {
       "title": "Solutions: Excel, PDF & Monthly Reports | TabKlar",
@@ -24,20 +24,20 @@
       "description": "Combine recurring CSV and Excel exports with portable JSON recipes, verify control totals, and build refreshable monthly reports without manual work."
     },
     "workspace": {
-      "title": "Browser Workspace: Excel, CSV & PDF | TabKlar",
-      "description": "Run automated Excel cleanup, PDF-to-Excel conversion with local DE/EN OCR, and monthly report consolidation in your browser — free up to 1,000 rows."
+      "title": "Free Browser Workspace: Excel, CSV & PDF | TabKlar",
+      "description": "Run Excel cleanup up to 100,000 rows, PDF-to-Excel with local OCR up to 250 pages and monthly consolidation temporarily €0 free right in your browser."
     },
     "guides": {
       "title": "Guides: EU CSVs, PDF to Excel & GDPR | TabKlar",
       "description": "Practical guides for European SMEs: clean DATEV & UK CSVs, convert confidential PDFs to Excel locally, automate closes and prevent CSV injection."
     },
     "assessment": {
-      "title": "Custom Setup & Team Invoice Request | TabKlar",
-      "description": "Request a Team & Custom licence by invoice or a tailored Power Query setup — share your file workflow in a brief technical assessment."
+      "title": "Free Team Setup & Custom Request | TabKlar",
+      "description": "Request a Team & Custom setup (currently €0 Launch Promo vs reg. €29 / month) or a tailored Power Query workbook sent directly by email."
     },
     "pricing": {
-      "title": "Pricing & Monthly Plans | TabKlar",
-      "description": "Start free up to 1,000 rows & 5 PDF pages, unlock up to 100k rows with Pro Pass (€5 / month) or choose Team & Custom (€29 / month) — cancel anytime."
+      "title": "Pricing & €0 Free Launch Offer | TabKlar",
+      "description": "Temporary €0 Launch Promo: unlock all Pro tools (100k rows, 250 PDF pages, JSON recipes) free — regular Pro €5/mo & Team €29/mo plans noted."
     },
     "example": {
       "title": "Before-and-After Example & Data Checks | TabKlar",

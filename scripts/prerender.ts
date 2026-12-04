@@ -164,8 +164,13 @@ async function main() {
     );
 
     const headInjection = [
+      `<meta name="content-language" content="${escapeHtmlAttr(seo.lang)}" />`,
       `<link rel="canonical" href="${escapeHtmlAttr(seo.canonicalUrl)}" />`,
+      `<link rel="alternate" hreflang="de" href="${escapeHtmlAttr(seo.deUrl)}" />`,
       `<link rel="alternate" hreflang="de-DE" href="${escapeHtmlAttr(seo.deUrl)}" />`,
+      `<link rel="alternate" hreflang="de-AT" href="${escapeHtmlAttr(seo.deUrl)}" />`,
+      `<link rel="alternate" hreflang="de-CH" href="${escapeHtmlAttr(seo.deUrl)}" />`,
+      `<link rel="alternate" hreflang="en" href="${escapeHtmlAttr(seo.enUrl)}" />`,
       `<link rel="alternate" hreflang="en-GB" href="${escapeHtmlAttr(seo.enUrl)}" />`,
       `<link rel="alternate" hreflang="x-default" href="${escapeHtmlAttr(seo.xDefaultUrl)}" />`,
       `<meta property="og:locale" content="${escapeHtmlAttr(seo.ogLocale)}" />`,
@@ -225,23 +230,32 @@ async function main() {
       .replace('</head>', `    ${headInjection}\n  </head>`)
       .replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`);
 
-    const outDir = path.join(distDir, target.pathname.replace(/^\/+/, ''));
-    fs.mkdirSync(outDir, { recursive: true });
-    fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf-8');
+    // Write flat .html files (e.g. dist/de.html, dist/de/ratgeber.html, dist/en/guides/<slug>.html)
+    // so static hosts never emit trailing-slash directory 301 redirects against non-slash canonicals.
+    const cleanRelative = target.pathname.replace(/^\/+|\/+$/g, '');
+    const outFile = path.join(distDir, `${cleanRelative}.html`);
+    fs.mkdirSync(path.dirname(outFile), { recursive: true });
+    fs.writeFileSync(outFile, html, 'utf-8');
     count += 1;
   }
 
-  // Enrich root dist/index.html with canonical + hreflang hints pointing to /de and /en
+  // Enrich root dist/index.html with German-first canonical, full DACH+EU hreflang hints, and noscript crawl links
   const rootHomeSeo = computeSeoHeadData({ routeKey: 'home', locale: 'de-DE', origin });
   const rootHeadInjection = [
+    `<meta name="content-language" content="de-DE" />`,
     `<link rel="canonical" href="${escapeHtmlAttr(rootHomeSeo.deUrl)}" />`,
+    `<link rel="alternate" hreflang="de" href="${escapeHtmlAttr(rootHomeSeo.deUrl)}" />`,
     `<link rel="alternate" hreflang="de-DE" href="${escapeHtmlAttr(rootHomeSeo.deUrl)}" />`,
+    `<link rel="alternate" hreflang="de-AT" href="${escapeHtmlAttr(rootHomeSeo.deUrl)}" />`,
+    `<link rel="alternate" hreflang="de-CH" href="${escapeHtmlAttr(rootHomeSeo.deUrl)}" />`,
+    `<link rel="alternate" hreflang="en" href="${escapeHtmlAttr(rootHomeSeo.enUrl)}" />`,
     `<link rel="alternate" hreflang="en-GB" href="${escapeHtmlAttr(rootHomeSeo.enUrl)}" />`,
     `<link rel="alternate" hreflang="x-default" href="${escapeHtmlAttr(rootHomeSeo.xDefaultUrl)}" />`,
     `<meta property="og:locale" content="de_DE" />`,
     `<meta property="og:locale:alternate" content="en_GB" />`,
     `<meta property="og:url" content="${escapeHtmlAttr(rootHomeSeo.deUrl)}" />`,
   ].join('\n    ');
+  const rootNoscriptNav = `<noscript><nav aria-label="TabKlar DACH & EU Navigation"><a href="/de">TabKlar Deutschland &amp; DACH (Startseite)</a> · <a href="/de/werkzeug">Browser-Datenwerkzeug</a> · <a href="/de/ratgeber">Ratgeber</a> · <a href="/de/preise">Preise</a> · <a href="/en">English (EU)</a></nav></noscript>`;
   const updatedRootHtml = templateHtml
     .replace(/<meta\s+property="og:image"\s+content="[^"]*"\s*\/?>/, `<meta property="og:image" content="${escapeHtmlAttr(rootHomeSeo.ogImageUrl)}" />`)
     .replace(/<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/, `<meta name="twitter:image" content="${escapeHtmlAttr(rootHomeSeo.ogImageUrl)}" />`)
@@ -249,10 +263,11 @@ async function main() {
       /<link\s+rel="sitemap"[^>]*>/,
       `<link rel="sitemap" type="application/xml" title="Sitemap" href="${escapeHtmlAttr(`${origin}/sitemap.xml`)}" />`
     )
-    .replace('</head>', `    ${rootHeadInjection}\n  </head>`);
+    .replace('</head>', `    ${rootHeadInjection}\n  </head>`)
+    .replace('<div id="root"></div>', `<div id="root"></div>\n    ${rootNoscriptNav}`);
   fs.writeFileSync(templatePath, updatedRootHtml, 'utf-8');
 
-  console.log(`Static SEO pre-rendering complete: ${count} localized HTML pages generated in dist/.`);
+  console.log(`Static SEO pre-rendering complete: ${count} flat localized HTML pages generated in dist/.`);
 }
 
 main().catch((err) => {

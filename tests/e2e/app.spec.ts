@@ -59,10 +59,16 @@ test.describe('TabKlar Full E2E Verification', () => {
     await expect(page.locator('h1')).toContainText('PDF in Excel');
 
     const hreflangDe = await page.locator('link[rel="alternate"][hreflang="de-DE"]').getAttribute('href');
+    const hreflangDeAt = await page.locator('link[rel="alternate"][hreflang="de-AT"]').getAttribute('href');
+    const hreflangDeCh = await page.locator('link[rel="alternate"][hreflang="de-CH"]').getAttribute('href');
     const hreflangEn = await page.locator('link[rel="alternate"][hreflang="en-GB"]').getAttribute('href');
+    const hreflangEnGeneric = await page.locator('link[rel="alternate"][hreflang="en"]').getAttribute('href');
     const xDefault = await page.locator('link[rel="alternate"][hreflang="x-default"]').getAttribute('href');
     expect(hreflangDe).toContain('/de/pdf-in-excel');
+    expect(hreflangDeAt).toContain('/de/pdf-in-excel');
+    expect(hreflangDeCh).toContain('/de/pdf-in-excel');
     expect(hreflangEn).toContain('/en/pdf-to-excel');
+    expect(hreflangEnGeneric).toContain('/en/pdf-to-excel');
     expect(xDefault).toContain('/de/pdf-in-excel');
 
     await page.getByRole('button', { name: 'Zu Englisch wechseln' }).first().click();
@@ -71,6 +77,12 @@ test.describe('TabKlar Full E2E Verification', () => {
 
     await page.getByRole('button', { name: 'Switch to German' }).first().click();
     await expect(page).toHaveURL(/\/de\/pdf-in-excel$/);
+
+    // Trailing-slash normalization removes duplicate slash URLs indexed in Search Console
+    await page.goto('/en/guides/automate-monthly-excel-reports-smes/');
+    await expect(page).toHaveURL(/\/en\/guides\/automate-monthly-excel-reports-smes$/);
+    const articleCanonical = await page.locator('link[rel="canonical"]').getAttribute('href');
+    expect(articleCanonical).toMatch(/\/en\/guides\/automate-monthly-excel-reports-smes$/);
   });
 
   test('6-9: Single-page team request form in German & English, language switch preservation, validation errors, and Netlify form submission', async ({ page }) => {
@@ -95,26 +107,29 @@ test.describe('TabKlar Full E2E Verification', () => {
 
     await expect(page).toHaveURL(/\/en\/thank-you/);
     await expect(page.getByText(/TK-\d{4}-\d+/).first()).toBeVisible();
+    await expect(page.getByText('gratis.webseite26@gmail.com').first()).toBeVisible();
   });
 
-  test('10-11: Free/Pro/Team pricing page, before-and-after demo, and automated browser Workspace features work end-to-end', async ({ page }) => {
+  test('10-11: Free/Pro/Team €0 launch promo pricing page, before-and-after demo, and automated browser Workspace features work end-to-end', async ({ page }) => {
     await page.goto('/de/preise');
-    await expect(page.getByRole('heading', { level: 1, name: /Klare, faire Preise/i })).toBeVisible();
-    await expect(page.getByText('5 €').first()).toBeVisible();
-    await expect(page.getByText('29 €').first()).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(page.locator('del').filter({ hasText: '5 €' }).first()).toBeVisible();
+    await expect(page.locator('del').filter({ hasText: '29 €' }).first()).toBeVisible();
+    await expect(page.getByText('0 €').first()).toBeVisible();
     await page.getByRole('button', { name: /Jährlich \(-20 %\)/i }).click();
-    await expect(page.getByText('4 €').first()).toBeVisible();
-    await expect(page.getByText('23 €').first()).toBeVisible();
+    await expect(page.locator('del').filter({ hasText: '4 €' }).first()).toBeVisible();
+    await expect(page.locator('del').filter({ hasText: '23 €' }).first()).toBeVisible();
     await page.getByRole('button', { name: /^Monatlich$/i }).click();
 
     await page.getByRole('button', { name: 'Zu Englisch wechseln' }).first().click();
     await expect(page).toHaveURL(/\/en\/pricing$/);
-    await expect(page.getByRole('heading', { level: 1, name: /Transparent, Fair Pricing/i })).toBeVisible();
-    await expect(page.getByText('€5').first()).toBeVisible();
-    await expect(page.getByText('€29').first()).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(page.locator('del').filter({ hasText: '€5' }).first()).toBeVisible();
+    await expect(page.locator('del').filter({ hasText: '€29' }).first()).toBeVisible();
+    await expect(page.getByText('€0').first()).toBeVisible();
     await page.getByRole('button', { name: /Annual \(-20%\)/i }).click();
-    await expect(page.getByText('€4').first()).toBeVisible();
-    await expect(page.getByText('€23').first()).toBeVisible();
+    await expect(page.locator('del').filter({ hasText: '€4' }).first()).toBeVisible();
+    await expect(page.locator('del').filter({ hasText: '€23' }).first()).toBeVisible();
 
     await page.goto('/en/example');
     await page.getByRole('tab', { name: /Exception list/i }).click();
@@ -553,14 +568,14 @@ test.describe('TabKlar Full E2E Verification', () => {
     expect(exportedSheets[2].data).toHaveLength(6); // Header + 5 exception rows (cross-file dup, bad email+amount, missing SKU, 2 broken-schema rows)
   });
 
-  test('21: Free tier >1,000-row quota gate and instant in-place Pro Pass offline activation', async ({ page }) => {
+  test('21: Temporary €0 Launch Promo unlocks >1,000-row datasets immediately and Pricing retains offline Pro key activation', async ({ page }) => {
     await page.goto('/en/workspace');
     await page.evaluate(() => window.localStorage.removeItem('tabklar_license_v1'));
     await page.reload();
 
-    await expect(page.getByText(/Free · up to 1,000 rows/i)).toBeVisible();
+    await expect(page.getByText(/€0 Launch Offer:.*Up to 100k rows & 250 PDF pages unlocked/i)).toBeVisible();
 
-    // Generate 1,050-row valid CSV exceeding Free tier limit (1,000 rows)
+    // Generate 1,050-row valid CSV — processes immediately with zero paywall gate during Launch Promo
     const rows = ['Order Date;Order ID;Customer;Email;City;SKU;Amount'];
     for (let i = 1; i <= 1050; i += 1) {
       rows.push(`26.11.2026;BIG-${i};Nordlicht GmbH;ops@nordlicht.de;Hamburg;NL-104;10,00 €`);
@@ -572,16 +587,16 @@ test.describe('TabKlar Full E2E Verification', () => {
       buffer: Buffer.from(rows.join('\n'), 'utf8'),
     });
 
-    await expect(page.getByText(/Free limit reached/i)).toBeVisible();
-    await expect(page.getByText(/1,050 rows/i)).toBeVisible();
+    await expect(page.getByRole('button', { name: /Verified Records \(1,050\)/i })).toBeVisible();
+    await expect(page.getByRole('button', { name: /Download Excel Workbook/i })).toBeVisible();
 
-    // Invalid key shows alert
+    // Verify optional offline license key card still validates & activates cleanly on Pricing
+    await page.goto('/en/pricing');
     const keyInput = page.getByPlaceholder('TKPRO-XXXX-XXXX-XXXX');
     await keyInput.fill('TKPRO-BAD1-KEY2-ZZZZ');
-    await page.getByRole('button', { name: 'Unlock' }).click();
+    await page.getByRole('button', { name: 'Activate Key' }).click();
     await expect(page.getByText(/Invalid license key/i)).toBeVisible();
 
-    // Compute valid offline key and unlock immediately without re-uploading
     const validKey = await page.evaluate(() => {
       const alphabet = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
       let hash = 0x811c9dc5;
@@ -600,11 +615,8 @@ test.describe('TabKlar Full E2E Verification', () => {
     });
 
     await keyInput.fill(validKey);
-    await page.getByRole('button', { name: 'Unlock' }).click();
-
-    await expect(page.getByText(/Pro Pass active/i)).toBeVisible();
-    await expect(page.getByRole('button', { name: /Verified Records \(1,050\)/i })).toBeVisible();
-    await expect(page.getByRole('button', { name: /Download Excel Workbook/i })).toBeVisible();
+    await page.getByRole('button', { name: 'Activate Key' }).click();
+    await expect(page.getByText(/PRO PASS active on this device/i)).toBeVisible();
   });
 
   test('22: Worst-case real benchmark PDFs (tabula-frx & camelot-twotables), Visual Grid Overlay, multi-sheet XLSX switching & batch dialect resolution in DE/EN', async ({ page }) => {
@@ -697,6 +709,208 @@ test.describe('TabKlar Full E2E Verification', () => {
     await expect(gridCanvas).toBeVisible();
     await page.getByRole('button', { name: 'Mit Raster neu extrahieren' }).click();
     await expect(page.getByText('Benutzer-Raster')).toBeVisible();
+  });
+
+  test('23: 1,000+ Scale Germany & European + Worst-Case E2E Accuracy Across All 3 Workspace Features & XLSX Downloads', async ({ page }) => {
+    await page.goto('/en/workspace');
+
+    // Feature 1 (Cleanup): 1,000 clean DE/AT/CH/FR/UK rows + 100 worst-case rows = 1,100 rows total
+    const cleanupLines = [
+      'Date;Order ID;Customer;Email;City;SKU;Category;Amount;Kostenstelle',
+    ];
+    for (let i = 1; i <= 1000; i += 1) {
+      const day = String(((i - 1) % 28) + 1).padStart(2, '0');
+      const amt = i % 3 === 0 ? `CHF 1'250.50` : i % 3 === 1 ? `1.250,50 €` : `£1,000.00`;
+      const city = i % 2 === 0 ? 'münchen' : 'zürich';
+      cleanupLines.push(
+        `${day}.11.2026;EU-${i};Bäckerei Nord ${i};ops${i}@firma.de;${city};SKU-${(i % 20) + 1};Hardware;${amt};KST-${i % 10}`
+      );
+    }
+    // 50 invalid emails + 50 exact duplicates
+    for (let i = 1; i <= 50; i += 1) {
+      cleanupLines.push(
+        `01.11.2026;BAD-${i};Bad Co;bad@@mail;berlin;SKU-1;Hardware;100,00 €;KST-ERR`
+      );
+    }
+    for (let i = 1; i <= 50; i += 1) {
+      const day = String(((i - 1) % 28) + 1).padStart(2, '0');
+      const amt = i % 3 === 0 ? `CHF 1'250.50` : i % 3 === 1 ? `1.250,50 €` : `£1,000.00`;
+      cleanupLines.push(
+        `${day}.11.2026;eu-${i};Bäckerei Nord ${i};ops${i}@firma.de;münchen;SKU-${(i % 20) + 1};Hardware;${amt};KST-DUP`
+      );
+    }
+
+    const cleanupInput = page.locator('#workspace-panel-cleanup input[type="file"]');
+    await cleanupInput.setInputFiles({
+      name: 'europe-1100-cleanup.csv',
+      mimeType: 'text/csv',
+      buffer: Buffer.from(cleanupLines.join('\n'), 'utf-8'),
+    });
+
+    await expect(page.getByRole('button', { name: /Verified Records \(1,000\)/i })).toBeVisible();
+    await expect(page.getByRole('button', { name: /Resolve Exceptions Inline \(100\)/i })).toBeVisible();
+
+    const dl1Promise = page.waitForEvent('download');
+    await page.locator('#workspace-panel-cleanup').getByRole('button', { name: 'Download Excel Workbook (.xlsx)' }).click();
+    const dl1Path = await (await dl1Promise).path();
+    const dl1Sheets = await readXlsxFileNode(await fs.readFile(dl1Path!));
+    expect(dl1Sheets[0].data).toHaveLength(1001); // Header + 1,000 verified rows
+    expect(dl1Sheets[1].data).toHaveLength(101);  // Header + 100 exception rows
+
+    // Feature 2 (PDF-to-Excel): 35-page (1,050 rows) European PDF + Gesamtsumme footer proof
+    await page.getByRole('tab', { name: /2\. PDF to Excel/i }).click();
+    const pages35: Array<Array<[number, number, string]>> = [];
+    let expectedPdfCents = 0;
+    for (let p = 1; p <= 35; p += 1) {
+      const lines: Array<[number, number, string]> = [
+        [48, 765, 'Date'],
+        [140, 765, 'Invoice ID'],
+        [250, 765, 'Description'],
+        [465, 765, 'Amount'],
+      ];
+      for (let r = 0; r < 30; r += 1) {
+        const idx = (p - 1) * 30 + r + 1;
+        const y = 740 - r * 20;
+        const cents = idx % 20 === 0 ? -15000 : 25000 + (idx % 50) * 100;
+        expectedPdfCents += cents;
+        const amtFmt = `${(cents / 100).toFixed(2).replace('.', ',')} EUR`;
+        lines.push([48, y, '26.11.2026'], [140, y, `INV-${idx}`], [250, y, `EU Item ${idx}`], [465, y, amtFmt]);
+      }
+      if (p === 35) {
+        lines.push([48, 108, 'Gesamtsumme'], [465, 108, `${(expectedPdfCents / 100).toFixed(2).replace('.', ',')} EUR`]);
+      }
+      pages35.push(lines);
+    }
+
+    const pdfInput = page.locator('#workspace-panel-pdf input[type="file"]');
+    await pdfInput.setInputFiles({
+      name: 'eu-35-pages-1050-rows.pdf',
+      mimeType: 'application/pdf',
+      buffer: Buffer.from(buildTestPdf(pages35)),
+    });
+
+    await expect(page.locator('#workspace-panel-pdf').getByText(/Arithmetic proof verified/i)).toBeVisible({ timeout: 15000 });
+    const dl2Promise = page.waitForEvent('download');
+    await page.locator('#workspace-panel-pdf').getByRole('button', { name: 'Download Excel Workbook (.xlsx)' }).click();
+    const dl2Path = await (await dl2Promise).path();
+    const dl2Sheets = await readXlsxFileNode(await fs.readFile(dl2Path!));
+    expect(dl2Sheets[0].data).toHaveLength(1051); // Header + 1,050 extracted PDF rows
+
+    // Feature 3 (Monthly Report): 1,100 rows across DE + CH + UK CSVs + 1 broken-schema worst-case file
+    await page.getByRole('tab', { name: /3\. Monthly Report/i }).click();
+    const deFile = ['Datum;Bestell-Nr.;Kunde;SKU;Kategorie;Betrag'];
+    for (let i = 1; i <= 500; i += 1) {
+      deFile.push(`26.11.2026;DE-R-${i};Nord GmbH;SKU-${i % 10};Hardware;100,00 €`);
+    }
+    const chFile = ['Datum;Order ID;Customer;SKU;Category;Amount'];
+    for (let i = 1; i <= 300; i += 1) {
+      chFile.push(`27.11.2026;CH-R-${i};Alpen AG;SKU-${i % 10};Software;CHF 200.00`);
+    }
+    const ukFile = ['Date,Order ID,Customer,SKU,Category,Amount'];
+    for (let i = 1; i <= 300; i += 1) {
+      ukFile.push(`2026-11-28,UK-R-${i},Thames Ltd,SKU-${i % 10},Hardware,£150.00`);
+    }
+    const brokenFile = 'Datum;Notes\n01.11.2026;Broken schema file without ID or Amount';
+
+    const reportInput = page.locator('#workspace-panel-report input[type="file"][multiple]');
+    await reportInput.setInputFiles([
+      { name: 'de-500.csv', mimeType: 'text/csv', buffer: Buffer.from(deFile.join('\n'), 'utf-8') },
+      { name: 'ch-300.csv', mimeType: 'text/csv', buffer: Buffer.from(chFile.join('\n'), 'utf-8') },
+      { name: 'uk-300.csv', mimeType: 'text/csv', buffer: Buffer.from(ukFile.join('\n'), 'utf-8') },
+      { name: 'broken-schema.csv', mimeType: 'text/csv', buffer: Buffer.from(brokenFile, 'utf-8') },
+    ]);
+
+    await expect(
+      page.locator('#workspace-panel-report').getByText(/Missing required columns in broken-schema\.csv/i)
+    ).toBeVisible();
+    await expect(page.locator('#workspace-panel-report').getByText('1,100').first()).toBeVisible();
+
+    const dl3Promise = page.waitForEvent('download');
+    await page.locator('#workspace-panel-report').getByRole('button', { name: 'Download Excel Workbook (.xlsx)' }).click();
+    const dl3Path = await (await dl3Promise).path();
+    const dl3Sheets = await readXlsxFileNode(await fs.readFile(dl3Path!));
+    const consTab = dl3Sheets.find((s) => s.sheet === 'Consolidated_Data')?.data ?? [];
+    expect(consTab).toHaveLength(1101); // Header + 1,100 consolidated rows
+  });
+
+  test('24: Article Claims E2E (DATEV S/H & eBay 01067 Text, Shopify Name/#1042 & Refunds, Amazon .txt & Tab 3 Batch Dialect, Recipe Switch & XLSX)', async ({ page }) => {
+    await page.goto('/en/workspace');
+
+    // 1. Tab 1 Cleanup: DATEV S/H + eBay leading zero PLZ 01067 + 12-digit Item ID
+    const ebayDatevCsv = [
+      'EXTF;700;21;"Buchungsstapel";12;20261101;20261130;"NL";;;01.11.2026;30.11.2026',
+      'Belegdatum;Belegfeld 1;Buchungstext;Soll-/Haben-Kennzeichen;Vorgang;PLZ;Item ID;Umsatz',
+      '26.11.2026;EB-01;Bäckerei Nord GmbH;S;Verkauf;01067;254012345678;250,00 €',
+      '27.11.2026;EB-02;Bäckerei Nord GmbH;H;Erstattung;01067;254012345678;50,00 €',
+    ].join('\n');
+
+    await page.locator('#workspace-panel-cleanup input[type="file"]').setInputFiles({
+      name: 'datev-ebay.csv',
+      mimeType: 'text/csv',
+      buffer: Buffer.from(ebayDatevCsv, 'utf8'),
+    });
+
+    await expect(page.getByRole('button', { name: /Verified Records \(2\)/i })).toBeVisible();
+    const dl1Promise = page.waitForEvent('download');
+    await page.locator('#workspace-panel-cleanup').getByRole('button', { name: 'Download Excel Workbook (.xlsx)' }).click();
+    const dl1Path = await (await dl1Promise).path();
+    const dl1Sheets = await readXlsxFileNode(await fs.readFile(dl1Path!));
+    const hdr1 = dl1Sheets[0].data[0].map(String);
+    expect(hdr1).toContain('Soll-/Haben-Kennzeichen');
+    expect(dl1Sheets[0].data[1][hdr1.indexOf('Soll-/Haben-Kennzeichen')]).toBe('S');
+    expect(dl1Sheets[0].data[1][hdr1.indexOf('PLZ')]).toBe('01067');
+    expect(dl1Sheets[0].data[1][hdr1.indexOf('Item ID')]).toBe('254012345678');
+    expect(dl1Sheets[0].data[2][9]).toBe(-50);
+
+    // 2. Tab 3 Monthly Report: Shopify Orders CSV + Amazon .txt (with ambiguous date/number) + eBay CSV
+    await page.getByRole('tab', { name: /3\. Monthly Report/i }).click();
+
+    const shopifyCsv = [
+      'Name,Email,Financial Status,Created at,Currency,Total,Billing Name,Billing City,Lineitem sku',
+      '#1042,anna@shop.de,paid,2026-11-03 14:22:10 +0100,EUR,120.00,Anna Becker,berlin,SHP-100',
+      '#1043,max@shop.de,refunded,2026-11-05 09:15:00 +0100,EUR,20.00,Max Klein,hamburg,SHP-100',
+    ].join('\n');
+
+    const amazonTxt = [
+      'Datum/Uhrzeit\tBestellnummer\tTyp\tSKU\tGesamt',
+      '01/02/2026\t302-9999999-1111111\tBestellung\tAMZ-200\t1.250',
+      '10.11.2026\t302-8888888-2222222\tErstattung\tAMZ-200\t30,00 €',
+    ].join('\n');
+
+    const reportInput = page.locator('#workspace-panel-report input[type="file"][multiple]');
+    await reportInput.setInputFiles([
+      { name: 'shopify_orders.csv', mimeType: 'text/csv', buffer: Buffer.from(shopifyCsv, 'utf8') },
+      { name: 'amazon_de.txt', mimeType: 'text/plain', buffer: Buffer.from(amazonTxt, 'utf8') },
+    ]);
+
+    // Tab 3 shows 3 verified + 1 open ambiguous exception (01/02/2026 + 1.250), exposes 1-click batch dialect bar
+    const applyDdMmBtn = page.locator('#workspace-panel-report').getByRole('button', { name: /Apply DD\/MM\/YYYY to open dates/i });
+    await expect(applyDdMmBtn).toBeVisible();
+    await applyDdMmBtn.click();
+
+    const applyDeNumBtn = page.locator('#workspace-panel-report').getByRole('button', { name: /Apply German decimals \(1\.250,50\) to open amounts/i });
+    await expect(applyDeNumBtn).toBeVisible();
+    await applyDeNumBtn.click();
+
+    // Wait for dialect resolution to finish: 4 verified rows, Net Revenue = 120 - 20 + 1250 - 30 = €1,320.00
+    await expect(page.locator('#workspace-panel-report')).toContainText('1,320.00');
+
+    // Switch Grouping in Tab 3 to Month & Source File dynamically
+    await page.locator('#report-groupby').selectOption('month');
+    await expect(page.locator('#workspace-panel-report').getByRole('cell', { name: '2026-11' })).toBeVisible();
+    await expect(page.locator('#workspace-panel-report').getByRole('cell', { name: '2026-02' })).toBeVisible();
+
+    await page.locator('#report-groupby').selectOption('sourceFile');
+    await expect(page.locator('#workspace-panel-report').getByRole('cell', { name: 'shopify_orders.csv' })).toBeVisible();
+    await expect(page.locator('#workspace-panel-report').getByRole('cell', { name: 'amazon_de.txt' })).toBeVisible();
+
+    const dl3Promise = page.waitForEvent('download');
+    await page.locator('#workspace-panel-report').getByRole('button', { name: 'Download Excel Workbook (.xlsx)' }).click();
+    const dl3Path = await (await dl3Promise).path();
+    const dl3Sheets = await readXlsxFileNode(await fs.readFile(dl3Path!));
+    expect(dl3Sheets.map((s) => s.sheet)).toEqual(['KPI_Summary', 'Consolidated_Data', 'Exception_List']);
+    expect(dl3Sheets[1].data).toHaveLength(5); // Header + 4 resolved verified rows
+    expect(dl3Sheets[2].data).toHaveLength(1); // Header only, 0 remaining exceptions
   });
 });
 

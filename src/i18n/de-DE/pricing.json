@@ -1,23 +1,33 @@
 {
   "title": "Klare, faire Preise — monatlich kündbar",
   "subtitle": "Starten Sie kostenlos direkt im Browser. Für große Exporte bis 100.000 Zeilen, mehrseitige PDFs oder maßgeschneiderte Team-Vorlagen wählen Sie flexibel Pro-Pass oder Team & Vorlage.",
+  "promoEyebrow": "0 € Start-Aktion · Befristet",
+  "promoTitle": "Klare, faire Preise — 0 € Start-Aktion",
+  "promoSubtitle": "Alle drei Werkzeuge sind aktuell kostenlos. Bis zu 100.000 Zeilen und 250 PDF-Seiten für 0 € testen.",
   "bindingNotice": "100 % lokal im Browser (DSGVO-konform) · Jederzeit monatlich kündbar · 20 % Rabatt bei jährlicher Abrechnung.",
+  "promoBindingNotice": "100 % lokal im Browser · Keine Registrierung · Pro-Limits automatisch freigeschaltet.",
   "billingToggle": {
     "label": "Abrechnungsintervall wählen",
     "monthly": "Monatlich",
     "annual": "Jährlich (-20 %)"
   },
   "perMonthSuffix": "/ Monat",
-  "vatFooterNote": "Alle Preisangaben zzgl. gesetzl. USt. · Zahlung per SEPA-Lastschrift, Kreditkarte oder Kauf auf Rechnung (Team) · Jederzeit zum Laufzeitende kündbar.",
+  "promoPlanTag": "0 € Start-Aktion",
+  "teamRegularTag": "B2B-Team",
+  "regularPriceAria": "Regulärer Preis {{price}}",
+  "vatFooterNote": "Während der Start-Aktion sind Pro-Limits (100.000 Zeilen & 250 PDF-Seiten) automatisch kostenlos aktiv · Reguläre Preise später zzgl. gesetzl. USt.",
   "workspaceBanner": {
     "title": "Sofort kostenlos im Browser starten (0 €)",
     "description": "Excel-/CSV-Bereinigung bis 1.000 Zeilen, PDF-Tabellen bis 5 Seiten und Monatsberichte bis 5 Dateien laufen lokal ohne Anmeldung.",
+    "promoTitle": "Sofort kostenlos mit vollen Pro-Limits starten (0 €)",
+    "promoDescription": "Vorübergehend für alle freigeschaltet: bis 100.000 Zeilen, bis 250 PDF-Seiten (inkl. lokalem OCR) und unbegrenzte Monatsberichte ohne Anmeldung.",
     "cta": "Datenwerkzeug öffnen"
   },
   "recommendedBadge": "Am beliebtesten",
   "licenseBox": {
     "heading": "Pro- oder Team-Schlüssel aktivieren",
     "description": "Sie haben bereits einen Aktivierungsschlüssel nach Ihrer Buchung erhalten? Geben Sie ihn hier ein, um alle Browser-Limits auf diesem Gerät sofort freizuschalten.",
+    "promoDescription": "Alle Pro-Limits (100.000 Zeilen, 250 PDF-Seiten & unbegrenzte Berichte) sind während der Start-Aktion automatisch für 0 € aktiv. Einen vorhandenen Offline-Schlüssel können Sie hier optional zusätzlich hinterlegen.",
     "activeTitle": "{{tier}} auf diesem Gerät aktiv",
     "activeDetail": "Schlüssel {{key}} · Bis 100.000 Zeilen, unbegrenzte PDF-Seiten & Berichte freigeschaltet.",
     "placeholder": "TKPRO-XXXX-XXXX-XXXX",
@@ -31,6 +41,7 @@
       "name": "KOSTENLOS",
       "price": "0 €",
       "cycle": "Dauerhaft kostenlos · Ohne Konto",
+      "promoCycle": "Dauerhaft kostenlos · Basis-Tarif",
       "audience": "Ideal für tägliche Prüfungen und kleine bis mittlere Exporte",
       "features": [
         "Excel- & CSV-Bereinigung bis 1.000 Zeilen pro Datei",
@@ -38,6 +49,13 @@
         "Monatsbericht-Konsolidierung bis 5 Quelldateien",
         "Cent-genauer Kontrollsummen-Abgleich & Excel-Export",
         "100 % lokale Verarbeitung im Browser"
+      ],
+      "promoFeatures": [
+        "Excel- & CSV-Bereinigung bis 100.000 Zeilen pro Datei",
+        "PDF-zu-Excel bis 250 Seiten inkl. lokalem OCR",
+        "Unbegrenzte Quelldateien & JSON-Berichtsrezepte",
+        "Cent-genauer Kontrollsummen-Abgleich & Excel-Export",
+        "100 % lokale Verarbeitung im Browser ohne Konto"
       ],
       "cta": "Kostenlos im Browser starten"
     },
@@ -47,16 +65,19 @@
       "annualPrice": "4 €",
       "cycle": "Monatlich kündbar · Keine Mindestlaufzeit",
       "annualCycle": "48 € jährlich (-20 %) · 2 Monate geschenkt",
+      "promoCycle": "Regulär 5 € / Monat · Sofort freigeschaltet",
+      "promoAnnualCycle": "Regulär 4 € / Monat (48 € / Jahr) · Sofort aktiv",
       "audience": "Für Buchhaltung, E-Commerce & KMU mit großen Monatsabschlüssen und langen PDFs",
       "features": [
         "Bis zu 100.000 Zeilen pro Datei lokal im Browser",
-        "Unbegrenzte PDF-Seiten inkl. lokalem Stapel-OCR (DE & EN)",
+        "Bis zu 250 PDF-Seiten inkl. lokalem Stapel-OCR (DE & EN)",
         "Unbegrenzte Quelldateien für Monatsberichte",
         "Wiederverwendbare Berichtsrezepte (.json) speichern & laden",
         "Alle laufenden Engine-Updates & Formate inklusive"
       ],
       "cta": "Pro-Pass buchen (5 € / Monat)",
-      "fallbackCta": "Pro-Pass buchen (5 € / Monat)"
+      "fallbackCta": "Pro-Pass anfragen (5 € / Monat)",
+      "promoCta": "Pro-Limits kostenlos testen (0 €)"
     },
     "team": {
       "name": "TEAM & VORLAGE",
@@ -64,6 +85,8 @@
       "annualPrice": "23 €",
       "cycle": "Monatlich kündbar · Bis zu 5 Arbeitsplätze & Rechnungskauf",
       "annualCycle": "276 € jährlich (-20 %) · Bis zu 5 Arbeitsplätze",
+      "promoCycle": "Regulär 29 € / Monat · Bis zu 5 Arbeitsplätze & Vorlagen",
+      "promoAnnualCycle": "Regulär 23 € / Monat (276 € / Jahr) · 5 Plätze",
       "audience": "Für Teams in DACH & EU mit gemeinsamen Berichtsrezepten, DATEV-Exporten & Vorlagenpflege",
       "features": [
         "Bis zu 5 Pro-Arbeitsplätze für Ihr Team",
@@ -73,23 +96,24 @@
         "Direkter E-Mail-Support auf Deutsch & Englisch"
       ],
       "cta": "Team & Vorlage auf Rechnung anfragen",
+      "promoCta": "Kostenlose Team-Einrichtung anfragen (0 €)",
       "mollieCta": "Team-Tarif direkt online buchen"
     }
   },
   "assurance": {
-    "heading": "Warum unser Monatstarif optimal für Unternehmen in DACH & Europa passt",
+    "heading": "Warum TabKlar während der Start-Aktion komplett kostenlos nutzbar ist",
     "points": [
       {
-        "title": "Minimaler Einstieg, volle Planbarkeit",
-        "text": "Mit 5 € im Monat im Pro-Pass bleibt TabKlar günstiger als jede klassische Bürosoftware – jederzeit mit einem Klick zum Monatsende kündbar."
+        "title": "0 € Start-Aktion ohne Risiko testen",
+        "text": "Alle Pro- und Team-Funktionen (regulär 5 € bzw. 29 € / Monat) sind aktuell kostenlos. Ohne Karte und ohne Konto."
       },
       {
         "title": "DSGVO-Sicherheit ohne Cloud-Upload",
-        "text": "Alle drei Engines rechnen weiterhin zu 100 % lokal in Ihrem Browser. Kein Drittserver sieht Ihre Kundendaten, Rechnungen oder Umsätze."
+        "text": "Alle drei Werkzeuge laufen zu 100 % auf Ihrem PC. Kein fremder Server sieht Ihre Rechnungen oder Kundendaten."
       },
       {
-        "title": "Kauf auf Rechnung & USt.-Ausweis für Teams",
-        "text": "Im Tarif Team & Vorlage (29 € / Monat) erhalten Sie bis zu 5 Arbeitsplätze, individuelle Vorlagenpflege und ordentliche B2B-Rechnungen."
+        "title": "Direkte Team- & Vorlagen-Anfrage per E-Mail",
+        "text": "Senden Sie uns Ihre Anfrage über das kurze Formular. Unsere Antwort kommt direkt über gratis.webseite26@gmail.com."
       }
     ]
   }

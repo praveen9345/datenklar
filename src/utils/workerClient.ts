@@ -184,3 +184,14 @@ export function buildMonthlyReportFromSheets(
     payload: { sheets, recipe, customMappings },
   }));
 }
+
+export function applyBatchDialectToReport(
+  current: MonthlyReportResult,
+  patch: { dateSlashFormat?: 'dd/mm/yyyy' | 'mm/dd/yyyy'; numberLocale?: 'de-DE' | 'en-GB' }
+) {
+  return dispatchWorker<MonthlyReportResult>((id) => ({
+    id,
+    type: 'monthly_report_apply_dialect',
+    payload: { current, patch },
+  }));
+}

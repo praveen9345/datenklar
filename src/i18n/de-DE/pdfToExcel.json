@@ -1,8 +1,8 @@
 {
   "title": "PDF in Excel mit Regelprüfung",
   "subtitle": "Tabellen aus textbasierten oder gescannten PDF-Dokumenten in nutzbare Excel-Strukturen übertragen – mit Markierung unsicherer Werte.",
-  "startingPriceLabel": "Browser-Tarif (Kostenlos)",
-  "startingPriceValue": "bis 5 Seiten kostenlos · unbegrenzt mit Pro-Pass",
+  "startingPriceLabel": "Start-Aktion (0 €)",
+  "startingPriceValue": "bis 250 Seiten inkl. lokalem OCR kostenlos",
   "problemHeading": "Warum Blindkonvertierung bei PDFs oft scheitert",
   "problems": [
     "Zahlen werden als Text gespeichert und lassen sich nicht summieren",

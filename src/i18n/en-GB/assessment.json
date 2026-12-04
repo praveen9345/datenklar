@@ -250,11 +250,12 @@
     }
   },
   "thankYou": {
-    "heading": "Request saved",
-    "confirmation": "Thank you. Your request has been saved under reference {{projectId}}. You will normally receive a response within two working days regarding feasibility and any additional information required.",
+    "heading": "Request sent",
+    "confirmation": "Thank you. Your request has been sent under reference {{projectId}} to gratis.webseite26@gmail.com. You will normally receive a response within two working days regarding feasibility and any additional information required.",
     "detailsHeading": "Summary of your enquiry",
     "referenceLabel": "Reference ID",
     "languageLabel": "Communication language",
+    "recipientLabel": "Delivered to",
     "retentionLabel": "Proposed deletion date (if sample files are shared)",
     "backHome": "Return to homepage",
     "viewExample": "View before-and-after example"

@@ -132,7 +132,11 @@ export function Layout({ locale, children }: LayoutProps) {
             </div>
             <Link
               to={ROUTE_MAP.workspace[locale]}
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-lg bg-blue-700 px-4 py-2 text-xs sm:text-sm font-semibold text-white shadow-xs hover:bg-blue-800 transition-colors whitespace-nowrap shrink-0"
+              className={`hidden sm:inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                location.pathname === ROUTE_MAP.home[locale] || location.pathname === '/'
+                  ? 'border border-slate-300 bg-white text-slate-900 hover:bg-slate-50'
+                  : 'bg-blue-700 text-white shadow-xs hover:bg-blue-800'
+              }`}
             >
               <span>{t('navigation:primaryCta')}</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

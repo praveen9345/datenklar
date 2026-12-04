@@ -1,1 +1,9 @@
+/de/ /de 301!
+/en/ /en 301!
+/de/*/ /de/:splat 301!
+/en/*/ /en/:splat 301!
+/de /de.html 200!
+/de/ratgeber /de/ratgeber.html 200!
+/en /en.html 200!
+/en/guides /en/guides.html 200!
 /* /index.html 200

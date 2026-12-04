@@ -153,17 +153,17 @@ function toCentsFromParts(sign: number, wholeDigits: string, fracDigits: string)
     const total = whole * 100;
     return sign < 0 ? -total : total;
   }
-  // Support 1..6 decimal places with half-up cent rounding
+  // Keep integer euro/CHF/GBP units separate from fractional cents to prevent float drift on large totals
   const fracNum = Number.parseFloat(`0.${fracDigits}`);
-  const total = Math.round((whole + fracNum) * 100);
+  const total = whole * 100 + Math.round(fracNum * 100);
   return sign < 0 ? -total : total;
 }
 
 export function detectCurrencyToken(raw: string): { currency: CurrencyCode; explicit: boolean } {
-  if (/CHF|SFr\.?|Fr\./i.test(raw)) return { currency: 'CHF', explicit: true };
-  if (/£|GBP/i.test(raw)) return { currency: 'GBP', explicit: true };
-  if (/\$|USD/i.test(raw)) return { currency: 'USD', explicit: true };
-  if (/€|EUR/i.test(raw)) return { currency: 'EUR', explicit: true };
+  if (/(?:CHF|SFr\.?|\bFr\.)/i.test(raw)) return { currency: 'CHF', explicit: true };
+  if (/£|\bGBP\b/i.test(raw)) return { currency: 'GBP', explicit: true };
+  if (/\$|\bUSD\b/i.test(raw)) return { currency: 'USD', explicit: true };
+  if (/€|\bEUR\b/i.test(raw)) return { currency: 'EUR', explicit: true };
   return { currency: 'EUR', explicit: false };
 }
 
@@ -206,7 +206,7 @@ export function parseLocaleMoney(
 
   // Strip currency symbols/codes anywhere around the number while preserving sign
   const withoutCurrency = rawClean
-    .replace(/(?:€|EUR|£|GBP|\$|USD|CHF|SFr\.?)/gi, ' ')
+    .replace(/(?:€|EUR|£|GBP|\$|USD|CHF|SFr\.?|\bFr\.)/gi, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 
@@ -458,8 +458,8 @@ export function parseLocaleDate(
     }
   }
 
-  // ISO: YYYY-MM-DD or YYYY/MM/DD or ISO timestamp (YYYY-MM-DDTHH:mm...)
-  const isoMatch = /^(\d{4})[-/](\d{1,2})[-/](\d{1,2})(?:[T ]\d{1,2}:\d{2}(?::\d{2})?(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})?)?$/.exec(
+  // ISO: YYYY-MM-DD or YYYY/MM/DD or ISO timestamp (YYYY-MM-DDTHH:mm... / Shopify "2026-11-03 14:22:10 +0100")
+  const isoMatch = /^(\d{4})[-/](\d{1,2})[-/](\d{1,2})(?:[T ]\d{1,2}:\d{2}(?::\d{2})?(?:\.\d+)?(?:\s*(?:Z|[+-]\d{2}:?\d{2}|UTC|GMT|CET|CEST|MEZ|MESZ|PST|PDT|EST|EDT))?)?$/i.exec(
     trimmed
   );
   if (isoMatch) {
@@ -500,8 +500,8 @@ export function parseLocaleDate(
     }
   }
 
-  // German/English Month Names: "26. Nov 2026", "26. November 2026", "26. Mär. 2026", "Nov 26, 2026"
-  const deNamedMatch = /^(\d{1,2})\.?\s+([A-Za-zÄÖÜäöüß]+)\.?\s+(\d{4})(?:\s+\d{1,2}:\d{2}(?::\d{2})?)?$/.exec(trimmed);
+  // German/English Month Names: "26. Nov 2026", "26. November 2026", "26. Mär. 2026", "Nov 26, 2026 10:15:30 AM PST"
+  const deNamedMatch = /^(\d{1,2})\.?\s+([A-Za-zÄÖÜäöüß]+)\.?\s+(\d{4})(?:\s+\d{1,2}:\d{2}(?::\d{2})?(?:\s*(?:AM|PM|Uhr))?(?:\s*(?:UTC|GMT|CET|CEST|MEZ|MESZ|PST|PDT|EST|EDT))?)?$/i.exec(trimmed);
   if (deNamedMatch) {
     const day = Number(deNamedMatch[1]);
     const monthKey = deNamedMatch[2].toLowerCase();
@@ -520,7 +520,7 @@ export function parseLocaleDate(
       };
     }
   }
-  const enNamedMatch = /^([A-Za-z]+)\.?\s+(\d{1,2}),?\s+(\d{4})$/.exec(trimmed);
+  const enNamedMatch = /^([A-Za-z]+)\.?\s+(\d{1,2}),?\s+(\d{4})(?:\s+\d{1,2}:\d{2}(?::\d{2})?(?:\s*(?:AM|PM))?(?:\s*(?:UTC|GMT|CET|CEST|MEZ|MESZ|PST|PDT|EST|EDT))?)?$/i.exec(trimmed);
   if (enNamedMatch) {
     const month = MONTH_NAME_MAP[enNamedMatch[1].toLowerCase()];
     const day = Number(enNamedMatch[2]);
@@ -539,8 +539,10 @@ export function parseLocaleDate(
     }
   }
 
-  // Strip optional trailing time component on dot/slash dates (e.g. "26.11.2026 14:32:00" or "26/11/2026 08:15")
-  const dateOnly = trimmed.replace(/\s+\d{1,2}:\d{2}(?::\d{2})?(?:\s*(?:AM|PM|Uhr))?$/i, '').trim();
+  // Strip optional trailing time & timezone component on dot/slash dates (e.g. "26.11.2026 14:32:00 UTC" or "26/11/2026 08:15")
+  const dateOnly = trimmed
+    .replace(/\s+\d{1,2}:\d{2}(?::\d{2})?(?:\s*(?:AM|PM|Uhr))?(?:\s*(?:UTC|GMT|CET|CEST|MEZ|MESZ|PST|PDT|EST|EDT))?$/i, '')
+    .trim();
 
   // Dot-separated: D.M.YYYY or DD.MM.YYYY or DD.MM.YY
   const dotMatch = /^(\d{1,2})\.(\d{1,2})\.(\d{2}|\d{4})$/.exec(dateOnly);

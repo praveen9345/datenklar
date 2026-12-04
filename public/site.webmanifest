@@ -1,6 +1,8 @@
 {
-  "name": "TabKlar – Automated Browser Excel, CSV & PDF Tools",
+  "name": "TabKlar – Excel, CSV & PDF kostenlos im Browser bereinigen",
   "short_name": "TabKlar",
+  "description": "100 % lokale Browser-Werkzeuge für Excel- & CSV-Bereinigung, PDF-zu-Excel und Monatsberichte (DACH & EU).",
+  "lang": "de-DE",
   "start_url": "/de",
   "display": "standalone",
   "background_color": "#f8fafc",

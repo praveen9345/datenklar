@@ -61,14 +61,21 @@ if (fs.existsSync(distDir)) {
   }
   const entries = getIndexableSitemapEntries(origin);
   for (const entry of entries) {
-    const pathname = new URL(entry.loc).pathname.replace(/^\/+/, '');
-    const htmlPath = path.join(distDir, pathname, 'index.html');
+    const pathname = new URL(entry.loc).pathname.replace(/^\/+|\/+$/g, '');
+    const htmlPath = path.join(distDir, `${pathname}.html`);
+    const dirIndexPath = path.join(distDir, pathname, 'index.html');
+    if (fs.existsSync(dirIndexPath)) {
+      report.errors.push(`Directory index.html causes trailing-slash 301 redirect in Netlify: /${pathname}/index.html`);
+    }
     if (!fs.existsSync(htmlPath)) {
-      report.errors.push(`Missing pre-rendered HTML for sitemap URL: /${pathname}`);
+      report.errors.push(`Missing pre-rendered HTML for sitemap URL: /${pathname}.html`);
     } else {
       const html = fs.readFileSync(htmlPath, 'utf-8');
       if (!html.includes('rel="canonical"')) {
         report.errors.push(`Pre-rendered HTML missing rel="canonical": /${pathname}`);
+      }
+      if (!html.includes('hreflang="de-AT"') || !html.includes('hreflang="de-CH"') || !html.includes('hreflang="en"')) {
+        report.errors.push(`Pre-rendered HTML missing DACH/EU hreflang alternates: /${pathname}`);
       }
       if (!html.includes('application/ld+json')) {
         report.errors.push(`Pre-rendered HTML missing JSON-LD structured data: /${pathname}`);
