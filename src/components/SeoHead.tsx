@@ -70,6 +70,7 @@ export function SeoHead({ routeKey, locale, visibleFaqItems, article, noindex = 
     upsertMeta('name', 'description', seo.description);
     upsertMeta('name', 'author', businessConfig.brandName);
     upsertMeta('name', 'robots', seo.robots);
+    upsertMeta('name', 'content-language', seo.lang);
     upsertMeta('property', 'og:title', seo.title);
     upsertMeta('property', 'og:description', seo.description);
     upsertMeta('property', 'og:type', seo.ogType);
@@ -101,7 +102,11 @@ export function SeoHead({ routeKey, locale, visibleFaqItems, article, noindex = 
     }
 
     upsertLink('canonical', seo.canonicalUrl);
+    upsertLink('alternate', seo.deUrl, { hreflang: 'de' });
     upsertLink('alternate', seo.deUrl, { hreflang: 'de-DE' });
+    upsertLink('alternate', seo.deUrl, { hreflang: 'de-AT' });
+    upsertLink('alternate', seo.deUrl, { hreflang: 'de-CH' });
+    upsertLink('alternate', seo.enUrl, { hreflang: 'en' });
     upsertLink('alternate', seo.enUrl, { hreflang: 'en-GB' });
     upsertLink('alternate', seo.xDefaultUrl, { hreflang: 'x-default' });
     upsertLink('sitemap', `${origin}/sitemap.xml`, { type: 'application/xml', title: 'Sitemap' });

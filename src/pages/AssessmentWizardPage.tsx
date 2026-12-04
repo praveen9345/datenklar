@@ -2,7 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, ChevronDown, Send, ShieldCheck, Sparkles } from 'lucide-react';
-import { businessConfig, type SupportedLocale } from '../config/business';
+import { CONTACT_RECIPIENT_EMAIL, businessConfig, type SupportedLocale } from '../config/business';
+import { FREE_LAUNCH_PROMO_ACTIVE } from '../config/pricing';
 import { calculateDeletionDeadline } from '../config/retention';
 import { useAssessmentDraft } from '../context/AssessmentContext';
 import {
@@ -174,16 +175,68 @@ export default function AssessmentWizardPage({ locale }: AssessmentWizardPagePro
         typeof window !== 'undefined' &&
         (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
 
-      const resp = await fetch('/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: formParams.toString(),
-      });
+      if (isLocalPreview) {
+        const resp = await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: formParams.toString(),
+        });
 
-      if (!resp.ok && !(isLocalPreview && (resp.status === 404 || resp.status === 405))) {
-        setServerError(t('errors:serverUnavailable'));
-        setIsSubmitting(false);
-        return;
+        if (!resp.ok && resp.status !== 404 && resp.status !== 405) {
+          setServerError(t('errors:serverUnavailable'));
+          setIsSubmitting(false);
+          return;
+        }
+      } else {
+        const recommendedPkg = requestedPlanId ?? evaluation.likelyStarterPackage;
+        const emailPayload = {
+          _subject: `[TabKlar ${recommendedPkg.toUpperCase()}] Neue Anfrage ${projectId} – ${draft.contact.companyName.trim()}`,
+          _replyto: draft.contact.businessEmail.trim(),
+          _template: 'table',
+          _captcha: 'false',
+          projectReference: projectId,
+          recommendedPackage: recommendedPkg,
+          promoActive: FREE_LAUNCH_PROMO_ACTIVE ? '0 EUR Launch Promo' : 'Regular',
+          goal: draft.assessment.goal,
+          frequency: draft.assessment.frequency,
+          fileType: draft.assessment.fileType,
+          fileCount: String(draft.assessment.fileCount),
+          pageCount: String(draft.assessment.pageCount),
+          rowCount: String(draft.assessment.rowCount),
+          desiredOutputFormat: draft.assessment.desiredOutputFormat,
+          complexity: evaluation.complexity,
+          suitabilityScore: `${evaluation.suitabilityScore}/100`,
+          companyName: draft.contact.companyName.trim(),
+          contactPerson: draft.contact.contactPerson.trim(),
+          businessEmail: draft.contact.businessEmail.trim(),
+          telephone: draft.contact.telephone.trim() || '-',
+          country: draft.contact.country,
+          preferredLanguage: effectivePreferredLang,
+          requiredColumns: draft.outputDetails.requiredColumns.trim() || '-',
+          projectNote: draft.contact.projectNote.trim() || '-',
+        };
+
+        const mailResp = await fetch(`https://formsubmit.co/ajax/${CONTACT_RECIPIENT_EMAIL}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify(emailPayload),
+        });
+
+        // Best-effort backup capture on Netlify Forms (non-blocking)
+        void fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: formParams.toString(),
+        }).catch(() => undefined);
+
+        if (!mailResp.ok) {
+          setServerError(t('errors:serverUnavailable'));
+          setIsSubmitting(false);
+          return;
+        }
       }
 
       resetDraft();
@@ -208,9 +261,12 @@ export default function AssessmentWizardPage({ locale }: AssessmentWizardPagePro
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-6">
           <div className="space-y-2">
             {requestedPlanId && (
-              <span className="inline-flex items-center rounded-md bg-blue-50 border border-blue-200 px-2.5 py-1 text-xs font-bold text-blue-800">
-                {t(`pricing:plans.${requestedPlanId}.name`)} ({t(`pricing:plans.${requestedPlanId}.price`)})
-              </span>
+              <p className="text-xs font-bold text-blue-800">
+                {t(`pricing:plans.${requestedPlanId}.name`)} ·{' '}
+                {FREE_LAUNCH_PROMO_ACTIVE
+                  ? `${t('pricing:plans.free.price')} (${locale === 'de-DE' ? 'Start-Aktion, regulär ' : 'Launch Promo, reg. '}${t(`pricing:plans.${requestedPlanId}.price`)})`
+                  : t(`pricing:plans.${requestedPlanId}.price`)}
+              </p>
             )}
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950">
               {t('assessment:title')}

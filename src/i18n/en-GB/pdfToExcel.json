@@ -1,8 +1,8 @@
 {
   "title": "PDF to Excel with Validation Checks",
   "subtitle": "Transfer tables from text-based or scanned PDFs into structured Excel workbooks – with uncertain values clearly flagged.",
-  "startingPriceLabel": "Free browser tier",
-  "startingPriceValue": "free up to 5 pages · unlimited with Pro",
+  "startingPriceLabel": "Launch Offer (€0)",
+  "startingPriceValue": "up to 250 pages incl. local OCR free",
   "problemHeading": "Why blind PDF conversion fails in practice",
   "problems": [
     "Monetary values paste as text and cannot be summed reliably",

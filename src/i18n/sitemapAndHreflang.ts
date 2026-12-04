@@ -16,61 +16,84 @@ export interface SitemapUrlEntry {
   priority: string;
 }
 
-function getRouteSeoHints(key: PublicRouteKey): { changeFreq: 'weekly' | 'monthly'; priority: string } {
-  if (key === 'home' || key === 'workspace') return { changeFreq: 'weekly', priority: '1.0' };
-  if (key === 'guides' || key === 'pricing' || key === 'services') return { changeFreq: 'weekly', priority: '0.9' };
-  if (key === 'excelCleanup' || key === 'pdfToExcel' || key === 'reportAutomation' || key === 'example') {
-    return { changeFreq: 'monthly', priority: '0.8' };
+function getRouteSeoHints(
+  key: PublicRouteKey,
+  locale: 'de-DE' | 'en-GB'
+): { changeFreq: 'weekly' | 'monthly'; priority: string } {
+  const isDe = locale === 'de-DE';
+  if (key === 'home' || key === 'workspace') {
+    return { changeFreq: 'weekly', priority: isDe ? '1.0' : '0.85' };
   }
-  if (key === 'privacy' || key === 'terms') return { changeFreq: 'monthly', priority: '0.4' };
-  return { changeFreq: 'monthly', priority: '0.7' };
+  if (key === 'guides' || key === 'pricing' || key === 'services') {
+    return { changeFreq: 'weekly', priority: isDe ? '0.95' : '0.80' };
+  }
+  if (key === 'excelCleanup' || key === 'pdfToExcel' || key === 'reportAutomation' || key === 'example') {
+    return { changeFreq: 'monthly', priority: isDe ? '0.90' : '0.75' };
+  }
+  if (key === 'privacy' || key === 'terms') {
+    return { changeFreq: 'monthly', priority: isDe ? '0.40' : '0.35' };
+  }
+  return { changeFreq: 'monthly', priority: isDe ? '0.75' : '0.65' };
 }
 
 export function getIndexableSitemapEntries(origin: string): SitemapUrlEntry[] {
   const cleanOrigin = normalizeOrigin(origin) || 'https://example.invalid';
-  const entries: SitemapUrlEntry[] = [];
+  const deEntries: SitemapUrlEntry[] = [];
+  const enEntries: SitemapUrlEntry[] = [];
 
   for (const [key, paths] of Object.entries(ROUTE_MAP) as Array<[PublicRouteKey, Record<'de-DE' | 'en-GB', string>]>) {
     if (EXCLUDED_INDEX_ROUTES.has(key)) continue;
     const de = buildCanonicalUrl(cleanOrigin, paths['de-DE']);
     const en = buildCanonicalUrl(cleanOrigin, paths['en-GB']);
-    const hints = getRouteSeoHints(key);
-    entries.push(
-      { routeKey: key, locale: 'de-DE', loc: de, de, en, xDefault: de, ...hints },
-      { routeKey: key, locale: 'en-GB', loc: en, de, en, xDefault: de, ...hints }
-    );
+    deEntries.push({
+      routeKey: key,
+      locale: 'de-DE',
+      loc: de,
+      de,
+      en,
+      xDefault: de,
+      ...getRouteSeoHints(key, 'de-DE'),
+    });
+    enEntries.push({
+      routeKey: key,
+      locale: 'en-GB',
+      loc: en,
+      de,
+      en,
+      xDefault: de,
+      ...getRouteSeoHints(key, 'en-GB'),
+    });
   }
 
   for (const articlePair of getAllGuideRoutePairs()) {
     const de = buildCanonicalUrl(cleanOrigin, articlePair['de-DE']);
     const en = buildCanonicalUrl(cleanOrigin, articlePair['en-GB']);
-    entries.push(
-      {
-        routeKey: `guide:${articlePair.id}`,
-        locale: 'de-DE',
-        loc: de,
-        de,
-        en,
-        xDefault: de,
-        lastMod: articlePair.updatedIso,
-        changeFreq: 'monthly',
-        priority: '0.85',
-      },
-      {
-        routeKey: `guide:${articlePair.id}`,
-        locale: 'en-GB',
-        loc: en,
-        de,
-        en,
-        xDefault: de,
-        lastMod: articlePair.updatedIso,
-        changeFreq: 'monthly',
-        priority: '0.85',
-      }
-    );
+    deEntries.push({
+      routeKey: `guide:${articlePair.id}`,
+      locale: 'de-DE',
+      loc: de,
+      de,
+      en,
+      xDefault: de,
+      lastMod: articlePair.updatedIso,
+      changeFreq: 'monthly',
+      priority: '0.90',
+    });
+    enEntries.push({
+      routeKey: `guide:${articlePair.id}`,
+      locale: 'en-GB',
+      loc: en,
+      de,
+      en,
+      xDefault: de,
+      lastMod: articlePair.updatedIso,
+      changeFreq: 'monthly',
+      priority: '0.75',
+    });
   }
 
-  return entries;
+  // German (DACH primary market) URLs first, followed by European English (EU secondary market)
+  return [...deEntries, ...enEntries];
 }
 
 export function buildLocalizedSitemapXml(origin: string, lastModIso = new Date().toISOString().slice(0, 10)): string {
@@ -84,7 +107,11 @@ ${entries
     <lastmod>${entry.lastMod ?? lastModIso}</lastmod>
     <changefreq>${entry.changeFreq}</changefreq>
     <priority>${entry.priority}</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="${entry.de}" />
     <xhtml:link rel="alternate" hreflang="de-DE" href="${entry.de}" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="${entry.de}" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="${entry.de}" />
+    <xhtml:link rel="alternate" hreflang="en" href="${entry.en}" />
     <xhtml:link rel="alternate" hreflang="en-GB" href="${entry.en}" />
     <xhtml:link rel="alternate" hreflang="x-default" href="${entry.xDefault}" />
   </url>`

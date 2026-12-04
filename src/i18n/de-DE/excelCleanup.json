@@ -1,8 +1,8 @@
 {
   "title": "Excel- und CSV-Bereinigung",
   "subtitle": "Strukturierte Bereinigung fehlerhafter Exporte – mit Änderungsprotokoll und Prüfliste für unklare Zeilen.",
-  "startingPriceLabel": "Browser-Tarif (Kostenlos)",
-  "startingPriceValue": "bis 1.000 Zeilen kostenlos · unbegrenzt mit Pro-Pass",
+  "startingPriceLabel": "Start-Aktion (0 €)",
+  "startingPriceValue": "bis 100.000 Zeilen kostenlos freigeschaltet",
   "problemHeading": "Typische Ausgangsprobleme",
   "problems": [
     "Doppelte Produkt- oder Kundendatensätze",

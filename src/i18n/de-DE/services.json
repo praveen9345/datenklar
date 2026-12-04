@@ -1,42 +1,42 @@
 {
-  "title": "Lösungen & Werkzeuge im Überblick",
-  "subtitle": "Alle drei automatisierten Werkzeuge laufen direkt lokal in Ihrem Browser – ohne Datei-Upload und sofort einsatzbereit.",
-  "comparisonHeading": "Welcher Baustein passt zu Ihrem Arbeitsablauf?",
+  "title": "Werkzeuge & Lösungen im Überblick",
+  "subtitle": "Alle drei Werkzeuge laufen direkt auf Ihrem PC. Kein Upload und keine Anmeldung.",
+  "comparisonHeading": "Welches Werkzeug passt zu Ihrer Aufgabe?",
   "cards": {
     "excelCleanup": {
       "label": "Werkzeug 01 · Sofort im Browser",
-      "title": "Excel- und CSV-Bereinigung",
-      "summary": "Saubere Tabellen, einheitliche Datums- und Zahlenformate, dokumentierte Duplikatprüfung und Prüfliste für unklare Zeilen.",
+      "title": "Excel & CSV sauber aufräumen",
+      "summary": "Spalten ordnen, Datums- und Zahlenfehler beheben und doppelte Zeilen abfangen. Unklare Werte sehen Sie auf einen Blick.",
       "tag": ".xlsx · .csv · .txt",
       "linkText": "Details zu Excel-Bereinigung"
     },
     "pdfToExcel": {
       "label": "Werkzeug 02 · Digitale PDFs & OCR",
-      "title": "PDF-zu-Excel mit Regelprüfung",
-      "summary": "Strukturierte Tabellenübertragung aus digitalen oder gescannten PDFs – mit Kontrollsummen und Markierung unsicherer Erkennungen.",
+      "title": "PDF-Tabellen in Excel umwandeln",
+      "summary": "Tabellen aus digitalen oder gescannten PDFs holen. Summen automatisch prüfen und unsichere Zellen sofort erkennen.",
       "tag": ".pdf · Lokal-OCR",
       "linkText": "Details zu PDF in Excel"
     },
     "reportAutomation": {
       "label": "Werkzeug 03 · Kernlösung",
-      "title": "Automatisierung wiederkehrender Monatsberichte",
-      "summary": "Mehrere Excel- oder CSV-Exporte über ein Berichtsrezept zu einem konsolidierten Bericht mit Kennzahlen und SUMME-Formeln verbinden.",
-      "tag": "Mehrdatei · Rezepte",
+      "title": "Monatsberichte einfach erstellen",
+      "summary": "Mehrere Exporte nach einer Vorlage bündeln. Umsatz, Retouren und echte SUMME-Formeln sofort herunterladen.",
+      "tag": "Mehrdatei · Vorlagen",
       "linkText": "Details zur Monatsbericht-Automatisierung"
     }
   },
-  "segmentsHeading": "Typische Einsatzbereiche",
+  "segmentsHeading": "Wer nutzt TabKlar im Alltag?",
   "segments": [
-    "Shopify- und WooCommerce-Händler",
-    "eBay- und Marktplatz-Verkäufer",
-    "Onlinehändler und Großhändler",
+    "Shopify- und WooCommerce-Shops",
+    "eBay- und Amazon-Händler",
+    "Online- und Großhändler",
     "Hausverwaltungen",
-    "Weiterbildungsanbieter und Verbände",
-    "Handwerksbetriebe mit Büroverwaltung",
-    "Kleine Logistikunternehmen",
-    "Agenturen mit wiederkehrenden Kundenberichten"
+    "Schulen, Vereine & Verbände",
+    "Handwerksbetriebe im Büro",
+    "Kleine Logistik-Teams",
+    "Agenturen mit Monatsberichten"
   ],
   "ctaHeading": "Direkt testen oder Team-Vorlage anfragen?",
-  "ctaText": "Starten Sie sofort kostenlos im lokalen Datenwerkzeug oder fragen Sie eine maßgeschneiderte Team-Vorlage an.",
+  "ctaText": "Starten Sie kostenlos im Browser oder fragen Sie eine passende Vorlage für Ihr Team an.",
   "ctaButton": "Team-Einrichtung anfragen"
 }

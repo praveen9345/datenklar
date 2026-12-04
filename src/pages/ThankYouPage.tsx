@@ -1,7 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
-import type { SupportedLocale } from '../config/business';
+import { CONTACT_RECIPIENT_EMAIL, type SupportedLocale } from '../config/business';
 import { formatDateLocalized } from '../domain/moneyAndDates';
 import { ROUTE_MAP } from '../i18n/routeMap';
 import { SeoHead } from '../components/SeoHead';
@@ -46,18 +46,22 @@ export default function ThankYouPage({ locale }: ThankYouPageProps) {
           <div className="mt-6 border border-slate-200 rounded-2xl p-6 bg-white shadow-xs">
             <h2 className="text-base font-bold text-slate-950">{t('assessment:thankYou.detailsHeading')}</h2>
             <dl className="mt-4 space-y-3 text-sm">
-              <div className="flex justify-between gap-4 border-b border-slate-100 pb-2.5">
+              <div className="flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-4 border-b border-slate-100 pb-2.5">
                 <dt className="text-slate-600">{t('assessment:thankYou.referenceLabel')}</dt>
-                <dd className="font-mono font-bold text-slate-950">{projectId}</dd>
+                <dd className="font-mono font-bold text-slate-950 break-words">{projectId}</dd>
               </div>
-              <div className="flex justify-between gap-4 border-b border-slate-100 pb-2.5">
+              <div className="flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-4 border-b border-slate-100 pb-2.5">
                 <dt className="text-slate-600">{t('assessment:thankYou.languageLabel')}</dt>
                 <dd className="font-medium text-slate-900">
                   {t(`forms:preferredLanguage.options.${preferredLanguage}`)}
                 </dd>
               </div>
+              <div className="flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-4 border-b border-slate-100 pb-2.5">
+                <dt className="text-slate-600">{t('assessment:thankYou.recipientLabel')}</dt>
+                <dd className="font-mono text-slate-900 break-all sm:break-normal">{CONTACT_RECIPIENT_EMAIL}</dd>
+              </div>
               {deletionDeadlineIso && (
-                <div className="flex justify-between gap-4 border-b border-slate-100 pb-2.5">
+                <div className="flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-4 border-b border-slate-100 pb-2.5">
                   <dt className="text-slate-600">{t('assessment:thankYou.retentionLabel')}</dt>
                   <dd className="font-mono text-slate-900 tabular-nums">
                     {formatDateLocalized(deletionDeadlineIso, locale)}

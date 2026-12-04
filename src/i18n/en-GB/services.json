@@ -1,42 +1,42 @@
 {
-  "title": "Solutions & Tools Overview",
-  "subtitle": "All three automated engines run locally right inside your browser — zero server uploads and instant output.",
-  "comparisonHeading": "Which tool fits your workflow?",
+  "title": "Tools & Solutions Overview",
+  "subtitle": "All three tools run locally inside your browser. Zero uploads and zero sign-up.",
+  "comparisonHeading": "Which tool solves your task?",
   "cards": {
     "excelCleanup": {
       "label": "Tool 01 · Instant in browser",
-      "title": "Excel and CSV Data Cleanup",
-      "summary": "Clean columns, consistent EU/UK date and number formats, duplicate isolation and inline exception resolution.",
+      "title": "Clean Excel & CSV files",
+      "summary": "Fix messy columns, mixed dates and EU/UK number formats. Catch duplicates and review unclear rows in one place.",
       "tag": ".xlsx · .csv · .txt",
       "linkText": "View Excel cleanup details"
     },
     "pdfToExcel": {
       "label": "Tool 02 · Digital PDFs & OCR",
-      "title": "PDF-to-Excel Conversion with Validation Checks",
-      "summary": "Structured table extraction from digital or scanned PDFs — with sum totals and clear flags for uncertain values.",
+      "title": "Turn PDF tables into Excel",
+      "summary": "Pull clean tables from digital or scanned PDFs. Check totals automatically and spot uncertain cells fast.",
       "tag": ".pdf · Local OCR",
       "linkText": "View PDF to Excel details"
     },
     "reportAutomation": {
       "label": "Tool 03 · Core solution",
-      "title": "Recurring Monthly Report Automation",
-      "summary": "Combine recurring Excel or CSV exports using a reusable report recipe with live SUM formulas and reconciliation tabs.",
-      "tag": "Multi-file · Recipes",
+      "title": "Build recurring monthly reports",
+      "summary": "Merge monthly Excel or CSV exports using a saved setup. Export sales totals, refunds and live SUM formulas.",
+      "tag": "Multi-file · Templates",
       "linkText": "View report automation details"
     }
   },
-  "segmentsHeading": "Typical business profiles",
+  "segmentsHeading": "Typical business users",
   "segments": [
-    "Shopify and WooCommerce stores",
+    "Shopify and WooCommerce shops",
     "eBay and marketplace sellers",
-    "Online retailers and wholesalers",
-    "Property-management companies",
-    "Training providers and associations",
-    "Trades and craft businesses managing office admin",
-    "Small logistics businesses",
-    "Agencies producing recurring client reports"
+    "Online and wholesale shops",
+    "Property management teams",
+    "Training schools and clubs",
+    "Trades and craft offices",
+    "Small logistics firms",
+    "Agencies sending client reports"
   ],
-  "ctaHeading": "Test locally now or request a team setup?",
-  "ctaText": "Launch the free browser Workspace immediately or request a tailored team recipe and setup.",
+  "ctaHeading": "Try locally now or ask for a team setup?",
+  "ctaText": "Open the free browser Workspace right away, or request a custom team setup.",
   "ctaButton": "Request team setup"
 }

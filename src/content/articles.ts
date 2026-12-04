@@ -24,6 +24,14 @@ export interface GuideHowToStep {
   text: string;
 }
 
+export interface GuideReference {
+  title: string;
+  source: string;
+  year?: string;
+  url: string;
+  note: string;
+}
+
 export interface LocalizedGuideContent {
   title: string;
   seoTitle: string;
@@ -38,6 +46,8 @@ export interface LocalizedGuideContent {
   howToSteps: GuideHowToStep[];
   faqHeading: string;
   faqs: GuideFaqItem[];
+  referencesHeading?: string;
+  references?: GuideReference[];
 }
 
 export interface GuideArticle {
@@ -155,8 +165,8 @@ export const GUIDE_ARTICLES: readonly GuideArticle[] = [
             a: 'Ja. Alle nicht direkt den Kernfeldern zugeordneten Originalspalten werden automatisch ab Spalte M in die Blätter Clean_Data und Exceptions übernommen.',
           },
           {
-            q: 'Wie viele Zeilen lassen sich kostenlos und mit Pro-Pass verarbeiten?',
-            a: 'Bis 1.000 Zeilen pro Datei ist das Werkzeug dauerhaft kostenlos ohne Anmeldung nutzbar. Der monatlich kündbare Pro-Pass (5 € / Monat) hebt die Grenze auf 100.000 Zeilen pro Datei im Browser an.',
+            q: 'Wie viele Zeilen lassen sich kostenlos und im Pro-Tarif verarbeiten?',
+            a: 'Während der aktuellen Start-Aktion (0 €) sind bis zu 100.000 Zeilen pro Datei komplett kostenlos und ohne Anmeldung freigeschaltet. Regulär umfasst der Free-Tarif 1.000 Zeilen kostenlos und der monatlich kündbare Pro-Pass (5 € / Monat) hebt die Grenze auf 100.000 Zeilen im Browser an.',
           },
         ],
       },
@@ -246,7 +256,7 @@ export const GUIDE_ARTICLES: readonly GuideArticle[] = [
           },
           {
             q: 'What are the row limits on Free vs Pro Pass?',
-            a: 'Up to 1,000 rows per file are permanently free with no sign-up required; larger datasets up to 100,000 rows per file unlock with Pro Pass (€5/month).',
+            a: 'During our temporary €0 Launch Promo, up to 100,000 rows per file are unlocked free for everyone with no sign-up required. Regularly, Free includes up to 1,000 rows and Pro Pass (€5/month) expands runs up to 100,000 rows locally.',
           },
         ],
       },
@@ -339,7 +349,7 @@ export const GUIDE_ARTICLES: readonly GuideArticle[] = [
         faqs: [
           {
             q: 'Wie viele PDF-Seiten lassen sich im Browser pro Dokument umwandeln?',
-            a: 'Im kostenlosen Tarif sind bis zu 5 Seiten pro PDF-Dokument enthalten. Mit dem Pro-Pass (5 € / Monat) lassen sich mehrseitige PDFs bis zu einem Schutzlimit von 250 Seiten pro Dokument stabil im Arbeitsspeicher Ihres Browsers extrahieren.',
+            a: 'Während der aktuellen 0 € Start-Aktion sind bis zu 250 PDF-Seiten pro Dokument direkt im Browser freigeschaltet. Regulär umfasst der kostenlose Tarif bis zu 5 Seiten und der Pro-Pass (5 € / Monat) schaltet mehrseitige PDFs bis zum Schutzlimit von 250 Seiten frei.',
           },
           {
             q: 'Was passiert mit Zwischensummen oder Gesamtsummen am Tabellenende?',
@@ -423,7 +433,7 @@ export const GUIDE_ARTICLES: readonly GuideArticle[] = [
         faqs: [
           {
             q: 'How many pages per PDF can TabKlar process?',
-            a: 'Free tier supports up to 5 pages per PDF document. Pro Pass (€5/month) unlocks multi-page extraction up to a 250-page browser memory safeguard per document.',
+            a: 'During our temporary €0 Launch Promo, up to 250 pages per PDF document are unlocked free inside your browser. Regularly, Free covers up to 5 pages and Pro Pass (€5/month) unlocks multi-page extraction up to a 250-page memory safeguard.',
           },
           {
             q: 'How are subtotals and footer rows handled?',
@@ -522,7 +532,7 @@ export const GUIDE_ARTICLES: readonly GuideArticle[] = [
         faqs: [
           {
             q: 'Wie viele Quelldateien kann ich im Browser zusammenführen?',
-            a: 'Im kostenlosen Tarif bis zu 5 Quelldateien und insgesamt 1.000 Zeilen. Mit dem Pro-Pass (5 € / Monat) lassen sich beliebig viele Quelldateien bis 100.000 Zeilen pro Datei lokal kombinieren.',
+            a: 'Während der aktuellen 0 € Start-Aktion lassen sich beliebig viele Quelldateien bis 100.000 Zeilen pro Datei kostenlos lokal kombinieren. Regulär gilt im Free-Tarif ein Limit von 5 Quelldateien bzw. 1.000 Zeilen; der Pro-Pass (5 € / Monat) schaltet unbegrenzte Dateien frei.',
           },
           {
             q: 'Was passiert, wenn mehrere Dateien unterschiedliche Währungen enthalten?',
@@ -530,7 +540,7 @@ export const GUIDE_ARTICLES: readonly GuideArticle[] = [
           },
           {
             q: 'Kann mein Team ein individuelles Setup oder Power-Query-Vorlagen erhalten?',
-            a: 'Ja. Im Tarif Team & Vorlage (29 € / Monat, monatlich kündbar) richten wir anhand Ihrer Musterdateien passende Berichtsrezepte und Power-Query-Vorlagen für bis zu 5 Arbeitsplätze ein.',
+            a: 'Ja. Im Rahmen der 0 € Start-Aktion (regulär Team & Vorlage für 29 € / Monat) können Sie direkt eine unverbindliche Anfrage für individuelle Berichtsrezepte und Power-Query-Vorlagen an gratis.webseite26@gmail.com senden.',
           },
         ],
       },
@@ -604,7 +614,7 @@ export const GUIDE_ARTICLES: readonly GuideArticle[] = [
         faqs: [
           {
             q: 'How many source files can be consolidated at once?',
-            a: 'Up to 5 files / 1,000 rows are permanently free. Pro Pass (€5/month) unlocks unlimited source files up to 100,000 rows per file locally.',
+            a: 'During our temporary €0 Launch Promo, unlimited source files up to 100,000 rows per file are unlocked free for everyone. Regularly, Free allows up to 5 files / 1,000 rows and Pro Pass (€5/month) unlocks unlimited files.',
           },
           {
             q: 'What if multiple files contain mixed currencies such as EUR, CHF and GBP?',
@@ -612,7 +622,7 @@ export const GUIDE_ARTICLES: readonly GuideArticle[] = [
           },
           {
             q: 'Can your team configure bespoke recipes or Power Query templates for us?',
-            a: 'Yes. Team & Custom (€29/month) covers up to 5 seats, custom recipe onboarding and ongoing adjustments when supplier exports change.',
+            a: 'Yes. Under the €0 Launch Promo (regular Team & Custom €29/month), submit your workflow request directly to gratis.webseite26@gmail.com for bespoke recipes and Power Query templates.',
           },
         ],
       },
@@ -846,7 +856,7 @@ export const GUIDE_ARTICLES: readonly GuideArticle[] = [
             ['Verbleib der Dateien', 'Upload auf Server des KI-Anbieters', 'Upload auf App-Backend', 'Kein Datei-Upload; bleibt lokal auf dem Gerät'],
             ['Rechenlogik', 'Probabilistisch (Rundungs-/Auslassungsrisiko)', 'Heuristisch, serverseitig', 'Deterministisch in Integer-Cent (0 Cent Abweichung)'],
             ['Mehrdeutige Werte (1.250)', 'Oft unbemerkt geraten', 'Oft still konvertiert', 'Explizite Prüfliste (Exceptions) mit Bestätigung'],
-            ['Rechenkosten & Preismodell', 'Server-/GPU-Rechenkosten pro Nutzer', 'Server-Kontingente pro Datei', '0 € Kostenlos · Pro 5 € / Monat · Team 29 € / Monat'],
+            ['Rechenkosten & Preismodell', 'Server-/GPU-Rechenkosten pro Nutzer', 'Server-Kontingente pro Datei', 'Aktuell 0 € Start-Aktion (alle Pro-Limits) · Regulär Pro 5 € / Team 29 €'],
           ],
         },
         howToTitle: 'Empfohlene Routine für datensparsame Tabellenprozesse',
@@ -871,12 +881,12 @@ export const GUIDE_ARTICLES: readonly GuideArticle[] = [
             a: 'Für CSV-/XLSX-Bereinigung, digitale PDF-Tabellen und Monatsberichte finden nach dem Laden der Anwendung keinerlei Datei-Uploads oder Server-Rechenaufrufe statt. Nur bei aktivierter Scan-OCR-Option wird einmalig das lokale Tesseract-Sprachmodell geladen.',
           },
           {
-            q: 'Warum liegt der Pro-Pass bei nur 5 € / Monat?',
-            a: 'Da Ihr eigener Browser die komplette Rechenarbeit (Parsing, Deduplizierung, OCR, Excel-Generierung) lokal ausführt, fallen für TabKlar keine teuren GPU- oder Dateiserver-Kosten pro Export an.',
+            q: 'Warum ist TabKlar so günstig bzw. aktuell für 0 € nutzbar?',
+            a: 'Da Ihr eigener Browser die komplette Rechenarbeit (Parsing, Deduplizierung, OCR, Excel-Generierung) lokal ausführt, fallen keine teuren GPU- oder Dateiserver-Kosten pro Export an. Zum Start sind daher alle Funktionen bis 100k Zeilen und 250 PDF-Seiten vorübergehend für 0 € freigeschaltet (regulär 5 € bzw. 29 € / Monat).',
           },
           {
-            q: 'Welche Bezahl- und Rechnungsoptionen gibt es für Unternehmen in Deutschland und der EU?',
-            a: 'Einzelnutzer wählen flexibel den Pro-Pass (5 € / Monat, jährlich 4 € / Monat), Teams bis 5 Arbeitsplätze nutzen Team & Vorlage (29 € / Monat) inkl. Rechnung mit ausgewiesener USt. und SEPA.',
+            q: 'Wie erreiche ich euch bei Fragen oder für eine Team-Anfrage?',
+            a: 'Nutzen Sie direkt das Anfrageformular für individuelle Workflows oder schreiben Sie bei Rückfragen an gratis.webseite26@gmail.com (aktuell 0 € Start-Aktion statt regulär 29 € / Monat für Team & Vorlage).',
           },
         ],
       },
@@ -925,7 +935,7 @@ export const GUIDE_ARTICLES: readonly GuideArticle[] = [
             ['File Transfer', 'Uploaded to AI provider servers', 'Uploaded to SaaS backend', 'Zero file upload — stays on your device'],
             ['Numeric Logic', 'Probabilistic; row drops or rounding possible', 'Server-side heuristic', 'Deterministic integer cents (0 cent variance)'],
             ['Ambiguous Inputs (1.250)', 'Often guessed silently', 'Often coerced silently', 'Isolated in Exception_List for confirmation'],
-            ['Compute Economics', 'Server GPU inference fees per seat', 'Hosted server compute per file', '€0 Free · €5/mo Pro Pass · €29/mo Team'],
+            ['Compute Economics', 'Server GPU inference fees per seat', 'Hosted server compute per file', 'Currently €0 Launch Promo (all Pro limits) · Reg. €5/mo Pro · €29/mo Team'],
           ],
         },
         howToTitle: 'Recommended Routine for Zero-Upload Spreadsheet Workflows',
@@ -950,12 +960,12 @@ export const GUIDE_ARTICLES: readonly GuideArticle[] = [
             a: 'No. CSV/XLSX cleanup, digital PDF extraction and monthly reports require zero API calls during processing. Only optional scanned-page OCR downloads open-source Tesseract deu/eng language data into browser cache on first run.',
           },
           {
-            q: 'Why does Pro Pass cost only €5/month?',
-            a: 'Because parsing, validation, OCR and .xlsx creation run locally on your own hardware, TabKlar incurs zero per-file GPU or storage-server compute bills.',
+            q: 'Why can TabKlar offer €0 launch access and low €5/month regular pricing?',
+            a: 'Because parsing, validation, OCR and .xlsx creation run locally on your own hardware, TabKlar incurs zero per-file GPU or storage-server compute bills—allowing a temporary €0 Launch Promo unlocking 100k rows & 250 PDF pages free (reg. €5/mo Pro, €29/mo Team).',
           },
           {
-            q: 'Are B2B VAT invoices and SEPA supported for European businesses?',
-            a: 'Yes. Team & Custom (€29/month) supports company invoicing with VAT details, SEPA Direct Debit and monthly cancellation.',
+            q: 'How can our team submit a custom workflow or recipe request?',
+            a: 'Submit the online request form directly to gratis.webseite26@gmail.com to request bespoke JSON recipes or Power Query setups (currently €0 Launch Promo vs regular €29/month Team & Custom).',
           },
         ],
       },
@@ -1125,6 +1135,1456 @@ export const GUIDE_ARTICLES: readonly GuideArticle[] = [
           {
             q: 'Is UTF-8 BOM included when downloading cleaned CSV files?',
             a: 'Yes. Cleaned CSV exports prepend a UTF-8 BOM (\\uFEFF) so German umlauts and European symbols display cleanly in desktop Microsoft Excel.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    id: 'shopify-monthly-report-excel',
+    category: 'reports',
+    slugs: {
+      'de-DE': 'shopify-monatsreport-excel-automatisieren',
+      'en-GB': 'automate-shopify-monthly-report-excel',
+    },
+    publishedIso: '2026-12-01',
+    updatedIso: '2026-12-02',
+    readingMinutes: 6,
+    targetWorkspaceTab: 'report',
+    emitHowToSchema: true,
+    howToDurationIso: 'PT3M',
+    relatedIds: ['shopify-orders-returns-analysis', 'ecommerce-monthly-report'],
+    locales: {
+      'de-DE': {
+        title: 'Shopify Monatsreport in Excel automatisieren – ohne Copy & Paste',
+        seoTitle: 'Shopify Monatsreport Excel automatisieren | TabKlar',
+        metaDescription:
+          'Shopify CSV-Exporte monatlich mit 1 Klick in Excel auswerten: doppelte Zeilen abfangen, Retouren trennen und SUMME-Formeln lokal im Browser erzeugen.',
+        keywords: [
+          'Shopify Monatsreport Excel automatisieren',
+          'Shopify CSV Export Excel auswerten',
+          'Shopify Bestellungen Excel Monatsabschluss',
+          'Shopify Retouren Umsatz Excel',
+        ],
+        excerpt:
+          'Shopify schreibt jeden Artikel einer Bestellung in eine eigene Zeile. So erstellen Sie jeden Monat eine fehlerfreie Excel-Auswertung.',
+        directAnswerHeading: 'Kurzantwort für Shop-Teams',
+        directAnswer:
+          'Laden Sie Ihre Shopify-CSVs direkt in TabKlar Tab 3. Das Werkzeug korrigiert englische Punkt-Zahlen, fängt doppelte Bestellsummen ab und trennt Retouren sauber vom Umsatz. Sie speichern Ihr Setup einmal als .json-Datei und erstellen jeden Monat eine geprüfte Excel-Mappe.',
+        sections: [
+          {
+            heading: 'Warum rohe Shopify-CSVs in Excel falsche Umsätze zeigen',
+            paragraphs: [
+              'Kaufen Kunden zwei Artikel in einer Bestellung, legt Shopify zwei Zeilen an. Gesamtsummen wie „Total“ wiederholen sich laut Shopify-Hilfe oft in weiteren Spalten.',
+              'Addieren Sie die Spalte einfach mit SUMME, zählen Sie manche Bestellungen doppelt. Zudem nutzt Shopify englische Punkt-Beträge (129.90). Deutsches Excel liest diese Zahlen oft falsch.',
+            ],
+            bullets: [
+              'Klare Zahlen: Macht aus Punkt-Beträgen echte Euro-Zahlen und saubere Daten.',
+              'Schutz vor Doppelzählung: Prüft Bestellnummern (#1042), Datum und Betrag auf den Cent genau.',
+              'Brutto, Retouren und Netto: Trennt Gutschriften und Erstattungen automatisch vom Umsatz.',
+              'Vorlage für jeden Monat: Speichern Sie Ihre Spalten-Regeln als kleine .json-Datei.',
+            ],
+          },
+          {
+            heading: 'Was Studien über Fehler in Excel-Berichten zeigen',
+            paragraphs: [
+              'Studien von Prof. Raymond Panko (EuSpRIG) belegen ein hohes Risiko. Im Schnitt enthalten rund 94 % aller geprüften Firmen-Tabellen ernste Fehler.',
+              'Beim manuellen Prüfen finden Menschen oft nur 50 % bis 80 % dieser Fehler. TabKlar rechnet jeden Betrag in ganzen Cent (nach David Goldberg). Das Blatt Control_Totals zeigt am Ende exakt 0,00 € Abweichung.',
+            ],
+          },
+        ],
+        comparisonTable: {
+          caption: 'Manueller Shopify-Export vs. automatischer Bericht im Browser',
+          headers: ['Aufgabe im Monat', 'Manuell in Excel', 'Mit TabKlar im Browser'],
+          rows: [
+            ['Punkt-Zahlen (129.90)', 'Oft als Datum falsch gelesen', 'Sicher als echte Zahl gespeichert'],
+            ['Doppelte Bestellzeilen', 'Umsatz wird doppelt gezählt', 'Sofort erkannt und getrennt markiert'],
+            ['Nächster Monat', 'Spalten neu sortieren', '1 Klick über Ihr .json-Rezept'],
+            ['Datenschutz (DSGVO)', 'Upload in fremde Cloud-Tools', 'Bleibt zu 100 % auf Ihrem PC'],
+          ],
+        },
+        howToTitle: 'Shopify Monatsreport in 4 Schritten erstellen',
+        howToSteps: [
+          {
+            name: 'Bestellungen in Shopify exportieren',
+            text: 'Wählen Sie im Shopify-Admin Ihren Monat aus und laden Sie die CSV-Datei.',
+          },
+          {
+            name: 'Datei lokal in Tab 3 öffnen',
+            text: 'Ziehen Sie die Shopify-CSV sowie PayPal- oder Stripe-CSVs in das Browser-Werkzeug.',
+          },
+          {
+            name: 'Gruppierung wählen und Rezept sichern',
+            text: 'Wählen Sie Artikel (SKU) oder Monat und speichern Sie Ihr Setup als .json-Datei.',
+          },
+          {
+            name: 'Fertige Excel-Mappe laden',
+            text: 'Laden Sie KPI_Summary, Consolidated_Data und Exception_List mit echten SUMME-Formeln.',
+          },
+        ],
+        faqHeading: 'Häufige Fragen zum Shopify Monatsreport',
+        faqs: [
+          {
+            q: 'Klappt das mit deutschen und englischen Shopify-Exports?',
+            a: 'Ja. TabKlar erkennt englische Spalten wie Name oder Total sowie deutsche Spaltennamen.',
+          },
+          {
+            q: 'Kann ich Shopify mit PayPal- oder Stripe-Dateien bündeln?',
+            a: 'Ja. In Tab 3 laden Sie alle Monatsdateien zusammen in einen Bericht.',
+          },
+          {
+            q: 'Was kostet der Monatsreport bei TabKlar?',
+            a: 'In der 0 € Start-Aktion verarbeiten Sie bis zu 100.000 Zeilen je Datei kostenlos.',
+          },
+        ],
+        referencesHeading: 'Quellen, Studien & Dokumentation',
+        references: [
+          {
+            title: 'Exporting orders to a CSV file (Shopify Help Center)',
+            source: 'Shopify Inc.',
+            url: 'https://help.shopify.com/en/manual/orders/export-orders',
+            note: 'Zeigt den genauen Aufbau von Bestellzeilen und Summenspalten in Shopify-CSVs.',
+          },
+          {
+            title: "What We Don't Know About Spreadsheet Errors Today (arXiv:1602.02601)",
+            source: 'Raymond R. Panko / EuSpRIG',
+            year: '2016',
+            url: 'https://arxiv.org/abs/1602.02601',
+            note: 'Studie zu Fehlerquoten (~94 % fehlerhafte Tabellen) und Grenzen beim Prüfen.',
+          },
+          {
+            title: 'What Every Computer Scientist Should Know About Floating-Point Arithmetic',
+            source: 'David Goldberg · ACM Computing Surveys',
+            year: '1991',
+            url: 'https://doi.org/10.1145/103162.103163',
+            note: 'Erklärt Rundungsfehler bei Gleitkommazahlen und warum Finanz-Apps in Cent rechnen.',
+          },
+          {
+            title: 'Art. 25 DSGVO – Datenschutz durch Technikgestaltung',
+            source: 'DSGVO (EU 2016/679)',
+            year: '2016',
+            url: 'https://gdpr-info.eu/art-25-gdpr/',
+            note: 'Regelt datensparsame, lokale Verarbeitung von Kundendaten ohne Cloud-Upload.',
+          },
+        ],
+      },
+      'en-GB': {
+        title: 'How to Automate Your Shopify Monthly Excel Report Without Copy-and-Paste',
+        seoTitle: 'Automate Shopify Monthly Excel Report | TabKlar',
+        metaDescription:
+          'Turn monthly Shopify CSV exports into clean Excel workbooks locally: catch duplicate rows, split refunds and save reusable JSON recipes.',
+        keywords: [
+          'automate Shopify monthly Excel report',
+          'Shopify CSV export Excel report',
+          'Shopify monthly sales summary Excel',
+          'GDPR Shopify Excel reporting',
+        ],
+        excerpt:
+          'Shopify repeats order totals across product rows and uses US decimals. Build an accurate monthly Excel close locally in four clicks.',
+        directAnswerHeading: 'Direct Answer',
+        directAnswer:
+          'Drop your monthly Shopify CSV files into TabKlar Tab 3. The browser tool fixes dates and decimal points, catches duplicate order rows and splits refunds from sales. Save your rules once in a .json file so next month runs in one click with zero uploads.',
+        sections: [
+          {
+            heading: 'Why Raw Shopify CSVs Break Simple Excel Sums',
+            paragraphs: [
+              'Shopify Help docs note that multi-item orders span several rows. Order totals like Total and Subtotal repeat across lines.',
+              'A plain Excel SUM counts those repeated totals twice. Opening dot-decimal Shopify CSVs in European Excel also breaks numbers and dates.',
+            ],
+            bullets: [
+              'Clean numbers: Turns US dot decimals and timestamps into true typed Excel values.',
+              'No double-counting: Flags duplicate Order IDs (#1042) to the exact cent.',
+              'Gross, Refunds & Net: Splits credit notes and refunds cleanly from gross sales.',
+              'Reusable monthly recipe: Save your column setup once as a small .json file.',
+            ],
+          },
+          {
+            heading: 'What Research Says About Manual Excel Reports',
+            paragraphs: [
+              'Audits by Prof. Raymond Panko and EuSpRIG show ~94% of business spreadsheets contain errors. Manual checks catch only 50% to 80% of mistakes.',
+              'Following David Goldberg’s math proof on binary rounding drift, TabKlar counts every amount in whole cents. Your Control_Totals sheet proves exact 0.00 variance.',
+            ],
+          },
+        ],
+        comparisonTable: {
+          caption: 'Manual Shopify work vs automated local reporting',
+          headers: ['Monthly Task', 'Manual Excel Copy-Paste', 'TabKlar in Browser'],
+          rows: [
+            ['Multi-item order lines', 'Easy to sum order totals twice', 'Duplicate checks + Exception_List'],
+            ['Mixed EU / US decimals', 'Numbers turn into dates or shift', 'Typed numeric Excel cells to the cent'],
+            ['Next month close', 'Rebuild PivotTables again', 'One-click reload via .json recipe'],
+            ['Customer privacy (GDPR)', 'Emails uploaded to cloud tools', 'Zero uploads — stays on your PC'],
+          ],
+        },
+        howToTitle: 'Automate Your Shopify Monthly Report in 4 Steps',
+        howToSteps: [
+          {
+            name: 'Export monthly orders from Shopify',
+            text: 'Open Orders in Shopify Admin, pick your month and export the CSV file.',
+          },
+          {
+            name: 'Drop the CSV into Tab 3',
+            text: 'Add your Shopify CSV alongside any PayPal or Stripe files inside your browser.',
+          },
+          {
+            name: 'Pick SKU or Month grouping',
+            text: 'Check your KPI totals and save your rules as a small .json file.',
+          },
+          {
+            name: 'Download your 3-tab Excel file',
+            text: 'Export KPI_Summary, Consolidated_Data and Exception_List with live =SUM() formulas.',
+          },
+        ],
+        faqHeading: 'Frequently Asked Questions',
+        faqs: [
+          {
+            q: 'Does TabKlar handle mixed currencies like EUR and GBP?',
+            a: 'Yes. KPI_Summary builds a separate Gross, Refund and Net table for each currency.',
+          },
+          {
+            q: 'Are customer names or emails sent to a server?',
+            a: 'No. Every step runs inside your browser with zero file uploads.',
+          },
+          {
+            q: 'How many rows can I process right now?',
+            a: 'During our €0 Launch Offer, up to 100,000 rows per file are unlocked free.',
+          },
+        ],
+        referencesHeading: 'Research Papers & Official References',
+        references: [
+          {
+            title: 'Exporting orders to a CSV file (Shopify Help Center)',
+            source: 'Shopify Inc.',
+            url: 'https://help.shopify.com/en/manual/orders/export-orders',
+            note: 'Official guide explaining line-item CSV rows and repeated order-level columns.',
+          },
+          {
+            title: "What We Don't Know About Spreadsheet Errors Today (arXiv:1602.02601)",
+            source: 'Raymond R. Panko / EuSpRIG',
+            year: '2016',
+            url: 'https://arxiv.org/abs/1602.02601',
+            note: 'Research review showing ~94% spreadsheet defect rates and manual checking limits.',
+          },
+          {
+            title: 'What Every Computer Scientist Should Know About Floating-Point Arithmetic',
+            source: 'David Goldberg · ACM Computing Surveys',
+            year: '1991',
+            url: 'https://doi.org/10.1145/103162.103163',
+            note: 'Explains why binary floating-point rounds pennies and why whole cents stay exact.',
+          },
+          {
+            title: 'GDPR Article 25 – Data Protection by Design and by Default',
+            source: 'European Union GDPR',
+            year: '2016',
+            url: 'https://gdpr-info.eu/art-25-gdpr/',
+            note: 'Privacy rule supporting local browser handling of customer order files.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    id: 'shopify-orders-returns-analysis',
+    category: 'reports',
+    slugs: {
+      'de-DE': 'shopify-bestellungen-und-retouren-auswerten',
+      'en-GB': 'analyse-shopify-orders-and-refunds-excel',
+    },
+    publishedIso: '2026-12-01',
+    updatedIso: '2026-12-02',
+    readingMinutes: 6,
+    targetWorkspaceTab: 'report',
+    emitHowToSchema: true,
+    howToDurationIso: 'PT3M',
+    relatedIds: ['shopify-monthly-report-excel', 'ecommerce-monthly-report'],
+    locales: {
+      'de-DE': {
+        title: 'Shopify Bestellungen und Retouren sauber in Excel auswerten',
+        seoTitle: 'Shopify Bestellungen & Retouren auswerten | TabKlar',
+        metaDescription:
+          'Brutto-Umsatz, Retouren und Nettoerlös pro Artikel (SKU) in Shopify richtig berechnen – ohne doppelte Bestellungen oder vergessene Gutschriften.',
+        keywords: [
+          'Shopify Bestellungen und Retouren auswerten',
+          'Shopify Retourenquote Excel berechnen',
+          'Shopify Gutschrift Storno Excel',
+          'Nettoumsatz Shopify CSV berechnen',
+        ],
+        excerpt:
+          'In Deutschland kommt fast jedes vierte Paket zurück. Trennen Sie Retouren in Shopify sauber vom Umsatz, damit Ihre Margen stimmen.',
+        directAnswerHeading: 'Kurzantwort für Shop-Teams',
+        directAnswer:
+          'Trennen Sie Brutto-Umsatz, Retouren und Netto je Artikel (SKU) oder Monat. TabKlar erkennt „Refund“, „Retoure“, „Storno“ und Minus-Beträge direkt in der Shopify-CSV. Doppelte Bestellzeilen landen sauber in einer Prüfliste und jede Summe stimmt auf den Cent genau.',
+        sections: [
+          {
+            heading: 'Warum eine klare Retouren-Sicht den Gewinn schützt',
+            paragraphs: [
+              'Forscher der Universität Bamberg zeigen: Im deutschen Onlinehandel gehen rund 24 % aller Pakete zurück. Das sind über 550 Millionen Pakete im Jahr.',
+              'Eine Studie des EHI Retail Institute zeigt starke Unterschiede nach Branche. Bei Mode melden 67,5 % der Händler über 20 % Retouren. Bei Elektronik bleiben 94,5 % unter 10 %. Ohne genaue Zahlen je Artikel bleiben teure Ladenhüter unentdeckt.',
+            ],
+            bullets: [
+              'Retouren sofort abgezogen: Minus-Beträge, Refund, Retoure und Storno erkennt das Tool von selbst.',
+              'Klare SKU-Tabelle: Sehen Sie Brutto, Erstattungen und Netto je Artikel auf einen Blick.',
+              'Keine Doppelzählung: Mehrfache Bestellnummern wandern sauber in Exception_List.',
+              'Echte Excel-Formeln: KPI_Summary rechnet mit live =SUMME()-Formeln.',
+            ],
+          },
+          {
+            heading: 'Typische Fallen in Shopify-Retouren',
+            paragraphs: [
+              'Teil-Erstattungen stehen in Shopify oft in „Refunded Amount“ oder als eigene Zahlungszeile. Eine Studie von Powell, Baker und Lawson (Tuck School / EuSpRIG) zeigt: Versteckte Formelfehler kosten Firmen schnell viel Geld.',
+              'Deshalb erstellt TabKlar immer eine klare Gegenprobe. Quellsumme minus Ausnahmen ergibt exakt Ihre Ausgabesumme.',
+            ],
+          },
+        ],
+        comparisonTable: {
+          caption: 'Diese Kennzahlen berechnet TabKlar aus Ihren Shopify-Daten',
+          headers: ['Kennzahl', 'Was sie zeigt', 'Platz in Excel'],
+          rows: [
+            ['Bruttoumsatz', 'Alle positiven Bestellungen vor Retouren', 'KPI_Summary & je SKU'],
+            ['Retouren & Gutschriften', 'Alle erkannten Erstattungen und Stornos', 'Getrennt ausgewiesen'],
+            ['Nettoerlös', 'Bruttoumsatz minus Retouren', 'Live SUMME-Formel'],
+            ['Prüffälle (Exceptions)', 'Doppelte IDs oder unklare Formate', 'Blatt Exception_List'],
+          ],
+        },
+        howToTitle: 'Bestellungen und Retouren in 4 Schritten auswerten',
+        howToSteps: [
+          {
+            name: 'Bestell-CSV aus Shopify laden',
+            text: 'Laden Sie Ihren Monatszeitraum als CSV aus dem Shopify-Admin.',
+          },
+          {
+            name: 'Datei in Tab 3 öffnen',
+            text: 'Wählen Sie eine oder mehrere Dateien lokal im Browser aus.',
+          },
+          {
+            name: 'Nach SKU gruppieren',
+            text: 'Wählen Sie SKU, um sofort Retouren und Netto je Artikel zu sehen.',
+          },
+          {
+            name: 'Excel-Mappe speichern',
+            text: 'Laden Sie die 3-Blatt-Mappe und das .json-Rezept herunter.',
+          },
+        ],
+        faqHeading: 'Häufige Fragen zu Retouren',
+        faqs: [
+          {
+            q: 'Wie erkennt TabKlar Retouren und Gutschriften?',
+            a: 'Das Werkzeug erkennt Minus-Beträge, Refund-Spalten sowie Wörter wie Retoure, Refund oder Storno.',
+          },
+          {
+            q: 'Kann ich nach Artikel-SKU und Monat auswerten?',
+            a: 'Ja. Sie wechseln per Klick zwischen SKU, Kategorie, Datei und Monat.',
+          },
+          {
+            q: 'Bleiben Kundendaten auf meinem Computer?',
+            a: 'Ja. Alle Daten bleiben lokal in Ihrem Browser ohne Upload.',
+          },
+        ],
+        referencesHeading: 'Quellen, Studien & Dokumentation',
+        references: [
+          {
+            title: 'Europäischer Retourentacho im Onlinehandel',
+            source: 'Universität Bamberg (Retourenmanagement)',
+            url: 'https://retourenforschung.de',
+            note: 'Aktuelle Zahlen zu Retourenquoten (~24 % der Pakete, >550 Mio. Pakete pro Jahr).',
+          },
+          {
+            title: 'Versand-, Verpackungs- und Retourenmanagement im E-Commerce',
+            source: 'EHI Retail Institute',
+            url: 'https://www.ehi.org',
+            note: 'Zeigt Retouren nach Branche: Mode 67,5 % über 20 % vs. Elektronik 94,5 % bis 10 %.',
+          },
+          {
+            title: 'Exporting orders & transaction histories (CSV)',
+            source: 'Shopify Help Center',
+            url: 'https://help.shopify.com/en/manual/orders/export-orders',
+            note: 'Erklärt Bestell- und Erstattungs-Spalten im offiziellen Shopify CSV-Export.',
+          },
+          {
+            title: 'Impact of Errors in Operational Spreadsheets (arXiv:0801.0715)',
+            source: 'Powell, Baker & Lawson · Tuck School / EuSpRIG',
+            year: '2008',
+            url: 'https://arxiv.org/abs/0801.0715',
+            note: 'Zeigt die Folgen von Fehlern in ungesicherten Firmen-Tabellen.',
+          },
+        ],
+      },
+      'en-GB': {
+        title: 'How to Analyse Shopify Orders and Refunds in Excel Without Double-Counting',
+        seoTitle: 'Shopify Orders & Refunds Excel Analysis | TabKlar',
+        metaDescription:
+          'Split Shopify gross sales, refunds and net revenue by SKU locally: stop double-counting order lines and prove exact cent totals.',
+        keywords: [
+          'analyse Shopify orders and refunds Excel',
+          'Shopify refund report Excel',
+          'Shopify net sales by SKU spreadsheet',
+          'stop double counting Shopify CSV',
+        ],
+        excerpt:
+          'Parcel return rates average ~24% in major European markets. Split orders from refunds by SKU without double-counting multi-item rows.',
+        directAnswerHeading: 'Direct Answer',
+        directAnswer:
+          'Split gross orders, refunds and net sales at the SKU or month level. TabKlar reads Refund columns, minus signs and Credit Note tags inside your Shopify CSV. Duplicate order rows move into Exception_List and totals reconcile to the exact cent.',
+        sections: [
+          {
+            heading: 'Why Splitting Refunds by SKU Protects Margins',
+            paragraphs: [
+              'Research from the University of Bamberg shows ~24% of German e-commerce parcels come back—over 550 million returns per year.',
+              'An EHI Retail Institute study also shows huge gaps by product type. About 67.5% of fashion shops see >20% returns, while 94.5% of electronics stores stay under 10%. Without SKU-level numbers, high-return items silently eat your profit.',
+            ],
+            bullets: [
+              'Auto refund detection: Reads Refund Amount columns, negative numbers and Credit Note tags.',
+              'Clear SKU rollup: View Gross Sales, Refunds and Net Revenue per SKU side by side.',
+              'Duplicate guard: Overlapping dates or extra lines move into Exception_List.',
+              'Exact cent math: Whole-cent sums stop 1-cent rounding leaks across big sheets.',
+            ],
+          },
+          {
+            heading: 'Closing the Spreadsheet Error Gap',
+            paragraphs: [
+              'A study by Powell, Baker and Lawson (Tuck School / EuSpRIG) found major errors hidden inside live company spreadsheets.',
+              'Instead of trusting silent formulas, TabKlar exports Exception_List and Control_Totals so you verify 100% of rows in seconds.',
+            ],
+          },
+        ],
+        comparisonTable: {
+          caption: 'Order & refund metrics included in your Excel export',
+          headers: ['Metric', 'How It Works', 'Sheet Location'],
+          rows: [
+            ['Gross Revenue', 'Verified positive orders before refunds', 'KPI_Summary & per SKU'],
+            ['Refunds & Credit Notes', 'Parsed refund fields and negative lines', 'Shown separately per currency'],
+            ['Net Revenue', 'Gross Revenue minus verified Refunds', 'Live Excel =SUM() formula'],
+            ['Exception Rows', 'Duplicate IDs or unclear decimals', 'Kept safe on Exception_List'],
+          ],
+        },
+        howToTitle: 'Analyse Orders & Refunds in 4 Steps',
+        howToSteps: [
+          {
+            name: 'Export Shopify Orders CSV',
+            text: 'Download your monthly Orders CSV from Shopify Admin.',
+          },
+          {
+            name: 'Open the CSV in Tab 3',
+            text: 'Load one or more Shopify files directly in browser memory.',
+          },
+          {
+            name: 'Group by Product SKU',
+            text: 'Pick SKU grouping to see gross vs net sales and refunds per item.',
+          },
+          {
+            name: 'Download your Excel workbook',
+            text: 'Export KPI_Summary, Consolidated_Data and Exception_List locally.',
+          },
+        ],
+        faqHeading: 'Frequently Asked Questions',
+        faqs: [
+          {
+            q: 'How are partial refunds handled?',
+            a: 'TabKlar reads Refund Amount columns and negative lines and totals them separately from Gross Sales.',
+          },
+          {
+            q: 'Can I switch between SKU and monthly grouping?',
+            a: 'Yes. Switch between SKU, Category, File and Month before downloading.',
+          },
+          {
+            q: 'Does my store customer list leave my computer?',
+            a: 'Never. Everything runs locally inside your browser.',
+          },
+        ],
+        referencesHeading: 'Research Papers & Official References',
+        references: [
+          {
+            title: 'European Returns Monitor (Europäischer Retourentacho)',
+            source: 'University of Bamberg · Returns Research Group',
+            url: 'https://retourenforschung.de',
+            note: 'Shows ~24% B2C parcel return rate and >550M annual returns in Germany.',
+          },
+          {
+            title: 'Shipping, Packaging & Returns Management in E-Commerce',
+            source: 'EHI Retail Institute',
+            url: 'https://www.ehi.org',
+            note: 'Benchmarks showing >20% returns at 67.5% of fashion shops vs <=10% at 94.5% of electronics shops.',
+          },
+          {
+            title: 'Exporting orders to a CSV file',
+            source: 'Shopify Help Center',
+            url: 'https://help.shopify.com/en/manual/orders/export-orders',
+            note: 'Official Shopify layout for order line items, repeated totals and transaction CSVs.',
+          },
+          {
+            title: 'Impact of Errors in Operational Spreadsheets (arXiv:0801.0715)',
+            source: 'Powell, Baker & Lawson · Tuck School / EuSpRIG',
+            year: '2008',
+            url: 'https://arxiv.org/abs/0801.0715',
+            note: 'Study quantifying real business risks from hidden spreadsheet mistakes.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    id: 'amazon-seller-export-merge',
+    category: 'reports',
+    slugs: {
+      'de-DE': 'amazon-seller-export-zusammenfuehren',
+      'en-GB': 'merge-amazon-seller-exports-excel',
+    },
+    publishedIso: '2026-12-01',
+    updatedIso: '2026-12-02',
+    readingMinutes: 6,
+    targetWorkspaceTab: 'report',
+    emitHowToSchema: true,
+    howToDurationIso: 'PT4M',
+    relatedIds: ['ecommerce-monthly-report', 'merge-monthly-csv-files'],
+    locales: {
+      'de-DE': {
+        title: 'Amazon Seller Exporte für Europa sauber in Excel zusammenführen',
+        seoTitle: 'Amazon Seller Export in Excel zusammenführen | TabKlar',
+        metaDescription:
+          'Amazon DE, UK & EU Berichte (.csv, .tsv, .txt) mit verschiedenen Währungen und Zahlenformaten lokal im Browser zu einer Excel-Mappe verbinden.',
+        keywords: [
+          'Amazon Seller Export zusammenführen',
+          'Amazon Transaktionsbericht Excel CSV',
+          'Amazon FBA Bericht DE UK Währungen',
+          'Seller Central CSV zusammenführen',
+        ],
+        excerpt:
+          'Amazon DE, UK und FR nutzen gemischte Trennzeichen, Währungen und Datumsformate. Führen Sie alle Berichte sicher im Browser zusammen.',
+        directAnswerHeading: 'Kurzantwort für Amazon-Händler',
+        directAnswer:
+          'Laden Sie Ihre Amazon-Dateien (CSV, TSV oder TXT) zusammen in TabKlar Tab 3. Das Werkzeug erkennt Tabulator, Semikolon und Komma von selbst und überspringt Vorspann-Zeilen. Es rechnet DE- und UK-Zahlen in Cent um und baut getrennte Tabellen für EUR, GBP und USD.',
+        sections: [
+          {
+            heading: 'Warum Amazon-Berichte in Excel oft Chaos erzeugen',
+            paragraphs: [
+              'Im Seller Central unterscheiden sich Berichte stark je Land und Typ. Zeitraum-Berichte haben oft Hinweistexte vor der ersten Spaltenzeile. Viele FBA-Berichte sind Tab-getrennte .txt- oder .tsv-Dateien.',
+              'Mischen Sie Umsätze in EUR (Deutschland), GBP (Großbritannien) und USD, rechnet Excel schnell falsch. Oft gehen Komma und Punkt durcheinander oder Währungen werden blind addiert.',
+            ],
+            bullets: [
+              'Alle Trennzeichen erkannt: Verarbeitet Komma, Semikolon, Tabulator und Pipe sicher.',
+              'Kopfzeilen finden: Überspringt Info-Zeilen am Anfang und startet am echten Tabellenkopf.',
+              'Währungen sauber getrennt: Zeigt eigene Blöcke für EUR, GBP, CHF und USD in KPI_Summary.',
+              'Keine doppelten Bestellungen: Prüft Order ID, Datum, SKU und Betrag über alle Dateien.',
+            ],
+          },
+          {
+            heading: 'Klare Hinweise zu den Grenzen bei Amazon',
+            paragraphs: [
+              'TabKlar arbeitet rein lokal mit Ihren Export-Dateien. Sie geben keine Amazon-API-Schlüssel weiter und es gibt keinen Live-Abruf.',
+              'Hat eine Datei mehrere Geldspalten nebeneinander (wie Product Sales und Fees), summiert TabKlar Ihre Hauptspalte (z. B. Total). Alle anderen Spalten bleiben ab Spalte M komplett erhalten.',
+            ],
+          },
+        ],
+        comparisonTable: {
+          caption: 'Wie TabKlar verschiedene Amazon-Berichte sicher verarbeitet',
+          headers: ['Amazon-Bericht', 'Typisches Problem', 'Lösung im Browser'],
+          rows: [
+            ['Zeitraum-Bericht (DE / FR)', 'Vorspann + deutsches Komma', 'Kopfzeile gefunden + DE-Zahlen erkannt'],
+            ['Amazon UK (.co.uk)', 'Punkt-Zahlen + GBP-Währung', 'Eigener GBP-Block in KPI_Summary'],
+            ['FBA Bericht (.txt / .tsv)', 'Spalten verrutschen in Excel', 'Sicheres Tab-Parsing + .xlsx-Export'],
+            ['Doppelte Zeiträume', 'Gleiche Order ID in zwei Dateien', 'Sofort in Exception_List getrennt'],
+          ],
+        },
+        howToTitle: 'Amazon-Exporte in 4 Schritten zusammenführen',
+        howToSteps: [
+          {
+            name: 'Berichte im Seller Central laden',
+            text: 'Speichern Sie Ihre CSV-, TSV- oder TXT-Berichte je Land auf Ihrem PC.',
+          },
+          {
+            name: 'Alle Dateien in Tab 3 ablegen',
+            text: 'Wählen Sie alle Monatsdateien zusammen im Browser aus.',
+          },
+          {
+            name: 'Ausnahmen mit 1 Klick klären',
+            text: 'Wählen Sie bei gemischten DE/UK-Spalten das passende Datums- oder Zahlenformat.',
+          },
+          {
+            name: 'Fertige Excel-Mappe laden',
+            text: 'Exportieren Sie KPI_Summary (mit Währungen), Consolidated_Data und Exception_List.',
+          },
+        ],
+        faqHeading: 'Häufige Fragen zu Amazon-Exporten',
+        faqs: [
+          {
+            q: 'Liest TabKlar auch Tab-getrennte .txt- und .tsv-Dateien?',
+            a: 'Ja. Der Parser erkennt Komma, Semikolon, Tabulator und Pipe automatisch.',
+          },
+          {
+            q: 'Werden EUR und GBP einfach zusammengezählt?',
+            a: 'Nein. Bei Mischwährungen baut KPI_Summary eigene Untertabellen je Währung.',
+          },
+          {
+            q: 'Muss ich mein Amazon-Konto per API verbinden?',
+            a: 'Nein. Sie laden nur Ihre lokalen Dateien in den Browser – ohne Passwort oder API-Key.',
+          },
+        ],
+        referencesHeading: 'Quellen, Standards & Studien',
+        references: [
+          {
+            title: 'Amazon Selling Partner Docs – Reports & Financial Feeds',
+            source: 'Amazon Seller Central Docs',
+            url: 'https://developer-docs.amazon.com/sp-api/',
+            note: 'Erklärt Berichtsformate, Transaktionstypen und Abrechnungen bei Amazon.',
+          },
+          {
+            title: 'Common Format and MIME Type for CSV Files (RFC 4180)',
+            source: 'IETF · Y. Shafranovich',
+            year: '2005',
+            url: 'https://datatracker.ietf.org/doc/html/rfc4180',
+            note: 'Technischer Standard für Trennzeichen und Textfelder in CSV-Dateien.',
+          },
+          {
+            title: 'Spreadsheet Errors: What We Know. What We Think We Can Do (arXiv:0802.3457)',
+            source: 'Raymond R. Panko',
+            year: '2008',
+            url: 'https://arxiv.org/abs/0802.3457',
+            note: 'Zeigt hohe Fehlerquoten beim manuellen Zusammenführen großer Tabellen.',
+          },
+          {
+            title: 'What Every Computer Scientist Should Know About Floating-Point Arithmetic',
+            source: 'David Goldberg · ACM Computing Surveys',
+            year: '1991',
+            url: 'https://doi.org/10.1145/103162.103163',
+            note: 'Belegt, warum exakte Währungs-Summen mit ganzen Cent arbeiten müssen.',
+          },
+        ],
+      },
+      'en-GB': {
+        title: 'How to Merge Amazon Seller Central Exports Across EU & UK Stores in Excel',
+        seoTitle: 'Merge Amazon Seller Exports in Excel | TabKlar',
+        metaDescription:
+          'Merge Amazon DE, UK & EU CSV, TSV and TXT reports locally without broken decimals or mixed EUR/GBP totals. Clean Excel output in seconds.',
+        keywords: [
+          'merge Amazon Seller exports Excel',
+          'Amazon Date Range transaction CSV Excel',
+          'combine Amazon DE UK reports Excel',
+          'multi-currency Amazon reconciliation',
+        ],
+        excerpt:
+          'Amazon.de, .co.uk and .fr export CSV and tab-delimited TXT files with mixed decimals and currencies. Merge them cleanly inside your browser.',
+        directAnswerHeading: 'Direct Answer',
+        directAnswer:
+          'Drop all Amazon Seller Central CSV, TSV or TXT files into TabKlar Tab 3 together. The tool detects delimiters (comma, semicolon or Tab) and skips intro banner rows. It converts EU and UK decimals into whole cents and creates clean EUR, GBP and USD tables.',
+        sections: [
+          {
+            heading: 'Why European Amazon Files Break in Desktop Excel',
+            paragraphs: [
+              'Amazon Seller Central outputs Date Range CSVs with intro notes above the header row. Fulfilment reports often arrive as tab-delimited .txt or .tsv files.',
+              'Mixing UK GBP rows with German EUR exports by hand quickly swaps decimal dots and commas. Even worse, plain sums mix different currencies into one wrong total.',
+            ],
+            bullets: [
+              'Auto delimiter checks: Reads comma, semicolon, Tab and pipe formats cleanly.',
+              'Skips intro rows: Checks up to 20 banner lines to find the real header row.',
+              'Currency sub-tables: Splits EUR, GBP, CHF and USD cleanly inside KPI_Summary.',
+              'Cross-file duplicate checks: Stops overlapping export ranges from double-counting.',
+            ],
+          },
+          {
+            heading: 'Clear Scope Notes for Amazon Sellers',
+            paragraphs: [
+              'TabKlar runs 100% locally on your downloaded files. You share no Seller Central API keys and no background sync runs.',
+              'If a CSV holds several money columns side by side (like Product Sales and Fees), TabKlar sums your main Total column and keeps every other column intact from column M.',
+            ],
+          },
+        ],
+        comparisonTable: {
+          caption: 'How TabKlar handles regional Amazon exports',
+          headers: ['Amazon Export Type', 'Common Excel Issue', 'TabKlar Browser Behaviour'],
+          rows: [
+            ['Date Range CSV (DE / FR)', 'Intro lines + comma decimals', 'Skips banners + parses EU numbers'],
+            ['Amazon UK (.co.uk) CSV', 'Dot decimals + GBP currency', 'Separate GBP block in KPI_Summary'],
+            ['FBA Reports (.txt / .tsv)', 'Broken columns on double-click', 'Clean Tab parsing + typed .xlsx output'],
+            ['Overlapping date ranges', 'Same Order ID in two files', 'Flagged cleanly in Exception_List'],
+          ],
+        },
+        howToTitle: 'Merge Multi-Country Amazon Files in 4 Steps',
+        howToSteps: [
+          {
+            name: 'Download your Seller Central reports',
+            text: 'Save your Date Range or Order CSV/TSV/TXT exports locally per store.',
+          },
+          {
+            name: 'Drop all files into Tab 3',
+            text: 'Select all monthly exports together with zero cloud upload.',
+          },
+          {
+            name: 'Resolve any flagged dialects',
+            text: 'Use one-click dialect buttons if EU and UK formats mix.',
+          },
+          {
+            name: 'Download your reconciled workbook',
+            text: 'Export KPI_Summary, Consolidated_Data and Exception_List with live =SUM() formulas.',
+          },
+        ],
+        faqHeading: 'Frequently Asked Questions',
+        faqs: [
+          {
+            q: 'Does TabKlar read tab-delimited Amazon .txt and .tsv files?',
+            a: 'Yes. It checks comma, semicolon, Tab and pipe delimiters across every file.',
+          },
+          {
+            q: 'Will EUR and GBP ever be added into one blind sum?',
+            a: 'No. Mixed currencies automatically show separate breakdown tables in KPI_Summary.',
+          },
+          {
+            q: 'Do I have to connect my Amazon account via API?',
+            a: 'No. Just drop your exported files locally in the browser.',
+          },
+        ],
+        referencesHeading: 'Research Papers & Official References',
+        references: [
+          {
+            title: 'Amazon Selling Partner Docs – Reports & Financial Feeds',
+            source: 'Amazon Seller Central Docs',
+            url: 'https://developer-docs.amazon.com/sp-api/',
+            note: 'Official reference on Amazon transaction, settlement and order export formats.',
+          },
+          {
+            title: 'Common Format and MIME Type for CSV Files (RFC 4180)',
+            source: 'IETF · Y. Shafranovich',
+            year: '2005',
+            url: 'https://datatracker.ietf.org/doc/html/rfc4180',
+            note: 'Core CSV specification for quoted cells, delimiters and header rows.',
+          },
+          {
+            title: 'Spreadsheet Errors: What We Know. What We Think We Can Do (arXiv:0802.3457)',
+            source: 'Raymond R. Panko',
+            year: '2008',
+            url: 'https://arxiv.org/abs/0802.3457',
+            note: 'Study highlighting high defect rates in manual spreadsheet merges.',
+          },
+          {
+            title: 'What Every Computer Scientist Should Know About Floating-Point Arithmetic',
+            source: 'David Goldberg · ACM Computing Surveys',
+            year: '1991',
+            url: 'https://doi.org/10.1145/103162.103163',
+            note: 'Shows why exact accounting rollups rely on integer-cent math.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    id: 'ebay-sales-report-excel',
+    category: 'excel',
+    slugs: {
+      'de-DE': 'ebay-verkaufsbericht-excel-auswerten',
+      'en-GB': 'analyse-ebay-sales-report-excel',
+    },
+    publishedIso: '2026-12-01',
+    updatedIso: '2026-12-02',
+    readingMinutes: 5,
+    targetWorkspaceTab: 'cleanup',
+    emitHowToSchema: true,
+    howToDurationIso: 'PT3M',
+    relatedIds: ['datev-csv-excel-cleanup', 'ecommerce-monthly-report'],
+    locales: {
+      'de-DE': {
+        title: 'eBay Verkaufsbericht im Verkäufer-Cockpit Pro sauber in Excel auswerten',
+        seoTitle: 'eBay Verkaufsbericht in Excel auswerten | TabKlar',
+        metaDescription:
+          'eBay Bestell- und Zahlungsberichte ohne kaputte Umlaute, gekürzte Postleitzahlen oder Formel-Risiken sauber in Excel öffnen – lokal im Browser.',
+        keywords: [
+          'eBay Verkaufsbericht Excel auswerten',
+          'eBay Verkäufer Cockpit Pro CSV Excel',
+          'eBay Transaktionsbericht bereinigen',
+          'eBay Bestellbericht Postleitzahl Null',
+        ],
+        excerpt:
+          'Excel schneidet beim Öffnen von eBay-CSVs oft Nullen bei Postleitzahlen ab und zerstört Umlaute. So bereiten Sie den Bericht sauber auf.',
+        directAnswerHeading: 'Kurzantwort für eBay-Händler',
+        directAnswer:
+          'Laden Sie Ihren eBay-Bestellbericht oder Zahlungs-Bericht direkt in TabKlar Tab 1. Das Werkzeug rettet deutsche Umlaute, schützt führende Nullen bei Bestellnummern und Postleitzahlen und entschärft riskante Formel-Zeichen (OWASP CWE-1236). Am Ende laden Sie eine fertig geprüfte Excel-Datei herunter.',
+        sections: [
+          {
+            heading: 'Drei typische Excel-Fehler bei eBay-CSVs',
+            paragraphs: [
+              'Im eBay Verkäufer-Cockpit Pro gibt es zwei wichtige CSVs: den Bestellbericht für den Versand und den Zahlungs-Bericht für Buchhaltung und Umsätze.',
+              'Öffnet Excel diese UTF-8-Dateien per Doppelklick, fehlt oft die BOM-Markierung. Aus „München“ wird „MÃ¼nchen“, lange Nummern werden zu „2,54E+11“ und Postleitzahlen wie 01067 verlieren die führende Null.',
+            ],
+            bullets: [
+              'Klare Umlaute: Erkennt UTF-8 und Windows-1252 und exportiert mit UTF-8 BOM.',
+              'Sichere Nummern: Bestell- und Artikelnummern bleiben als exakter Text erhalten.',
+              'Schutz vor Formeln: Käufernotizen mit =, +, - oder @ werden nach OWASP-Regel entschärft.',
+              'Exakte Summen: Negative Erstattungen bleiben echte Zahlen und stimmen auf den Cent.',
+            ],
+          },
+          {
+            heading: 'Wichtig für die Buchhaltung: Bestellbericht vs. Zahlungs-Bericht',
+            paragraphs: [
+              'Der normale eBay-Bestellbericht enthält Artikel, Versandkosten und Adressen, aber keine eBay-Gebühren. Für vollständige Finanzzahlen laden Sie im Verkäufer-Cockpit Pro zusätzlich den Bericht unter Zahlungen > Berichte.',
+              'Beide Dateien lassen sich in Tab 1 einzeln bereinigen oder in Tab 3 mit Shopify und Amazon bündeln.',
+            ],
+          },
+        ],
+        comparisonTable: {
+          caption: 'eBay-CSV per Doppelklick vs. Bereinigung mit TabKlar',
+          headers: ['Feld im Bericht', 'Doppelklick in Excel', 'Mit TabKlar'],
+          rows: [
+            ['Umlaute (Name / Stadt)', 'Oft kaputt (MÃ¼nchen)', 'Sauber dekodiert + UTF-8 BOM'],
+            ['Bestell- & Artikelnummer', 'Wird zu 2,54E+11 gekürzt', 'Exakt als Text im .xlsx erhalten'],
+            ['Notizen mit = oder +', 'Können Formeln starten', 'Nach OWASP CWE-1236 entschärft'],
+            ['Umsatz & Rückerstattung', 'Textzellen stören SUMME', 'Echte Zahlen + 0,00 € Gegenprobe'],
+          ],
+        },
+        howToTitle: 'eBay-Bericht in 4 Schritten sicher aufbereiten',
+        howToSteps: [
+          {
+            name: 'CSV im Verkäufer-Cockpit Pro laden',
+            text: 'Laden Sie Ihren Bestell- oder Zahlungs-Bericht lokal herunter.',
+          },
+          {
+            name: 'Datei in TabKlar (Tab 1) öffnen',
+            text: 'Ziehen Sie die CSV-Datei in Tab 1 – ohne Cloud-Upload.',
+          },
+          {
+            name: 'Spalten und Prüfliste prüfen',
+            text: 'Prüfen Sie Datum, Bestellnummer und Betrag; Zusatzspalten bleiben ab Spalte M.',
+          },
+          {
+            name: 'Saubere Excel-Datei laden',
+            text: 'Speichern Sie Clean_Data, Exceptions und Control_Totals als .xlsx-Datei.',
+          },
+        ],
+        faqHeading: 'Häufige Fragen zu eBay-Berichten',
+        faqs: [
+          {
+            q: 'Bleiben Zusatzspalten wie Versandkosten und Artikelnummer erhalten?',
+            a: 'Ja. Alle weiteren Spalten übernimmt TabKlar komplett ab Spalte M.',
+          },
+          {
+            q: 'Schützt TabKlar vor gefährlichen Formeln in Käufernotizen?',
+            a: 'Ja. Textzellen mit =, +, -, @ oder Tab am Anfang erhalten ein Schutz-Apostroph.',
+          },
+          {
+            q: 'Kann ich eBay mit Shopify und Amazon gemeinsam auswerten?',
+            a: 'Ja. Nutzen Sie dafür einfach Tab 3 (Monatsbericht automatisieren).',
+          },
+        ],
+        referencesHeading: 'Quellen, Standards & Dokumentation',
+        references: [
+          {
+            title: 'eBay Verkäufer-Cockpit Pro – Bestell- und Zahlungsberichte',
+            source: 'eBay Deutschland',
+            url: 'https://www.ebay.de/sh/ovw',
+            note: 'Unterscheidet Bestell-Exporte für Versand und Zahlungsberichte für Buchhaltung.',
+          },
+          {
+            title: 'Common Format and MIME Type for CSV Files (RFC 4180)',
+            source: 'IETF · Y. Shafranovich',
+            year: '2005',
+            url: 'https://datatracker.ietf.org/doc/html/rfc4180',
+            note: 'CSV-Standard und Erklärung, warum Excel ohne BOM oft falsche Zeichen zeigt.',
+          },
+          {
+            title: 'CSV Injection (OWASP CWE-1236 Prevention)',
+            source: 'OWASP Foundation',
+            url: 'https://owasp.org/www-community/attacks/CSV_Injection',
+            note: 'Sicherheitsregel zum Schutz vor schädlichen Formel-Präfixen in Bestelldaten.',
+          },
+          {
+            title: 'Impact of Errors in Operational Spreadsheets (arXiv:0801.0715)',
+            source: 'Powell, Baker & Lawson · Tuck School / EuSpRIG',
+            year: '2008',
+            url: 'https://arxiv.org/abs/0801.0715',
+            note: 'Zeigt typische Fehlerfolgen bei ungeprüften Tabellenimporten.',
+          },
+        ],
+      },
+      'en-GB': {
+        title: 'How to Clean and Analyse eBay Seller Hub Sales Reports in Excel',
+        seoTitle: 'Analyse eBay Sales Reports in Excel | TabKlar',
+        metaDescription:
+          'Clean eBay Seller Hub Orders and Payment CSVs locally without garbled characters, lost leading zeros or formula risks. Ready for Excel.',
+        keywords: [
+          'analyse eBay sales report Excel',
+          'eBay Seller Hub CSV Excel',
+          'fix eBay CSV encoding leading zeros',
+          'eBay transaction report Excel cleanup',
+        ],
+        excerpt:
+          'Opening eBay CSVs directly in Excel often strips leading zeros from postcodes and breaks German umlauts or IDs. Clean them safely in seconds.',
+        directAnswerHeading: 'Direct Answer',
+        directAnswer:
+          'Drop your eBay Seller Hub Orders or Payment CSV into TabKlar Tab 1. The browser tool decodes UTF-8 and Windows-1252 text cleanly, keeps order IDs intact and blocks risky formula prefixes (OWASP CWE-1236). Export a verified .xlsx file ready for your bookkeeper.',
+        sections: [
+          {
+            heading: 'Three Excel Issues When Opening eBay CSVs',
+            paragraphs: [
+              'eBay Seller Hub offers two main CSV exports: the Orders Report (shipping and item lines) and the Payment Transaction Report (sales, refunds and payouts).',
+              'Opening raw UTF-8 files via Excel double-click often omits the Byte Order Mark (BOM). City names like München turn into MÃ¼nchen, long item IDs shrink to 2.54E+11 and leading zeros vanish from postcodes.',
+            ],
+            bullets: [
+              'Clean UTF-8 BOM text: European names and umlauts display properly in desktop Excel.',
+              'Intact IDs: Keeps eBay Order Numbers and Item IDs as exact strings.',
+              'OWASP CWE-1236 safety: Escapes risky =, +, - or @ prefixes in buyer notes.',
+              'Exact totals: Keeps refunds numeric and proves 0.00 variance in Control_Totals.',
+            ],
+          },
+          {
+            heading: 'Orders Report vs Payment Report',
+            paragraphs: [
+              'Remember that eBay’s Orders Report covers shipping and buyer prices without final value fees. For full accounting figures, download the Payment Report under Seller Hub > Payments > Reports.',
+              'You can clean either CSV in Tab 1 or merge them with Shopify and Amazon in Tab 3.',
+            ],
+          },
+        ],
+        comparisonTable: {
+          caption: 'Raw Excel double-click vs TabKlar cleanup for eBay CSVs',
+          headers: ['eBay CSV Column', 'Raw Excel Double-Click', 'After TabKlar Cleanup'],
+          rows: [
+            ['Buyer names & cities', 'Broken text (MÃ¼nchen)', 'Decoded cleanly + UTF-8 BOM'],
+            ['Order & Item IDs', 'Shrunk to 2.54E+11', 'Saved cleanly as exact text'],
+            ['Notes starting with =', 'Can trigger Excel formulas', 'Escaped safely per OWASP CWE-1236'],
+            ['Sales & Refunds', 'Text cells break SUM()', 'Typed numbers + Control_Totals proof'],
+          ],
+        },
+        howToTitle: 'Clean eBay Sales Reports in 4 Steps',
+        howToSteps: [
+          {
+            name: 'Download your eBay CSV report',
+            text: 'Save the Orders or Payments CSV locally from eBay Seller Hub.',
+          },
+          {
+            name: 'Drop the file into TabKlar Tab 1',
+            text: 'Open Excel & CSV Cleanup in your browser with zero file upload.',
+          },
+          {
+            name: 'Check mapped fields & extra columns',
+            text: 'Verify Date, Order ID, SKU and Amount; extra fields stay intact from column M.',
+          },
+          {
+            name: 'Download your clean .xlsx workbook',
+            text: 'Export Clean_Data, Exceptions and Control_Totals or a UTF-8 BOM CSV.',
+          },
+        ],
+        faqHeading: 'Frequently Asked Questions',
+        faqs: [
+          {
+            q: 'Are extra eBay columns like shipping cost preserved?',
+            a: 'Yes. Unmapped columns from your CSV stay intact from column M onwards.',
+          },
+          {
+            q: 'How do you handle formula injection in buyer notes?',
+            a: 'Text starting with =, +, -, @ or Tab gets a leading apostrophe, while negative refunds stay numbers.',
+          },
+          {
+            q: 'Can I merge eBay with Shopify and Amazon files?',
+            a: 'Yes. Drop all monthly files together in Tab 3 (Monthly Report Automation).',
+          },
+        ],
+        referencesHeading: 'Research Papers & Official References',
+        references: [
+          {
+            title: 'eBay Seller Hub – Orders & Payments Reports Overview',
+            source: 'eBay Inc.',
+            url: 'https://www.ebay.de/sh/ovw',
+            note: 'Platform guide comparing Orders shipping CSVs with Payments transaction CSVs.',
+          },
+          {
+            title: 'Common Format and MIME Type for CSV Files (RFC 4180)',
+            source: 'IETF · Y. Shafranovich',
+            year: '2005',
+            url: 'https://datatracker.ietf.org/doc/html/rfc4180',
+            note: 'CSV standard explaining delimiter rules and Excel character encoding.',
+          },
+          {
+            title: 'CSV Injection (OWASP CWE-1236 Mitigation)',
+            source: 'OWASP Foundation',
+            url: 'https://owasp.org/www-community/attacks/CSV_Injection',
+            note: 'Security guide to stop untrusted checkout strings running formulas in Excel.',
+          },
+          {
+            title: 'Impact of Errors in Operational Spreadsheets (arXiv:0801.0715)',
+            source: 'Powell, Baker & Lawson · Tuck School / EuSpRIG',
+            year: '2008',
+            url: 'https://arxiv.org/abs/0801.0715',
+            note: 'Study highlighting risks in unverified spreadsheet imports.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    id: 'ecommerce-monthly-report',
+    category: 'reports',
+    slugs: {
+      'de-DE': 'monatsreport-fuer-onlinehandel',
+      'en-GB': 'monthly-ecommerce-reporting-excel',
+    },
+    publishedIso: '2026-12-01',
+    updatedIso: '2026-12-02',
+    readingMinutes: 6,
+    targetWorkspaceTab: 'report',
+    emitHowToSchema: true,
+    howToDurationIso: 'PT4M',
+    relatedIds: ['shopify-monthly-report-excel', 'amazon-seller-export-merge'],
+    locales: {
+      'de-DE': {
+        title: 'Monatsreport für den Onlinehandel: Shopify, Amazon & eBay sauber bündeln',
+        seoTitle: 'Monatsreport für Onlinehandel in Excel | TabKlar',
+        metaDescription:
+          'Shop- und Marktplatz-Exporte (Shopify, Amazon, eBay, PayPal) jeden Monat lokal im Browser bündeln – mit SUMME-Formeln und .json-Rezept.',
+        keywords: [
+          'Monatsreport für Onlinehandel',
+          'Ecommerce Monatsabschluss Excel',
+          'Multichannel Umsatz Retouren Bericht',
+          'Shopify Amazon eBay Excel zusammenführen',
+        ],
+        excerpt:
+          'Onlinehändler verlieren am Monatsende oft Stunden mit Datei-Chaos. So bündeln Sie Shopify, Amazon und eBay in unter fünf Minuten.',
+        directAnswerHeading: 'Kurzantwort für Onlinehändler',
+        directAnswer:
+          'Laden Sie Ihre Monats-CSVs aus Shopify, Amazon, eBay und PayPal gemeinsam in TabKlar Tab 3. Das Werkzeug prüft alle Spalten, fängt doppelte Bestellungen ab und rechnet Brutto, Retouren und Netto auf den Cent genau. Sie erhalten eine fertige 3-Blatt-Excel-Mappe ohne Cloud-Upload.',
+        sections: [
+          {
+            heading: 'Warum Berichte über mehrere Kanäle oft Fehler haben',
+            paragraphs: [
+              'Am Monatsende treffen sehr verschiedene Dateien zusammen. Shopify nutzt Punkt-Zahlen, Amazon sendet Tab-Dateien in mehreren Währungen und eBay liefert deutsche CSVs.',
+              'Laut Prof. Raymond Panko enthalten rund 94 % aller manuell gepflegten Tabellen Fehler. Zudem zeigt die Uni Bamberg rund 24 % Retouren im deutschen Onlinehandel. Wer Daten per Hand kopiert, verliert schnell den Überblick.',
+            ],
+            bullets: [
+              'Alle Kanäle zusammen: CSV-, TSV-, TXT- und XLSX-Dateien in einem Lauf einlesen.',
+              'Cent-genau rechnen: Ganzzahl-Cent-Logik nach David Goldberg verhindert Rundungsfehler.',
+              'Währungen getrennt: EUR, CHF, GBP und USD stehen in eigenen Summenblöcken.',
+              'Rezept wieder nutzen: Einmal als .json speichern und jeden Monat per Klick laden.',
+            ],
+          },
+          {
+            heading: 'Datenschutz (DSGVO) und Nachweise (GoBD)',
+            paragraphs: [
+              'Bestell-CSVs enthalten Namen, Adressen und E-Mails Ihrer Kunden. In TabKlar bleiben alle Daten lokal auf Ihrem Rechner (Art. 25 DSGVO).',
+              'Für saubere Unterlagen nach GoBD liefert Control_Totals zusammen mit Exception_List einen klaren Abgleich. Hinweis: Ein Tool ersetzt kein Archivsystem und keine Steuerberatung, spart Ihrem Steuerbüro aber viel Sucharbeit.',
+            ],
+          },
+        ],
+        comparisonTable: {
+          caption: 'Alle Verkaufskanäle sauber in einem Monatsbericht',
+          headers: ['Kanal', 'Typisches Problem', 'Ausgabe in TabKlar'],
+          rows: [
+            ['Shopify', 'Punkt-Zahlen + doppelte Zeilen', 'ISO-Datum + Netto je SKU'],
+            ['Amazon Seller', 'Tab-Dateien + Mischwährungen', 'Eigene Währungs-Blöcke'],
+            ['eBay Cockpit', 'Umlaute + gekürzte IDs', 'UTF-8 sauber + exakte Text-IDs'],
+            ['PayPal / Stripe', 'Minus-Gebühren & Stornos', 'Sauber als Retoure / Abzug gebucht'],
+          ],
+        },
+        howToTitle: 'Onlinehandel-Monatsreport in 4 Schritten erstellen',
+        howToSteps: [
+          {
+            name: 'Alle Kanal-Exporte sammeln',
+            text: 'Laden Sie Ihre Monatsberichte aus Shopify, Amazon, eBay und PayPal herunter.',
+          },
+          {
+            name: 'Dateien gemeinsam in Tab 3 öffnen',
+            text: 'Ziehen Sie alle Dateien zusammen in Tab 3 im Browser.',
+          },
+          {
+            name: 'Nach Kanal oder SKU auswerten',
+            text: 'Wählen Sie „Quelldatei“ für Kanäle oder „SKU“ für Produkte und Retouren.',
+          },
+          {
+            name: 'Excel-Mappe und Rezept laden',
+            text: 'Exportieren Sie KPI_Summary, Consolidated_Data und Exception_List plus .json-Rezept.',
+          },
+        ],
+        faqHeading: 'Häufige Fragen zum Monatsreport',
+        faqs: [
+          {
+            q: 'Kann ich den Umsatz je Verkaufskanal getrennt sehen?',
+            a: 'Ja. Wählen Sie „Quelldatei“ als Gruppe, dann zeigt KPI_Summary jede Quelle einzeln.',
+          },
+          {
+            q: 'Was passiert, wenn einer Datei eine Pflichtspalte fehlt?',
+            a: 'TabKlar nennt genau den Dateinamen und verschiebt diese Zeilen in Exception_List.',
+          },
+          {
+            q: 'Wie viele Dateien lassen sich aktuell kostenlos bündeln?',
+            a: 'In der 0 € Start-Aktion bündeln Sie beliebig viele Dateien bis je 100.000 Zeilen.',
+          },
+        ],
+        referencesHeading: 'Quellen, Studien & Grundlagen',
+        references: [
+          {
+            title: "What We Don't Know About Spreadsheet Errors Today (arXiv:1602.02601)",
+            source: 'Raymond R. Panko / EuSpRIG',
+            year: '2016',
+            url: 'https://arxiv.org/abs/1602.02601',
+            note: 'Zeigt die hohe Fehlerquote in manuell gebauten Berichts-Tabellen.',
+          },
+          {
+            title: 'What Every Computer Scientist Should Know About Floating-Point Arithmetic',
+            source: 'David Goldberg · ACM Computing Surveys',
+            year: '1991',
+            url: 'https://doi.org/10.1145/103162.103163',
+            note: 'Zeigt mathematisch, warum Finanzberichte auf ganzen Cent basieren sollten.',
+          },
+          {
+            title: 'Europäischer Retourentacho im Onlinehandel',
+            source: 'Universität Bamberg (Retourenmanagement)',
+            url: 'https://retourenforschung.de',
+            note: 'Belegt ~24 % Retourenquote und den Nutzen getrennter Brutto/Netto-Zahlen.',
+          },
+          {
+            title: 'GoBD – Grundsätze elektronischer Buchführung',
+            source: 'Bundesministerium der Finanzen (BMF)',
+            url: 'https://www.bundesfinanzministerium.de',
+            note: 'Vorgaben für nachvollziehbare und prüfbare Auswertungen in Unternehmen.',
+          },
+        ],
+      },
+      'en-GB': {
+        title: 'Monthly Reporting for Online Shops: Merging Shopify, Amazon & eBay in Excel',
+        seoTitle: 'Monthly Ecommerce Excel Reporting Guide | TabKlar',
+        metaDescription:
+          'Combine Shopify, Amazon, eBay and payment CSV exports locally: exact gross, refunds and net KPIs with reusable JSON recipes.',
+        keywords: [
+          'monthly ecommerce reporting Excel',
+          'merge Shopify Amazon eBay Excel',
+          'multi-channel ecommerce monthly close',
+          'GDPR ecommerce spreadsheet consolidation',
+        ],
+        excerpt:
+          'Online retailers waste hours stitching together Shopify, Amazon and eBay spreadsheets every month. Merge all channels locally in minutes.',
+        directAnswerHeading: 'Direct Answer',
+        directAnswer:
+          'Drop your monthly files from Shopify, Amazon, eBay and payment tools together into TabKlar Tab 3. The browser tool checks every file’s columns, prevents cross-file duplicates and calculates Gross, Refunds and Net Revenue in whole cents. Export one 3-tab Excel file with zero uploads.',
+        sections: [
+          {
+            heading: 'Why Multi-Channel Ecommerce Reports Drift',
+            paragraphs: [
+              'At month-end, finance teams mix very different exports. Shopify sends dot decimals, Amazon sends Tab files in mixed currencies and eBay exports local CSVs.',
+              'Audits by Prof. Raymond Panko find errors in ~94% of live spreadsheets. Meanwhile, Bamberg University studies track ~24% B2C parcel return rates in key EU markets. Manual copy-pasting hides true net profit.',
+            ],
+            bullets: [
+              'One run for all tools: Combine CSV, TSV, TXT and XLSX files together.',
+              'Whole-cent math: Avoids floating-point penny drift across large order tables.',
+              'Separate currency tables: Lists EUR, GBP, CHF and USD cleanly on KPI_Summary.',
+              'Portable JSON recipes: Save your setup once and run next month in one click.',
+            ],
+          },
+          {
+            heading: 'Privacy by Design for Order Data',
+            paragraphs: [
+              'Store exports hold customer names, emails and home cities. Running reports client-side keeps customer data safely on your device (GDPR Art. 25).',
+              'Each workbook pairs KPI_Summary with Exception_List and Control_Totals so external accountants verify every euro or pound quickly.',
+            ],
+          },
+        ],
+        comparisonTable: {
+          caption: 'Multi-channel exports unified in one workbook',
+          headers: ['Sales Channel', 'Typical Raw Issue', 'TabKlar Output'],
+          rows: [
+            ['Shopify', 'Repeated totals + US dots', 'Deduplicated + SKU / Month view'],
+            ['Amazon Seller', 'Tab files + mixed EUR/GBP', 'Clean currency blocks in KPI_Summary'],
+            ['eBay Seller Hub', 'Broken accents + ID formatting', 'UTF-8 clean + exact text IDs'],
+            ['PayPal / Stripe', 'Fee and refund signs', 'Separated cleanly into Refunds & Net'],
+          ],
+        },
+        howToTitle: 'Build Your Monthly Ecommerce Report in 4 Steps',
+        howToSteps: [
+          {
+            name: 'Gather your monthly channel exports',
+            text: 'Save your Shopify, Amazon, eBay and payment files in one local folder.',
+          },
+          {
+            name: 'Drop all files together into Tab 3',
+            text: 'Select every monthly export at once inside your browser.',
+          },
+          {
+            name: 'Group by Source File or SKU',
+            text: 'Pick Source File to compare channels or SKU for product and refund insights.',
+          },
+          {
+            name: 'Download workbook and JSON recipe',
+            text: 'Export KPI_Summary, Consolidated_Data, Exception_List and your .json recipe.',
+          },
+        ],
+        faqHeading: 'Frequently Asked Questions',
+        faqs: [
+          {
+            q: 'Can I compare revenue by sales channel automatically?',
+            a: 'Yes. Pick Source File grouping to see Gross, Refunds and Net per channel file.',
+          },
+          {
+            q: 'What if one export misses a required column?',
+            a: 'TabKlar alerts you with the exact filename and isolates those rows in Exception_List.',
+          },
+          {
+            q: 'How many files can I merge right now?',
+            a: 'Under our €0 Launch Offer, unlimited source files up to 100,000 rows per file are free.',
+          },
+        ],
+        referencesHeading: 'Research Papers & Official References',
+        references: [
+          {
+            title: "What We Don't Know About Spreadsheet Errors Today (arXiv:1602.02601)",
+            source: 'Raymond R. Panko / EuSpRIG',
+            year: '2016',
+            url: 'https://arxiv.org/abs/1602.02601',
+            note: 'Shows why manual multi-sheet consolidation often produces hidden defects.',
+          },
+          {
+            title: 'What Every Computer Scientist Should Know About Floating-Point Arithmetic',
+            source: 'David Goldberg · ACM Computing Surveys',
+            year: '1991',
+            url: 'https://doi.org/10.1145/103162.103163',
+            note: 'Explains why whole-cent integer math keeps accounting totals exact.',
+          },
+          {
+            title: 'European Returns Monitor (Europäischer Retourentacho)',
+            source: 'University of Bamberg · Returns Research Group',
+            url: 'https://retourenforschung.de',
+            note: 'Tracks ~24% B2C parcel return rates showing why Net vs Gross separation matters.',
+          },
+          {
+            title: 'GoBD – Principles for Electronic Accounting Records',
+            source: 'German Federal Ministry of Finance (BMF)',
+            url: 'https://www.bundesfinanzministerium.de',
+            note: 'Framework for traceable and unaltered transaction record keeping in Germany.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    id: 'merge-monthly-csv-files',
+    category: 'reports',
+    slugs: {
+      'de-DE': 'csv-dateien-monatlich-zusammenfuehren',
+      'en-GB': 'merge-monthly-csv-files-excel',
+    },
+    publishedIso: '2026-12-01',
+    updatedIso: '2026-12-02',
+    readingMinutes: 5,
+    targetWorkspaceTab: 'report',
+    emitHowToSchema: true,
+    howToDurationIso: 'PT3M',
+    relatedIds: ['fix-csv-delimiters-decimals', 'monthly-excel-reports-smes'],
+    locales: {
+      'de-DE': {
+        title: 'CSV-Dateien monatlich zusammenführen – ohne Spaltenchaos und kaputte Umlaute',
+        seoTitle: 'CSV-Dateien monatlich zusammenführen | TabKlar',
+        metaDescription:
+          'CSV-, TSV- und Excel-Dateien trotz Semikolon/Komma-Mix, anderer Spaltenfolge und Umlaut-Fehlern monatlich in eine geprüfte Excel-Mappe verbinden.',
+        keywords: [
+          'CSV Dateien monatlich zusammenführen',
+          'Mehrere CSV in eine Excel Datei',
+          'CSV Semikolon Komma zusammenführen',
+          'CSV Dateien ohne Makro verbinden',
+        ],
+        excerpt:
+          'Verschiedene Trennzeichen, andere Spaltenfolgen und alte Zeichensätze stören beim Kopieren. So verbinden Sie Monats-CSVs sicher im Browser.',
+        directAnswerHeading: 'Kurzantwort für die Praxis',
+        directAnswer:
+          'Ziehen Sie alle Monats-CSVs (.csv, .tsv, .txt, .xlsx) gemeinsam in TabKlar Tab 3. Das Werkzeug prüft Trennzeichen und Zeichensätze für jede Datei einzeln und ordnet abweichende Spaltennamen richtig zu. Fehlende Pflichtspalten meldet es sofort mit Dateiname.',
+        sections: [
+          {
+            heading: 'Warum reines Aneinanderhängen von CSVs scheitert',
+            paragraphs: [
+              'Zwei CSV-Dateien zu verbinden wirkt auf den ersten Blick leicht. Oft nutzt Datei A jedoch Semikolon und Windows-1252, während Datei B nach RFC 4180 mit Komma und UTF-8 arbeitet.',
+              'Steht die Betrags-Spalte einmal an Position 3 und einmal an Position 5, verrutschen bei simplen Kopien ganze Zahlenreihen. Studien von Powell, Baker und Lawson zeigen, wie teuer solche versteckten Fehler werden.',
+            ],
+            bullets: [
+              'Prüfung je Datei: Erkennt Trennzeichen und Codierung (UTF-16, UTF-8, Windows-1252) einzeln.',
+              'Spalten unabhängig von Position: Erkennt deutsche und englische Spaltennamen sicher.',
+              'Klare Warnung mit Dateiname: Meldet sofort, wo Datum, ID oder Betrag fehlt.',
+              'Schutz vor Formeln (OWASP CWE-1236): Entschärft riskante Zeichen in Textzellen.',
+            ],
+          },
+          {
+            heading: 'Sicherer als VBA-Makros oder Online-Merger',
+            paragraphs: [
+              'Makro-Mappen (.xlsm) blockieren oft in Firmen-Postfächern. Öffentliche Online-Tools laden sensible Kundenlisten dagegen auf fremde Server (DSGVO Art. 25).',
+              'In TabKlar läuft der Abgleich rein lokal in Ihrem Browser. Sie laden am Ende eine saubere .xlsx-Datei ohne Makros herunter.',
+            ],
+          },
+        ],
+        comparisonTable: {
+          caption: 'Was beim Verbinden von Monats-CSVs automatisch geprüft wird',
+          headers: ['Prüfpunkt je Datei', 'Copy & Paste', 'TabKlar im Browser'],
+          rows: [
+            ['Semikolon vs. Komma vs. Tab', 'Alles landet in Spalte A', 'Je Datei über 25 Zeilen erkannt'],
+            ['Andere Spaltenfolge', 'Zahlen landen falsch', 'Logisch zugeordnet + Rest ab Spalte M'],
+            ['Fehlende Pflichtspalte', 'Stille Null-Summen', 'Exakter Dateiname wird gemeldet'],
+            ['Doppelte Zeilen', 'Zählen doppelt mit', 'Sauber in Exception_List getrennt'],
+          ],
+        },
+        howToTitle: 'Mehrere CSV-Dateien in 4 Schritten verbinden',
+        howToSteps: [
+          {
+            name: 'Alle Monatsdateien auswählen',
+            text: 'Wählen Sie mehrere .csv-, .tsv-, .txt- oder .xlsx-Dateien zusammen in Tab 3.',
+          },
+          {
+            name: 'Spalten-Warnungen kurz prüfen',
+            text: 'Prüfen Sie, ob Datum, ID und Betrag in allen Quellen gefunden wurden.',
+          },
+          {
+            name: 'Gruppe wählen & Rezept sichern',
+            text: 'Gruppieren Sie nach Datei, Monat oder SKU und sichern Sie ein .json-Rezept.',
+          },
+          {
+            name: 'Excel-Mappe herunterladen',
+            text: 'Laden Sie Consolidated_Data, KPI_Summary und Exception_List als .xlsx-Datei.',
+          },
+        ],
+        faqHeading: 'Häufige Fragen zum Verbinden von CSVs',
+        faqs: [
+          {
+            q: 'Darf ich deutsche Semikolon-CSVs mit englischen Komma-CSVs mischen?',
+            a: 'Ja. TabKlar prüft Trennzeichen und Codierung für jede Datei einzeln vor dem Verbinden.',
+          },
+          {
+            q: 'Kann ich neben CSVs auch mehrblättrige Excel-Dateien (.xlsx) laden?',
+            a: 'Ja. Sie können CSV, TSV, TXT und XLSX frei mischen und das Tabellenblatt wählen.',
+          },
+          {
+            q: 'Bleiben eigene Zusatzspalten wie Kostenstelle erhalten?',
+            a: 'Ja. Alle weiteren Spalten erscheinen komplett ab Spalte M in Consolidated_Data.',
+          },
+        ],
+        referencesHeading: 'Quellen, Standards & Studien',
+        references: [
+          {
+            title: 'Common Format and MIME Type for CSV Files (RFC 4180)',
+            source: 'IETF · Y. Shafranovich',
+            year: '2005',
+            url: 'https://datatracker.ietf.org/doc/html/rfc4180',
+            note: 'Technischer Standard für Trennzeichen, Anführungszeichen und Zeilenenden in CSVs.',
+          },
+          {
+            title: 'Impact of Errors in Operational Spreadsheets (arXiv:0801.0715)',
+            source: 'Powell, Baker & Lawson · Tuck School / EuSpRIG',
+            year: '2008',
+            url: 'https://arxiv.org/abs/0801.0715',
+            note: 'Zeigt die finanziellen Folgen verrutschter Spalten beim Verbinden von Tabellen.',
+          },
+          {
+            title: 'CSV Injection (OWASP CWE-1236 Prevention)',
+            source: 'OWASP Foundation',
+            url: 'https://owasp.org/www-community/attacks/CSV_Injection',
+            note: 'Regeln zum Schutz exportierter Tabellen vor unerwünschter Formelausführung.',
+          },
+          {
+            title: 'Art. 25 DSGVO – Datenschutz durch Technikgestaltung',
+            source: 'DSGVO (EU 2016/679)',
+            year: '2016',
+            url: 'https://gdpr-info.eu/art-25-gdpr/',
+            note: 'Rechtsrahmen für lokale Browser-Arbeit ohne Versand von Firmendaten.',
+          },
+        ],
+      },
+      'en-GB': {
+        title: 'How to Merge Multiple Monthly CSV Files Into One Reconciled Excel Workbook',
+        seoTitle: 'Merge Monthly CSV Files Into Excel | TabKlar',
+        metaDescription:
+          'Merge CSV, TSV and XLSX exports monthly even when delimiters, encodings and column orders differ. Local browser tool with duplicate checks.',
+        keywords: [
+          'merge monthly CSV files Excel',
+          'combine multiple CSV files without macros',
+          'merge semicolon and comma CSVs',
+          'consolidated Excel workbook from CSVs',
+        ],
+        excerpt:
+          'Mixed delimiters, broken accents and shifted columns break naive CSV append tools. Merge monthly files safely inside your browser.',
+        directAnswerHeading: 'Direct Answer',
+        directAnswer:
+          'Drop your monthly .csv, .tsv, .txt and .xlsx files into TabKlar Tab 3. The tool detects delimiters and encodings per file and aligns shifting columns automatically. It flags missing required fields by filename and exports one clean 3-tab Excel file.',
+        sections: [
+          {
+            heading: 'Why Blind CSV Merging Fails in Practice',
+            paragraphs: [
+              'Merging two CSVs looks simple at first. Yet file A often uses semicolons with Windows-1252 text, while file B follows RFC 4180 commas with UTF-8.',
+              'If Amount sits in column 3 in one export and column 5 in another, copy-pasting aligns wrong numbers. Research by Powell, Baker and Lawson shows how often hidden merge slips corrupt totals.',
+            ],
+            bullets: [
+              'Per-file checks: Detects delimiters and encoding (UTF-16, UTF-8, Windows-1252) on each file.',
+              'Order-free headers: Matches English and German headers regardless of column spot.',
+              'Filename error alerts: Shows the exact filename if Date, Order ID or Amount is missing.',
+              'OWASP CWE-1236 protection: Escapes risky leading formula characters in combined text.',
+            ],
+          },
+          {
+            heading: 'Safer Than VBA Macros or Cloud Mergers',
+            paragraphs: [
+              'Macro workbooks (.xlsm) often get blocked by email filters. Public web mergers upload private customer lists to outside servers (GDPR Art. 25).',
+              'TabKlar merges everything purely in local browser memory and writes clean .xlsx workbooks with zero macros.',
+            ],
+          },
+        ],
+        comparisonTable: {
+          caption: 'Manual copy-paste vs schema-checked merging',
+          headers: ['Merge Check', 'Manual Append', 'TabKlar in Browser'],
+          rows: [
+            ['Semicolon vs comma vs Tab', 'All data collapses into Column A', 'Scored cleanly across 25 lines per file'],
+            ['Shifted column positions', 'Amounts land under wrong headers', 'Mapped logically + custom columns kept from M'],
+            ['Missing required field', 'Silent zeros or broken sums', 'Exact filename flagged + rows isolated'],
+            ['Duplicate rows across files', 'Hidden double-counting', 'Flagged cleanly in Exception_List'],
+          ],
+        },
+        howToTitle: 'Merge Monthly CSV Files in 4 Steps',
+        howToSteps: [
+          {
+            name: 'Pick all monthly files together',
+            text: 'Drop multiple .csv, .tsv, .txt and .xlsx exports into Tab 3.',
+          },
+          {
+            name: 'Verify per-file column checks',
+            text: 'Check that Date, ID and Amount matched cleanly across every file.',
+          },
+          {
+            name: 'Pick grouping & save your recipe',
+            text: 'Group by Source File, Month or SKU and save a .json recipe for next month.',
+          },
+          {
+            name: 'Download your clean .xlsx workbook',
+            text: 'Export KPI_Summary, Consolidated_Data and Exception_List checked to the cent.',
+          },
+        ],
+        faqHeading: 'Frequently Asked Questions',
+        faqs: [
+          {
+            q: 'Can I mix German semicolon CSVs with UK comma CSVs?',
+            a: 'Yes. Delimiters, encoding and headers are checked per file before merging.',
+          },
+          {
+            q: 'Can I mix CSVs with multi-sheet .xlsx workbooks?',
+            a: 'Yes. Tab 3 handles CSV, TSV, TXT and XLSX files together in one run.',
+          },
+          {
+            q: 'Do custom columns stay intact after merging?',
+            a: 'Yes. Extra columns from your source exports stay preserved from column M onwards.',
+          },
+        ],
+        referencesHeading: 'Research Papers & Official References',
+        references: [
+          {
+            title: 'Common Format and MIME Type for CSV Files (RFC 4180)',
+            source: 'IETF · Y. Shafranovich',
+            year: '2005',
+            url: 'https://datatracker.ietf.org/doc/html/rfc4180',
+            note: 'Standard defining CSV delimiters, header rows and text quoting rules.',
+          },
+          {
+            title: 'Impact of Errors in Operational Spreadsheets (arXiv:0801.0715)',
+            source: 'Powell, Baker & Lawson · Tuck School / EuSpRIG',
+            year: '2008',
+            url: 'https://arxiv.org/abs/0801.0715',
+            note: 'Shows real financial impact from misaligned columns and unverified merges.',
+          },
+          {
+            title: 'CSV Injection (OWASP CWE-1236 Prevention)',
+            source: 'OWASP Foundation',
+            url: 'https://owasp.org/www-community/attacks/CSV_Injection',
+            note: 'Security standard stopping untrusted text cells from running formulas in Excel.',
+          },
+          {
+            title: 'GDPR Article 25 – Data Protection by Design and by Default',
+            source: 'European Union GDPR',
+            year: '2016',
+            url: 'https://gdpr-info.eu/art-25-gdpr/',
+            note: 'Supports merging sensitive company exports locally inside browser memory.',
           },
         ],
       },

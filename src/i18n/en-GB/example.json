@@ -36,7 +36,7 @@
       "excludedLabel": "Lines held in exception list",
       "status": "Cleaned lines reconcile; ambiguous row (ORD-1046) and duplicate candidate (Row 2) are isolated in the exception list."
     },
-    "textEquivalent": "Text summary: From 12 raw rows, 8 rows pass verification cleanly (including 1 refund at -€89.90), 1 duplicate candidate is isolated, and 3 exception rows highlight a missing product ID, an invalid email, and ambiguous date/number formats."
+    "textEquivalent": "Text summary: 12 raw rows produce 8 verified rows (including 1 refund of -€89.90) and 1 duplicate alert. 3 extra rows flag a missing SKU, bad email, and unclear date or number."
   },
   "caseStudy": {
     "heading": "Case Study: Nordlicht Handel GmbH",

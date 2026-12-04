@@ -93,6 +93,9 @@ interface ColumnInterval {
 const FOOTER_LABEL_RE =
   /^(?:gesamtsumme|zwischensumme|summe|rechnungsbetrag|total|subtotal|grand\s+total|net\s+total|übertrag|endbetrag|bruttosumme|nettosumme|balance\s+due)\b/i;
 
+const PAGE_NUMBER_LINE_RE =
+  /^(?:page|seite|p\.)\s+\d+(?:\s*(?:of|von|\/)\s*\d+)?$/i;
+
 const HEADER_KEYWORD_RE =
   /dat|datum|time|zeit|invoice|rechn|beleg|desc|beschr|artikel|sku|menge|qty|amount|betrag|preis|price|sum|total|wert|name|city|stadt|unit|rate|balance/i;
 
@@ -154,16 +157,16 @@ function buildLineSpans(
     const rawPageItems = byPage.get(pageNum) ?? [];
     const pageGap = estimateWordMergeGap(rawPageItems, explicitMinGap);
     const pageItems = [...rawPageItems].sort((a, b) => b.y - a.y || a.x - b.x);
+    const pageLines: Array<{ pageNumber: number; y: number; items: PdfPositionedTextItem[]; pageGap: number }> = [];
     for (const item of pageItems) {
-      const existing = lines.find(
-        (l) => l.pageNumber === pageNum && Math.abs(l.y - item.y) <= yTolerance
-      );
+      const existing = pageLines.find((l) => Math.abs(l.y - item.y) <= yTolerance);
       if (existing) {
         existing.items.push(item);
       } else {
-        lines.push({ pageNumber: pageNum, y: item.y, items: [item], pageGap });
+        pageLines.push({ pageNumber: pageNum, y: item.y, items: [item], pageGap });
       }
     }
+    lines.push(...pageLines);
   }
 
   return lines.map((line) => {
@@ -214,14 +217,18 @@ function blockSpanSignature(lines: LineCluster[]): {
   maxSpans: number;
   sampleSpans: PdfPositionedTextItem[];
 } {
-  const counts = lines.map((l) => l.spans.length);
+  // Sample bounded recent/leading lines so 35+ page merges stay O(pages) rather than quadratic
+  const boundedLines = lines.length > 80 ? [...lines.slice(0, 40), ...lines.slice(-40)] : lines;
+  const counts = boundedLines.map((l) => l.spans.length);
   const medianSpans = computeMedian(counts, 2);
   const maxSpans = Math.max(...counts, 0);
-  const denseLines = lines.filter((l) => l.spans.length >= Math.max(2, Math.floor(maxSpans * 0.7)));
+  const denseLines = boundedLines.filter(
+    (l) => l.spans.length >= Math.max(2, Math.floor(maxSpans * 0.7))
+  );
   return {
     medianSpans,
     maxSpans,
-    sampleSpans: (denseLines.length > 0 ? denseLines : lines).flatMap((l) => l.spans),
+    sampleSpans: (denseLines.length > 0 ? denseLines : boundedLines).flatMap((l) => l.spans),
   };
 }
 
@@ -257,9 +264,17 @@ function blocksShareColumnStructure(prevBlk: LineCluster[], curBlk: LineCluster[
   return alignedCount / curSig.sampleSpans.length >= 0.78;
 }
 
+function isFooterSummaryLine(line: LineCluster): boolean {
+  return line.spans.some((s) => FOOTER_LABEL_RE.test(s.text.trim()));
+}
+
+function isPageMetadataLine(line: LineCluster): boolean {
+  return line.spans.some((s) => PAGE_NUMBER_LINE_RE.test(s.text.trim()));
+}
+
 function segmentMultiTableBlocks(allLines: LineCluster[]): LineCluster[][] {
-  // Keep only multi-span candidate lines, then split on page boundaries and large vertical gaps
-  const multiSpan = allLines.filter((l) => l.spans.length >= 2);
+  // Keep multi-span candidate lines while excluding pure Page-X-of-Y header/footer lines
+  const multiSpan = allLines.filter((l) => l.spans.length >= 2 && !isPageMetadataLine(l));
   if (multiSpan.length === 0) {
     return allLines.length > 0 ? [allLines] : [];
   }
@@ -291,12 +306,18 @@ function segmentMultiTableBlocks(allLines: LineCluster[]): LineCluster[][] {
   }
   rawBlocks.push(current);
 
-  // Filter out ONLY sparse <=2-span letterhead/page-header fragments when richer tables exist
+  // Filter out sparse <=2-span letterhead/page-header fragments when richer tables exist,
+  // but NEVER drop detached summary footer lines (Gesamtsumme / Balance Due / Total).
   const maxSpansGlobal = multiSpan.reduce((m, l) => Math.max(m, l.spans.length), 0);
   const validBlocks: LineCluster[][] = [];
   for (const blk of rawBlocks) {
+    const isFooterBlk = blk.every((l) => isFooterSummaryLine(l));
     const isSparseSingleLetterhead =
-      blk.length === 1 && rawBlocks.length > 1 && blk[0].spans.length <= 2 && maxSpansGlobal >= 3;
+      !isFooterBlk &&
+      blk.length === 1 &&
+      rawBlocks.length > 1 &&
+      blk[0].spans.length <= 2 &&
+      maxSpansGlobal >= 3;
     if (isSparseSingleLetterhead) {
       continue;
     }
@@ -304,14 +325,19 @@ function segmentMultiTableBlocks(allLines: LineCluster[]): LineCluster[][] {
   }
   if (validBlocks.length === 0) return [multiSpan];
 
-  // Unify consecutive cross-page blocks ONLY when they share the same column geometry (multi-page continuation)
+  // Unify consecutive cross-page blocks sharing the same column geometry,
+  // and keep same-page detached summary footer rows attached to the preceding table for arithmetic proof.
   const mergedBlocks: LineCluster[][] = [validBlocks[0]];
   for (let i = 1; i < validBlocks.length; i += 1) {
     const prevBlk = mergedBlocks[mergedBlocks.length - 1];
     const curBlk = validBlocks[i];
     const prevLastPage = prevBlk[prevBlk.length - 1].pageNumber;
     const curFirstPage = curBlk[0].pageNumber;
-    if (curFirstPage > prevLastPage && blocksShareColumnStructure(prevBlk, curBlk)) {
+    const curIsFooterOnly = curBlk.length <= 2 && curBlk.every((l) => isFooterSummaryLine(l));
+
+    if (curIsFooterOnly && curFirstPage === prevLastPage) {
+      prevBlk.push(...curBlk);
+    } else if (curFirstPage > prevLastPage && blocksShareColumnStructure(prevBlk, curBlk)) {
       prevBlk.push(...curBlk);
     } else if (
       !prevBlk.some((l) => l.pageNumber !== curFirstPage) &&

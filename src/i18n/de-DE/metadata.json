@@ -4,8 +4,8 @@
   "serviceDescription": "Strukturierte Datenaufbereitung für Unternehmen: automatisierte Excel- und CSV-Bereinigung, PDF-zu-Excel mit Regelprüfung und aktualisierbare Monatsberichte.",
   "pages": {
     "home": {
-      "title": "TabKlar – Excel, CSV & PDF direkt im Browser bereinigen",
-      "description": "Excel- und CSV-Dateien bereinigen, PDF-Tabellen extrahieren und Monatsberichte lokal im Browser automatisieren – DSGVO-konform für KMU in DACH & EU."
+      "title": "TabKlar – Excel, CSV & PDF kostenlos im Browser bereinigen",
+      "description": "Excel & CSV bis 100.000 Zeilen, PDF-Tabellen bis 250 Seiten & Monatsberichte aktuell kostenlos (0 €) im Browser — 100 % lokal und DSGVO-konform."
     },
     "services": {
       "title": "Lösungen: Excel, PDF-zu-Excel & Monatsberichte | TabKlar",
@@ -24,20 +24,20 @@
       "description": "Wiederkehrende CSV- und Excel-Exporte per Berichtsrezept verbinden, Kontrollsummen prüfen und aktualisierbare Monatsberichte ohne Kopieren erstellen."
     },
     "workspace": {
-      "title": "Browser-Werkzeug: Excel, CSV & PDF lokal | TabKlar",
-      "description": "Starten Sie Excel-Bereinigung, PDF-zu-Excel mit lokalem OCR und Monatskonsolidierung sofort direkt im Browser – kostenlos bis 1.000 Zeilen testen."
+      "title": "Kostenloses Browser-Werkzeug: Excel, CSV & PDF | TabKlar",
+      "description": "Starten Sie Excel-Bereinigung bis 100.000 Zeilen, PDF-zu-Excel mit OCR bis 250 Seiten und Monatsberichte aktuell komplett kostenlos (0 €) im Browser."
     },
     "guides": {
       "title": "Ratgeber: Excel, CSV, PDF & DSGVO | TabKlar",
       "description": "Praxisanleitungen für KMU in DACH & EU: DATEV-CSVs bereinigen, PDF-Tabellen lokal auslesen, Monatsberichte automatisieren und DSGVO einhalten."
     },
     "assessment": {
-      "title": "Team-Anfrage & Kauf auf Rechnung | TabKlar",
-      "description": "Fordern Sie eine Team-Lizenz auf Rechnung oder ein individuelles Power-Query-Setup an – inklusive unverbindlicher technischer Ersteinschätzung."
+      "title": "Team-Anfrage & Vorlagen-Setup | TabKlar",
+      "description": "Fordern Sie eine Team-Einrichtung (aktuell 0 € Start-Aktion, regulär 29 € / Monat) oder individuelle Power-Query-Vorlagen direkt per E-Mail an."
     },
     "pricing": {
-      "title": "Preise & Monatstarife | TabKlar",
-      "description": "Kostenlos starten bis 1.000 Zeilen & 5 PDF-Seiten, Pro-Pass für 5 € / Monat oder Team & Vorlage für 29 € / Monat – monatlich kündbar."
+      "title": "Preise & 0 € Start-Aktion | TabKlar",
+      "description": "Befristete Start-Aktion: Alle Pro-Funktionen (100k Zeilen, 250 PDF-Seiten) aktuell für 0 € statt regulär 5 € / 29 € pro Monat direkt im Browser nutzen."
     },
     "example": {
       "title": "Vorher-Nachher-Beispiel & Datenprüfung | TabKlar",
