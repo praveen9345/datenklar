@@ -2,7 +2,7 @@
   "kicker": "Wissensbasis & Praxisanleitungen für DACH & Europa",
   "title": "Ratgeber für automatisierte Excel-, CSV- & PDF-Prozesse",
   "subtitle": "Konkrete Lösungswege für Buchhaltung, Controlling und E-Commerce: von DATEV EXTF-Exporten über lokale PDF-Extraktion bis zur DSGVO-konformen Berichtsautomatisierung.",
-  "heroNote": "Start-Aktion (0 €): Alle beschriebenen Abläufe laufen bis 100.000 Zeilen & 250 PDF-Seiten kostenlos direkt im Browser — ohne Konto.",
+  "heroNote": "Alle beschriebenen Schritte lassen sich sofort kostenlos bis 1.000 Zeilen direkt im Browser testen — ohne Konto und ohne Upload.",
   "heroCta": "Werkzeug kostenlos öffnen",
   "categories": {
     "all": "Alle Themen",
@@ -25,7 +25,7 @@
   "updatedLabel": "Aktualisiert",
   "backToGuides": "Alle Ratgeber-Artikel",
   "tryWorkspaceBannerTitle": "Direkt mit eigenen Dateien im Browser ausprobieren",
-  "tryWorkspaceBannerText": "Start-Aktion (0 €): Testen Sie den Ablauf bis 100.000 Zeilen & 250 PDF-Seiten kostenlos lokal auf Ihrem Gerät — keine Registrierung nötig.",
+  "tryWorkspaceBannerText": "Testen Sie den beschriebenen Ablauf kostenlos bis 1.000 Zeilen lokal auf Ihrem Gerät — keine Registrierung nötig.",
   "tryWorkspaceCta": "Im Browser-Werkzeug starten",
   "relatedHeading": "Weiterführende Ratgeber",
   "verificationNote": "Fachlich geprüft anhand der aktiven TabKlar Browser-Engine · Alle genannten Blattnamen, Grenzwerte und Formate entsprechen dem tatsächlichen Funktionsumfang (keine Steuer-, Rechts- oder Buchhaltungsberatung).",
@@ -33,7 +33,7 @@
   "notFoundBody": "Der angeforderte Ratgeber-Artikel wurde leider nicht gefunden. In unserer Übersicht finden Sie alle aktuellen Anleitungen.",
   "ctaSection": {
     "heading": "Wiederkehrende Exporte für Ihr Team automatisieren?",
-    "text": "Nutzen Sie aktuell alle Pro-Funktionen kostenlos (0 € Start-Aktion statt regulär 5 € / 29 € pro Monat) — oder fragen Sie eine Team-Vorlage an.",
+    "text": "Starten Sie kostenlos im Browser oder nutzen Sie Pro-Pass (5 € / Monat) und Team & Vorlage (29 € / Monat) für große Datensätze und feste Team-Rezepte.",
     "primaryCta": "Browser-Werkzeug öffnen",
     "secondaryCta": "Preise & Tarife ansehen"
   }

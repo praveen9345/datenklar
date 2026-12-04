@@ -7,7 +7,7 @@ import {
   type ParsedTabularSheet,
 } from './cleanupEngine';
 import { reconcileControlTotal, type ControlTotalReconciliation } from './controlTotal';
-import { parseLocaleDate, parseLocaleMoney, type CurrencyCode } from './moneyAndDates';
+import type { CurrencyCode } from './moneyAndDates';
 
 export interface ReportRecipe {
   recipeVersion: 1;
@@ -16,8 +16,6 @@ export interface ReportRecipe {
   groupByField: 'category' | 'sku' | 'sourceFile' | 'month';
   dedupeKey: 'order_date_amount' | 'order_id_only';
   toleranceCents: number;
-  dateSlashHint?: 'dd/mm/yyyy' | 'mm/dd/yyyy';
-  numberLocaleHint?: 'de-DE' | 'en-GB';
   fileMappings?: Record<string, ColumnMapping>;
   sheetSelections?: Record<string, string>;
 }
@@ -73,24 +71,89 @@ export interface MonthlyReportResult {
   excludedAmountCents: number;
 }
 
-function finalizeMonthlyReport(params: {
-  recipe: ReportRecipe;
-  schemaIssues: SchemaValidationIssue[];
-  totalSourceRows: number;
-  sourceAmountCents: number;
-  candidateVerified: CleanedDataRow[];
-  candidateExceptions: CleanedDataRow[];
-  baseExcludedAmountCents?: number;
-}): MonthlyReportResult {
-  const { recipe, schemaIssues, totalSourceRows, sourceAmountCents } = params;
-  const allExceptions = [...params.candidateExceptions];
+/**
+ * Consolidates 1..N monthly CSV/XLSX sources using a declarative ReportRecipe,
+ * Arquero columnar rollups, strict integer-cent accounting, and control-total reconciliation.
+ */
+export function buildMonthlyReportWithArquero(
+  sheets: ParsedTabularSheet[],
+  recipe: ReportRecipe = DEFAULT_REPORT_RECIPE,
+  customMappings?: Record<string, ColumnMapping>
+): MonthlyReportResult {
+  const schemaIssues: SchemaValidationIssue[] = [];
+  const allVerified: CleanedDataRow[] = [];
+  const allExceptions: CleanedDataRow[] = [];
+
+  let totalSourceRows = 0;
+  let sourceAmountCents = 0;
+  let outputAmountCents = 0;
+  let excludedAmountCents = 0;
+
+  sheets.forEach((sheet, idx) => {
+    const mapping =
+      customMappings?.[sheet.fileName] ??
+      recipe.fileMappings?.[sheet.fileName] ??
+      inferColumnMapping(sheet.headers, sheet.rows);
+
+    const missingFields = recipe.requiredLogicalFields.filter((f) => mapping[f] === undefined);
+    if (missingFields.length > 0) {
+      schemaIssues.push({
+        fileName: sheet.fileName,
+        missingFields,
+      });
+    }
+
+    const cleaned = runSpreadsheetCleanup(sheet, mapping, {
+      dedupeKey: recipe.dedupeKey,
+      toleranceCents: recipe.toleranceCents,
+      sourceFileName: sheet.fileName,
+    });
+
+    totalSourceRows += cleaned.changeLog.totalSourceRows;
+    sourceAmountCents += cleaned.sourceAmountCents;
+
+    if (missingFields.length > 0) {
+      const schemaReasons = [
+        ...(missingFields.includes('orderId') ? (['missing_order_id'] as const) : []),
+        ...(missingFields.includes('date') ? (['ambiguous_date'] as const) : []),
+        ...(missingFields.includes('amount') ? (['ambiguous_amount'] as const) : []),
+      ];
+      excludedAmountCents += cleaned.excludedAmountCents + cleaned.outputAmountCents;
+      for (const row of [...cleaned.verifiedRows, ...cleaned.exceptionRows]) {
+        const mergedReasons = Array.from(new Set([...row.exceptionReasons, ...schemaReasons]));
+        allExceptions.push({
+          ...row,
+          rowId: `f${idx}-${row.rowId}`,
+          status: 'exception',
+          exceptionReasons: mergedReasons,
+        });
+      }
+      return;
+    }
+
+    outputAmountCents += cleaned.outputAmountCents;
+    excludedAmountCents += cleaned.excludedAmountCents;
+
+    for (const row of cleaned.verifiedRows) {
+      allVerified.push({
+        ...row,
+        rowId: `f${idx}-${row.rowId}`,
+      });
+    }
+    for (const row of cleaned.exceptionRows) {
+      allExceptions.push({
+        ...row,
+        rowId: `f${idx}-${row.rowId}`,
+      });
+    }
+  });
 
   // Cross-file deduplication for verified rows on composite key across merged files
   const crossSeen = new Set<string>();
   const finalVerified: CleanedDataRow[] = [];
-  let outputAmountCents = 0;
+  let adjustedOutputAmountCents = 0;
 
-  for (const row of params.candidateVerified) {
+  for (const row of allVerified) {
     const normOrderId = row.orderId.toUpperCase();
     const key =
       recipe.dedupeKey === 'order_id_only'
@@ -100,19 +163,17 @@ function finalizeMonthlyReport(params: {
       allExceptions.push({
         ...row,
         status: 'exception',
-        exceptionReasons: Array.from(new Set([...row.exceptionReasons, 'duplicate_row'])),
+        exceptionReasons: ['duplicate_row'],
       });
+      excludedAmountCents += row.amountCents;
     } else {
       if (row.orderId) crossSeen.add(key);
       finalVerified.push(row);
-      outputAmountCents += row.amountCents;
+      adjustedOutputAmountCents += row.amountCents;
     }
   }
 
-  const excludedAmountCents = allExceptions.reduce(
-    (acc, r) => (r.exceptionReasons.includes('ambiguous_amount') ? acc : acc + r.amountCents),
-    0
-  );
+  outputAmountCents = adjustedOutputAmountCents;
 
   // Use Arquero columnar dataframe for deterministic grouping & rollup
   let groupSummaries: MonthlyGroupSummary[] = [];
@@ -213,160 +274,6 @@ function finalizeMonthlyReport(params: {
     outputAmountCents,
     excludedAmountCents,
   };
-}
-
-/**
- * Consolidates 1..N monthly CSV/XLSX sources using a declarative ReportRecipe,
- * Arquero columnar rollups, strict integer-cent accounting, and control-total reconciliation.
- */
-export function buildMonthlyReportWithArquero(
-  sheets: ParsedTabularSheet[],
-  recipe: ReportRecipe = DEFAULT_REPORT_RECIPE,
-  customMappings?: Record<string, ColumnMapping>
-): MonthlyReportResult {
-  const schemaIssues: SchemaValidationIssue[] = [];
-  const allVerified: CleanedDataRow[] = [];
-  const allExceptions: CleanedDataRow[] = [];
-
-  let totalSourceRows = 0;
-  let sourceAmountCents = 0;
-
-  sheets.forEach((sheet, idx) => {
-    const mapping =
-      customMappings?.[sheet.fileName] ??
-      recipe.fileMappings?.[sheet.fileName] ??
-      inferColumnMapping(sheet.headers, sheet.rows);
-
-    const missingFields = recipe.requiredLogicalFields.filter((f) => mapping[f] === undefined);
-    if (missingFields.length > 0) {
-      schemaIssues.push({
-        fileName: sheet.fileName,
-        missingFields,
-      });
-    }
-
-    const cleaned = runSpreadsheetCleanup(sheet, mapping, {
-      dedupeKey: recipe.dedupeKey,
-      toleranceCents: recipe.toleranceCents,
-      sourceFileName: sheet.fileName,
-      dateSlashHint: recipe.dateSlashHint,
-      numberLocaleHint: recipe.numberLocaleHint,
-    });
-
-    totalSourceRows += cleaned.changeLog.totalSourceRows;
-    sourceAmountCents += cleaned.sourceAmountCents;
-
-    if (missingFields.length > 0) {
-      const schemaReasons = [
-        ...(missingFields.includes('orderId') ? (['missing_order_id'] as const) : []),
-        ...(missingFields.includes('date') ? (['ambiguous_date'] as const) : []),
-        ...(missingFields.includes('amount') ? (['ambiguous_amount'] as const) : []),
-      ];
-      for (const row of [...cleaned.verifiedRows, ...cleaned.exceptionRows]) {
-        const mergedReasons = Array.from(new Set([...row.exceptionReasons, ...schemaReasons]));
-        allExceptions.push({
-          ...row,
-          rowId: `f${idx}-${row.rowId}`,
-          status: 'exception',
-          exceptionReasons: mergedReasons,
-        });
-      }
-      return;
-    }
-
-    for (const row of cleaned.verifiedRows) {
-      allVerified.push({
-        ...row,
-        rowId: `f${idx}-${row.rowId}`,
-      });
-    }
-    for (const row of cleaned.exceptionRows) {
-      allExceptions.push({
-        ...row,
-        rowId: `f${idx}-${row.rowId}`,
-      });
-    }
-  });
-
-  return finalizeMonthlyReport({
-    recipe,
-    schemaIssues,
-    totalSourceRows,
-    sourceAmountCents,
-    candidateVerified: allVerified,
-    candidateExceptions: allExceptions,
-  });
-}
-
-/**
- * Batch-resolves open slash-date or numeric-separator ambiguities across exception rows
- * in a consolidated Monthly Report, then recomputes Arquero rollups & control totals.
- */
-export function applyColumnDialectToReport(
-  current: MonthlyReportResult,
-  patch: {
-    dateSlashFormat?: 'dd/mm/yyyy' | 'mm/dd/yyyy';
-    numberLocale?: 'de-DE' | 'en-GB';
-  }
-): MonthlyReportResult {
-  const nextVerified = [...current.verifiedRows];
-  const nextExceptions: CleanedDataRow[] = [];
-  let nextSourceAmountCents = current.sourceAmountCents;
-
-  for (const row of current.exceptionRows) {
-    let updatedReasons = [...row.exceptionReasons];
-    let updatedIsoDate = row.isoDate;
-    let updatedAmountCents = row.amountCents;
-
-    if (patch.dateSlashFormat && updatedReasons.includes('ambiguous_date')) {
-      const parsedDate = parseLocaleDate(row.rawDate, {
-        hintSlashFormat: patch.dateSlashFormat,
-        allowExcelSerial: true,
-      });
-      if (!parsedDate.ambiguous && parsedDate.isoDate) {
-        updatedIsoDate = parsedDate.isoDate;
-        updatedReasons = updatedReasons.filter((r) => r !== 'ambiguous_date');
-      }
-    }
-
-    if (patch.numberLocale && updatedReasons.includes('ambiguous_amount')) {
-      const parsedMoney = parseLocaleMoney(row.rawAmount, { hintLocale: patch.numberLocale });
-      if (!parsedMoney.ambiguous && parsedMoney.cents !== null) {
-        updatedAmountCents = parsedMoney.cents;
-        updatedReasons = updatedReasons.filter((r) => r !== 'ambiguous_amount');
-        nextSourceAmountCents += updatedAmountCents;
-      }
-    }
-
-    const updatedRow: CleanedDataRow = {
-      ...row,
-      isoDate: updatedIsoDate,
-      amountCents: updatedAmountCents,
-      exceptionReasons: updatedReasons,
-      status: updatedReasons.length === 0 ? 'verified' : 'exception',
-    };
-
-    if (updatedRow.status === 'verified') {
-      nextVerified.push(updatedRow);
-    } else {
-      nextExceptions.push(updatedRow);
-    }
-  }
-
-  const nextRecipe: ReportRecipe = {
-    ...current.recipe,
-    ...(patch.dateSlashFormat ? { dateSlashHint: patch.dateSlashFormat } : {}),
-    ...(patch.numberLocale ? { numberLocaleHint: patch.numberLocale } : {}),
-  };
-
-  return finalizeMonthlyReport({
-    recipe: nextRecipe,
-    schemaIssues: current.schemaIssues,
-    totalSourceRows: current.totalSourceRows,
-    sourceAmountCents: nextSourceAmountCents,
-    candidateVerified: nextVerified,
-    candidateExceptions: nextExceptions,
-  });
 }
 
 /**

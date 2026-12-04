@@ -2,7 +2,7 @@
   "kicker": "DACH & European SME Knowledge Base",
   "title": "Practical Guides for Excel, CSV, PDF & GDPR Workflows",
   "subtitle": "Step-by-step engineering and accounting guides: fixing DATEV EXTF and European CSV exports, extracting PDF tables locally, automating monthly closes and hardening security.",
-  "heroNote": "€0 Launch Promo: Run every workflow covered below up to 100,000 rows & 250 PDF pages free in your browser — zero sign-up.",
+  "heroNote": "Every workflow covered below can be run immediately in your browser up to 1,000 rows free — zero sign-up and zero uploads.",
   "heroCta": "Launch Browser Workspace",
   "categories": {
     "all": "All topics",
@@ -25,7 +25,7 @@
   "updatedLabel": "Updated",
   "backToGuides": "Back to all guides",
   "tryWorkspaceBannerTitle": "Try this workflow locally on your own export",
-  "tryWorkspaceBannerText": "€0 Launch Promo: Process up to 100,000 rows & 250 PDF pages free inside your browser — zero server uploads and zero account.",
+  "tryWorkspaceBannerText": "Run up to 1,000 rows free directly inside your browser — zero server uploads and zero account required.",
   "tryWorkspaceCta": "Open in Browser Workspace",
   "relatedHeading": "Related Guides",
   "verificationNote": "Verified against the active TabKlar browser engine · Sheet names, row/page limits and behaviours reflect real client-side functionality (not tax, legal or accounting advice).",
@@ -33,7 +33,7 @@
   "notFoundBody": "We could not find the requested article. Browse all available spreadsheet, PDF and GDPR guides below.",
   "ctaSection": {
     "heading": "Ready to automate your recurring exports?",
-    "text": "All Pro limits are temporarily unlocked free (€0 Launch Promo vs reg. €5/mo & €29/mo) — launch straight in your browser or request a team setup.",
+    "text": "Start free inside your browser or upgrade anytime to Pro Pass (€5 / month) or Team & Custom (€29 / month) for 100k rows and shared recipes.",
     "primaryCta": "Open Browser Workspace",
     "secondaryCta": "View Pricing & Plans"
   }

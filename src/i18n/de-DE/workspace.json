@@ -1,7 +1,7 @@
 {
   "title": "TabKlar Werkzeug – Automatisierte Datenaufbereitung im Browser",
-  "subtitle": "Bereinigen Sie Tabellen, lesen Sie PDF-Tabellen aus und bauen Sie Monatsberichte direkt am PC. Nichts verlässt Ihr Gerät.",
-  "privacyNotice": "100 % lokal im Browser: Kein Datei-Upload und keine KI.",
+  "subtitle": "Bereinigen Sie Excel- und CSV-Dateien, übertragen Sie PDF-Tabellen und erstellen Sie konsolidierte Monatsberichte direkt in Ihrem Browser. Keine Dateien verlassen Ihr Gerät.",
+  "privacyNotice": "100 % lokale Verarbeitung im Browser: Kein Server-Upload und keine KI. Alle Prüfregeln arbeiten nachvollziehbar nach festen Regeln.",
   "tabs": {
     "cleanup": "1. Excel & CSV bereinigen",
     "pdf": "2. PDF in Excel",
@@ -9,7 +9,6 @@
   },
   "common": {
     "loadSample": "Mit Beispieldaten testen",
-    "dropHeading": "Excel- oder CSV-Datei hier ablegen",
     "dropOrSelect": "Datei auswählen (.xlsx oder .csv)",
     "clearResult": "Zurücksetzen",
     "processing": "Daten werden im Browser verarbeitet…",
@@ -28,14 +27,14 @@
     "downloadCsv": "Bereinigte CSV herunterladen",
     "statusVerified": "Geprüft",
     "statusNeedsConfirmation": "Bestätigung erforderlich",
-    "emptyPrompt": "Wählen Sie eine Datei am PC aus oder testen Sie mit Beispieldaten.",
+    "emptyPrompt": "Wählen Sie eine Datei von Ihrem Rechner aus oder laden Sie ein synthetisches Beispiel, um die automatische Verarbeitung zu starten.",
     "fileTooLarge": "Die Datei überschreitet das Browser-Limit für eine zügige Verarbeitung ({{maxMb}} MB).",
     "unsupportedFormat": "Nicht unterstütztes Dateiformat. Bitte wählen Sie eine .xlsx- oder .csv-Datei (bei PDFs nur .pdf).",
     "truncatedWarning": "Hinweis: Für flüssiges Arbeiten im Browser wurden maximal 100.000 Zeilen eingelesen."
   },
   "cleanup": {
     "heading": "Automatisierte Excel- & CSV-Bereinigung",
-    "description": "Erkennt Trennzeichen (; , Tab), Datums- und Betragsformate automatisch. Fängt Duplikate ab und prüft jede Summe.",
+    "description": "Erkennt Trennzeichen (;, , Tab) automatisch, vereinheitlicht Datums- und Zahlenformate nach ISO/Cent, isoliert Duplikate sowie ungültige Werte und gleicht Kontrollsummen ab.",
     "dedupeLabel": "Duplikat-Schlüssel",
     "dedupeModes": {
       "order_date_amount": "Bestell-Nr. + Datum + Betrag",
@@ -84,8 +83,7 @@
   },
   "pdf": {
     "heading": "Automatisierte PDF-zu-Excel-Extraktion",
-    "description": "Holt Tabellen aus digitalen PDFs sauber heraus. Liest auf Wunsch auch gescannte Seiten (Deutsch & Englisch) lokal im Browser.",
-    "selectPdfHeading": "PDF-Kontoauszug oder Rechnung hier ablegen",
+    "description": "Extrahiert Tabellen aus digitalen PDFs per kombinierter Linien- & Koordinaten-Erkennung. Optional lassen sich eingescannte Seiten lokal im Browser entzerrt per Texterkennung (OCR, Deutsch & Englisch) auslesen.",
     "selectPdf": "PDF-Datei auswählen (.pdf)",
     "loadSamplePdf": "Beispiel-PDF laden (Rechnungsliste)",
     "ocrToggle": "Texterkennung (OCR) automatisch für gescannte Seiten ausführen (inkl. Begradigung & Kontrast-Optimierung)",
@@ -108,8 +106,7 @@
   },
   "report": {
     "heading": "Automatisierte Monatsbericht-Konsolidierung",
-    "description": "Führt mehrere Monats-Exporte (.csv / .xlsx) nach einer Vorlage zusammen. Erzeugt Umsatz-Summen und echte SUMME-Formeln.",
-    "selectMultipleHeading": "Mehrere Monats-Exporte (.csv / .xlsx) hier ablegen",
+    "description": "Verbindet mehrere monatliche CSV- oder Excel-Exporte nach einem deklarativen Berichtsrezept, berechnet Umsatz-, Retouren- und Netto-Kennzahlen spaltenbasiert und liefert eine prüfbare Excel-Mappe mit Live-SUMME-Formeln.",
     "selectMultiple": "Mehrere CSV/XLSX-Dateien auswählen",
     "loadNordlichtSample": "Beispiel laden (Nordlicht 3 Exporte)",
     "groupByLabel": "Gruppierung für KPI-Übersicht",
@@ -137,7 +134,6 @@
   },
   "licensing": {
     "freeBadge": "Kostenlos · bis 1.000 Zeilen / 5 PDF-Seiten",
-    "promoBadge": "Bis 100.000 Zeilen & 250 PDF-Seiten frei",
     "proBadge": "Pro-Pass aktiv · Unbegrenzt",
     "teamBadge": "Team-Pass aktiv · Unbegrenzt",
     "activatePrompt": "Pro-Schlüssel eingeben",

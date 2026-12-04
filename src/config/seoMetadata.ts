@@ -1,6 +1,5 @@
 import { businessConfig, type SupportedLocale } from './business';
 import { buildCanonicalUrl, normalizeOrigin } from './domain';
-import { FREE_LAUNCH_PROMO_ACTIVE } from './pricing';
 import { GUIDE_ARTICLES, getGuidePath, type GuideArticle } from '../content/articles';
 import { ROUTE_MAP, type PublicRouteKey } from '../i18n/routeMap';
 import deMetadata from '../i18n/de-DE/metadata.json';
@@ -93,21 +92,8 @@ export function computeSeoHeadData(params: {
     name: businessConfig.brandName,
     url: buildCanonicalUrl(cleanOrigin, ROUTE_MAP.home[locale]),
     description: meta.serviceDescription,
-    areaServed: [
-      { '@type': 'Country', name: 'DE' },
-      { '@type': 'Country', name: 'AT' },
-      { '@type': 'Country', name: 'CH' },
-      { '@type': 'AdministrativeArea', name: 'European Union' },
-      { '@type': 'Country', name: 'NL' },
-      { '@type': 'Country', name: 'BE' },
-      { '@type': 'Country', name: 'FR' },
-      { '@type': 'Country', name: 'LU' },
-      { '@type': 'Country', name: 'PL' },
-      { '@type': 'Country', name: 'IT' },
-      { '@type': 'Country', name: 'ES' },
-      { '@type': 'Country', name: 'GB' },
-    ],
-    knowsLanguage: ['de-DE', 'de-AT', 'de-CH', 'de', 'en', 'en-GB'],
+    areaServed: ['DE', 'AT', 'CH', 'EU', 'GB'],
+    knowsLanguage: ['de-DE', 'en-GB'],
   };
 
   const softwareSchema: Record<string, unknown> = {
@@ -116,13 +102,10 @@ export function computeSeoHeadData(params: {
     '@id': appId,
     name: meta.serviceName,
     applicationCategory: 'BusinessApplication',
-    applicationSubCategory: isDe
-      ? 'Tabellenbereinigung, PDF-Tabellenextraktion & Monatsbericht-Automatisierung (DACH & EU)'
-      : 'Spreadsheet Cleanup, PDF Table Extraction & Monthly Reporting (DACH & EU)',
+    applicationSubCategory: 'Spreadsheet Cleanup, PDF Table Extraction & Financial Reporting',
     operatingSystem: 'All (Windows, macOS, Linux, Modern Web Browsers)',
     browserRequirements: 'Requires HTML5 & WebAssembly support',
-    inLanguage: isDe ? ['de-DE', 'de-AT', 'de-CH', 'de', 'en', 'en-GB'] : ['en', 'en-GB', 'de-DE'],
-    countriesSupported: ['DE', 'AT', 'CH', 'EU', 'GB'],
+    inLanguage: ['de-DE', 'en-GB'],
     url: canonicalUrl,
     publisher: { '@id': orgId },
     description: meta.serviceDescription,
@@ -154,51 +137,33 @@ export function computeSeoHeadData(params: {
       },
       {
         '@type': 'Offer',
-        name: FREE_LAUNCH_PROMO_ACTIVE
-          ? isDe
-            ? 'TabKlar Pro-Pass – Start-Aktion (0 €, regulär 5 € / Monat)'
-            : 'TabKlar Pro Pass – Launch Promo (€0, regularly €5 / month)'
-          : isDe
-            ? 'TabKlar Pro-Pass (5 € / Monat)'
-            : 'TabKlar Pro Pass (€5 / month)',
-        price: FREE_LAUNCH_PROMO_ACTIVE ? '0.00' : '5.00',
+        name: isDe ? 'TabKlar Pro-Pass (5 € / Monat)' : 'TabKlar Pro Pass (€5 / month)',
+        price: '5.00',
         priceCurrency: 'EUR',
         availability: 'https://schema.org/InStock',
         priceSpecification: {
           '@type': 'UnitPriceSpecification',
-          price: FREE_LAUNCH_PROMO_ACTIVE ? '0.00' : '5.00',
+          price: '5.00',
           priceCurrency: 'EUR',
           billingDuration: 1,
           unitCode: 'MON',
         },
-        url: buildCanonicalUrl(
-          cleanOrigin,
-          FREE_LAUNCH_PROMO_ACTIVE ? ROUTE_MAP.workspace[locale] : ROUTE_MAP.pricing[locale]
-        ),
+        url: buildCanonicalUrl(cleanOrigin, ROUTE_MAP.pricing[locale]),
       },
       {
         '@type': 'Offer',
-        name: FREE_LAUNCH_PROMO_ACTIVE
-          ? isDe
-            ? 'TabKlar Team & Vorlage – Start-Aktion (0 €, regulär 29 € / Monat)'
-            : 'TabKlar Team & Custom – Launch Promo (€0, regularly €29 / month)'
-          : isDe
-            ? 'TabKlar Team & Vorlage (29 € / Monat)'
-            : 'TabKlar Team & Custom (€29 / month)',
-        price: FREE_LAUNCH_PROMO_ACTIVE ? '0.00' : '29.00',
+        name: isDe ? 'TabKlar Team & Vorlage (29 € / Monat)' : 'TabKlar Team & Custom (€29 / month)',
+        price: '29.00',
         priceCurrency: 'EUR',
         availability: 'https://schema.org/InStock',
         priceSpecification: {
           '@type': 'UnitPriceSpecification',
-          price: FREE_LAUNCH_PROMO_ACTIVE ? '0.00' : '29.00',
+          price: '29.00',
           priceCurrency: 'EUR',
           billingDuration: 1,
           unitCode: 'MON',
         },
-        url: buildCanonicalUrl(
-          cleanOrigin,
-          FREE_LAUNCH_PROMO_ACTIVE ? ROUTE_MAP.assessment[locale] : ROUTE_MAP.pricing[locale]
-        ),
+        url: buildCanonicalUrl(cleanOrigin, ROUTE_MAP.pricing[locale]),
       },
     ],
   };
@@ -266,11 +231,9 @@ export function computeSeoHeadData(params: {
     jsonLdScripts.push({
       '@context': 'https://schema.org',
       '@type': 'WebSite',
-      name: isDe ? meta.serviceName : `${businessConfig.brandName} – European Browser Spreadsheet & PDF Tools`,
-      alternateName: businessConfig.brandName,
-      description: meta.serviceDescription,
+      name: businessConfig.brandName,
       url: buildCanonicalUrl(cleanOrigin, ROUTE_MAP.home[locale]),
-      inLanguage: isDe ? ['de-DE', 'de-AT', 'de-CH', 'de', 'en', 'en-GB'] : ['en', 'en-GB', 'de-DE'],
+      inLanguage: ['de-DE', 'en-GB'],
       publisher: { '@id': orgId },
     });
   }
@@ -304,7 +267,6 @@ export function computeSeoHeadData(params: {
       description: articleLoc.metaDescription,
       abstract: articleLoc.directAnswer,
       inLanguage: locale,
-      spatialCoverage: isDe ? ['Deutschland', 'Österreich', 'Schweiz', 'Europäische Union'] : ['European Union', 'DACH', 'United Kingdom'],
       isAccessibleForFree: true,
       datePublished: article.publishedIso,
       dateModified: article.updatedIso,
@@ -317,20 +279,6 @@ export function computeSeoHeadData(params: {
         url: buildCanonicalUrl(cleanOrigin, ROUTE_MAP.home[locale]),
       },
       publisher: { '@id': orgId },
-      ...(articleLoc.references && articleLoc.references.length > 0
-        ? {
-            citation: articleLoc.references.map((ref) => ({
-              '@type': 'CreativeWork',
-              name: ref.title,
-              url: ref.url,
-              publisher: {
-                '@type': 'Organization',
-                name: ref.source,
-              },
-              ...(ref.year ? { datePublished: ref.year } : {}),
-            })),
-          }
-        : {}),
       mainEntityOfPage: {
         '@type': 'WebPage',
         '@id': canonicalUrl,
@@ -367,7 +315,6 @@ export function computeSeoHeadData(params: {
     jsonLdScripts.push({
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      inLanguage: locale,
       mainEntity: effectiveFaqs.map((item) => ({
         '@type': 'Question',
         name: item.q,

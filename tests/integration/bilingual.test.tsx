@@ -56,12 +56,11 @@ describe('Bilingual Integration Tests', () => {
     expect(screen.getByLabelText(/I have removed or anonymised unnecessary personal data/i)).toHaveAttribute('aria-invalid', 'true');
   });
 
-  it('renders localized Thank You page with project reference and target email recipient', async () => {
+  it('renders localized Thank You page with project reference', async () => {
     renderAtRoute('/de/danke?ref=DK-2026-7777');
     const matches = await screen.findAllByText(/DK-2026-7777/);
     expect(matches.length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText(/innerhalb von zwei Werktagen/i)).toBeInTheDocument();
-    expect(screen.getAllByText(/gratis\.webseite26@gmail\.com/i).length).toBeGreaterThanOrEqual(1);
   });
 
   it('sets localized metadata, canonical, hreflang, and JSON-LD structured data', async () => {
@@ -72,15 +71,9 @@ describe('Bilingual Integration Tests', () => {
       expect(document.documentElement.lang).toBe('en-GB');
       expect(document.title).toContain('PDF Table to Excel');
       const deAlt = document.head.querySelector('link[hreflang="de-DE"]') as HTMLLinkElement | null;
-      const atAlt = document.head.querySelector('link[hreflang="de-AT"]') as HTMLLinkElement | null;
-      const chAlt = document.head.querySelector('link[hreflang="de-CH"]') as HTMLLinkElement | null;
-      const enGenericAlt = document.head.querySelector('link[hreflang="en"]') as HTMLLinkElement | null;
       const enAlt = document.head.querySelector('link[hreflang="en-GB"]') as HTMLLinkElement | null;
       const canonical = document.head.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
       expect(deAlt?.href).toContain('/de/pdf-in-excel');
-      expect(atAlt?.href).toContain('/de/pdf-in-excel');
-      expect(chAlt?.href).toContain('/de/pdf-in-excel');
-      expect(enGenericAlt?.href).toContain('/en/pdf-to-excel');
       expect(enAlt?.href).toContain('/en/pdf-to-excel');
       expect(canonical?.href).toContain('/en/pdf-to-excel');
       const ldScripts = document.head.querySelectorAll('script[data-tabklar-ld="true"]');
@@ -88,13 +81,11 @@ describe('Bilingual Integration Tests', () => {
     });
   });
 
-  it('renders temporary 0 EUR launch promo with strikethrough regular prices, switches monthly/annual, and activates offline Pro license cleanly across DE/EN', async () => {
-    const { container } = renderAtRoute('/de/preise');
-    expect(await screen.findByRole('heading', { level: 1, name: /Klare, faire Preise|Start-Aktion/i })).toBeInTheDocument();
-    expect(document.body.textContent).toContain('0 €');
+  it('renders simple Free/Pro/Team pricing, switches monthly/annual, and activates offline Pro license cleanly across DE/EN', async () => {
+    renderAtRoute('/de/preise');
+    expect(await screen.findByRole('heading', { level: 1, name: /Klare, faire Preise/i })).toBeInTheDocument();
     expect(document.body.textContent).toContain('5 €');
     expect(document.body.textContent).toContain('29 €');
-    expect(container.querySelectorAll('del').length).toBeGreaterThanOrEqual(2);
 
     const annualBtnDe = screen.getByRole('button', { name: /Jährlich \(-20 %\)/i });
     fireEvent.click(annualBtnDe);
@@ -111,8 +102,7 @@ describe('Bilingual Integration Tests', () => {
 
     const switchToEn = screen.getAllByRole('button', { name: /Zu Englisch wechseln/i })[0];
     fireEvent.click(switchToEn);
-    expect(await screen.findByRole('heading', { level: 1, name: /Transparent, Fair Pricing|Launch Offer/i })).toBeInTheDocument();
-    expect(document.body.textContent).toContain('€0');
+    expect(await screen.findByRole('heading', { level: 1, name: /Transparent, Fair Pricing/i })).toBeInTheDocument();
     expect(document.body.textContent).toContain('€5');
     expect(document.body.textContent).toContain('€29');
     expect(screen.getByText(/PRO PASS active on this device/i)).toBeInTheDocument();

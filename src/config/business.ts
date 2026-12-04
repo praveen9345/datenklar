@@ -1,7 +1,5 @@
 export type SupportedLocale = 'de-DE' | 'en-GB';
 
-export const CONTACT_RECIPIENT_EMAIL = 'gratis.webseite26@gmail.com';
-
 export interface BusinessConfig {
   brandName: string;
   companySlogan: Record<SupportedLocale, string>;
@@ -95,8 +93,8 @@ export const businessConfig: BusinessConfig = {
     },
   },
   emailAddress: {
-    'de-DE': CONTACT_RECIPIENT_EMAIL,
-    'en-GB': CONTACT_RECIPIENT_EMAIL,
+    'de-DE': '[PLATZHALTER: kontakt@beispiel-domain.invalid]',
+    'en-GB': '[PLACEHOLDER: contact@example-domain.invalid]',
   },
   telephoneNumber: {
     'de-DE': '[PLATZHALTER: +49 (0) 000 000000]',
@@ -151,12 +149,12 @@ export const businessConfig: BusinessConfig = {
   emailSettings: {
     senderName: 'TabKlar',
     senderEmailPlaceholder: {
-      'de-DE': CONTACT_RECIPIENT_EMAIL,
-      'en-GB': CONTACT_RECIPIENT_EMAIL,
+      'de-DE': '[PLATZHALTER: anfragen@beispiel-domain.invalid]',
+      'en-GB': '[PLACEHOLDER: enquiries@example-domain.invalid]',
     },
     replyToPlaceholder: {
-      'de-DE': CONTACT_RECIPIENT_EMAIL,
-      'en-GB': CONTACT_RECIPIENT_EMAIL,
+      'de-DE': '[PLATZHALTER: antwort@beispiel-domain.invalid]',
+      'en-GB': '[PLACEHOLDER: reply@example-domain.invalid]',
     },
   },
 };

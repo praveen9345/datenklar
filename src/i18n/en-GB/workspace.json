@@ -1,7 +1,7 @@
 {
   "title": "TabKlar Workspace – Automated Browser Data Tools",
-  "subtitle": "Clean spreadsheets, pull tables from PDFs, and build monthly reports right on your PC. Nothing leaves your device.",
-  "privacyNotice": "100% local in your browser: zero file uploads and zero AI models.",
+  "subtitle": "Clean Excel and CSV spreadsheets, extract PDF tables and consolidate recurring monthly reports directly in your browser. Zero files leave your device.",
+  "privacyNotice": "100% local browser processing: zero server uploads and zero AI models. Every rule runs deterministically and transparently.",
   "tabs": {
     "cleanup": "1. Excel & CSV Cleanup",
     "pdf": "2. PDF to Excel",
@@ -9,7 +9,6 @@
   },
   "common": {
     "loadSample": "Load sample data",
-    "dropHeading": "Drop your Excel or CSV file here",
     "dropOrSelect": "Choose file (.xlsx or .csv)",
     "clearResult": "Clear",
     "processing": "Processing data locally in your browser…",
@@ -28,14 +27,14 @@
     "downloadCsv": "Download Cleaned CSV",
     "statusVerified": "Verified",
     "statusNeedsConfirmation": "Needs confirmation",
-    "emptyPrompt": "Choose a file from your computer or click Load sample data to test right away.",
+    "emptyPrompt": "Select a spreadsheet or PDF from your computer, or load a synthetic sample dataset to run automated local processing.",
     "fileTooLarge": "The selected file exceeds the browser limit for responsive local processing ({{maxMb}} MB).",
     "unsupportedFormat": "Unsupported file type. Please choose a valid .xlsx or .csv file (or .pdf on the PDF tab).",
     "truncatedWarning": "Notice: For browser responsiveness, a maximum of 100,000 rows were read."
   },
   "cleanup": {
     "heading": "Automated Excel & CSV Cleanup",
-    "description": "Fixes separators (; , Tab), mixed dates, and EU/UK decimals automatically. Removes duplicates and checks every total.",
+    "description": "Auto-detects delimiters (;, , Tab), standardises EU/UK dates and currency values into ISO/cents, isolates duplicates and invalid entries, and reconciles control totals.",
     "dedupeLabel": "Deduplication key",
     "dedupeModes": {
       "order_date_amount": "Order ID + Date + Amount",
@@ -84,8 +83,7 @@
   },
   "pdf": {
     "heading": "Automated PDF-to-Excel Table Extraction",
-    "description": "Pulls clean tables from digital PDFs accurately. Can also read scanned pages (English & German) locally in your browser.",
-    "selectPdfHeading": "Drop your PDF statement or invoice here",
+    "description": "Extracts tabular rows from digital PDFs using combined vector-grid and coordinate clustering. Optionally runs deskewed client-side OCR (English & German) for scanned image pages.",
     "selectPdf": "Choose PDF file (.pdf)",
     "loadSamplePdf": "Load Sample PDF (Statement)",
     "ocrToggle": "Run local browser OCR on scanned pages without selectable text (includes deskewing & contrast filtering)",
@@ -108,8 +106,7 @@
   },
   "report": {
     "heading": "Automated Monthly Report Consolidation",
-    "description": "Merges multiple monthly CSV or Excel files using a saved setup. Exports clean KPI totals and live SUM formulas.",
-    "selectMultipleHeading": "Drop multiple monthly CSV / Excel exports here",
+    "description": "Combines multiple monthly CSV or Excel exports using a declarative report recipe, computes columnar revenue and refund rollups, and exports a reconciled Excel workbook with live SUM formulas.",
     "selectMultiple": "Select multiple CSV/XLSX files",
     "loadNordlichtSample": "Load Sample (Nordlicht 3 exports)",
     "groupByLabel": "Rollup grouping dimension",
@@ -137,7 +134,6 @@
   },
   "licensing": {
     "freeBadge": "Free · up to 1,000 rows / 5 PDF pages",
-    "promoBadge": "Up to 100k rows & 250 PDF pages unlocked",
     "proBadge": "Pro Pass active · Unlimited",
     "teamBadge": "Team Pass active · Unlimited",
     "activatePrompt": "Enter Pro key",

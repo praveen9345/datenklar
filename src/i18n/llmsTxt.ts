@@ -20,54 +20,43 @@ export function buildLlmsTxt(origin: string): string {
 
   return `# TabKlar
 
-> 100 % browser-lokale, deterministische Excel- & CSV-Bereinigung, PDF-zu-Excel-Extraktion (digital + lokales DE/EN-OCR) und automatisierte Monatsberichte für Unternehmen in Deutschland (DACH) und der Europäischen Union — ohne Cloud-Upload, ohne KI-Halluzinationen, mit cent-genauen Kontrollsummen.
+> 100% browser-local deterministic Excel/CSV cleanup, PDF-to-Excel table extraction (digital + local DE/EN OCR), and monthly report consolidation built for German (DACH) and European SMEs — zero cloud file uploads, zero AI hallucinations, cent-accurate control totals.
 
-Primärmarkt: Deutschland, Österreich, Schweiz (de-DE / de-AT / de-CH) · Zweitmarkt: Europäische Union & UK (en / en-GB).
+## Core Capabilities & Guarantees
+- **100% Client-Side Execution (GDPR Privacy by Design)**: All file parsing (PapaParse, read-excel-file, pdfjs-dist, Tesseract.js WebAssembly OCR, Arquero, write-excel-file) executes strictly inside local browser Web Workers. Customer spreadsheets, DATEV EXTF exports, bank statements and PDFs never leave the user's device.
+- **Three Integrated Workspace Tools**:
+  1. **Excel & CSV Cleanup**: Auto-detects UTF-16 (with/without BOM), UTF-8 and Windows-1252 encoding, CSV delimiters (\`;\`, \`,\`, Tab, \`|\`), DATEV \`EXTF\`/\`DTVF\` metadata rows, German/Swiss/UK/US numeric dialects (\`1.250,50 €\`, \`CHF 1'250.50\`, \`1,250.50\`), deduplicates orders, neutralises CSV formula injection, and reconciles source vs output totals down to integer cents.
+  2. **PDF to Excel**: Extracts multi-page tables (up to 250 pages per document locally) via Vector Lattice line detection + Stream X/Y coordinate clustering + optional deskewed German/English browser OCR + visual interactive column grid editor + arithmetic footer sum proof.
+  3. **Monthly Report Consolidation**: Combines multiple recurring CSV and multi-sheet XLSX exports via portable JSON recipes (\`.json\`), computes gross sales, refunds/credit notes and net revenue by SKU/category/month/file, and exports 3-tab workbooks with live Excel \`SUM\` formulas.
+- **Pricing (DACH & Europe, excl. VAT, monthly cancel anytime or -20% annually)**:
+  - **Free (€0 forever)**: Up to 1,000 rows per file, 5 PDF pages per document, 5 source files / 1,000 report rows — no account required.
+  - **Pro Pass (€5 / month, or €4/mo billed €48/year)**: Up to 100,000 rows per file locally, multi-page PDFs up to 250 pages per document with local OCR (DE/EN), unlimited consolidation files, reusable JSON recipes.
+  - **Team & Custom (€29 / month, or €23/mo billed €276/year)**: Up to 5 seats, custom report recipes & Power Query templates, ongoing format maintenance, SEPA & B2B VAT invoice billing.
 
-## Kernfunktionen & DSGVO-Garantien (DACH-Primärmarkt)
-- **100 % lokale Ausführung im Browser (DSGVO Privacy by Design)**: Alle Dateien (DATEV-EXTF/DTVF-Exporte, Shopify/Amazon/eBay-Berichte, Kontoauszüge, PDFs) werden ausschließlich lokal im Browser (Web Worker / WebAssembly: PapaParse, read-excel-file, pdfjs-dist, Tesseract.js OCR, Arquero, write-excel-file) verarbeitet. Keine einzige Datei verlässt das Gerät des Nutzers.
-- **Drei integrierte Browser-Werkzeuge**:
-  1. **Excel- & CSV-Bereinigung**: Erkennt UTF-16 (mit/ohne BOM), UTF-8 und Windows-1252, Trennzeichen (\`;\`, \`,\`, Tab, \`|\`), DATEV-Metazeilen (\`EXTF\`/\`DTVF\` inkl. Soll/Haben \`S\`/\`H\`), deutsche/Schweizer/UK/US-Zahlenformate (\`1.250,50 €\`, \`CHF 1'250.50\`, \`1,250.50\`), bereinigt Duplikate, neutralisiert CSV-Formel-Injection und gleicht Ein- und Ausgangssummen cent-genau ab.
-  2. **PDF zu Excel**: Extrahiert mehrseitige PDF-Tabellen (bis 250 Seiten pro Dokument lokal) über Vektor-Linien- und X/Y-Koordinaten-Erkennung sowie optionales entzerrtes DE/EN-Browser-OCR mit interaktivem Spaltenraster und Rechenprobe.
-  3. **Monatsbericht-Automatisierung**: Konsolidiert wiederkehrende CSV- und Excel-Exporte per portierbarem JSON-Berichtsrezept (\`.json\`), trennt Bruttoumsatz, Retouren/Gutschriften und Nettoumsatz nach SKU/Kategorie/Monat/Datei und exportiert 3-Blatt-Arbeitsmappen mit echten Excel-\`SUMME\`/\`SUM\`-Formeln.
-- **Preise & aktuelle 0-€-Start-Aktion (für alle Nutzer im Browser freigeschaltet)**:
-  - **Start-Aktion (0 € kostenlos für alle)**: Aktuell sind alle Pro-Funktionen bis **100.000 Zeilen pro Datei**, **250 PDF-Seiten pro Dokument** inkl. lokalem DE/EN-OCR, **unbegrenzten Monatsbericht-Dateien** und JSON-Rezepten ohne Konto oder Kreditkarte komplett kostenlos (0 €).
-  - **Kostenlos-Basis (0 € dauerhaft)**: Dauerhaft kostenlos ohne Registrierung (Basislimit: 1.000 Zeilen, 5 PDF-Seiten, 5 Dateien — während der Start-Aktion auf volle Pro-Limits erweitert).
-  - **Pro-Pass (aktuell 0 € Start-Aktion — regulär 5 € / Monat bzw. 4 €/Monat bei 48 €/Jahr)**: Bis 100.000 Zeilen lokal, PDFs bis 250 Seiten mit DE/EN-OCR, unbegrenzte Konsolidierung, Berichtsrezepte.
-  - **Team & Vorlage (aktuell 0 € Start-Aktion — regulär 29 € / Monat bzw. 23 €/Monat bei 276 €/Jahr)**: Bis zu 5 Arbeitsplätze, individuelle Berichtsrezepte & Power-Query-Vorlagen, SEPA- & B2B-Rechnung mit USt. Anfragen: gratis.webseite26@gmail.com oder über das Team-Anfrageformular.
+## German Pages (de-DE / DACH)
+- [Startseite (DE)](${url(ROUTE_MAP.home['de-DE'])}): Übersicht zu automatisierter Excel-, CSV- und PDF-Aufbereitung im Browser.
+- [Browser-Datenwerkzeug](${url(ROUTE_MAP.workspace['de-DE'])}): Alle drei Werkzeuge sofort lokal im Browser testen (kostenlos bis 1.000 Zeilen).
+- [Lösungen im Überblick](${url(ROUTE_MAP.services['de-DE'])}): Excel-/CSV-Bereinigung, PDF-zu-Excel und Monatsbericht-Automatisierung.
+- [Preise & Tarife (DE)](${url(ROUTE_MAP.pricing['de-DE'])}): Kostenlos (0 €), Pro-Pass (5 € / Monat) und Team & Vorlage (29 € / Monat).
+- [Vorher-Nachher-Beispiel](${url(ROUTE_MAP.example['de-DE'])}): Interaktives Beispiel mit Kontrollsummen-Designer und Prüfliste.
+- [Ratgeber-Übersicht (DE)](${url(ROUTE_MAP.guides['de-DE'])}): Fachartikel zu DATEV CSV, PDF-zu-Excel, DSGVO und Monatsberichten.
 
-## Deutsche Hauptseiten (de-DE / DACH — Primärmarkt)
-- [Startseite (DE)](${url(ROUTE_MAP.home['de-DE'])}): Überblick zu automatisierter Excel-, CSV- und PDF-Aufbereitung im Browser (aktuell 0 € Start-Aktion).
-- [Browser-Datenwerkzeug (DE)](${url(ROUTE_MAP.workspace['de-DE'])}): Alle drei Werkzeuge sofort kostenlos im Browser starten (aktuell bis 100.000 Zeilen & 250 PDF-Seiten).
-- [Lösungen im Überblick (DE)](${url(ROUTE_MAP.services['de-DE'])}): Excel-/CSV-Bereinigung, PDF-zu-Excel und Monatsbericht-Automatisierung im Detail.
-- [Excel- & CSV-Bereinigung (DE)](${url(ROUTE_MAP.excelCleanup['de-DE'])}): DATEV-, Shop- und Bank-CSVs im Browser normieren und gegen Kontrollsummen prüfen.
-- [PDF-Tabelle in Excel (DE)](${url(ROUTE_MAP.pdfToExcel['de-DE'])}): Text- und Scan-PDFs lokal in Excel-Tabellen übertragen.
-- [Monatsbericht automatisieren (DE)](${url(ROUTE_MAP.reportAutomation['de-DE'])}): Wiederkehrende Exporte per Berichtsrezept automatisch konsolidieren.
-- [Preise & 0-€-Start-Aktion (DE)](${url(ROUTE_MAP.pricing['de-DE'])}): Tarife im Vergleich (Kostenlos 0 €, Pro regulär 5 €/Monat, Team regulär 29 €/Monat).
-- [Vorher-Nachher-Beispiel (DE)](${url(ROUTE_MAP.example['de-DE'])}): Interaktive Fallstudie Nordlicht Handel GmbH mit Kontrollsummen-Abgleich.
-- [Team- & Vorlagenanfrage (DE)](${url(ROUTE_MAP.assessment['de-DE'])}): Individuelle Berichtsrezepte und Power-Query-Vorlagen anfordern.
-- [Ratgeber-Übersicht (DE)](${url(ROUTE_MAP.guides['de-DE'])}): Alle 12 deutschen Praxisleitfäden zu DATEV CSV, Shopify, Amazon, eBay, PDF-zu-Excel und DSGVO.
-
-## Deutsche Fachartikel & Praxisleitfäden (Ratgeber)
-${guideLinksDe}
-
----
-
-## European English Secondary Market (en / en-GB / Europe)
-> 100% browser-local deterministic Excel/CSV cleanup, PDF-to-Excel extraction (up to 250 pages with DE/EN OCR), and monthly report consolidation for European SMEs — zero cloud uploads, temporary €0 Launch Promo unlocking full 100,000 rows & 250 PDF pages (regularly Pro €5 / month, Team €29 / month).
-
+## English Pages (en-GB / Europe)
 - [Homepage (EN)](${url(ROUTE_MAP.home['en-GB'])}): Overview of deterministic local browser data cleanup, PDF extraction and reporting.
-- [Browser Workspace (EN)](${url(ROUTE_MAP.workspace['en-GB'])}): Run all 3 tools directly inside your browser (100,000 rows & 250 PDF pages unlocked free).
-- [Solutions Overview (EN)](${url(ROUTE_MAP.services['en-GB'])}): Detailed specifications for Excel cleanup, PDF extraction and monthly reports.
-- [Pricing & Plans (EN)](${url(ROUTE_MAP.pricing['en-GB'])}): Currently €0 Launch Promo on all tiers (Free €0, Pro Pass reg. €5 / month, Team & Custom reg. €29 / month).
-- [Interactive Example (EN)](${url(ROUTE_MAP.example['en-GB'])}): Interactive before-and-after case study with control-total reconciliation.
+- [Browser Workspace](${url(ROUTE_MAP.workspace['en-GB'])}): Run all 3 tools directly inside your browser (free up to 1,000 rows).
+- [Solutions Overview](${url(ROUTE_MAP.services['en-GB'])}): Detailed specifications for Excel cleanup, PDF extraction and monthly reports.
+- [Pricing & Plans (EN)](${url(ROUTE_MAP.pricing['en-GB'])}): Free (€0), Pro Pass (€5 / month) and Team & Custom (€29 / month).
+- [Interactive Example](${url(ROUTE_MAP.example['en-GB'])}): Interactive before-and-after case study with control-total reconciliation.
 - [Guides & Articles (EN)](${url(ROUTE_MAP.guides['en-GB'])}): Practical B2B guides on European CSVs, PDF extraction, GDPR and formula safety.
 
-## European English Guides
+## German Guides (Ratgeber)
+${guideLinksDe}
+
+## English Guides
 ${guideLinksEn}
 
-## Vollständiger KI-Kontext / Optional Full Context
-- [Vollständiges RAG-Markdown-Dossier (DE & EN)](${url('/llms-full.txt')}): Vollständige zweisprachige FAQs (Deutsch zuerst), Vergleichstabellen und Schritt-für-Schritt-Anleitungen.
+## Optional Full Context
+- [Full RAG Markdown Dossier](${url('/llms-full.txt')}): Complete bilingual Q&A pairs, comparison tables, and step-by-step instructions.
 `;
 }
 
@@ -78,25 +67,21 @@ export function buildLlmsFullTxt(origin: string): string {
   const faqBlockDe = deFaq.items.map((item) => `### ${item.q}\n${item.a}`).join('\n\n');
   const faqBlockEn = enFaq.items.map((item) => `### ${item.q}\n${item.a}`).join('\n\n');
 
-  const guidesMarkdownDe = GUIDE_ARTICLES.map((art) => {
+  const guidesMarkdown = GUIDE_ARTICLES.map((art) => {
     const de = art.locales['de-DE'];
+    const en = art.locales['en-GB'];
     const deSteps = de.howToSteps.map((s, idx) => `${idx + 1}. **${s.name}**: ${s.text}`).join('\n');
+    const enSteps = en.howToSteps.map((s, idx) => `${idx + 1}. **${s.name}**: ${s.text}`).join('\n');
     return `---
 ## [DE] ${de.title}
 URL: ${url(getGuidePath(art, 'de-DE'))}
-Aktualisiert: ${art.updatedIso}
+Updated: ${art.updatedIso}
 
 **${de.directAnswerHeading}:** ${de.directAnswer}
 
 ### ${de.howToTitle}
 ${deSteps}
-`;
-  }).join('\n');
 
-  const guidesMarkdownEn = GUIDE_ARTICLES.map((art) => {
-    const en = art.locales['en-GB'];
-    const enSteps = en.howToSteps.map((s, idx) => `${idx + 1}. **${s.name}**: ${s.text}`).join('\n');
-    return `---
 ## [EN] ${en.title}
 URL: ${url(getGuidePath(art, 'en-GB'))}
 Updated: ${art.updatedIso}
@@ -111,19 +96,15 @@ ${enSteps}
   return `${buildLlmsTxt(cleanOrigin)}
 
 ---
-# Frequently Asked Questions (DE) — Häufige Fragen im DACH-Markt
+# Frequently Asked Questions (DE)
 ${faqBlockDe}
 
 ---
-# Deutsche Praxisleitfäden im Volltext-Überblick (DE)
-${guidesMarkdownDe}
-
----
-# Frequently Asked Questions (EN) — European English
+# Frequently Asked Questions (EN)
 ${faqBlockEn}
 
 ---
-# European English Guide Summaries & Step-by-Step Procedures (EN)
-${guidesMarkdownEn}
+# Full Guide Summaries & Step-by-Step Procedures
+${guidesMarkdown}
 `;
 }

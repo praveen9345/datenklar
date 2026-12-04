@@ -36,7 +36,7 @@
       "excludedLabel": "Zurückgestellte Zeilen in Prüfliste",
       "status": "Bereinigte Positionen abgeglichen; unklare Zeile (ORD-1046) und Duplikat (Zeile 2) getrennt in der Prüfliste ausgewiesen."
     },
-    "textEquivalent": "Kurzfassung: Aus 12 Rohzeilen entstehen 8 geprüfte Buchungen (mit 1 Retoure über -89,90 €) und 1 Duplikat. 3 weitere Zeilen melden fehlende Artikel-ID, falsche E-Mail oder unklare Zahlen."
+    "textEquivalent": "Textzusammenfassung: Aus 12 Rohzeilen werden 8 eindeutig geprüfte Buchungen (darunter 1 Erstattung mit -89,90 €), 1 Duplikat-Kandidat sowie 3 Ausnahmezeilen mit fehlender Artikel-ID, ungültiger E-Mail bzw. mehrdeutigen Datums- und Zahlenangaben."
   },
   "caseStudy": {
     "heading": "Fallstudie: Nordlicht Handel GmbH",

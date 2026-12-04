@@ -2,56 +2,6 @@
   command = "npm run build"
   publish = "dist"
 
-# Permanently consolidate trailing-slash URLs to canonical non-slash URLs (resolves GSC duplicate indexing)
-[[redirects]]
-  from = "/de/"
-  to = "/de"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/en/"
-  to = "/en"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/de/*/"
-  to = "/de/:splat"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/en/*/"
-  to = "/en/:splat"
-  status = 301
-  force = true
-
-# Serve flat pre-rendered HTML for routes that share a parent directory name without triggering folder 301s
-[[redirects]]
-  from = "/de"
-  to = "/de.html"
-  status = 200
-  force = true
-
-[[redirects]]
-  from = "/de/ratgeber"
-  to = "/de/ratgeber.html"
-  status = 200
-  force = true
-
-[[redirects]]
-  from = "/en"
-  to = "/en.html"
-  status = 200
-  force = true
-
-[[redirects]]
-  from = "/en/guides"
-  to = "/en/guides.html"
-  status = 200
-  force = true
-
 [[redirects]]
   from = "/*"
   to = "/index.html"
@@ -65,26 +15,6 @@
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
     X-Permitted-Cross-Domain-Policies = "none"
     Strict-Transport-Security = "max-age=31536000; includeSubDomains"
-
-[[headers]]
-  for = "/de"
-  [headers.values]
-    Content-Language = "de-DE, de-AT, de-CH"
-
-[[headers]]
-  for = "/de/*"
-  [headers.values]
-    Content-Language = "de-DE, de-AT, de-CH"
-
-[[headers]]
-  for = "/en"
-  [headers.values]
-    Content-Language = "en-GB, en"
-
-[[headers]]
-  for = "/en/*"
-  [headers.values]
-    Content-Language = "en-GB, en"
 
 [[headers]]
   for = "/assets/*"

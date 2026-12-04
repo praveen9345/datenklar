@@ -9,7 +9,6 @@ import {
   readActiveLicense,
   type ActiveLicenseState,
 } from '../config/licensing';
-import { FREE_LAUNCH_PROMO_ACTIVE } from '../config/pricing';
 import { getMolliePaymentLink } from '../config/payments';
 import { formatInteger } from '../domain/moneyAndDates';
 import { ROUTE_MAP } from '../i18n/routeMap';
@@ -44,8 +43,7 @@ export function useLicenseState() {
 
   return {
     license,
-    isProActive: FREE_LAUNCH_PROMO_ACTIVE || license !== null,
-    isPromoUnlocked: FREE_LAUNCH_PROMO_ACTIVE && license === null,
+    isProActive: license !== null,
     activate,
     deactivate,
   };
@@ -98,9 +96,7 @@ export function LicenseActivationCard({ locale }: LicenseActivationCardProps) {
           <h2 id="license-activation-heading" className="text-xl font-bold text-slate-950">
             {t('licenseBox.heading')}
           </h2>
-          <p className="text-sm text-slate-600 leading-relaxed">
-            {FREE_LAUNCH_PROMO_ACTIVE ? t('licenseBox.promoDescription') : t('licenseBox.description')}
-          </p>
+          <p className="text-sm text-slate-600 leading-relaxed">{t('licenseBox.description')}</p>
         </div>
 
         {license ? (

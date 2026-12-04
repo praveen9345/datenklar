@@ -197,25 +197,24 @@ export async function exportMonthlyReportWorkbookBlob(report: MonthlyReportResul
   const verifiedLastRow = Math.max(2, report.verifiedRows.length + 1);
   const allRows = [...report.verifiedRows, ...report.exceptionRows];
   const extraHeaders = collectExtraHeaders(allRows);
-  const kpiFmt = excelFormatForCurrency(report.dominantCurrency);
 
   const kpiSheetData: SheetData = [
     buildHeaderRow(['KPI', 'Value', 'Formula / Source']),
     [
       { type: String, value: 'Gross Revenue' },
-      { type: Number, value: Number((report.grossRevenueCents / 100).toFixed(2)), format: kpiFmt },
+      { type: Number, value: Number((report.grossRevenueCents / 100).toFixed(2)), format: '#,##0.00 €' },
       { type: String, value: 'Positive verified transactions' },
     ],
     [
       { type: String, value: 'Refunds' },
-      { type: Number, value: Number((report.refundsCents / 100).toFixed(2)), format: kpiFmt },
+      { type: Number, value: Number((report.refundsCents / 100).toFixed(2)), format: '#,##0.00 €' },
       { type: String, value: 'Negative refund entries' },
     ],
     [
       { type: String, value: 'Net Revenue (Live Formula)' },
       report.verifiedRows.length > 0
-        ? { type: 'Formula', value: `SUM(Consolidated_Data!J2:J${verifiedLastRow})`, format: kpiFmt }
-        : { type: Number, value: 0, format: kpiFmt },
+        ? { type: 'Formula', value: `SUM(Consolidated_Data!J2:J${verifiedLastRow})`, format: '#,##0.00 €' }
+        : { type: Number, value: 0, format: '#,##0.00 €' },
       { type: String, value: 'Live Excel SUM of Consolidated_Data!J' },
     ],
     [
@@ -237,9 +236,9 @@ export async function exportMonthlyReportWorkbookBlob(report: MonthlyReportResul
     buildHeaderRow(['Group / SKU', 'Gross Revenue', 'Refunds', 'Net Revenue', 'Rows']),
     ...report.groupSummaries.map((g) => [
       { type: String, value: escapeSpreadsheetFormula(g.groupKey) },
-      { type: Number, value: Number((g.grossRevenueCents / 100).toFixed(2)), format: kpiFmt },
-      { type: Number, value: Number((g.refundsCents / 100).toFixed(2)), format: kpiFmt },
-      { type: Number, value: Number((g.netRevenueCents / 100).toFixed(2)), format: kpiFmt },
+      { type: Number, value: Number((g.grossRevenueCents / 100).toFixed(2)), format: '#,##0.00 €' },
+      { type: Number, value: Number((g.refundsCents / 100).toFixed(2)), format: '#,##0.00 €' },
+      { type: Number, value: Number((g.netRevenueCents / 100).toFixed(2)), format: '#,##0.00 €' },
       { type: Number, value: g.rowCount },
     ]),
   ];

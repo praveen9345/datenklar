@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, ExternalLink } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CheckCircle2 } from 'lucide-react';
 import type { SupportedLocale } from '../config/business';
 import { getGuideById, getGuideBySlug, getGuidePath } from '../content/articles';
 import { ROUTE_MAP } from '../i18n/routeMap';
@@ -199,40 +199,6 @@ export default function ArticlePage({ locale }: ArticlePageProps) {
                 ))}
               </div>
             </section>
-
-            {/* Research Papers & Official References */}
-            {content.references && content.references.length > 0 && (
-              <section aria-labelledby="article-references-heading" className="space-y-4 pt-4 border-t border-slate-100">
-                <div className="flex items-center gap-2">
-                  <BookOpen className="h-5 w-5 text-blue-700 shrink-0" aria-hidden="true" />
-                  <h2 id="article-references-heading" className="text-lg sm:text-xl font-bold text-slate-950">
-                    {content.referencesHeading || (locale === 'de-DE' ? 'Quellen, Studien & Dokumentation' : 'Research Papers & Official References')}
-                  </h2>
-                </div>
-                <ol className="space-y-3">
-                  {content.references.map((ref, idx) => (
-                    <li key={ref.url + ref.title} className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-sm space-y-1">
-                      <div className="flex flex-wrap items-baseline justify-between gap-2">
-                        <a
-                          href={ref.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 font-semibold text-blue-700 hover:underline"
-                        >
-                          <span className="tabular-nums text-slate-500 font-mono text-xs">[{idx + 1}]</span>
-                          <span>{ref.title}</span>
-                          <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                        </a>
-                        <span className="text-xs font-medium text-slate-500">
-                          {ref.source}{ref.year ? ` (${ref.year})` : ''}
-                        </span>
-                      </div>
-                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{ref.note}</p>
-                    </li>
-                  ))}
-                </ol>
-              </section>
-            )}
 
             <p className="text-xs text-slate-500 border-t border-slate-100 pt-5 leading-relaxed">
               {t('verificationNote')}

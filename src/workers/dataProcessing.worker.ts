@@ -16,12 +16,7 @@ import {
   type PdfTableUserOverride,
   type PdfVectorLine,
 } from '../domain/pdfTableEngine';
-import {
-  applyColumnDialectToReport,
-  buildMonthlyReportWithArquero,
-  type MonthlyReportResult,
-  type ReportRecipe,
-} from '../domain/reportEngine';
+import { buildMonthlyReportWithArquero, type ReportRecipe } from '../domain/reportEngine';
 
 export type WorkerRequest =
   | {
@@ -83,14 +78,6 @@ export type WorkerRequest =
         recipe: ReportRecipe;
         customMappings?: Record<string, ColumnMapping>;
       };
-    }
-  | {
-      id: number;
-      type: 'monthly_report_apply_dialect';
-      payload: {
-        current: MonthlyReportResult;
-        patch: { dateSlashFormat?: 'dd/mm/yyyy' | 'mm/dd/yyyy'; numberLocale?: 'de-DE' | 'en-GB' };
-      };
     };
 
 export async function handleWorkerRequest(req: WorkerRequest): Promise<unknown> {
@@ -147,9 +134,6 @@ export async function handleWorkerRequest(req: WorkerRequest): Promise<unknown> 
         req.payload.customMappings
       );
       return { sheets: req.payload.sheets, report };
-    }
-    case 'monthly_report_apply_dialect': {
-      return applyColumnDialectToReport(req.payload.current, req.payload.patch);
     }
   }
 }

@@ -5,18 +5,6 @@
   X-Permitted-Cross-Domain-Policies: none
   Strict-Transport-Security: max-age=31536000; includeSubDomains
 
-/de
-  Content-Language: de-DE, de-AT, de-CH
-
-/de/*
-  Content-Language: de-DE, de-AT, de-CH
-
-/en
-  Content-Language: en-GB, en
-
-/en/*
-  Content-Language: en-GB, en
-
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 

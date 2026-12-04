@@ -135,8 +135,6 @@ const HEADER_ALIASES: Record<CleanupFieldKey, string[]> = {
   date: [
     'date',
     'datum',
-    'datum uhrzeit',
-    'date time',
     'order date',
     'bestelldatum',
     'rechnungsdatum',
@@ -150,13 +148,7 @@ const HEADER_ALIASES: Record<CleanupFieldKey, string[]> = {
     'wertstellung',
     'transaktionsdatum',
     'transaction date',
-    'datum der transaktion',
-    'transaction creation date',
     'created at',
-    'erstellt am',
-    'purchase date',
-    'zahlungsdatum',
-    'posted date',
   ],
   orderId: [
     'order id',
@@ -164,13 +156,10 @@ const HEADER_ALIASES: Record<CleanupFieldKey, string[]> = {
     'order no',
     'order number',
     'order',
-    'amazon order id',
     'bestell nr',
     'bestellnr',
     'bestellnummer',
-    'bestellname',
     'bestellung',
-    'verkaufsprotokollnummer',
     'auftragsnummer',
     'auftragsnr',
     'auftrag',
@@ -190,18 +179,12 @@ const HEADER_ALIASES: Record<CleanupFieldKey, string[]> = {
     'aktenzeichen',
     'voucher',
     'tx id',
-    'transaktionsnummer',
     'id',
   ],
   customer: [
     'customer',
     'customer name',
     'customer id',
-    'billing name',
-    'shipping name',
-    'buyer name',
-    'name des käufers',
-    'name des kaufers',
     'kunde',
     'kundenname',
     'kunden id',
@@ -219,35 +202,15 @@ const HEADER_ALIASES: Record<CleanupFieldKey, string[]> = {
     'gegenkonto',
   ],
   email: ['email', 'e mail', 'mail', 'e mail adresse', 'email address', 'mailadresse'],
-  city: [
-    'city',
-    'billing city',
-    'shipping city',
-    'ship to city',
-    'order city',
-    'stadt',
-    'ort',
-    'ort der bestellung',
-    'ort des käufers',
-    'ort des kaufers',
-    'ort des empfängers',
-    'town',
-    'location',
-    'lieferort',
-    'wohnort',
-  ],
+  city: ['city', 'stadt', 'ort', 'town', 'location', 'lieferort', 'wohnort'],
   sku: [
     'sku',
-    'lineitem sku',
-    'artikel sku',
     'product id',
     'artikel id',
     'artikelnummer',
     'artikelnr',
     'art nr',
     'artnr',
-    'bestandseinheit',
-    'custom label',
     'product',
     'produkt',
     'artikel',
@@ -273,13 +236,9 @@ const HEADER_ALIASES: Record<CleanupFieldKey, string[]> = {
     'bruttobetrag',
     'rechnungsbetrag',
     'total',
-    'gesamt',
     'summe',
     'umsatz',
     'umsatz ohne soll haben kz',
-    'gross transaction amount',
-    'net amount',
-    'item price',
     'revenue',
     'netto',
     'brutto',
@@ -289,17 +248,7 @@ const HEADER_ALIASES: Record<CleanupFieldKey, string[]> = {
     'value',
     'zahlbetrag',
   ],
-  currency: [
-    'currency',
-    'währung',
-    'waehrung',
-    'transaktionswährung',
-    'transaction currency',
-    'wkz',
-    'wkz umsatz',
-    'curr',
-    'ccy',
-  ],
+  currency: ['currency', 'währung', 'waehrung', 'wkz', 'wkz umsatz', 'curr', 'ccy'],
   debitCredit: [
     'soll haben kennzeichen',
     'soll haben',
@@ -308,19 +257,13 @@ const HEADER_ALIASES: Record<CleanupFieldKey, string[]> = {
     'vorgang',
     'typ',
     'type',
-    'kind',
     'transaction type',
-    'financial status',
-    'zahlungsstatus',
-    'payment status',
     'buchungsart',
   ],
   refundAmount: [
     'refund',
     'refund amount',
-    'refunded amount',
     'erstattung',
-    'erstatteter betrag',
     'gutschrift',
     'retoure',
     'rückerstattung',
@@ -671,49 +614,8 @@ export function inferColumnMapping(
   const normalisedHeaders = headers.map(normaliseHeaderTokens);
   const allFields = [...CORE_CLEANUP_FIELDS, ...OPTIONAL_ACCOUNTING_FIELDS];
 
-  // Shopify exports use exact header "Name" for Order IDs (#1042) alongside Billing/Shipping/Customer Name
-  const exactNameIdx = normalisedHeaders.findIndex((h) => h.spaced === 'name');
-  if (exactNameIdx !== -1) {
-    const hasExplicitCustomerCol = normalisedHeaders.some(
-      (h, idx) =>
-        idx !== exactNameIdx &&
-        [
-          'billing name',
-          'shipping name',
-          'buyer name',
-          'customer name',
-          'customer',
-          'kunde',
-          'kundenname',
-          'name des käufers',
-          'name des kaufers',
-        ].includes(h.spaced)
-    );
-    const hasExplicitOrderIdCol = normalisedHeaders.some(
-      (h, idx) =>
-        idx !== exactNameIdx &&
-        HEADER_ALIASES.orderId.includes(h.spaced)
-    );
-    let sampleLooksLikeOrderIds = false;
-    if (sampleRows && sampleRows.length > 0) {
-      const sampleVals = sampleRows
-        .slice(0, 25)
-        .map((r) => formatCellAsString(r[exactNameIdx]))
-        .filter(Boolean);
-      if (sampleVals.length > 0) {
-        const orderIdHits = sampleVals.filter((v) => /^(?:#\d+|(?:[A-Z]{1,6}-)?\d[\d-]{2,})$/i.test(v)).length;
-        sampleLooksLikeOrderIds = orderIdHits / sampleVals.length >= 0.6;
-      }
-    }
-    if (!hasExplicitOrderIdCol && (hasExplicitCustomerCol || sampleLooksLikeOrderIds)) {
-      mapping.orderId = exactNameIdx;
-      usedCols.add(exactNameIdx);
-    }
-  }
-
   // Pass 1: exact alias matches across all fields first (prevents partial collisions such as "Invoice Date" -> orderId)
   allFields.forEach((field) => {
-    if (mapping[field] !== undefined) return;
     const aliases = HEADER_ALIASES[field];
     const aliasCompacts = aliases.map((a) => a.replace(/\s+/g, ''));
     const exactIdx = normalisedHeaders.findIndex(
@@ -948,35 +850,11 @@ function parseCellAmount(
 
 function normaliseCurrencyCode(raw: string, fallback: CurrencyCode): CurrencyCode {
   const upper = raw.trim().toUpperCase();
-  if (upper === 'CHF' || upper === 'SFR' || upper === 'FR.' || upper === 'FR') return 'CHF';
+  if (upper === 'CHF' || upper === 'SFR') return 'CHF';
   if (upper === 'GBP' || upper === '£') return 'GBP';
   if (upper === 'USD' || upper === '$') return 'USD';
   if (upper === 'EUR' || upper === '€') return 'EUR';
   return fallback;
-}
-
-function recomputeCurrencyBreakdown(
-  verifiedRows: CleanedDataRow[],
-  exceptionRows: CleanedDataRow[]
-): Partial<Record<CurrencyCode, CurrencySubtotal>> {
-  const breakdown: Partial<Record<CurrencyCode, CurrencySubtotal>> = {};
-  for (const r of verifiedRows) {
-    const ccy: CurrencyCode = r.currency ?? 'EUR';
-    const bucket = breakdown[ccy] ?? { verifiedCents: 0, exceptionCents: 0, rowCount: 0 };
-    bucket.rowCount += 1;
-    bucket.verifiedCents += r.amountCents;
-    breakdown[ccy] = bucket;
-  }
-  for (const r of exceptionRows) {
-    const ccy: CurrencyCode = r.currency ?? 'EUR';
-    const bucket = breakdown[ccy] ?? { verifiedCents: 0, exceptionCents: 0, rowCount: 0 };
-    bucket.rowCount += 1;
-    if (!r.exceptionReasons.includes('ambiguous_amount')) {
-      bucket.exceptionCents += r.amountCents;
-    }
-    breakdown[ccy] = bucket;
-  }
-  return breakdown;
 }
 
 export function runSpreadsheetCleanup(
@@ -984,26 +862,16 @@ export function runSpreadsheetCleanup(
   customMapping?: ColumnMapping,
   options: CleanupOptions = {}
 ): CleanupResult {
-  const mapping = customMapping ?? inferColumnMapping(sheet.headers, sheet.rows);
+  const mapping = customMapping ?? inferColumnMapping(sheet.headers);
   const dedupeKeyMode = options.dedupeKey ?? 'order_date_amount';
   const toleranceCents = options.toleranceCents ?? 0;
 
-  // Keep Column M+ backwards-compatible: genuinely unmapped columns (e.g. Kostenstelle, PLZ) come first,
-  // followed by optional accounting metadata columns (Soll-/Haben-Kennzeichen, WKZ, Retoure).
-  const mappedCoreIndices = new Set<number>(
-    CORE_CLEANUP_FIELDS.map((f) => mapping[f]).filter((v): v is number => typeof v === 'number')
+  const mappedIndices = new Set<number>(
+    Object.values(mapping).filter((v): v is number => typeof v === 'number')
   );
-  const mappedOptionalIndices = new Set<number>(
-    OPTIONAL_ACCOUNTING_FIELDS.map((f) => mapping[f]).filter((v): v is number => typeof v === 'number')
-  );
-  const allIndexedHeaders = sheet.headers.map((header, colIdx) => ({ header, colIdx }));
-  const unmappedExtraEntries = allIndexedHeaders.filter(
-    (item) => !mappedCoreIndices.has(item.colIdx) && !mappedOptionalIndices.has(item.colIdx)
-  );
-  const optionalExtraEntries = allIndexedHeaders.filter(
-    (item) => mappedOptionalIndices.has(item.colIdx) && !mappedCoreIndices.has(item.colIdx)
-  );
-  const extraHeaderEntries = [...unmappedExtraEntries, ...optionalExtraEntries];
+  const extraHeaderEntries = sheet.headers
+    .map((h, colIdx) => ({ header: h, colIdx }))
+    .filter((item) => !mappedIndices.has(item.colIdx));
   const extraHeaders = extraHeaderEntries.map((e) => e.header);
 
   const rawDatesForProfile: string[] = [];
@@ -1104,18 +972,11 @@ export function runSpreadsheetCleanup(
       }
     }
 
-    // Invert sign when explicit debit/credit or transaction-type text indicates refund/credit note and value is positive
-    const refundKeywordRe = /\b(retoure|gutschrift|storno|refund|refunded|rückerstattung|erstattung|credit\s*note)\b/i;
-    const auxiliaryTypeHit = sheet.headers.some((hdr, colIdx) => {
-      if (mappedCoreIndices.has(colIdx) || colIdx === mapping.debitCredit) return false;
-      const hNorm = normaliseHeaderTokens(hdr).spaced;
-      if (!/(vorgang|typ|type|kind|status|buchungsart)/i.test(hNorm)) return false;
-      return refundKeywordRe.test(formatCellAsString(rawRow[colIdx]));
-    });
+    // Invert sign when explicit debit/credit text indicates refund/credit note and value is positive
     if (
       amountRes.cents !== null &&
       amountRes.cents > 0 &&
-      (refundKeywordRe.test(debitCreditStr) || auxiliaryTypeHit)
+      /retoure|gutschrift|storno|refund|rückerstattung|credit\s*note/i.test(debitCreditStr)
     ) {
       amountRes = {
         ...amountRes,
@@ -1158,16 +1019,13 @@ export function runSpreadsheetCleanup(
       sourceAmountCents += amountRes.cents;
     }
 
-    // Composite deduplication: include SKU so two distinct line items on one order ID don't falsely collide,
-    // and preserve raw date/amount tokens when ambiguous so two unparsed rows don't falsely collide on "0"
+    // Composite deduplication: include SKU so two distinct line items on one order ID don't falsely collide
     if (options.dedupeByOrderAndAmount !== false && orderId) {
       const normOrder = orderId.toUpperCase();
-      const dateKey = dateRes.ambiguous ? `RAW:${dateRes.raw}` : dateRes.isoDate;
-      const amtKey = amountRes.ambiguous ? `RAW:${amountRes.raw}` : String(resolvedAmountCents);
       const composite =
         dedupeKeyMode === 'order_id_only'
           ? normOrder
-          : `${normOrder}|${dateKey}|${sku}|${amtKey}`;
+          : `${normOrder}|${dateRes.isoDate}|${sku}|${resolvedAmountCents}`;
       if (seenCompositeKeys.has(composite)) {
         exceptionReasons.push('duplicate_row');
         changeLog.duplicatesIsolated += 1;
@@ -1337,7 +1195,6 @@ export function applyExceptionResolution(
     sourceAmountCents: nextSourceAmountCents,
     outputAmountCents: nextOutputAmountCents,
     excludedAmountCents: nextExcludedAmountCents,
-    currencyBreakdown: recomputeCurrencyBreakdown(nextVerified, remainingExceptions),
   };
 }
 
@@ -1428,6 +1285,5 @@ export function applyColumnDialectToExceptions(
     sourceAmountCents: nextSourceAmountCents,
     outputAmountCents: nextOutputAmountCents,
     excludedAmountCents: nextExcludedAmountCents,
-    currencyBreakdown: recomputeCurrencyBreakdown(nextVerified, nextExceptions),
   };
 }

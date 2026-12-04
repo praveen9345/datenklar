@@ -54,7 +54,6 @@ import { SeoHead } from '../components/SeoHead';
 import { processPdfBuffer } from '../utils/pdfProcessor';
 import {
   applyBatchDialectToCleanup,
-  applyBatchDialectToReport,
   buildMonthlyReportFromBuffers,
   buildMonthlyReportFromSheets,
   reextractPdfWithOverride,
@@ -501,21 +500,6 @@ export default function WorkspacePage({ locale }: WorkspacePageProps) {
     }
   };
 
-  const handleReportBatchDialectApply = async (patch: {
-    dateSlashFormat?: 'dd/mm/yyyy' | 'mm/dd/yyyy';
-    numberLocale?: 'de-DE' | 'en-GB';
-  }) => {
-    if (!reportResult) return;
-    setReportLoading(true);
-    try {
-      const updated = await applyBatchDialectToReport(reportResult, patch);
-      setReportResult(updated);
-      setRecipe(updated.recipe);
-    } finally {
-      setReportLoading(false);
-    }
-  };
-
   const handleImportRecipe = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     e.target.value = '';
@@ -537,12 +521,6 @@ export default function WorkspacePage({ locale }: WorkspacePageProps) {
           groupByField: parsed.groupByField,
           dedupeKey: parsed.dedupeKey === 'order_id_only' ? 'order_id_only' : 'order_date_amount',
           toleranceCents: typeof parsed.toleranceCents === 'number' ? parsed.toleranceCents : 0,
-          ...(parsed.dateSlashHint === 'dd/mm/yyyy' || parsed.dateSlashHint === 'mm/dd/yyyy'
-            ? { dateSlashHint: parsed.dateSlashHint }
-            : {}),
-          ...(parsed.numberLocaleHint === 'de-DE' || parsed.numberLocaleHint === 'en-GB'
-            ? { numberLocaleHint: parsed.numberLocaleHint }
-            : {}),
         };
         setRecipe(nextRecipe);
         if (reportSheets) {
@@ -621,22 +599,21 @@ export default function WorkspacePage({ locale }: WorkspacePageProps) {
                 {t('workspace:subtitle')}
               </p>
             </div>
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
-              {license ? (
-                <span className="text-xs font-semibold text-emerald-800">
-                  {license.tier === 'team' ? t('workspace:licensing.teamBadge') : t('workspace:licensing.proBadge')}
-                </span>
-              ) : isProActive ? (
-                <p className="text-xs font-semibold text-slate-700">
-                  <strong className="font-extrabold text-red-700 mr-1.5">
-                    {isDe ? '0 € Start-Aktion:' : '€0 Launch Offer:'}
-                  </strong>
-                  <span>{t('workspace:licensing.promoBadge')}</span>
-                </p>
-              ) : (
-                <span className="text-xs font-semibold text-slate-600">{t('workspace:licensing.freeBadge')}</span>
-              )}
-              {!isProActive && (
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <span
+                className={`rounded-lg border px-3 py-1.5 text-xs font-semibold ${
+                  license
+                    ? 'border-emerald-300 bg-emerald-50 text-emerald-900'
+                    : 'border-slate-200 bg-white text-slate-700'
+                }`}
+              >
+                {license
+                  ? license.tier === 'team'
+                    ? t('workspace:licensing.teamBadge')
+                    : t('workspace:licensing.proBadge')
+                  : t('workspace:licensing.freeBadge')}
+              </span>
+              {!license && (
                 <Link
                   to={ROUTE_MAP.pricing[locale]}
                   className="rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800 transition-colors"
@@ -750,7 +727,7 @@ export default function WorkspacePage({ locale }: WorkspacePageProps) {
                       <p className="text-sm font-semibold text-slate-900">
                         {cleanupFileName
                           ? cleanupFileName
-                          : t('workspace:common.dropHeading')}
+                          : t('workspace:common.dropOrSelect')}
                       </p>
                       <p className="text-xs text-slate-500 mt-0.5">
                         {isDe
@@ -772,8 +749,8 @@ export default function WorkspacePage({ locale }: WorkspacePageProps) {
 
                 {/* Options row */}
                 <div className="flex flex-wrap items-center justify-between gap-4 pt-1 text-xs">
-                  <div className="flex flex-wrap items-center gap-4 min-w-0 max-w-full">
-                    <div className="flex flex-wrap items-center gap-2 min-w-0 max-w-full">
+                  <div className="flex flex-wrap items-center gap-4">
+                    <div className="flex items-center gap-2">
                       <label htmlFor="cleanup-dedupe-mode" className="font-semibold text-slate-700">
                         {t('workspace:cleanup.dedupeLabel')}:
                       </label>
@@ -781,7 +758,7 @@ export default function WorkspacePage({ locale }: WorkspacePageProps) {
                         id="cleanup-dedupe-mode"
                         value={dedupeKey}
                         onChange={(e) => handleDedupeModeChange(e.target.value as 'order_date_amount' | 'order_id_only')}
-                        className="max-w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-900"
+                        className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-900"
                       >
                         <option value="order_date_amount">{t('workspace:cleanup.dedupeModes.order_date_amount')}</option>
                         <option value="order_id_only">{t('workspace:cleanup.dedupeModes.order_id_only')}</option>
@@ -789,7 +766,7 @@ export default function WorkspacePage({ locale }: WorkspacePageProps) {
                     </div>
 
                     {cleanupSheet?.availableSheets && cleanupSheet.availableSheets.length > 1 && (
-                      <div className="flex flex-wrap items-center gap-2 min-w-0 max-w-full">
+                      <div className="flex items-center gap-2">
                         <label htmlFor="cleanup-sheet-select" className="font-semibold text-slate-700">
                           {t('workspace:cleanup.sheetLabel')}:
                         </label>
@@ -797,7 +774,7 @@ export default function WorkspacePage({ locale }: WorkspacePageProps) {
                           id="cleanup-sheet-select"
                           value={cleanupSheet.sheetName}
                           onChange={(e) => handleSwitchCleanupSheet(e.target.value)}
-                          className="max-w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-900"
+                          className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-900"
                         >
                           {cleanupSheet.availableSheets.map((sn) => (
                             <option key={sn} value={sn}>
@@ -1316,7 +1293,7 @@ export default function WorkspacePage({ locale }: WorkspacePageProps) {
                     </span>
                     <div>
                       <p className="text-sm font-semibold text-slate-900">
-                        {pdfFileName ? pdfFileName : t('workspace:pdf.selectPdfHeading')}
+                        {pdfFileName ? pdfFileName : t('workspace:pdf.selectPdf')}
                       </p>
                       <p className="text-xs text-slate-500 mt-0.5">
                         {isDe
@@ -1639,7 +1616,7 @@ export default function WorkspacePage({ locale }: WorkspacePageProps) {
                       <p className="text-sm font-semibold text-slate-900">
                         {reportSheets
                           ? `${t('workspace:report.filesLoaded')} (${reportSheets.length})`
-                          : t('workspace:report.selectMultipleHeading')}
+                          : t('workspace:report.selectMultiple')}
                       </p>
                       <p className="text-xs text-slate-500 mt-0.5">
                         {isDe
@@ -1661,7 +1638,7 @@ export default function WorkspacePage({ locale }: WorkspacePageProps) {
                 </label>
 
                 <div className="flex flex-wrap items-center justify-between gap-4 pt-1 text-xs">
-                  <div className="flex flex-wrap items-center gap-2 min-w-0 max-w-full">
+                  <div className="flex items-center gap-2">
                     <label htmlFor="report-groupby" className="font-semibold text-slate-700">
                       {t('workspace:report.groupByLabel')}:
                     </label>
@@ -1671,7 +1648,7 @@ export default function WorkspacePage({ locale }: WorkspacePageProps) {
                       onChange={(e) =>
                         handleRecipeGroupChange(e.target.value as ReportRecipe['groupByField'])
                       }
-                      className="max-w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-900"
+                      className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-900"
                     >
                       <option value="sku">{t('workspace:report.groupByOptions.sku')}</option>
                       <option value="category">{t('workspace:report.groupByOptions.category')}</option>
@@ -1847,75 +1824,25 @@ export default function WorkspacePage({ locale }: WorkspacePageProps) {
                     )}
                   </div>
 
-                  {reportResult.exceptionRows.some(
-                    (r) =>
-                      r.exceptionReasons.includes('ambiguous_date') ||
-                      r.exceptionReasons.includes('ambiguous_amount')
-                  ) && (
-                    <div className="rounded-xl border border-blue-200 bg-blue-50/70 p-4 flex flex-wrap items-center justify-between gap-3 text-xs">
-                      <span className="font-semibold text-blue-950">
-                        {t('workspace:cleanup.batchDialectTitle')}
-                      </span>
-                      <div className="flex flex-wrap gap-2">
-                        {reportResult.exceptionRows.some((r) => r.exceptionReasons.includes('ambiguous_date')) && (
-                          <>
-                            <button
-                              type="button"
-                              onClick={() => handleReportBatchDialectApply({ dateSlashFormat: 'dd/mm/yyyy' })}
-                              className="rounded-lg border border-blue-300 bg-white px-2.5 py-1.5 font-semibold text-blue-800 hover:bg-blue-100 cursor-pointer"
-                            >
-                              {t('workspace:cleanup.batchApplyDdMm')}
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => handleReportBatchDialectApply({ dateSlashFormat: 'mm/dd/yyyy' })}
-                              className="rounded-lg border border-blue-300 bg-white px-2.5 py-1.5 font-semibold text-blue-800 hover:bg-blue-100 cursor-pointer"
-                            >
-                              {t('workspace:cleanup.batchApplyMmDd')}
-                            </button>
-                          </>
-                        )}
-                        {reportResult.exceptionRows.some((r) => r.exceptionReasons.includes('ambiguous_amount')) && (
-                          <>
-                            <button
-                              type="button"
-                              onClick={() => handleReportBatchDialectApply({ numberLocale: 'de-DE' })}
-                              className="rounded-lg border border-blue-300 bg-white px-2.5 py-1.5 font-semibold text-blue-800 hover:bg-blue-100 cursor-pointer"
-                            >
-                              {t('workspace:cleanup.batchApplyDeNum')}
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => handleReportBatchDialectApply({ numberLocale: 'en-GB' })}
-                              className="rounded-lg border border-blue-300 bg-white px-2.5 py-1.5 font-semibold text-blue-800 hover:bg-blue-100 cursor-pointer"
-                            >
-                              {t('workspace:cleanup.batchApplyEnNum')}
-                            </button>
-                          </>
-                        )}
-                      </div>
-                    </div>
-                  )}
-
                   {/* Unified KPI Ribbon */}
                   <div className="rounded-xl border border-slate-200 bg-white shadow-xs overflow-hidden">
                     <div className="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 tabular-nums">
                       <div className="p-4">
                         <p className="text-xs font-semibold text-slate-500">{t('workspace:report.kpis.grossRevenue')}</p>
                         <p className="text-xl font-extrabold font-mono text-slate-950 mt-1">
-                          {formatCurrencyCents(reportResult.grossRevenueCents, locale, reportResult.dominantCurrency)}
+                          {formatCurrencyCents(reportResult.grossRevenueCents, locale)}
                         </p>
                       </div>
                       <div className="p-4">
                         <p className="text-xs font-semibold text-slate-500">{t('workspace:report.kpis.refunds')}</p>
                         <p className="text-xl font-extrabold font-mono text-amber-700 mt-1">
-                          {formatCurrencyCents(reportResult.refundsCents, locale, reportResult.dominantCurrency)}
+                          {formatCurrencyCents(reportResult.refundsCents, locale)}
                         </p>
                       </div>
                       <div className="p-4">
                         <p className="text-xs font-semibold text-slate-500">{t('workspace:report.kpis.netRevenue')}</p>
                         <p className="text-xl font-extrabold font-mono text-emerald-700 mt-1">
-                          {formatCurrencyCents(reportResult.netRevenueCents, locale, reportResult.dominantCurrency)}
+                          {formatCurrencyCents(reportResult.netRevenueCents, locale)}
                         </p>
                       </div>
                       <div className="p-4">
@@ -1965,13 +1892,13 @@ export default function WorkspacePage({ locale }: WorkspacePageProps) {
                             <tr key={g.groupKey} className="hover:bg-slate-50/80">
                               <td className="py-2.5 px-3 font-mono text-xs font-bold text-slate-950">{g.groupKey}</td>
                               <td className="py-2.5 px-3 font-mono text-xs text-right">
-                                {formatCurrencyCents(g.grossRevenueCents, locale, reportResult.dominantCurrency)}
+                                {formatCurrencyCents(g.grossRevenueCents, locale)}
                               </td>
                               <td className="py-2.5 px-3 font-mono text-xs text-right text-amber-700">
-                                {formatCurrencyCents(g.refundsCents, locale, reportResult.dominantCurrency)}
+                                {formatCurrencyCents(g.refundsCents, locale)}
                               </td>
                               <td className="py-2.5 px-3 font-mono text-xs text-right font-bold text-slate-950">
-                                {formatCurrencyCents(g.netRevenueCents, locale, reportResult.dominantCurrency)}
+                                {formatCurrencyCents(g.netRevenueCents, locale)}
                               </td>
                               <td className="py-2.5 px-3 font-mono text-xs text-right text-slate-600">{g.rowCount}</td>
                             </tr>

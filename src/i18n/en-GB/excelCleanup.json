@@ -1,8 +1,8 @@
 {
   "title": "Excel and CSV Data Cleanup",
   "subtitle": "Structured cleanup for messy exports – delivered with a change log and a separate exception sheet for unclear rows.",
-  "startingPriceLabel": "Launch Offer (€0)",
-  "startingPriceValue": "up to 100,000 rows unlocked free",
+  "startingPriceLabel": "Free browser tier",
+  "startingPriceValue": "free up to 1,000 rows · unlimited with Pro",
   "problemHeading": "Common source data problems",
   "problems": [
     "Duplicate product or customer records",

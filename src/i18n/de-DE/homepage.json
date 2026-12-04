@@ -1,37 +1,18 @@
 {
   "hero": {
     "headline": "Wiederkehrende Excel-Berichte ohne monatliches Kopieren und Einfügen",
-    "supporting": "Bringen Sie Excel- und CSV-Dateien in Ordnung, lesen Sie PDF-Tabellen aus und fassen Sie Monatsberichte zusammen. Alles läuft lokal im Browser.",
+    "supporting": "Bereinigen Sie fehlerhafte Excel- und CSV-Exporte, übertragen Sie PDF-Tabellen und konsolidieren Sie Monatsberichte direkt im Browser – sofort, 100 % lokal auf Ihrem Gerät und mit Cent-genauen Kontrollsummen.",
     "primaryCta": "Datenwerkzeug jetzt öffnen",
-    "secondaryCta": "Live-Beispiel ansehen",
+    "secondaryCta": "Vorher-Nachher-Beispiel ansehen",
     "customCta": "Team-Vorlage anfragen",
-    "promoTag": "0 € Start-Aktion",
-    "promoDetail": "Volle Pro-Limits gratis (100k Zeilen & 250 PDF-Seiten) · Ohne Upload",
-    "trustLine": "100 % lokal im Browser · Keine Server-Uploads · Alle Pro-Funktionen aktuell 0 €",
-    "flowLabel": "Vorher → Nachher direkt im Browser",
+    "trustLine": "100 % lokal im Browser · Keine Server-Uploads · Kostenlos bis 1.000 Zeilen starten · Keine Registrierung",
+    "flowLabel": "Live-Vorschau der Automatisierung",
     "flowSteps": [
       "PDF / Excel / CSV lokal ablegen",
       "Spalten, Daten & Beträge bereinigen",
-      "Unklare Zeilen & Summen prüfen",
-      "Saubere Excel-Datei laden"
-    ],
-    "quickTools": {
-      "cleanup": {
-        "title": "1. Excel & CSV bereinigen",
-        "io": "Chaos-Excel oder CSV → Saubere Liste + Fehlerhinweise",
-        "cta": "Datei bereinigen"
-      },
-      "pdf": {
-        "title": "2. PDF-Tabelle in Excel",
-        "io": "Rechnungen & Kontoauszüge → Saubere Excel-Tabelle",
-        "cta": "PDF auslesen"
-      },
-      "report": {
-        "title": "3. Monatsberichte bündeln",
-        "io": "Mehrere Dateien → Fertiger Monatsbericht",
-        "cta": "Bericht erstellen"
-      }
-    }
+      "Ausnahmen & Kontrollsummen prüfen",
+      "Prüffähige Excel-Mappe exportieren"
+    ]
   },
   "problem": {
     "heading": "Schluss mit monatlichem Tabellen-Chaos",
@@ -69,33 +50,33 @@
     }
   },
   "howItWorks": {
-    "heading": "So funktioniert es in vier einfachen Schritten",
-    "anonymiseNote": "Ihre Dateien bleiben auf Ihrem Rechner. Starten Sie sofort mit einem Klick.",
+    "heading": "In vier klaren Schritten zum geprüften Ergebnis",
+    "anonymiseNote": "Ihre Dateien verlassen beim Einsatz im Browser-Werkzeug zu keinem Zeitpunkt Ihr Gerät. Für den Start genügt ein Klick ohne Registrierung.",
     "steps": [
       {
         "step": "01",
-        "title": "Dateien am PC auswählen",
-        "description": "Wählen Sie Excel-, CSV- oder PDF-Dateien direkt am Gerät aus. Oder testen Sie unser Beispiel."
+        "title": "Quelldateien lokal auswählen",
+        "description": "Ziehen Sie Excel-, CSV- oder PDF-Dateien direkt in das Browser-Werkzeug oder starten Sie mit einem Beispieldatensatz."
       },
       {
         "step": "02",
-        "title": "Daten & Beträge korrigieren",
-        "description": "Gemischte Daten, Kommas, Punkte und doppelte Zeilen werden automatisch nach festen Regeln korrigiert."
+        "title": "Automatische Normierung",
+        "description": "Spalten, Trennzeichen, Datumsformate und Währungsbeträge werden nach festen Regeln erkannt und vereinheitlicht."
       },
       {
         "step": "03",
-        "title": "Unklare Zeilen & Summen prüfen",
-        "description": "Unklare Werte landen sichtbar in einer Prüfliste. Jede Summe wird auf den Cent genau geprüft."
+        "title": "Kontrollsummen & Prüfliste",
+        "description": "Mehrdeutige Werte oder Duplikate werden nie still geraten, sondern mit Auflösungsvorschlägen isoliert."
       },
       {
         "step": "04",
-        "title": "Saubere Excel-Datei laden",
-        "description": "Laden Sie eine fertige Excel-Mappe (.xlsx) oder sichere CSV mit allen Prüfergebnissen herunter."
+        "title": "Fertige Arbeitsmappe exportieren",
+        "description": "Laden Sie eine saubere Excel-Datei (.xlsx) oder formelsichere CSV inklusive Kontrollsummen-Abgleich herunter."
       },
       {
         "step": "05",
-        "title": "Vorlage speichern & nutzen",
-        "description": "Speichern Sie Ihre Spalten-Regeln als Datei (.json), damit jeder Monatsabschluss gleich läuft."
+        "title": "Rezept speichern & wiederholen",
+        "description": "Speichern Sie Ihre Spalten- und Gruppierungsregeln als JSON-Rezept, damit jeder künftige Monatsabschluss identisch läuft."
       }
     ]
   },
@@ -130,19 +111,22 @@
     ]
   },
   "privacyPreview": {
-    "heading": "Sicher im Browser – nichts verlässt Ihren PC",
-    "lead": "Ihre Firmen- und Kundendaten bleiben auf Ihrem Rechner und gehen an keinen fremden Server.",
+    "heading": "DSGVO-Schutz ab Werk – direkt in Ihrem Browser",
+    "lead": "Sensible Finanz- und Kundendaten bleiben auf Ihrem eigenen Computer – und erreichen keinen fremden Server.",
     "points": [
-      "Excel-, CSV- und PDF-Prüfung läuft zu 100 % lokal auf Ihrem Gerät",
-      "Kein Upload auf fremde Server, kein Tracking und kein KI-Training",
-      "Gespeicherte Vorlagen (.json) liegen nur auf Ihrem eigenen Rechner"
+      "100 % lokale Verarbeitung von Excel-, CSV- und PDF-Dateien direkt in Ihrem Browser",
+      "Kein Datei-Upload auf Drittserver beim Arbeiten im Datenwerkzeug",
+      "Kein Training von KI-Modellen und keine Analyse- oder Werbe-Cookies",
+      "Optionale Berichtsrezepte (.json) bleiben vollständig unter Ihrer Kontrolle",
+      "Bei optionaler Team-Anfrage: sparsame Datenerhebung ohne Pflicht-Upload",
+      "Statisches Hosting ohne verstecktes Datenbank-Tracking"
     ],
-    "linkText": "Mehr zum Datenschutz lesen"
+    "linkText": "Datenschutzhinweise im Detail lesen"
   },
   "finalCta": {
-    "heading": "Testen Sie Ihre eigenen Dateien direkt kostenlos im Browser.",
-    "text": "Bereinigen Sie bis zu 100.000 Zeilen, 250 PDF-Seiten und Monatsberichte direkt am PC. Kostenlos und ohne Anmeldung.",
+    "heading": "Testen Sie Ihre eigenen Dateien direkt im Browser.",
+    "text": "Starten Sie sofort kostenlos bis 1.000 Zeilen im lokalen Datenwerkzeug – ohne Registrierung und ohne Vertragsbindung.",
     "button": "Datenwerkzeug öffnen",
-    "secondaryButton": "Tarife vergleichen"
+    "secondaryButton": "Preise & Pro-Pass ansehen"
   }
 }

@@ -19,7 +19,7 @@
     },
     {
       "q": "Was ist dauerhaft kostenlos und wofür gibt es den Pro-Pass?",
-      "a": "Während unserer aktuellen Start-Aktion (0 €) sind alle Pro-Funktionen ohne Konto freigeschaltet: bis 100.000 Zeilen pro Datei, bis 250 PDF-Seiten inkl. lokalem OCR und unbegrenzte Monatsberichte. Regulär liegt die kostenlose Basis bei 1.000 Zeilen / 5 PDF-Seiten, der Pro-Pass bei 5 € / Monat und Team & Vorlage bei 29 € / Monat."
+      "a": "Excel-/CSV-Bereinigung bis 1.000 Zeilen, PDF-Extraktion bis 5 Seiten und Monatsberichte bis 5 Quelldateien sind dauerhaft kostenlos – ohne Konto. Wer größere Exporte bis 100.000 Zeilen, mehrseitige PDFs oder individuelle Team-Vorlagen benötigt, wählt den Pro-Pass (5 € / Monat) oder Team & Vorlage (29 € / Monat) – beide monatlich kündbar."
     },
     {
       "q": "Muss ich Microsoft 365 besitzen?",
@@ -47,7 +47,7 @@
     },
     {
       "q": "Gibt es Mindestlaufzeiten oder versteckte Zusatzkosten?",
-      "a": "Nein. Der Grundtarif bleibt dauerhaft 0 €, und während der befristeten Start-Aktion nutzen Sie sämtliche Pro- & Team-Werkzeuge für 0 €. Reguläre Bezahltarife (Pro-Pass 5 € / Monat, Team & Vorlage 29 € / Monat) bleiben später jederzeit monatlich kündbar (-20 % bei jährlicher Zahlung)."
+      "a": "Nein. Der kostenlose Tarif bleibt dauerhaft 0 €. Sowohl der Pro-Pass (5 € / Monat) als auch Team & Vorlage (29 € / Monat) sind jederzeit monatlich kündbar – ohne Mindestlaufzeit oder versteckte Gebühren. Bei jährlicher Zahlung sparen Sie 20 %."
     },
     {
       "q": "Was ist eine Kontrollsumme?",

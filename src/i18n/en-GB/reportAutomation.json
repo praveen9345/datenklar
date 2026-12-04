@@ -1,8 +1,8 @@
 {
   "title": "Recurring Monthly Report Automation",
   "subtitle": "Our core service: connect recurring source files to a refreshable workbook without monthly copy-and-paste.",
-  "startingPriceLabel": "Launch Offer (€0)",
-  "startingPriceValue": "unlimited source files & JSON recipes free",
+  "startingPriceLabel": "Free browser tier",
+  "startingPriceValue": "free up to 5 files · unlimited with Pro",
   "problemHeading": "What consumes time every month",
   "problems": [
     "Multiple exports from shops, marketplaces, billing systems or time tracking",

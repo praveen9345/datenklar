@@ -250,12 +250,11 @@
     }
   },
   "thankYou": {
-    "heading": "Anfrage gesendet",
-    "confirmation": "Vielen Dank. Ihre Anfrage wurde unter der Referenz {{projectId}} an gratis.webseite26@gmail.com übermittelt. Sie erhalten in der Regel innerhalb von zwei Werktagen eine Rückmeldung zur Machbarkeit und zu noch benötigten Angaben.",
+    "heading": "Anfrage gespeichert",
+    "confirmation": "Vielen Dank. Ihre Anfrage wurde unter der Referenz {{projectId}} gespeichert. Sie erhalten in der Regel innerhalb von zwei Werktagen eine Rückmeldung zur Machbarkeit und zu noch benötigten Angaben.",
     "detailsHeading": "Zusammenfassung Ihrer Anfrage",
     "referenceLabel": "Vorgangsreferenz",
     "languageLabel": "Kommunikationssprache",
-    "recipientLabel": "Empfängeradresse",
     "retentionLabel": "Geplantes Löschdatum (falls Dateien übermittelt werden)",
     "backHome": "Zur Startseite",
     "viewExample": "Vorher-Nachher-Beispiel ansehen"

@@ -6,7 +6,7 @@ import { AssessmentProvider } from './context/AssessmentContext';
 import { Layout } from './components/Layout';
 import { setActiveLocale } from './i18n/index';
 import { persistLocalePreference, resolveInitialLocale } from './i18n/localeConfig';
-import { normalizePathname, ROUTE_MAP } from './i18n/routeMap';
+import { ROUTE_MAP } from './i18n/routeMap';
 
 // Route-level code splitting so admin code is never loaded on public pages
 const HomePage = React.lazy(() => import('./pages/HomePage'));
@@ -55,12 +55,6 @@ function LoadingFallback() {
 }
 
 export function AppRoutes() {
-  const location = useLocation();
-  if (location.pathname.length > 1 && location.pathname.endsWith('/')) {
-    const cleanPath = normalizePathname(location.pathname);
-    return <Navigate to={`${cleanPath}${location.search}${location.hash}`} replace />;
-  }
-
   return (
     <Suspense fallback={<LoadingFallback />}>
       <Routes>

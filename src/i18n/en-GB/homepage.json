@@ -1,37 +1,18 @@
 {
   "hero": {
     "headline": "Recurring Excel reports without monthly copy-and-paste",
-    "supporting": "Fix messy Excel & CSV files, convert PDF tables, and merge monthly reports. Everything runs privately in your browser.",
+    "supporting": "Clean messy Excel and CSV exports, extract PDF tables and consolidate recurring monthly reports directly in your browser — instant, 100% local on your device and reconciled to the cent.",
     "primaryCta": "Open Browser Workspace",
-    "secondaryCta": "View live example",
+    "secondaryCta": "View before-and-after example",
     "customCta": "Request team setup",
-    "promoTag": "€0 Launch Offer",
-    "promoDetail": "Full Pro limits free (100k rows & 250 PDF pages) · Zero uploads",
-    "trustLine": "100% local in browser · Zero file uploads · All Pro tools temporarily €0",
-    "flowLabel": "Before → After inside your browser",
+    "trustLine": "100% local in your browser · Zero file uploads · Free up to 1,000 rows · No account required",
+    "flowLabel": "Live automation pipeline",
     "flowSteps": [
       "Drop PDF / Excel / CSV locally",
-      "Auto-fix dates, columns & amounts",
-      "Check flagged rows & totals",
-      "Download clean Excel file"
-    ],
-    "quickTools": {
-      "cleanup": {
-        "title": "1. Clean Excel & CSV",
-        "io": "Messy Excel or CSV → Clean rows + problem list",
-        "cta": "Clean file"
-      },
-      "pdf": {
-        "title": "2. PDF Table to Excel",
-        "io": "Invoices & bank PDFs → Clean Excel table",
-        "cta": "Extract table"
-      },
-      "report": {
-        "title": "3. Merge Monthly Reports",
-        "io": "Monthly files → Combined KPI report",
-        "cta": "Merge reports"
-      }
-    }
+      "Auto-normalise columns, dates & amounts",
+      "Reconcile control totals & exceptions",
+      "Export audit-ready Excel workbook"
+    ]
   },
   "problem": {
     "heading": "End the monthly spreadsheet scramble",
@@ -69,33 +50,33 @@
     }
   },
   "howItWorks": {
-    "heading": "How it works in four clear steps",
-    "anonymiseNote": "Your files stay on your computer. Start with one click and no account.",
+    "heading": "From raw export to reconciled workbook in four steps",
+    "anonymiseNote": "Files processed inside the Workspace never leave your device. Start immediately with one click — no sign-up required.",
     "steps": [
       {
         "step": "01",
-        "title": "Choose your files locally",
-        "description": "Pick Excel, CSV or PDF files from your computer. Or test a built-in sample in one click."
+        "title": "Select source files locally",
+        "description": "Drop your Excel, CSV or PDF files directly into the browser workbench — or load a sample dataset in one click."
       },
       {
         "step": "02",
-        "title": "Auto-fix dates & amounts",
-        "description": "Mixed dates, commas, dots and column names are fixed using clear, fixed rules."
+        "title": "Deterministic normalisation",
+        "description": "Delimiters, column headers, EU/UK dates and currency amounts are standardised using strict rules."
       },
       {
         "step": "03",
-        "title": "Check flagged items & totals",
-        "description": "Unclear dates, decimals or duplicates stay visible for quick fixes. Every euro is checked."
+        "title": "Control totals & exception list",
+        "description": "Ambiguous dates, decimals or duplicates are never silently guessed; they are isolated for inline resolution."
       },
       {
         "step": "04",
-        "title": "Download clean Excel",
-        "description": "Save a clean Excel workbook (.xlsx) or safe CSV with full summary sheets."
+        "title": "Export clean workbooks",
+        "description": "Download structured .xlsx sheets or formula-safe CSV files complete with a Control_Totals reconciliation tab."
       },
       {
         "step": "05",
-        "title": "Save template & repeat",
-        "description": "Save your column setup as a file (.json) so next month's report takes one click."
+        "title": "Save recipe & repeat",
+        "description": "Save your grouping and mapping settings as a portable .json recipe so every future monthly close stays identical."
       }
     ]
   },
@@ -130,19 +111,22 @@
     ]
   },
   "privacyPreview": {
-    "heading": "Private by design — files stay on your PC",
-    "lead": "Your business spreadsheets never leave your computer or go to outside servers.",
+    "heading": "Privacy by architecture, not just policy",
+    "lead": "Your business spreadsheets stay on your own computer — never uploaded to third-party servers.",
     "points": [
-      "All Excel, CSV and PDF tasks run 100% locally inside your browser",
-      "No server uploads, no tracking cookies and no AI model training",
-      "Saved report setups (.json) remain stored only on your own device"
+      "100% client-side processing for Excel, CSV and PDF files in your browser",
+      "Zero server uploads when working inside the TabKlar Workspace",
+      "Zero AI model training and zero analytics or marketing cookies",
+      "Portable report recipes (.json) remain completely under your control",
+      "Optional team setup enquiries use minimal data with zero file uploads",
+      "Static hosting architecture with no hidden database tracking"
     ],
-    "linkText": "Read full privacy details"
+    "linkText": "Read full privacy and retention details"
   },
   "finalCta": {
-    "heading": "Try your own files free right in your browser.",
-    "text": "Clean up to 100,000 rows, read 250 PDF pages and merge monthly exports locally. Free with no sign-up.",
+    "heading": "Try your own exports directly in your browser.",
+    "text": "Start free up to 1,000 rows immediately in the local Workspace — no account and no long-term lock-in.",
     "button": "Open Workspace",
-    "secondaryButton": "Compare plans"
+    "secondaryButton": "View pricing & Pro Pass"
   }
 }
