@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-route
 import { useTranslation } from 'react-i18next';
 import type { SupportedLocale } from './config/business';
 import { AssessmentProvider } from './context/AssessmentContext';
+import { FeedbackProvider } from './context/FeedbackContext';
 import { Layout } from './components/Layout';
 import { setActiveLocale } from './i18n/index';
 import { persistLocalePreference, resolveInitialLocale } from './i18n/localeConfig';
@@ -62,9 +63,10 @@ export function AppRoutes() {
   }
 
   return (
-    <Suspense fallback={<LoadingFallback />}>
-      <Routes>
-        <Route path="/" element={<RootRedirect />} />
+    <FeedbackProvider>
+      <Suspense fallback={<LoadingFallback />}>
+        <Routes>
+          <Route path="/" element={<RootRedirect />} />
 
         {/* German Routes */}
         <Route
@@ -298,6 +300,7 @@ export function AppRoutes() {
         <Route path="*" element={<RootRedirect fromUnknownPath />} />
       </Routes>
     </Suspense>
+    </FeedbackProvider>
   );
 }
 

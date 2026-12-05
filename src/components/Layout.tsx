@@ -4,7 +4,9 @@ import { useTranslation } from 'react-i18next';
 import { ArrowRight, Menu, X } from 'lucide-react';
 import type { SupportedLocale } from '../config/business';
 import { ROUTE_MAP } from '../i18n/routeMap';
+import { useFeedbackDialog } from '../context/FeedbackContext';
 import { BrandLogo } from './BrandLogo';
+import { FeedbackDialog } from './FeedbackDialog';
 import { LanguageSwitcher } from './LanguageSwitcher';
 
 interface LayoutProps {
@@ -19,6 +21,7 @@ export function Layout({ locale, children }: LayoutProps) {
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const drawerRef = useRef<HTMLDivElement | null>(null);
   const location = useLocation();
+  const { openFeedback } = useFeedbackDialog();
 
   useEffect(() => {
     setMobileMenuOpen(false);
@@ -281,6 +284,15 @@ export function Layout({ locale, children }: LayoutProps) {
                     {t('navigation:footer.assessment')}
                   </Link>
                 </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => openFeedback({ tool: 'general' })}
+                    className="hover:text-slate-950 transition-colors cursor-pointer text-left"
+                  >
+                    {t('common:feedback.triggerBtn')}
+                  </button>
+                </li>
               </ul>
             </div>
 
@@ -309,6 +321,8 @@ export function Layout({ locale, children }: LayoutProps) {
           </div>
         </div>
       </footer>
+
+      <FeedbackDialog locale={locale} />
     </div>
   );
 }

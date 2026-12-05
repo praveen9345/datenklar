@@ -30,5 +30,56 @@
     "2026-09": "September 2026",
     "2026-10": "Oktober 2026",
     "2026-11": "November 2026"
+  },
+  "feedback": {
+    "triggerBtn": "Feedback geben",
+    "kicker": "Rückmeldung & Formatwünsche",
+    "postExportKicker": "Export abgeschlossen",
+    "title": "Wie hat die Aufbereitung geklappt?",
+    "subtitle": "Teilen Sie uns mit, was gut funktioniert hat oder welches Dateiformat wir als Nächstes unterstützen sollen.",
+    "closeLabel": "Dialog schließen",
+    "ratingLabel": "Bewertung",
+    "starAria": "{{count}} von 5 Sternen auswählen",
+    "ratingText": {
+      "1": "Problem aufgetreten",
+      "2": "Verbesserungsbedarf",
+      "3": "In Ordnung",
+      "4": "Gut",
+      "5": "Sehr hilfreich"
+    },
+    "toolLabel": "Bereich / Werkzeug",
+    "tools": {
+      "cleanup": "Excel- & CSV-Bereinigung",
+      "pdf": "PDF zu Excel",
+      "report": "Monatsbericht",
+      "general": "Allgemein / Website"
+    },
+    "categoryLabel": "Art der Rückmeldung",
+    "categories": {
+      "praise": "Lob / Positives Feedback",
+      "bug_or_format": "Format- oder Fehlerhinweis",
+      "feature_request": "Funktionswunsch"
+    },
+    "messageLabel": "Ihre Nachricht",
+    "messagePlaceholder": "Welches Dateiformat oder welche Funktion möchten Sie bewerten oder vorschlagen?",
+    "privacyHint": "Bitte fügen Sie keine vertraulichen Kundendaten, Beträge oder E-Mails aus Ihren Dateien ein.",
+    "emailLabel": "Antwort-E-Mail (optional)",
+    "emailPlaceholder": "name@firma.de (nur falls Sie Rückmeldung wünschen)",
+    "dontAskAgainLabel": "Nach einem Export nicht mehr automatisch fragen",
+    "promptTitle": "Export erfolgreich — möchten Sie kurz Feedback geben?",
+    "dismissNever": "Nicht mehr fragen",
+    "cancelBtn": "Später",
+    "submitBtn": "Feedback senden",
+    "sendingBtn": "Wird gesendet…",
+    "successTitle": "Vielen Dank für Ihr Feedback!",
+    "successBody": "Ihre Rückmeldung wurde erfasst und hilft uns, deutsche und europäische Exportformate weiter zu verbessern.",
+    "referenceLabel": "Referenz:",
+    "localFallbackHint": "Hinweis: Ihre Rückmeldung wurde lokal zwischengespeichert. Für direkte Anfragen erreichen Sie uns auch unter {{email}}.",
+    "doneBtn": "Schließen",
+    "errors": {
+      "ratingRequired": "Bitte wählen Sie eine Bewertung zwischen 1 und 5 Sternen.",
+      "messageRequired": "Bitte geben Sie eine kurze Nachricht ein (mindestens 3 Zeichen).",
+      "invalidEmail": "Bitte geben Sie eine gültige E-Mail-Adresse ein oder lassen Sie das Feld leer."
+    }
   }
 }

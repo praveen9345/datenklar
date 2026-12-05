@@ -30,5 +30,56 @@
     "2026-09": "September 2026",
     "2026-10": "October 2026",
     "2026-11": "November 2026"
+  },
+  "feedback": {
+    "triggerBtn": "Give feedback",
+    "kicker": "Feedback & format requests",
+    "postExportKicker": "Export complete",
+    "title": "How did your file conversion go?",
+    "subtitle": "Tell us what worked smoothly or which spreadsheet, bank, or PDF format we should support next.",
+    "closeLabel": "Close feedback dialog",
+    "ratingLabel": "Rating",
+    "starAria": "Select {{count}} out of 5 stars",
+    "ratingText": {
+      "1": "Needs urgent fix",
+      "2": "Needs improvement",
+      "3": "Okay",
+      "4": "Good",
+      "5": "Very helpful"
+    },
+    "toolLabel": "Workspace tool",
+    "tools": {
+      "cleanup": "Excel & CSV Cleanup",
+      "pdf": "PDF to Excel",
+      "report": "Monthly Report",
+      "general": "General / Website"
+    },
+    "categoryLabel": "Feedback type",
+    "categories": {
+      "praise": "Praise / Helpful",
+      "bug_or_format": "Format or bug issue",
+      "feature_request": "Feature request"
+    },
+    "messageLabel": "Your message",
+    "messagePlaceholder": "Which export format or workflow would you like to comment on or request?",
+    "privacyHint": "Please do not paste confidential customer names, figures, or personal data from your files.",
+    "emailLabel": "Reply email (optional)",
+    "emailPlaceholder": "name@company.eu (only if you would like a reply)",
+    "dontAskAgainLabel": "Don't ask automatically after exports",
+    "promptTitle": "Export ready — would you like to leave quick feedback?",
+    "dismissNever": "Don't ask again",
+    "cancelBtn": "Later",
+    "submitBtn": "Send feedback",
+    "sendingBtn": "Sending…",
+    "successTitle": "Thank you for your feedback!",
+    "successBody": "Your note has been recorded and helps us keep improving European CSV, Excel, and PDF workflows.",
+    "referenceLabel": "Reference:",
+    "localFallbackHint": "Note: Your feedback was saved locally. For direct questions you can also reach us at {{email}}.",
+    "doneBtn": "Close",
+    "errors": {
+      "ratingRequired": "Please select a star rating from 1 to 5.",
+      "messageRequired": "Please enter a brief message (at least 3 characters).",
+      "invalidEmail": "Please enter a valid email address or leave the field blank."
+    }
   }
 }

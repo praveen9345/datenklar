@@ -24,8 +24,8 @@
       "body": "Project access is restricted strictly to authorised personnel. Processing locations, hosting providers and any subprocessors are disclosed transparently prior to production use."
     },
     {
-      "heading": "6. Cookies and analytics",
-      "body": "By default, this application uses no advertising pixels, no behavioural tracking and no marketing cookies. Your selected language preference is stored strictly to keep your chosen interface language consistent."
+      "heading": "6. Cookies, anonymised export count & voluntary feedback",
+      "body": "This application uses no advertising pixels, no behavioural profiling, and no marketing cookies. Your language preference and optional feedback prompt cooldown stay strictly in your browser. When you download an exported file, only a strictly anonymised completion count (tool type, export format, language, coarse row/page bucket — never filenames or table contents) plus any feedback you explicitly submit via the Feedback dialog is recorded."
     }
   ]
 }

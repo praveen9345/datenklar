@@ -1,13 +1,38 @@
+# Dependencies & package manager caches
 node_modules/
+.pnp
+.pnp.js
+
+# Production & build outputs
 build/
 dist/
 coverage/
-.DS_Store
-*.log
+.vite/
+*.tsbuildinfo
+
+# Environment & secrets
 .env*
 !.env.example
+
+# Test & Playwright outputs
 test-results/
 playwright-report/
+blob-report/
+playwright/.cache/
 .playwright-mcp/
-.aistudio
-public/assets/aistudio
+
+# AI Studio workspace & uploaded chat screenshots
+.aistudio/
+public/assets/aistudio/
+
+# Hosting & IDE local files
+.netlify/
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.idea/
+.vscode/*
+!.vscode/extensions.json

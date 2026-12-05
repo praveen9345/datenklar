@@ -10,16 +10,21 @@ import {
   FileText,
   Layers,
   Lock,
+  MessageSquare,
   RotateCcw,
   Search,
   SlidersHorizontal,
   Sparkles,
+  Star,
   Upload,
+  X,
 } from 'lucide-react';
 import { businessConfig, type SupportedLocale } from '../config/business';
 import { checkCleanupQuota, checkPdfQuota, checkReportQuota, type UsageQuotaResult } from '../config/pricing';
+import { getPagesScaleBucket, getRowsScaleBucket } from '../config/telemetry';
 import { SYNTHETIC_RAW_ROWS } from '../config/content';
 import { ROUTE_MAP } from '../i18n/routeMap';
+import { useFeedbackDialog } from '../context/FeedbackContext';
 import { useLicenseState, WorkspaceQuotaGate } from '../components/ProUpgradeBanner';
 import {
   type CleanupFieldKey,
@@ -52,6 +57,7 @@ import {
 import { PdfVisualGridOverlay } from '../components/PdfVisualGridOverlay';
 import { SeoHead } from '../components/SeoHead';
 import { processPdfBuffer } from '../utils/pdfProcessor';
+import { trackSuccessfulUse } from '../utils/telemetryClient';
 import {
   applyBatchDialectToCleanup,
   applyBatchDialectToReport,
@@ -155,6 +161,15 @@ export default function WorkspacePage({ locale }: WorkspacePageProps) {
 
   const isDe = locale === 'de-DE';
   const { license, isProActive } = useLicenseState();
+  const {
+    openFeedback,
+    maybePromptAfterExport,
+    postExportPromptTool,
+    dismissPostExportPrompt,
+  } = useFeedbackDialog();
+  const [cleanupIsSample, setCleanupIsSample] = useState(false);
+  const [pdfIsSample, setPdfIsSample] = useState(false);
+  const [reportIsSample, setReportIsSample] = useState(false);
 
   const [cleanupQuotaBlock, setCleanupQuotaBlock] = useState<{
     quota: UsageQuotaResult;
@@ -203,6 +218,7 @@ export default function WorkspacePage({ locale }: WorkspacePageProps) {
         return;
       }
       setCleanupFileName(file.name);
+      setCleanupIsSample(false);
       setCleanupBufferCache(buffer);
       setCleanupSheet(sheet);
       setCleanupResult(result);
@@ -237,6 +253,7 @@ export default function WorkspacePage({ locale }: WorkspacePageProps) {
         dedupeKey,
       });
       setCleanupFileName('sample-orders-2026-11.csv');
+      setCleanupIsSample(true);
       setCleanupSheet(sheet);
       setCleanupResult(result);
       setCleanupQuery('');
@@ -401,6 +418,7 @@ export default function WorkspacePage({ locale }: WorkspacePageProps) {
       return;
     }
     const buf = await file.arrayBuffer();
+    setPdfIsSample(false);
     await runPdfExtraction(buf, file.name, ocrEnabled);
   };
 
@@ -414,6 +432,7 @@ export default function WorkspacePage({ locale }: WorkspacePageProps) {
   const handleLoadSamplePdf = async () => {
     const bytes = generateSampleInvoicePdfBytes();
     const buffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer;
+    setPdfIsSample(true);
     await runPdfExtraction(buffer, 'synthetic-supplier-statement.pdf', ocrEnabled);
   };
 
@@ -453,6 +472,7 @@ export default function WorkspacePage({ locale }: WorkspacePageProps) {
         return;
       }
       setReportSheets(sheets);
+      setReportIsSample(false);
       setReportResult(report);
     } catch {
       setReportError(t('workspace:common.unsupportedFormat'));
@@ -482,6 +502,7 @@ export default function WorkspacePage({ locale }: WorkspacePageProps) {
       });
       const { sheets, report } = await buildMonthlyReportFromBuffers(filesWithBuf, recipe);
       setReportSheets(sheets);
+      setReportIsSample(true);
       setReportResult(report);
     } finally {
       setReportLoading(false);
@@ -639,11 +660,19 @@ export default function WorkspacePage({ locale }: WorkspacePageProps) {
               {!isProActive && (
                 <Link
                   to={ROUTE_MAP.pricing[locale]}
-                  className="rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800 transition-colors"
+                  className="rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
                 >
                   {t('workspace:licensing.activatePrompt')}
                 </Link>
               )}
+              <button
+                type="button"
+                onClick={() => openFeedback({ tool: activeTab })}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{t('common:feedback.triggerBtn')}</span>
+              </button>
             </div>
           </div>
 
@@ -909,6 +938,14 @@ export default function WorkspacePage({ locale }: WorkspacePageProps) {
                           onClick={async () => {
                             const blob = await exportCleanupWorkbookBlob(cleanupResult);
                             triggerBlobDownload(blob, 'tabklar-cleaned-workbook.xlsx');
+                            void trackSuccessfulUse({
+                              tool: 'cleanup',
+                              action: 'export_xlsx',
+                              locale,
+                              isSample: cleanupIsSample,
+                              scaleBucket: getRowsScaleBucket(cleanupResult.changeLog.totalSourceRows),
+                            });
+                            maybePromptAfterExport('cleanup', cleanupIsSample);
                           }}
                           className="inline-flex items-center gap-1.5 rounded-lg bg-blue-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-blue-800 cursor-pointer transition-colors"
                         >
@@ -920,6 +957,14 @@ export default function WorkspacePage({ locale }: WorkspacePageProps) {
                           onClick={() => {
                             const csv = buildSafeCsvExport(cleanupResult.verifiedRows);
                             triggerBlobDownload(new Blob([csv], { type: 'text/csv;charset=utf-8' }), 'tabklar-cleaned.csv');
+                            void trackSuccessfulUse({
+                              tool: 'cleanup',
+                              action: 'export_csv',
+                              locale,
+                              isSample: cleanupIsSample,
+                              scaleBucket: getRowsScaleBucket(cleanupResult.verifiedRows.length),
+                            });
+                            maybePromptAfterExport('cleanup', cleanupIsSample);
                           }}
                           className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50 cursor-pointer transition-colors"
                         >
@@ -1527,6 +1572,14 @@ export default function WorkspacePage({ locale }: WorkspacePageProps) {
                           onClick={async () => {
                             const blob = await exportPdfTableWorkbookBlob(pdfResult);
                             triggerBlobDownload(blob, 'tabklar-pdf-extracted.xlsx');
+                            void trackSuccessfulUse({
+                              tool: 'pdf',
+                              action: 'export_xlsx',
+                              locale,
+                              isSample: pdfIsSample,
+                              scaleBucket: getPagesScaleBucket(pdfResult.totalPages),
+                            });
+                            maybePromptAfterExport('pdf', pdfIsSample);
                           }}
                           className="inline-flex items-center gap-1.5 rounded-lg bg-blue-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-blue-800 cursor-pointer"
                         >
@@ -1687,12 +1740,20 @@ export default function WorkspacePage({ locale }: WorkspacePageProps) {
                     </label>
                     <button
                       type="button"
-                      onClick={() =>
+                      onClick={() => {
                         triggerBlobDownload(
                           new Blob([JSON.stringify(recipe, null, 2)], { type: 'application/json' }),
                           'tabklar-report-recipe.json'
-                        )
-                      }
+                        );
+                        void trackSuccessfulUse({
+                          tool: 'report',
+                          action: 'export_recipe',
+                          locale,
+                          isSample: reportIsSample,
+                          scaleBucket: getRowsScaleBucket(reportResult?.totalSourceRows ?? 0),
+                        });
+                        maybePromptAfterExport('report', reportIsSample);
+                      }}
                       className="inline-flex items-center rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
                     >
                       {t('workspace:report.exportRecipe')}
@@ -1941,6 +2002,14 @@ export default function WorkspacePage({ locale }: WorkspacePageProps) {
                         onClick={async () => {
                           const blob = await exportMonthlyReportWorkbookBlob(reportResult);
                           triggerBlobDownload(blob, 'tabklar-monthly-report.xlsx');
+                          void trackSuccessfulUse({
+                            tool: 'report',
+                            action: 'export_xlsx',
+                            locale,
+                            isSample: reportIsSample,
+                            scaleBucket: getRowsScaleBucket(reportResult.totalSourceRows),
+                          });
+                          maybePromptAfterExport('report', reportIsSample);
                         }}
                         className="inline-flex items-center gap-1.5 rounded-lg bg-blue-700 px-3.5 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-blue-800 cursor-pointer"
                       >
@@ -1983,6 +2052,75 @@ export default function WorkspacePage({ locale }: WorkspacePageProps) {
                 </>
               )}
             </section>
+          )}
+
+          {postExportPromptTool && (
+            <aside
+              aria-label={t('common:feedback.postExportKicker')}
+              className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4"
+            >
+              <div className="space-y-1 min-w-0">
+                <div className="flex items-center gap-2 text-xs font-semibold text-blue-700">
+                  <MessageSquare className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>{t('common:feedback.postExportKicker')}</span>
+                </div>
+                <p className="text-sm font-bold text-slate-950 text-balance">
+                  {t('common:feedback.promptTitle')}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <div className="flex items-center gap-1 mr-1">
+                  {[1, 2, 3, 4, 5].map((value) => (
+                    <button
+                      key={value}
+                      type="button"
+                      onClick={() =>
+                        openFeedback({
+                          tool: postExportPromptTool,
+                          rating: value,
+                          triggeredByExport: true,
+                        })
+                      }
+                      aria-label={t('common:feedback.starAria', { count: value })}
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-amber-500 hover:border-amber-300 hover:bg-amber-50 cursor-pointer shrink-0"
+                    >
+                      <Star className="h-4 w-4 fill-amber-400" aria-hidden="true" />
+                    </button>
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  onClick={() =>
+                    openFeedback({
+                      tool: postExportPromptTool,
+                      rating: 5,
+                      triggeredByExport: true,
+                    })
+                  }
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-blue-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-blue-800 whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <MessageSquare className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>{t('common:feedback.triggerBtn')}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => dismissPostExportPrompt(false)}
+                  className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <span>{t('common:feedback.cancelBtn')}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => dismissPostExportPrompt(true)}
+                  aria-label={t('common:feedback.dismissNever')}
+                  className="inline-flex items-center gap-1 rounded-lg px-2.5 py-2 text-xs font-medium text-slate-500 hover:text-slate-800 whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <X className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>{t('common:feedback.dismissNever')}</span>
+                </button>
+              </div>
+            </aside>
           )}
         </div>
       </div>

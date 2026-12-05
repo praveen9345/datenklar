@@ -13,6 +13,7 @@ import deFaq from '../src/i18n/de-DE/faq.json';
 import enFaq from '../src/i18n/en-GB/faq.json';
 
 import { AssessmentProvider } from '../src/context/AssessmentContext';
+import { FeedbackProvider } from '../src/context/FeedbackContext';
 import { Layout } from '../src/components/Layout';
 import { normalizeOrigin } from '../src/config/domain';
 import { computeSeoHeadData, type FaqItem } from '../src/config/seoMetadata';
@@ -155,9 +156,13 @@ async function main() {
           AssessmentProvider,
           null,
           React.createElement(
-            StaticRouter,
-            { location: target.pathname },
-            React.createElement(SsrRouterTree)
+            FeedbackProvider,
+            null,
+            React.createElement(
+              StaticRouter,
+              { location: target.pathname },
+              React.createElement(SsrRouterTree)
+            )
           )
         )
       )

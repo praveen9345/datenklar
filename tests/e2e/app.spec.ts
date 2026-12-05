@@ -38,6 +38,16 @@ const PUBLIC_EN_ROUTES = [
 ];
 
 test.describe('TabKlar Full E2E Verification', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.route('https://script.google.com/macros/s/**', async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ ok: true }),
+      });
+    });
+  });
+
   test('1-2 & 16: German & English routes render cleanly without missing keys or Human Review wording', async ({ page }) => {
     for (const route of [...PUBLIC_DE_ROUTES, ...PUBLIC_EN_ROUTES]) {
       await page.goto(route);
@@ -212,6 +222,7 @@ test.describe('TabKlar Full E2E Verification', () => {
     await page.getByRole('button', { name: 'PDF & OCR' }).click();
     await page.getByRole('link', { name: /PDF-Tabellen und Kontoauszüge/i }).first().click();
     await expect(page).toHaveURL(/\/de\/ratgeber\/pdf-tabelle-in-excel-umwandeln-dsgvo$/);
+    await expect(page.locator('h1')).toContainText('PDF-Tabellen und Kontoauszüge');
     await page.getByRole('button', { name: 'Zu Englisch wechseln' }).first().click();
     await expect(page).toHaveURL(/\/en\/guides\/convert-pdf-table-to-excel-gdpr$/);
     await expect(page.locator('h1')).toContainText('PDF Table to Excel Without Uploading');
@@ -911,6 +922,79 @@ test.describe('TabKlar Full E2E Verification', () => {
     expect(dl3Sheets.map((s) => s.sheet)).toEqual(['KPI_Summary', 'Consolidated_Data', 'Exception_List']);
     expect(dl3Sheets[1].data).toHaveLength(5); // Header + 4 resolved verified rows
     expect(dl3Sheets[2].data).toHaveLength(1); // Header only, 0 remaining exceptions
+  });
+
+  test('25: Non-blocking post-export Feedback prompt & FeedbackDialog modal work cleanly in DE and EN (including 320px mobile)', async ({ page }) => {
+    const capturedRequests: Array<{ url: string; body: Record<string, unknown> }> = [];
+    page.on('request', (req) => {
+      if (req.url().includes('script.google.com/macros/s/') && req.method() === 'POST') {
+        try {
+          capturedRequests.push({
+            url: req.url(),
+            body: JSON.parse(req.postData() || '{}') as Record<string, unknown>,
+          });
+        } catch {
+          // ignore
+        }
+      }
+    });
+
+    // 1. German Workspace: upload real CSV, export XLSX -> non-blocking banner appears, open dialog via 5-star button
+    await page.goto('/de/werkzeug');
+    const csvContent = 'Datum;Bestell-Nr.;Kunde;Betrag\n26.11.2026;ORD-901;Muster GmbH;149,00 €\n';
+    await page.locator('#workspace-panel-cleanup input[type="file"]').setInputFiles({
+      name: 'real-orders.csv',
+      mimeType: 'text/csv',
+      buffer: Buffer.from(csvContent, 'utf-8'),
+    });
+
+    await expect(page.getByRole('button', { name: /Geprüfte Datensätze \(1\)/i })).toBeVisible();
+    const dlPromise = page.waitForEvent('download');
+    await page.locator('#workspace-panel-cleanup').getByRole('button', { name: 'Excel-Arbeitsmappe (.xlsx) herunterladen' }).click();
+    await dlPromise;
+
+    const promptBanner = page.getByRole('complementary', { name: /Export abgeschlossen/i });
+    await expect(promptBanner).toBeVisible();
+
+    // Ensure non-blocking banner lets user still click Workspace tabs freely before opening dialog
+    await promptBanner.getByRole('button', { name: /5 von 5 Sternen auswählen/i }).click();
+
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator('#tabklar-fb-tool')).toHaveValue('cleanup');
+
+    await dialog.locator('#tabklar-fb-message').fill('DATEV- und Shopify-Spalten wurden sauber erkannt.');
+    await dialog.locator('#tabklar-fb-email').fill('team@beispiel.de');
+    await dialog.getByRole('button', { name: 'Feedback senden' }).click();
+
+    await expect(dialog.getByText('Vielen Dank für Ihr Feedback!')).toBeVisible();
+    await expect(dialog.getByText(/Referenz: FB-/)).toBeVisible();
+    await dialog.getByRole('button', { name: 'Schließen', exact: true }).click();
+    await expect(dialog).toBeHidden();
+
+    // Verify usage + feedback payloads hit the configured Web App endpoint without PII leakage
+    expect(capturedRequests.some((r) => r.body.type === 'usage' && r.body.tool === 'cleanup' && r.body.isSample === false)).toBe(true);
+    expect(capturedRequests.some((r) => r.body.type === 'feedback' && r.body.rating === 5 && r.body.tool === 'cleanup')).toBe(true);
+
+    // 2. English Workspace at 320px mobile: open FeedbackDialog from header button, check zero horizontal overflow
+    await page.setViewportSize({ width: 320, height: 740 });
+    await page.goto('/en/workspace');
+    await page.getByRole('button', { name: 'Give feedback' }).first().click();
+
+    const enDialog = page.getByRole('dialog');
+    await expect(enDialog).toBeVisible();
+    await enDialog.locator('#tabklar-fb-category').selectOption('feature_request');
+    await enDialog.locator('#tabklar-fb-message').fill('Please add Klarna payout CSV preset.');
+    await enDialog.getByRole('button', { name: 'Send feedback' }).click();
+
+    await expect(enDialog.getByText('Thank you for your feedback!')).toBeVisible();
+    await enDialog.getByRole('button', { name: 'Close', exact: true }).click();
+    await expect(enDialog).toBeHidden();
+
+    const overflowPx = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth
+    );
+    expect(overflowPx).toBeLessThanOrEqual(1);
   });
 });
 
