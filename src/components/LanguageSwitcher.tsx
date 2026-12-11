@@ -42,10 +42,10 @@ export function LanguageSwitcher({ locale, variant = 'header' }: LanguageSwitche
             aria-pressed={active}
             aria-label={ariaLabel}
             lang={lang}
-            className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+            className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
               active
                 ? 'bg-white text-slate-950 shadow-xs'
-                : 'text-slate-500 hover:text-slate-900'
+                : 'text-slate-700 hover:text-slate-950'
             }`}
           >
             {LOCALE_DISPLAY_NAMES[lang]}

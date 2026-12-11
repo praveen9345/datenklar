@@ -22,7 +22,44 @@ export const FREE_TIER_LIMITS = {
   maxPdfPages: 5,
   maxReportFiles: 5,
   maxReportRows: 1000,
+  maxEInvoiceLines: 100,
+  maxEInvoiceBatchFiles: 1,
 } as const;
+
+export const PRO_TIER_EINVOICE_LIMITS = {
+  maxLines: 10_000,
+  maxBatchFiles: 50,
+} as const;
+
+export interface EInvoiceEntitlements {
+  tier: 'free' | 'pro';
+  maxLines: number;
+  maxBatchFiles: number;
+  canBatch: boolean;
+  canDownloadEvidenceReports: boolean;
+  canViewCorrectionGuides: boolean;
+}
+
+export function getEInvoiceEntitlements(isProActive: boolean): EInvoiceEntitlements {
+  if (isProActive) {
+    return {
+      tier: 'pro',
+      maxLines: PRO_TIER_EINVOICE_LIMITS.maxLines,
+      maxBatchFiles: PRO_TIER_EINVOICE_LIMITS.maxBatchFiles,
+      canBatch: true,
+      canDownloadEvidenceReports: true,
+      canViewCorrectionGuides: true,
+    };
+  }
+  return {
+    tier: 'free',
+    maxLines: FREE_TIER_LIMITS.maxEInvoiceLines,
+    maxBatchFiles: FREE_TIER_LIMITS.maxEInvoiceBatchFiles,
+    canBatch: false,
+    canDownloadEvidenceReports: false,
+    canViewCorrectionGuides: false,
+  };
+}
 
 export const PRICING_PLANS: readonly PlanDefinition[] = [
   {
@@ -52,6 +89,41 @@ export interface UsageQuotaResult {
   exceededMetric: 'rows' | 'pages' | 'files' | null;
   actualCount: number;
   limitCount: number;
+}
+
+export interface EInvoiceQuotaResult {
+  allowed: boolean;
+  exceededMetric: 'einvoiceLines' | 'einvoiceBatchFiles' | null;
+  actualCount: number;
+  limitCount: number;
+}
+
+export function checkEInvoiceLineQuota(lineCount: number, isProActive: boolean): EInvoiceQuotaResult {
+  const limit = isProActive ? PRO_TIER_EINVOICE_LIMITS.maxLines : FREE_TIER_LIMITS.maxEInvoiceLines;
+  if (lineCount <= limit) {
+    return { allowed: true, exceededMetric: null, actualCount: lineCount, limitCount: limit };
+  }
+  return {
+    allowed: false,
+    exceededMetric: 'einvoiceLines',
+    actualCount: lineCount,
+    limitCount: limit,
+  };
+}
+
+export function checkEInvoiceBatchQuota(fileCount: number, isProActive: boolean): EInvoiceQuotaResult {
+  const limit = isProActive
+    ? PRO_TIER_EINVOICE_LIMITS.maxBatchFiles
+    : FREE_TIER_LIMITS.maxEInvoiceBatchFiles;
+  if (fileCount <= limit) {
+    return { allowed: true, exceededMetric: null, actualCount: fileCount, limitCount: limit };
+  }
+  return {
+    allowed: false,
+    exceededMetric: 'einvoiceBatchFiles',
+    actualCount: fileCount,
+    limitCount: limit,
+  };
 }
 
 export function checkCleanupQuota(rowCount: number, isProActive: boolean): UsageQuotaResult {

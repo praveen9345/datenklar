@@ -24,6 +24,11 @@ import deWorkspace from './de-DE/workspace.json';
 import deErrors from './de-DE/errors.json';
 import deMetadata from './de-DE/metadata.json';
 import deGuides from './de-DE/guides.json';
+import deEinvoice from './de-DE/einvoice.json';
+import deEinvoiceValidation from './de-DE/einvoiceValidation.json';
+import deEinvoiceCorrectionGuide from './de-DE/einvoiceCorrectionGuide.json';
+import deEinvoiceErrors from './de-DE/einvoiceErrors.json';
+import deEinvoiceReports from './de-DE/einvoiceReports.json';
 
 import enCommon from './en-GB/common.json';
 import enNavigation from './en-GB/navigation.json';
@@ -45,6 +50,11 @@ import enWorkspace from './en-GB/workspace.json';
 import enErrors from './en-GB/errors.json';
 import enMetadata from './en-GB/metadata.json';
 import enGuides from './en-GB/guides.json';
+import enEinvoice from './en-GB/einvoice.json';
+import enEinvoiceValidation from './en-GB/einvoiceValidation.json';
+import enEinvoiceCorrectionGuide from './en-GB/einvoiceCorrectionGuide.json';
+import enEinvoiceErrors from './en-GB/einvoiceErrors.json';
+import enEinvoiceReports from './en-GB/einvoiceReports.json';
 
 export const deResources = {
   common: deCommon,
@@ -67,6 +77,11 @@ export const deResources = {
   errors: deErrors,
   metadata: deMetadata,
   guides: deGuides,
+  einvoice: deEinvoice,
+  einvoiceValidation: deEinvoiceValidation,
+  einvoiceCorrectionGuide: deEinvoiceCorrectionGuide,
+  einvoiceErrors: deEinvoiceErrors,
+  einvoiceReports: deEinvoiceReports,
 } as const;
 
 export const enResources = {
@@ -90,6 +105,11 @@ export const enResources = {
   errors: enErrors,
   metadata: enMetadata,
   guides: enGuides,
+  einvoice: enEinvoice,
+  einvoiceValidation: enEinvoiceValidation,
+  einvoiceCorrectionGuide: enEinvoiceCorrectionGuide,
+  einvoiceErrors: enEinvoiceErrors,
+  einvoiceReports: enEinvoiceReports,
 } as const;
 
 export const resources = {

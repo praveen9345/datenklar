@@ -1,0 +1,126 @@
+{
+  "INVALID_EXTENSION": {
+    "title": "Ungültige Dateiendung",
+    "message": "Bitte wählen Sie eine XML-Rechnungsdatei (.xml) aus."
+  },
+  "INVALID_MIME": {
+    "title": "Nicht unterstützter Dateityp",
+    "message": "Der Dateityp entspricht nicht einer XML-E-Rechnung (application/xml oder text/xml)."
+  },
+  "EMPTY_FILE": {
+    "title": "Leere Datei",
+    "message": "Die ausgewählte XML-Datei enthält keinen Inhalt."
+  },
+  "FILE_TOO_LARGE": {
+    "title": "Datei überschreitet 5 MB",
+    "message": "XML-E-Rechnungen sind lokal auf maximal 5 MB begrenzt."
+  },
+  "DISALLOWED_ARCHIVE": {
+    "title": "Archiv- oder ZIP-Container abgelehnt",
+    "message": "Archivdateien (z. B. ZIP, GZIP, Office-Container) werden aus Sicherheitsgründen abgelehnt."
+  },
+  "UNSUPPORTED_PDF_V1": {
+    "title": "PDF / ZUGFeRD/Factur-X wird hier nicht geprüft",
+    "message": "PDF-Dateien (inklusive ZUGFeRD/Factur-X Hybrid-PDFs) werden in dieser Version nicht unterstützt. Bitte wählen Sie das eingebettete Rechnungs-XML (.xml)."
+  },
+  "DISALLOWED_EXECUTABLE": {
+    "title": "Ausführbare oder binäre Datei abgelehnt",
+    "message": "Diese Datei beginnt mit einer binären Programm- oder Office-Signatur und wurde blockiert."
+  },
+  "DISALLOWED_BINARY_OR_NULL": {
+    "title": "Unerlaubte Binär- oder Null-Bytes erkannt",
+    "message": "Die Datei enthält Null-Bytes oder nicht druckbare Steuerzeichen."
+  },
+  "MALFORMED_UTF8": {
+    "title": "Ungültige UTF-8-Zeichencodierung",
+    "message": "Die XML-Datei konnte nicht fehlerfrei als UTF-8 dekodiert werden."
+  },
+  "UNSUPPORTED_ENCODING": {
+    "title": "Nicht unterstützte Zeichencodierung",
+    "message": "Es wird ausschließlich UTF-8 für XML-E-Rechnungen unterstützt."
+  },
+  "DISALLOWED_DOCTYPE": {
+    "title": "Unsicheres XML-Konstrukt (DOCTYPE) blockiert",
+    "message": "XML-Dokumenttypdeklarationen (DOCTYPE) werden zum Schutz vor XXE-Angriffen blockiert."
+  },
+  "DISALLOWED_ENTITY": {
+    "title": "XML-ENTITY-Deklaration blockiert",
+    "message": "Benutzerdefinierte XML-Entities sind aus Sicherheitsgründen unzulässig."
+  },
+  "DISALLOWED_EXTERNAL_ENTITY_REF": {
+    "title": "Unzulässige Entity-Referenz blockiert",
+    "message": "Es wurden benutzerdefinierte Entity-Referenzen außerhalb der fünf XML-Standard-Entities gefunden."
+  },
+  "DISALLOWED_XINCLUDE": {
+    "title": "XInclude-Verweis blockiert",
+    "message": "Externe oder interne XInclude-Direktiven werden aus Sicherheitsgründen blockiert."
+  },
+  "DISALLOWED_EXTERNAL_SCHEMA_LOCATION": {
+    "title": "Externer schemaLocation-Verweis blockiert",
+    "message": "Nicht kanonische externe schemaLocation-URLs wurden aus Sicherheitsgründen abgelehnt."
+  },
+  "UNSAFE_PROCESSING_INSTRUCTION": {
+    "title": "Unsichere Verarbeitungsanweisung (PI) blockiert",
+    "message": "Zusätzliche XML Processing Instructions (z. B. xml-stylesheet) sind nicht zulässig."
+  },
+  "MALFORMED_XML": {
+    "title": "Fehlerhafte XML-Syntax",
+    "message": "Die Datei ist kein wohlgeformtes XML-Dokument."
+  },
+  "MULTIPLE_ROOTS": {
+    "title": "Mehrere XML-Wurzelelemente erkannt",
+    "message": "Eine gültige E-Rechnung darf nur genau ein XML-Wurzelelement enthalten."
+  },
+  "UNSUPPORTED_ROOT_DOCUMENT": {
+    "title": "Kein unterstütztes E-Rechnungs-Wurzelelement",
+    "message": "Unterstützt werden ausschließlich UBL Invoice, UBL CreditNote und UN/CEFACT CrossIndustryInvoice (CII)."
+  },
+  "UNSUPPORTED_PROFILE": {
+    "title": "Nicht unterstütztes Rechnungsprofil",
+    "message": "Das deklarierte Profil (BT-24) wird vom gebündelten KoSIT-Regelsatz nicht unterstützt."
+  },
+  "EXCESSIVE_DEPTH": {
+    "title": "Maximale XML-Verschachtelungstiefe überschritten",
+    "message": "Die Verschachtelungstiefe überschreitet das Sicherheitslimit von 100 Ebenen."
+  },
+  "EXCESSIVE_ELEMENTS": {
+    "title": "Maximale Elementanzahl überschritten",
+    "message": "Das Dokument überschreitet das Limit von 200.000 XML-Elementen."
+  },
+  "EXCESSIVE_TEXT_PER_FIELD": {
+    "title": "Feldlänge überschritten",
+    "message": "Ein einzelner Text- oder Attributwert überschreitet das Limit von 20.000 Zeichen."
+  },
+  "EXCESSIVE_TOTAL_TEXT": {
+    "title": "Maximale Textgröße überschritten",
+    "message": "Der gesamte dekodierte Textinhalt überschreitet 10 MB."
+  },
+  "EXCESSIVE_INVOICE_LINES": {
+    "title": "Maximale Rechnungspositions-Anzahl überschritten",
+    "message": "Das Dokument überschreitet das technische Limit von 10.000 Positionen."
+  },
+  "QUOTA_EXCEEDED": {
+    "title": "Tariflimit für Rechnungspositionen erreicht",
+    "message": "Diese Rechnung überschreitet das kostenlose Limit von {{limit}} Rechnungspositionen ({{actual}} erkannt). Schalten Sie den Pro-Pass frei, um bis zu 10.000 Positionen lokal zu prüfen."
+  },
+  "BUNDLE_INTEGRITY_FAILED": {
+    "title": "Integritätsprüfung des Regelpakets fehlgeschlagen",
+    "message": "Die SHA-256-Prüfsumme der gebündelten Prüfdateien stimmt nicht überein (Fail-Closed)."
+  },
+  "BUNDLE_INACTIVE": {
+    "title": "Regelpaket deaktiviert",
+    "message": "Das gebündelte Regelpaket ist als inaktiv markiert und darf nicht verwendet werden."
+  },
+  "VALIDATION_TIMEOUT": {
+    "title": "Zeitlimit überschritten",
+    "message": "Die lokale Prüfung hat das 15-Sekunden-Zeitlimit überschritten und wurde abgebrochen."
+  },
+  "VALIDATION_CANCELLED": {
+    "title": "Prüfung abgebrochen",
+    "message": "Die lokale Prüfung wurde auf Ihren Wunsch hin abgebrochen."
+  },
+  "ENGINE_FAILURE": {
+    "title": "Interner Prüffehler",
+    "message": "Die lokale Prüf-Engine konnte das Dokument nicht vollständig verarbeiten."
+  }
+}

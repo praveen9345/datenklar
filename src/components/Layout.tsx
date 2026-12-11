@@ -64,10 +64,9 @@ export function Layout({ locale, children }: LayoutProps) {
     openButtonRef.current?.focus();
   };
 
-  // Clean 5-item primary navigation (within Top Bar 4-5 links contract)
+  // Concise single-line desktop navigation (Zone 2) paired with single Primary Workspace CTA (Zone 3)
   const navLinks = [
-    { to: ROUTE_MAP.workspace[locale], label: t('navigation:links.workspace') },
-    { to: ROUTE_MAP.services[locale], label: t('navigation:links.services') },
+    { to: ROUTE_MAP.einvoiceValidator[locale], label: t('navigation:links.headerEinvoice') },
     { to: ROUTE_MAP.guides[locale], label: t('navigation:links.guides') },
     { to: ROUTE_MAP.example[locale], label: t('navigation:links.example') },
     { to: ROUTE_MAP.pricing[locale], label: t('navigation:links.pricing') },
@@ -79,6 +78,7 @@ export function Layout({ locale, children }: LayoutProps) {
     { to: ROUTE_MAP.excelCleanup[locale], label: t('navigation:links.excelCleanup') },
     { to: ROUTE_MAP.pdfToExcel[locale], label: t('navigation:links.pdfToExcel') },
     { to: ROUTE_MAP.reportAutomation[locale], label: t('navigation:links.reportAutomation') },
+    { to: ROUTE_MAP.einvoiceValidator[locale], label: t('navigation:links.einvoiceValidator') },
     { to: ROUTE_MAP.guides[locale], label: t('navigation:links.guides') },
     { to: ROUTE_MAP.example[locale], label: t('navigation:links.example') },
     { to: ROUTE_MAP.pricing[locale], label: t('navigation:links.pricing') },
@@ -96,7 +96,7 @@ export function Layout({ locale, children }: LayoutProps) {
       </a>
 
       <header className="sticky top-0 z-30 border-b border-slate-200/90 bg-white/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 h-16">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 lg:gap-8 px-4 sm:px-6 lg:px-8 h-16">
           {/* Zone 1: Brand mark + wordmark */}
           <Link
             to={ROUTE_MAP.home[locale]}
@@ -109,17 +109,17 @@ export function Layout({ locale, children }: LayoutProps) {
           {/* Zone 2: Focused single-line navigation */}
           <nav
             aria-label={t('navigation:mainNavLabel')}
-            className="hidden lg:flex items-center gap-1 xl:gap-2 text-sm font-medium text-slate-600"
+            className="hidden lg:flex items-center gap-5 xl:gap-7 text-sm font-medium text-slate-600"
           >
             {navLinks.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
                 className={({ isActive }) =>
-                  `whitespace-nowrap shrink-0 rounded-lg px-3.5 py-2 transition-colors ${
+                  `whitespace-nowrap shrink-0 py-2 transition-colors ${
                     isActive
-                      ? 'bg-slate-100 text-slate-950 font-semibold'
-                      : 'text-slate-600 hover:bg-slate-50 hover:text-slate-950'
+                      ? 'text-slate-950 font-semibold underline underline-offset-8 decoration-2 decoration-blue-700'
+                      : 'text-slate-600 hover:text-slate-950 hover:underline hover:underline-offset-8 decoration-slate-300'
                   }`
                 }
               >
@@ -227,7 +227,7 @@ export function Layout({ locale, children }: LayoutProps) {
             </div>
 
             <div className="md:col-span-3">
-              <h2 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3.5">
+              <h2 className="text-xs font-bold uppercase tracking-wider text-slate-600 mb-3.5">
                 {t('navigation:footer.servicesHeading')}
               </h2>
               <ul className="space-y-2.5 text-sm text-slate-600">
@@ -251,11 +251,16 @@ export function Layout({ locale, children }: LayoutProps) {
                     {t('navigation:links.reportAutomation')}
                   </Link>
                 </li>
+                <li>
+                  <Link to={ROUTE_MAP.einvoiceValidator[locale]} className="hover:text-slate-950 transition-colors">
+                    {t('navigation:links.einvoiceValidator')}
+                  </Link>
+                </li>
               </ul>
             </div>
 
             <div className="md:col-span-2">
-              <h2 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3.5">
+              <h2 className="text-xs font-bold uppercase tracking-wider text-slate-600 mb-3.5">
                 {t('navigation:footer.companyHeading')}
               </h2>
               <ul className="space-y-2.5 text-sm text-slate-600">
@@ -297,7 +302,7 @@ export function Layout({ locale, children }: LayoutProps) {
             </div>
 
             <div className="md:col-span-2">
-              <h2 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3.5">
+              <h2 className="text-xs font-bold uppercase tracking-wider text-slate-600 mb-3.5">
                 {t('navigation:footer.legalHeading')}
               </h2>
               <ul className="space-y-2.5 text-sm text-slate-600">

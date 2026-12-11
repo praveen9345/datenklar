@@ -1,0 +1,70 @@
+{
+  "bundleVersion": "2026-08-31",
+  "generatedAt": "2026-12-06",
+  "components": [
+    {
+      "name": "KoSIT Validator Configuration XRechnung",
+      "version": "3.0.2 (v2026-08-31 / KoSIT 1.6.3)",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://github.com/itplr-kosit/validator-configuration-xrechnung/releases/tag/v2026-08-31",
+      "bundledPath": "/public/validators/xrechnung/2026-08-31/schematron/"
+    },
+    {
+      "name": "ConnectingEurope CEN eInvoicing EN 16931 Validation Artefacts",
+      "version": "1.3.16",
+      "license": "EUPL-1.2",
+      "sourceUrl": "https://github.com/ConnectingEurope/eInvoicing-EN16931/releases/tag/validation-1.3.16",
+      "bundledPath": "/public/validators/xrechnung/2026-08-31/"
+    },
+    {
+      "name": "OASIS Universal Business Language (UBL) XSD Schemas",
+      "version": "2.1",
+      "license": "OASIS-IPR-Royalty-Free",
+      "bundledPath": "/public/validators/xrechnung/2026-08-31/schemas/ubl/2.1/"
+    },
+    {
+      "name": "UN/CEFACT CrossIndustryInvoice (CII) XSD Schemas",
+      "version": "D16B (100pD16B)",
+      "license": "UN-CEFACT",
+      "bundledPath": "/public/validators/xrechnung/2026-08-31/schemas/cii/16b/"
+    },
+    {
+      "name": "Saxon-JS Browser Runtime (SaxonJS2.rt.js)",
+      "version": "2.7.0",
+      "license": "Saxonica Saxon-JS License Version 1.0, June 2020",
+      "licenseFile": "/public/validators/runtime/LICENSE.txt",
+      "bundledPath": "/public/validators/runtime/SaxonJS2.rt.js",
+      "redistributionNotes": "Binary unmodified redistribution embedded for application execution; full license notice included at /public/validators/runtime/LICENSE.txt."
+    },
+    {
+      "name": "saxon-js",
+      "version": "2.7.0",
+      "license": "Saxonica Saxon-JS License Version 1.0, June 2020"
+    },
+    {
+      "name": "xslt3",
+      "version": "2.7.0",
+      "license": "Saxonica Saxon-JS License Version 1.0, June 2020"
+    },
+    {
+      "name": "libxml2-wasm",
+      "version": "0.7.2",
+      "license": "MIT"
+    },
+    {
+      "name": "@xmldom/xmldom",
+      "version": "^0.9.12",
+      "license": "MIT"
+    },
+    {
+      "name": "decimal.js",
+      "version": "10.6.0",
+      "license": "MIT"
+    },
+    {
+      "name": "fast-check",
+      "version": "^4.11.0",
+      "license": "MIT"
+    }
+  ]
+}

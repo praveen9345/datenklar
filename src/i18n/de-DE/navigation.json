@@ -8,6 +8,8 @@
     "reportAutomation": "Monatsbericht",
     "excelCleanup": "Excel & CSV bereinigen",
     "pdfToExcel": "PDF in Excel",
+    "einvoiceValidator": "E-Rechnung prüfen",
+    "headerEinvoice": "E-Rechnung",
     "workspace": "Datenwerkzeug",
     "guides": "Ratgeber",
     "pricing": "Preise",

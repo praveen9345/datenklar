@@ -80,6 +80,29 @@ if (fs.existsSync(distDir)) {
       if (!html.includes('application/ld+json')) {
         report.errors.push(`Pre-rendered HTML missing JSON-LD structured data: /${pathname}`);
       }
+      if (!html.includes('property="og:url"') || !html.includes('name="twitter:card"')) {
+        report.errors.push(`Pre-rendered HTML missing OpenGraph/Twitter card metadata: /${pathname}`);
+      }
+      const ogLocaleMatches = html.match(/property="og:locale"/g) ?? [];
+      if (ogLocaleMatches.length !== 1) {
+        report.errors.push(`Expected exactly 1 og:locale tag (found ${ogLocaleMatches.length}) in /${pathname}`);
+      }
+      const contentLangMatches = html.match(/name="content-language"/g) ?? [];
+      if (contentLangMatches.length !== 1) {
+        report.errors.push(`Expected exactly 1 content-language tag (found ${contentLangMatches.length}) in /${pathname}`);
+      }
+      const decodeEntities = (s: string) =>
+        s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+      const titleMatch = html.match(/<title>([^<]*)<\/title>/);
+      const visibleTitle = titleMatch ? decodeEntities(titleMatch[1]) : '';
+      if (!titleMatch || visibleTitle.length < 15 || visibleTitle.length > 65) {
+        report.errors.push(`Title length out of optimal bounds (${visibleTitle.length} chars) in /${pathname}`);
+      }
+      const descMatch = html.match(/<meta\s+name="description"\s+content="([^"]*)"/);
+      const visibleDesc = descMatch ? decodeEntities(descMatch[1]) : '';
+      if (!descMatch || visibleDesc.length < 95 || visibleDesc.length > 165) {
+        report.errors.push(`Meta description length out of optimal bounds (${visibleDesc.length} chars) in /${pathname}`);
+      }
     }
   }
 }

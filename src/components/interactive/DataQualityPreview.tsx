@@ -99,9 +99,9 @@ export function DataQualityPreview({ locale }: DataQualityPreviewProps) {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
           <p className="text-xs font-semibold text-blue-700">{t('common:demoNotice')}</p>
-          <h3 id="dq-preview-heading" className="text-xl sm:text-2xl font-extrabold text-slate-950 mt-1">
+          <h2 id="dq-preview-heading" className="text-xl sm:text-2xl font-extrabold text-slate-950 mt-1">
             {t('example:dataQualityPreview.heading')}
-          </h3>
+          </h2>
           <p className="text-sm text-slate-600 mt-1">{t('example:dataQualityPreview.subtitle')}</p>
         </div>
 
@@ -158,7 +158,12 @@ export function DataQualityPreview({ locale }: DataQualityPreviewProps) {
             {t('example:dataQualityPreview.emptyState')}
           </p>
         ) : (
-          <div className="overflow-x-auto">
+          <div
+            role="region"
+            tabIndex={0}
+            aria-label={`${t('example:dataQualityPreview.heading')} — ${t('example:dataQualityPreview.headers.issue')}`}
+            className="overflow-x-auto focus:outline-2 focus:outline-blue-700 rounded-md"
+          >
             <table className="min-w-full border-collapse text-left text-xs sm:text-sm">
               <thead>
                 <tr className="border-b border-slate-200 bg-slate-50 text-slate-700">

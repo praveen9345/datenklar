@@ -24,8 +24,8 @@ function getRouteSeoHints(
   if (key === 'home' || key === 'workspace') {
     return { changeFreq: 'weekly', priority: isDe ? '1.0' : '0.85' };
   }
-  if (key === 'guides' || key === 'pricing' || key === 'services') {
-    return { changeFreq: 'weekly', priority: isDe ? '0.95' : '0.80' };
+  if (key === 'einvoiceValidator' || key === 'guides' || key === 'pricing' || key === 'services') {
+    return { changeFreq: 'weekly', priority: isDe ? '0.95' : key === 'einvoiceValidator' ? '0.85' : '0.80' };
   }
   if (key === 'excelCleanup' || key === 'pdfToExcel' || key === 'reportAutomation' || key === 'example') {
     return { changeFreq: 'monthly', priority: isDe ? '0.90' : '0.75' };

@@ -1,9 +1,9 @@
 {
   "title": "Transparent, Fair Pricing — Cancel Anytime",
-  "subtitle": "Start free directly in your browser. Upgrade seamlessly to Pro Pass or Team & Custom whenever you process up to 100,000 rows, multi-page PDFs or shared team workflows.",
+  "subtitle": "Start free directly in your browser. Upgrade seamlessly to Pro Pass or Team & Custom whenever you process up to 100,000 rows, multi-page PDFs, 50-XML e-invoice batches or shared team workflows.",
   "promoEyebrow": "€0 Launch Offer · Limited Time",
   "promoTitle": "Transparent Pricing — €0 Launch Offer",
-  "promoSubtitle": "All three browser tools are temporarily free. Clean up to 100,000 rows and 250 PDF pages for €0.",
+  "promoSubtitle": "All four browser tools are temporarily free. Process up to 100,000 rows, 250 PDF pages & 10,000 e-invoice lines for €0.",
   "bindingNotice": "100% local inside your browser (GDPR-friendly) · Cancel monthly anytime · Save 20% with annual billing.",
   "promoBindingNotice": "100% local in your browser · Zero account required · Full Pro limits unlocked automatically.",
   "billingToggle": {
@@ -15,21 +15,21 @@
   "promoPlanTag": "€0 Launch Offer",
   "teamRegularTag": "B2B Team",
   "regularPriceAria": "Regular price {{price}}",
-  "vatFooterNote": "Pro limits (100k rows & 250 PDF pages) are unlocked automatically at €0 during launch · Regular prices later excl. VAT, cancel anytime.",
+  "vatFooterNote": "Pro limits (100k rows, 250 PDF pages & 10,000 e-invoice lines) are unlocked automatically at €0 during launch · Regular prices later excl. VAT, cancel anytime.",
   "workspaceBanner": {
     "title": "Start immediately in your browser — €0",
-    "description": "Clean up to 1,000 Excel/CSV rows, convert up to 5 PDF pages and consolidate up to 5 monthly files locally for free.",
+    "description": "Clean up to 1,000 Excel/CSV rows, convert up to 5 PDF pages, consolidate up to 5 monthly files, and check single XML e-invoices up to 100 lines locally for free.",
     "promoTitle": "Launch right now with full Pro limits unlocked — €0",
-    "promoDescription": "Temporarily free for everyone: clean up to 100,000 rows, extract up to 250 PDF pages with local OCR and combine unlimited monthly files with zero sign-up.",
+    "promoDescription": "Temporarily free for everyone: clean up to 100,000 rows, extract up to 250 PDF pages with local OCR, combine unlimited monthly files, and run XRechnung batch checks & evidence reports.",
     "cta": "Open Workspace"
   },
   "recommendedBadge": "Most popular",
   "licenseBox": {
     "heading": "Activate a Pro or Team key",
     "description": "Already received an activation key after subscribing? Paste it below to unlock expanded browser limits immediately on this device.",
-    "promoDescription": "All Pro limits (100,000 rows, 250 PDF pages & unlimited reports) are already unlocked for €0 during the launch promotion. You can still enter an existing key below if you have one.",
+    "promoDescription": "All Pro limits (100,000 rows, 250 PDF pages, unlimited reports plus XRechnung evidence reports, correction guides & 50-XML batch queue) are already unlocked for €0 during the launch promotion.",
     "activeTitle": "{{tier}} active on this device",
-    "activeDetail": "Key {{key}} · Up to 100,000 rows, unlimited PDF pages & consolidations unlocked.",
+    "activeDetail": "Key {{key}} · Up to 100,000 rows, 250 PDF pages, 10,000 e-invoice lines & batch validation unlocked.",
     "placeholder": "TKPRO-XXXX-XXXX-XXXX",
     "activateButton": "Activate Key",
     "deactivateButton": "Remove key",
@@ -44,17 +44,17 @@
       "promoCycle": "Free forever · Regular baseline",
       "audience": "Built for everyday file cleanups and quick checks",
       "features": [
+        "E-Invoice Validator (XRechnung 3.0.2 & EN 16931): single XML up to 100 lines with rule IDs & decimal checks",
         "Excel & CSV Cleanup up to 1,000 rows per file",
         "PDF to Excel up to 5 pages per document",
         "Monthly Report consolidation up to 5 source files",
-        "Cent-accurate control-total check & Excel export",
         "100% local execution inside your browser"
       ],
       "promoFeatures": [
+        "E-Invoice Validator: up to 10,000 lines, 50-XML batch queue, evidence reports & DE/EN correction guides",
         "Excel & CSV Cleanup up to 100,000 rows per file",
         "PDF to Excel up to 250 pages incl. local OCR",
         "Unlimited monthly source files & .json recipes",
-        "Cent-accurate control-total check & Excel export",
         "100% local browser execution with zero account"
       ],
       "cta": "Open Free Workspace"
@@ -67,13 +67,13 @@
       "annualCycle": "€48 billed annually (-20%)",
       "promoCycle": "Regularly €5 / month · Unlocked automatically",
       "promoAnnualCycle": "Regularly €4 / month (€48 / year) · Unlocked now",
-      "audience": "For finance teams, e-commerce sellers & SMEs handling month-end closes and long PDFs",
+      "audience": "For finance teams, e-commerce sellers & SMEs handling month-end closes and e-invoicing",
       "features": [
+        "E-Invoice Pro: JSON/HTML evidence reports, DE/EN correction guides, 10,000 lines & 50-XML batch queue",
         "Up to 100,000 rows per file processed locally",
         "Up to 250 PDF pages including batch local OCR (DE & EN)",
-        "Unlimited source files per monthly consolidation",
-        "Save & load reusable report recipes (.json)",
-        "All continuous engine & format updates included"
+        "Unlimited source files & reusable report recipes (.json)",
+        "All continuous engine & rule-bundle updates included"
       ],
       "cta": "Get Pro Pass (€5 / month)",
       "fallbackCta": "Request Pro Pass (€5 / month)",
@@ -83,17 +83,17 @@
       "name": "TEAM & CUSTOM",
       "price": "€29",
       "annualPrice": "€23",
-      "cycle": "Monthly rolling · Up to 5 seats & invoicing",
-      "annualCycle": "€276 billed annually (-20%) · Up to 5 seats",
-      "promoCycle": "Regularly €29 / month · Up to 5 seats & custom templates",
+      "cycle": "Monthly rolling · 5 seats, onboarding & invoicing",
+      "annualCycle": "€276 billed annually (-20%) · 5 seats & onboarding",
+      "promoCycle": "Regularly €29 / month · 5 seats & B2B onboarding",
       "promoAnnualCycle": "Regularly €23 / month (€276 / year) · 5 seats",
-      "audience": "For German & European teams needing shared report recipes, custom templates and company invoicing",
+      "audience": "For German & European teams needing shared report recipes, B2B XRechnung onboarding & invoicing",
       "features": [
-        "Up to 5 Pro seats for your team",
+        "5 Pro seats covering e-invoice validation, Excel, PDF & monthly reports",
+        "B2B XRechnung & ERP export onboarding with rule troubleshooting",
         "Custom report recipes & Power Query setup built from your exports",
         "Ongoing maintenance when supplier or ERP columns change",
-        "B2B invoice billing with proper VAT details & DPA docs",
-        "Priority English & German email support"
+        "B2B invoice billing with proper VAT details & DPA docs"
       ],
       "cta": "Request Team & Custom setup",
       "promoCta": "Request Custom Team Setup (€0)",

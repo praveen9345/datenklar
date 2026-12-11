@@ -1,6 +1,7 @@
 import type { SupportedLocale } from '../config/business';
+import { EINVOICE_GUIDE_ARTICLES } from './einvoiceArticles';
 
-export type GuideCategory = 'excel' | 'pdf' | 'reports' | 'privacy';
+export type GuideCategory = 'excel' | 'pdf' | 'reports' | 'einvoice' | 'privacy';
 
 export interface GuideFaqItem {
   q: string;
@@ -11,6 +12,10 @@ export interface GuideSection {
   heading: string;
   paragraphs: string[];
   bullets?: string[];
+  codeExample?: {
+    label: string;
+    code: string;
+  };
 }
 
 export interface GuideComparisonTable {
@@ -57,7 +62,7 @@ export interface GuideArticle {
   publishedIso: string;
   updatedIso: string;
   readingMinutes: number;
-  targetWorkspaceTab: 'cleanup' | 'pdf' | 'report';
+  targetWorkspaceTab: 'cleanup' | 'pdf' | 'report' | 'einvoice';
   emitHowToSchema: boolean;
   howToDurationIso?: string;
   relatedIds: string[];
@@ -2590,6 +2595,259 @@ export const GUIDE_ARTICLES: readonly GuideArticle[] = [
       },
     },
   },
+  {
+    id: 'check-xrechnung-locally',
+    category: 'einvoice',
+    slugs: {
+      'de-DE': 'xrechnung-pruefen',
+      'en-GB': 'check-xrechnung',
+    },
+    publishedIso: '2026-12-06',
+    updatedIso: '2026-12-06',
+    readingMinutes: 7,
+    targetWorkspaceTab: 'einvoice',
+    emitHowToSchema: true,
+    howToDurationIso: 'PT3M',
+    relatedIds: [
+      'br-de-15-leitweg-id-bt10',
+      'br-de-18-skonto-payment-terms',
+      'br-co-15-rounding-vat-mismatch',
+      'batch-check-received-einvoices-gdpr',
+    ],
+    locales: {
+      'de-DE': {
+        title: 'XRechnung lokal im Browser prüfen: XML, EN 16931 & typische Fehler ohne Upload',
+        seoTitle: 'XRechnung lokal prüfen: XML & EN 16931 | TabKlar',
+        metaDescription:
+          'Wie Sie XRechnung-3.0-XML-Dateien (UBL 2.1 & CII D16B) gegen XSD, EN 16931 Schematron und Arithmetik lokal im Browser ohne Server-Upload prüfen.',
+        keywords: [
+          'XRechnung lokal prüfen',
+          'XRechnung Validator ohne Upload',
+          'EN 16931 Schematron Prüfung Browser',
+          'BR-DE-15 Leitweg-ID prüfen',
+          'E-Rechnung XML prüfen DSGVO',
+        ],
+        excerpt:
+          'Prüfen Sie XRechnung-XML (UBL 2.1 & UN/CEFACT CII) deterministisch gegen XSD, EN 16931 und XRechnung 3.0 direkt auf Ihrem eigenen Gerät — ohne Server-Upload und ohne KI.',
+        directAnswerHeading: 'Kurzantwort für Buchhaltung & IT',
+        directAnswer:
+          'Eine lokale XRechnung-Prüfung validiert XML-Dateien (UBL 2.1 Invoice/CreditNote und UN/CEFACT CII D16B) direkt im Browser-Arbeitsspeicher gegen gebündelte XSD-Schemata, CEN EN 16931 Schematron (1.3.16), XRechnung 3.0 (v2026-08-31) und exakte Dezimalarithmetik. Rechnungsdaten verlassen Ihr Gerät zu keinem Zeitpunkt und ersetzen dennoch keine rechtliche, steuerliche oder empfängerspezifische Annahmeprüfung.',
+        sections: [
+          {
+            heading: 'Was bei einer technischen XRechnung-Prüfung genau getestet wird',
+            paragraphs: [
+              'Seit der schrittweisen Einführung der E-Rechnungspflicht im deutschen B2B- und B2G-Geschäft führen formale XML-Fehler wie fehlende Leitweg-IDs, ungültige EAS-Codes oder abweichende Steuerrundungen sofort zur technischen Abweisung durch Rechnungseingänge.',
+              'TabKlar führt im Browser nacheinander zehn deterministische Prüfstufen aus: XML-Sicherheitstor, Syntax- und Profilerkennung, XSD-Schema-Validierung via libxml2-wasm, offizielle CEN-EN-16931- und XRechnung-Schematron-Regeln via SaxonJS, exakte Betragsabstimmung mit decimal.js (34 Stellen) sowie gepinnte ISO-/UNTDID-Codelisten.',
+            ],
+            bullets: [
+              'Sicherheit zuerst: DOCTYPE, ENTITY, XInclude, versteckte PDF/ZIP-Dateien und XML-Dateien über 5 MB werden vor dem Parsen abgewiesen.',
+              'Klare 7-Klassen-Einordnung: Statt vager Prozentwerte erhalten Sie eindeutige Status wie „Technisch gültig“, „Technisch ungültig“ oder „Profil wird nicht unterstützt“.',
+              'Getrennte Plausibilitätsregeln: Zusätzliche TabKlar-Prüfungen (IBAN-Mod-97-Prüfziffer, Datumsfolge, doppelte Positions-IDs) sind klar von offiziellen KoSIT-/CEN-Regeln getrennt.',
+              'Praxisnahe Korrekturhinweise: Zu häufigen Regeln wie BR-DE-15, BR-DE-2, BR-CO-15 oder BR-CO-17 zeigt TabKlar das betroffene Business-Term-Feld (z. B. BT-10) und konkrete Behebungsschritte.',
+            ],
+          },
+          {
+            heading: 'Grenzen der technischen Prüfung & ZUGFeRD/PDF-Status',
+            paragraphs: [
+              'Eine technische Prüfung ersetzt weder Steuer- noch Rechtsberatung und prüft keine individuellen Empfängerregeln, Peppol-Transportwege oder elektronische Signaturen.',
+              'ZUGFeRD- und Factur-X-PDF-Dateien (PDF/A-3) werden in Version 1.0 noch vorbereitet und beim Hochladen bewusst mit einem klaren Hinweis abgelehnt, damit keine ungeprüfte Teilauswertung entsteht.',
+            ],
+          },
+        ],
+        comparisonTable: {
+          caption: 'Prüfstufen und offizielle Grenzen in TabKlar BETA · XRechnung XML',
+          headers: ['Prüfbereich', 'In TabKlar v1.0 enthalten', 'Abgrenzung / Hinweis'],
+          rows: [
+            ['UBL 2.1 & CII D16B XSD + EN 16931 + XRechnung 3.0', 'Ja (Bundle v2026-08-31)', 'SHA-256-verifizierte lokale Regelartefakte'],
+            ['Dezimalarithmetik (BT-106 bis BT-115)', 'Ja (decimal.js 10.6.0)', 'Keine binären Gleitkomma-Rundungsfehler'],
+            ['ZUGFeRD / Factur-X PDF & Peppol-Routing', 'Nein (v1.0 lehnt PDFs ab)', 'Kein Ersatz für SMP/SML oder Signaturprüfung'],
+            ['Datenspeicherung & Upload', 'Zero Upload / Zero Storage', 'Prüfberichte optional ohne Rohwerte ladbar'],
+          ],
+        },
+        howToTitle: 'XRechnung XML in vier Schritten lokal prüfen',
+        howToSteps: [
+          {
+            name: 'XML-Datei im lokalen Prüfer öffnen',
+            text: 'Wählen Sie unter /de/werkzeug/e-rechnung-pruefen Ihre UBL-2.1- oder CII-D16B-XML-Datei bis 5 MB direkt auf Ihrem Gerät aus.',
+          },
+          {
+            name: 'Prüfziel wählen (Automatisch, XRechnung 3.0 oder EN 16931)',
+            text: 'Lassen Sie das Profil über CustomizationID automatisch erkennen oder erzwingen Sie gezielt XRechnung 3.0 bzw. EN 16931 Core.',
+          },
+          {
+            name: 'Fehler, Fundstelle und Korrekturschritte sichten',
+            text: 'Prüfen Sie offizielle Regel-IDs (z. B. BR-DE-15), den exakten XML-Pfad (XPath) und die zugehörigen BT-Felder.',
+          },
+          {
+            name: 'Nachweisbericht datensparsam herunterladen',
+            text: 'Laden Sie bei Bedarf den JSON- oder HTML-Prüfbericht (standardmäßig ohne extrahierte Rechnungswerte) und löschen Sie am Ende die Sitzungsdaten.',
+          },
+        ],
+        faqHeading: 'Häufige Fragen zur lokalen XRechnung-Prüfung',
+        faqs: [
+          {
+            q: 'Verlässt meine XML-Rechnung bei der Prüfung meinen Rechner?',
+            a: 'Nein. Nach dem Laden der statischen, SHA-256-geprüften Regelartefakte arbeitet der Validator komplett offline im Web Worker Ihres Browsers — ohne Server-Upload, KI oder lokale Dauerspeicherung.',
+          },
+          {
+            q: 'Warum lehnt das Werkzeug ZUGFeRD-PDF-Dateien in Version 1.0 ab?',
+            a: 'PDF- und PDF/A-3-Container-Prüfungen für ZUGFeRD/Factur-X befinden sich in Vorbereitung. Statt unvollständig zu prüfen, weist v1.0 PDF-Dateien ausdrücklich zurück.',
+          },
+          {
+            q: 'Garantiert ein „Technisch gültig“-Ergebnis die Annahme beim Empfänger?',
+            a: 'Nein. Es bestätigt das Bestehen der angegebenen technischen Regelwerke (XSD, EN 16931, XRechnung 3.0), prüft aber weder sachliche/steuerliche Richtigkeit noch spezifische Empfängeranforderungen.',
+          },
+        ],
+        referencesHeading: 'Offizielle Standards & Regelwerksquellen',
+        references: [
+          {
+            title: 'Standard XRechnung 3.0.x & KoSIT-Konfiguration (2026-08-31 / Referenz 1.6.3)',
+            source: 'KoSIT – Koordinierungsstelle für IT-Standards',
+            year: '2026',
+            url: 'https://xeinkauf.de/xrechnung/',
+            note: 'Verbindliche Spezifikation und Schematron-Regeln für die deutsche XRechnung.',
+          },
+          {
+            title: 'CEN EN 16931-1 Semantic Data Model & Schematron Validation Artefacts (1.3.16)',
+            source: 'Connecting Europe Facility / CEN TC 434',
+            year: '2026',
+            url: 'https://github.com/ConnectingEurope/eInvoicing-EN16931',
+            note: 'Europäische Kernnorm und Schematron-Regelwerke für UBL 2.1 und UN/CEFACT CII.',
+          },
+          {
+            title: 'OASIS Universal Business Language (UBL) Version 2.1',
+            source: 'OASIS Open',
+            year: '2013',
+            url: 'https://docs.oasis-open.org/ubl/UBL-2.1.html',
+            note: 'Offizielle XSD-Schemadefinitionen für Invoice und CreditNote.',
+          },
+          {
+            title: 'Art. 25 DSGVO – Datenschutz durch Technikgestaltung',
+            source: 'DSGVO (EU 2016/679)',
+            year: '2016',
+            url: 'https://gdpr-info.eu/art-25-gdpr/',
+            note: 'Rechtsgrundlage für datensparsame, rein lokale Browser-Validierung.',
+          },
+        ],
+      },
+      'en-GB': {
+        title: 'How to Check XRechnung & EN 16931 XML Locally in Your Browser Without Uploads',
+        seoTitle: 'Check XRechnung XML Locally Without Uploads | TabKlar',
+        metaDescription:
+          'Validate German XRechnung 3.0 & European EN 16931 e-invoices (UBL 2.1 & CII D16B) locally in your browser against XSD, Schematron and exact decimal math.',
+        keywords: [
+          'check XRechnung locally',
+          'XRechnung XML validator no upload',
+          'EN 16931 Schematron browser validator',
+          'BR-DE-15 Leitweg-ID error fix',
+          'GDPR offline e-invoice checker',
+        ],
+        excerpt:
+          'Validate XRechnung XML (UBL 2.1 & UN/CEFACT CII D16B) deterministically against bundled XSD, EN 16931 Schematron 1.3.16 and XRechnung 3.0 inside your browser with zero file uploads.',
+        directAnswerHeading: 'Direct Answer',
+        directAnswer:
+          'Checking an XRechnung locally validates UBL 2.1 Invoice/CreditNote and UN/CEFACT CII D16B XML documents inside browser memory against pinned XSD schemas, CEN EN 16931 Schematron 1.3.16, XRechnung 3.0 (v2026-08-31) and decimal arithmetic. Invoice data never leaves your device, though technical checks remain separate from legal, tax or recipient-specific acceptance checks.',
+        sections: [
+          {
+            heading: 'What the Deterministic Validation Pipeline Checks',
+            paragraphs: [
+              'Under German B2B and public-sector e-invoicing rules, formal XML mistakes such as missing buyer references (BT-10 / Leitweg-ID), invalid electronic address schemes or rounding mismatches cause immediate gateway rejections.',
+              'TabKlar runs ten deterministic stages inside a local Web Worker: an XML security gate, syntax and profile detection, XSD validation via libxml2-wasm, CEN EN 16931 & XRechnung Schematron rules via SaxonJS, exact decimal math (34-digit precision via decimal.js) and pinned ISO/UNTDID code-list verification.',
+            ],
+            bullets: [
+              'Fail-closed XML security gate: Blocks DOCTYPE, ENTITY, XInclude, PDF/ZIP payloads and files larger than 5 MB prior to XML parsing.',
+              'Clear 7-category classification: Assigns unambiguous outcomes such as Technically valid, Technically invalid or Profile is not supported instead of misleading percentage scores.',
+              'Strict source separation: Official CEN/KoSIT findings are strictly separated from optional TabKlar plausibility notices (IBAN mod-97, date order, duplicate line IDs).',
+              'Curated non-AI correction guides: High-frequency rules such as BR-DE-15, BR-DE-2, BR-CO-15 and BR-CO-17 display mapped BT fields and actionable remediation steps.',
+            ],
+          },
+          {
+            heading: 'Explicit Scope Boundaries & ZUGFeRD PDF Notice',
+            paragraphs: [
+              'Technical validation is not legal or tax advice and does not check recipient-specific procurement rules, Peppol SMP/SML reachability or cryptographic signatures.',
+              'ZUGFeRD and Factur-X PDF (PDF/A-3) support is not included in version 1.0 and PDFs are explicitly refused rather than approximated.',
+            ],
+          },
+        ],
+        comparisonTable: {
+          caption: 'Validation layers & boundaries in TabKlar BETA · XRechnung XML',
+          headers: ['Validation Layer', 'Included in v1.0', 'Scope / Boundary Note'],
+          rows: [
+            ['UBL 2.1 & CII D16B XSD + EN 16931 + XRechnung 3.0', 'Yes (Bundle v2026-08-31)', 'Verified locally by SHA-256 manifest'],
+            ['Exact Decimal Reconciliation (BT-106 to BT-115)', 'Yes (decimal.js 10.6.0)', 'Eliminates binary floating-point rounding drift'],
+            ['ZUGFeRD / Factur-X PDF & Peppol delivery', 'No (PDFs refused in v1.0)', 'No signature, SMP/SML or recipient check'],
+            ['Network & Browser Persistence', 'Zero Upload / Zero Storage', 'JSON/HTML reports omit invoice values by default'],
+          ],
+        },
+        howToTitle: 'Validate an XRechnung XML File Locally in 4 Steps',
+        howToSteps: [
+          {
+            name: 'Select your XML invoice locally',
+            text: 'Open /en/tool/e-invoice-validator and pick an UBL 2.1 Invoice/CreditNote or CII D16B XML file up to 5 MB.',
+          },
+          {
+            name: 'Confirm your target rule profile',
+            text: 'Keep Auto-detect enabled or force XRechnung 3.0 or EN 16931 core validation explicitly.',
+          },
+          {
+            name: 'Review official findings & correction guides',
+            text: 'Inspect rule IDs (such as BR-DE-15), exact XML XPath locations and mapped BT fields with step-by-step fix instructions.',
+          },
+          {
+            name: 'Export redacted evidence & clear session state',
+            text: 'Download JSON or HTML evidence (values omitted by default) and click Delete session data when finished.',
+          },
+        ],
+        faqHeading: 'Frequently Asked Questions',
+        faqs: [
+          {
+            q: 'Does my invoice XML leave my device during validation?',
+            a: 'No. Once static SHA-256-verified validator assets load, validation runs strictly inside browser memory inside a Web Worker with zero uploads, AI calls or persistent storage.',
+          },
+          {
+            q: 'Why does version 1.0 reject ZUGFeRD PDF files?',
+            a: 'ZUGFeRD/Factur-X PDF and PDF/A-3 support is currently being prepared. Version 1.0 explicitly rejects PDF files so users are never shown partial or misleading results.',
+          },
+          {
+            q: 'Does a Technically valid status guarantee recipient acceptance?',
+            a: 'No. It proves conformance against the selected technical rule sets (XSD, EN 16931, XRechnung 3.0) only, without checking factual tax accuracy or recipient-specific business rules.',
+          },
+        ],
+        referencesHeading: 'Official Standards & Documentation',
+        references: [
+          {
+            title: 'Standard XRechnung 3.0.x & KoSIT Configuration (2026-08-31 / Reference 1.6.3)',
+            source: 'KoSIT – Coordination Office for IT Standards',
+            year: '2026',
+            url: 'https://xeinkauf.de/xrechnung/',
+            note: 'Official German XRechnung specification and Schematron rule configuration.',
+          },
+          {
+            title: 'CEN EN 16931 Semantic Data Model & Schematron Artefacts (1.3.16)',
+            source: 'Connecting Europe Facility / CEN TC 434',
+            year: '2026',
+            url: 'https://github.com/ConnectingEurope/eInvoicing-EN16931',
+            note: 'European Core Invoice specification and Schematron rules for UBL 2.1 and CII.',
+          },
+          {
+            title: 'OASIS Universal Business Language (UBL) Version 2.1',
+            source: 'OASIS Open',
+            year: '2013',
+            url: 'https://docs.oasis-open.org/ubl/UBL-2.1.html',
+            note: 'Official OASIS XML Schema definitions for UBL Invoice and CreditNote.',
+          },
+          {
+            title: 'GDPR Article 25 – Data Protection by Design and by Default',
+            source: 'European Union GDPR',
+            year: '2016',
+            url: 'https://gdpr-info.eu/art-25-gdpr/',
+            note: 'Privacy-by-design basis for purely local browser-side invoice validation.',
+          },
+        ],
+      },
+    },
+  },
+  ...EINVOICE_GUIDE_ARTICLES,
 ];
 
 export function getGuideById(id: string): GuideArticle | undefined {

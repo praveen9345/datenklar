@@ -1,0 +1,205 @@
+{
+  "bundle": "xrechnung",
+  "bundleVersion": "2026-08-31",
+  "xrechnungVersion": "3.0.2",
+  "kositReferenceVersion": "1.6.3",
+  "cenSchematronVersion": "1.3.16",
+  "publishedDate": "2026-09-02",
+  "sha256": "81fa056d092e4bb848fe3c7816fd454f81ec533c38feec0f966140412dcf2e66",
+  "supportedSyntaxes": [
+    "UBL_INVOICE",
+    "UBL_CREDIT_NOTE",
+    "CII"
+  ],
+  "active": true,
+  "basePath": "/validators/xrechnung/2026-08-31",
+  "runtimeBasePath": "/validators/runtime",
+  "runtimeFiles": {
+    "LICENSE.txt": {
+      "sha256": "73f09f080333cbf539c255dc55ea706a36f31e58ccd2c8f67929a995a768204f",
+      "sizeBytes": 2973
+    },
+    "SaxonJS2.rt.js": {
+      "sha256": "7704990d3bfd64e6621ddf3939943be13a8cc20c17687e0f2dd1ca3d03434e88",
+      "sizeBytes": 499239
+    }
+  },
+  "files": {
+    "cii/EN16931-CII-validation.sef.json": {
+      "sha256": "e181550a548bf1c1056ecc419dd38db73ade0c7f0e353c71d552ea5dd4704ceb",
+      "sizeBytes": 7733210
+    },
+    "cii/XRechnung-CII-validation.sef.json": {
+      "sha256": "181d819d1e627ef12dcaed87a4c4be7b9ed16924b75496b09eab38d002aa8c90",
+      "sizeBytes": 1760962
+    },
+    "code-lists/eas.json": {
+      "sha256": "2d3e985f198938cef78fec63afc9fd744dce336ef49bc63c1d030c39acdf2c5d",
+      "sizeBytes": 1378
+    },
+    "code-lists/icd.json": {
+      "sha256": "6d1e316a8918bd04d22d4f88bc17858ed1b23edc023519374cc45e789aa17538",
+      "sizeBytes": 3101
+    },
+    "code-lists/index.json": {
+      "sha256": "a908662f39dbda8126a301d0607be6ae271237ef9c8ff441a249c3fddd409efe",
+      "sizeBytes": 2782
+    },
+    "code-lists/iso3166.json": {
+      "sha256": "b187b5a6e5a60a74f15c07ce594fdac5ddd265039d841eeb71872b6f27b79907",
+      "sizeBytes": 2664
+    },
+    "code-lists/iso4217.json": {
+      "sha256": "795506ded29b3c6cba8bcd32f70063c6c3a9d1b726ed01dba7444c6f0bb2c73b",
+      "sizeBytes": 2119
+    },
+    "code-lists/uncl5189.json": {
+      "sha256": "bfc09217d64c889ded620ac5f2ffbfbd34d551d7f3e9fea252ab63b1030c529b",
+      "sizeBytes": 333
+    },
+    "code-lists/uncl7161.json": {
+      "sha256": "86ee597f6ea04d2c5c2a35980e0aa4cbe77be4ff4483fb61834395ce8bc936cd",
+      "sizeBytes": 2047
+    },
+    "code-lists/unece_rec20_21.json": {
+      "sha256": "bf4a0e06e722638a7a1c896234ffcc1a12454bf0b859f67915d9621e154c3699",
+      "sizeBytes": 23678
+    },
+    "code-lists/untdid_1001.json": {
+      "sha256": "3cbbe49d33b21b3f2230dc63538f0d05ad222f6d36a576550c2b3d70aa070eea",
+      "sizeBytes": 820
+    },
+    "code-lists/untdid_1153.json": {
+      "sha256": "eb7a93052994923a9ee4d82e0f1c6a136175ce780b4c009a9850187de7b25ab5",
+      "sizeBytes": 8987
+    },
+    "code-lists/untdid_2005.json": {
+      "sha256": "f9a8279b6b791bb731e68de37cdbef15f4c587b89ff36cf18222da98e8a2356d",
+      "sizeBytes": 164
+    },
+    "code-lists/untdid_4461.json": {
+      "sha256": "e4f403087e48cfbd5b3874abfdb03ebfb4e48ea44d1723452a4e28a16978c9af",
+      "sizeBytes": 969
+    },
+    "code-lists/untdid_5305.json": {
+      "sha256": "024b890c53ed96b2171430ff2c42f6a63c4382fbded316bf5f8fa73051b5e205",
+      "sizeBytes": 248
+    },
+    "code-lists/untdid_7143.json": {
+      "sha256": "d6bad029f76e4771278ca78011cb0afff67ef6259ec53417256bd00128614c0a",
+      "sizeBytes": 2078
+    },
+    "code-lists/vatex.json": {
+      "sha256": "11be734b5dccb4216793b3efe28d6fe9c8766ed79b875e92daa5d49d7adc0156",
+      "sizeBytes": 2148
+    },
+    "schemas/cii/16b/xsd/CrossIndustryInvoice_100pD16B.xsd": {
+      "sha256": "3baf143b90f289d62c5dfb086aa51fa183490a2d0b38a40c6b31dcae0760f2ba",
+      "sizeBytes": 3078
+    },
+    "schemas/cii/16b/xsd/CrossIndustryInvoice_QualifiedDataType_100pD16B.xsd": {
+      "sha256": "6649215914728652e883662bec1d3eab008c215e86a59f3bb417db9723ee8c5c",
+      "sizeBytes": 36806
+    },
+    "schemas/cii/16b/xsd/CrossIndustryInvoice_ReusableAggregateBusinessInformationEntity_100pD16B.xsd": {
+      "sha256": "1c42244298a863bcc0b5196983ff0a5d084fcabe58aea77ef82b242e7cd0ddfd",
+      "sizeBytes": 99402
+    },
+    "schemas/cii/16b/xsd/CrossIndustryInvoice_UnqualifiedDataType_100pD16B.xsd": {
+      "sha256": "04fce6f6f28521886731294be18a4e6bb5cb3003456457d99ad5c4d3e652f497",
+      "sizeBytes": 6967
+    },
+    "schemas/ubl/2.1/xsd/common/CCTS_CCT_SchemaModule-2.1.xsd": {
+      "sha256": "dd546e4809df86b6445589f69f0d6c9df162840ae386574ddfc1da7638103e15",
+      "sizeBytes": 45268
+    },
+    "schemas/ubl/2.1/xsd/common/UBL-CommonAggregateComponents-2.1.xsd": {
+      "sha256": "580b5af6f68f7f556bd15945ba0e819cbf561442c81694f9b9468036ebedec4d",
+      "sizeBytes": 256745
+    },
+    "schemas/ubl/2.1/xsd/common/UBL-CommonBasicComponents-2.1.xsd": {
+      "sha256": "a3b349bf92e5cff26e303d2f05b7e00c884dcafcfd9e12755fb80289abf5e22e",
+      "sizeBytes": 219704
+    },
+    "schemas/ubl/2.1/xsd/common/UBL-CommonExtensionComponents-2.1.xsd": {
+      "sha256": "ad7a4e490978adfbcfc5ec0bb20941cf11ac960ccf0c4de8791a7c731a8dbe87",
+      "sizeBytes": 9491
+    },
+    "schemas/ubl/2.1/xsd/common/UBL-CommonSignatureComponents-2.1.xsd": {
+      "sha256": "4fa9e2370100040fe14c43e135ef77e2eb66b21cb8dbfc2ffb8d82ae991fe92e",
+      "sizeBytes": 3824
+    },
+    "schemas/ubl/2.1/xsd/common/UBL-CoreComponentParameters-2.1.xsd": {
+      "sha256": "8be3379dbdcbcc7802fafdd16bac72c48fff1c0bb364213a31a17911dd06100b",
+      "sizeBytes": 3173
+    },
+    "schemas/ubl/2.1/xsd/common/UBL-ExtensionContentDataType-2.1.xsd": {
+      "sha256": "fcee77a11870208e6377ea6311b9f2a050bca24bdad8606ea02d71e9f9e72f8d",
+      "sizeBytes": 4314
+    },
+    "schemas/ubl/2.1/xsd/common/UBL-QualifiedDataTypes-2.1.xsd": {
+      "sha256": "7dcb156e610239c97ae70940cf4653b88e48c3595bf5f56a2204a32e2893e6cf",
+      "sizeBytes": 3590
+    },
+    "schemas/ubl/2.1/xsd/common/UBL-SignatureAggregateComponents-2.1.xsd": {
+      "sha256": "9234c2ca48dbfa9a22a786112bb075c5922a305170920eaab1e3c04fa0b7344b",
+      "sizeBytes": 5059
+    },
+    "schemas/ubl/2.1/xsd/common/UBL-SignatureBasicComponents-2.1.xsd": {
+      "sha256": "0fbe2d7afff0c1e11164b8ec83e13f18801021c3c87e390a9d76f9cf862f6a64",
+      "sizeBytes": 4016
+    },
+    "schemas/ubl/2.1/xsd/common/UBL-UnqualifiedDataTypes-2.1.xsd": {
+      "sha256": "09052d406b4293e2a5f9c2bfee6df10ad4d8d5f0b36e24a6349d7f7936d89eb6",
+      "sizeBytes": 27300
+    },
+    "schemas/ubl/2.1/xsd/common/UBL-XAdESv132-2.1.xsd": {
+      "sha256": "a4f726bcf8cc3f7d9ffa4dab99e005535a8e8b60dced1e5d94578d2e05afa96e",
+      "sizeBytes": 21664
+    },
+    "schemas/ubl/2.1/xsd/common/UBL-XAdESv141-2.1.xsd": {
+      "sha256": "1fa4625e9cefcb7a9abb5ac1b64315547450031eece8a55bd584e4ba4b79dbc1",
+      "sizeBytes": 1316
+    },
+    "schemas/ubl/2.1/xsd/common/UBL-xmldsig-core-schema-2.1.xsd": {
+      "sha256": "101909c9f06456d61ddcc4fb982f1d40dc357b439f393b1a2eb46e42acd60809",
+      "sizeBytes": 10750
+    },
+    "schemas/ubl/2.1/xsd/maindoc/UBL-CreditNote-2.1.xsd": {
+      "sha256": "1e117b6c1ab713604b29b0d685442a81a0c78a82575445ee8c43e6050cda7454",
+      "sizeBytes": 8738
+    },
+    "schemas/ubl/2.1/xsd/maindoc/UBL-Invoice-2.1.xsd": {
+      "sha256": "3a5aacd823f0e5b8f25ae7b5191c2002d5333ba351d87de9371ed62dca2b2b0c",
+      "sizeBytes": 8948
+    },
+    "schematron/EN16931-CII-validation.xsl": {
+      "sha256": "0911e927f13f9ae2cdc7f973643f27bf0ad3c5da02483c04a5b8a47eb4822199",
+      "sizeBytes": 934750
+    },
+    "schematron/EN16931-UBL-validation.xsl": {
+      "sha256": "759f2d2e830c7fd1d5a6e8b4f61e5dbafc7a7805862c4ae1c749eeac6adde698",
+      "sizeBytes": 1082235
+    },
+    "schematron/scenarios.xml": {
+      "sha256": "3e8161a39dfaa6aea4d990b279aab848be4f4c6169e820f354a159bda7693fb0",
+      "sizeBytes": 40562
+    },
+    "schematron/XRechnung-CII-validation.xsl": {
+      "sha256": "ec54f662803a87f527ec606d1320bc404f1657a848af6a76f37f32905e4aac40",
+      "sizeBytes": 189030
+    },
+    "schematron/XRechnung-UBL-validation.xsl": {
+      "sha256": "e32d831668facbbd5136cc0119bf1dd6f92ac20738aa3b3f021586f5a305c738",
+      "sizeBytes": 175293
+    },
+    "ubl/EN16931-UBL-validation.sef.json": {
+      "sha256": "e213590ecf9125697b5deb96c560a04c7e65e702a703db3d2c0ebea895c4c075",
+      "sizeBytes": 9986073
+    },
+    "ubl/XRechnung-UBL-validation.sef.json": {
+      "sha256": "f87d9fa00030984d71993117de91cb27e17ecc2be6479ffc0359577f5f6228c5",
+      "sizeBytes": 1895213
+    }
+  }
+}

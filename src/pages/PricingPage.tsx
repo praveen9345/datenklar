@@ -42,7 +42,7 @@ export default function PricingPage({ locale }: PricingPageProps) {
               <p className="text-sm sm:text-base text-slate-600 mt-2 leading-relaxed">
                 {isPromo ? t('promoSubtitle') : t('subtitle')}
               </p>
-              <p className="text-xs font-medium text-slate-500 mt-1.5">
+              <p className="text-xs font-medium text-slate-600 mt-1.5">
                 {isPromo ? t('promoBindingNotice') : t('bindingNotice')}
               </p>
             </div>
@@ -140,7 +140,7 @@ export default function PricingPage({ locale }: PricingPageProps) {
                         <>
                           <del
                             aria-label={t('regularPriceAria', { price: regularPrice })}
-                            className="text-2xl font-bold text-slate-400 line-through decoration-rose-600 decoration-2 tabular-nums"
+                            className="text-2xl font-bold text-slate-500 line-through decoration-rose-600 decoration-2 tabular-nums"
                           >
                             {regularPrice}
                           </del>
@@ -150,7 +150,7 @@ export default function PricingPage({ locale }: PricingPageProps) {
                         <p className="text-3xl sm:text-4xl font-extrabold text-slate-950 tabular-nums">{regularPrice}</p>
                       )}
                       {plan.billingCycle === 'monthly' && (
-                        <span className="text-sm font-semibold text-slate-500">{t('perMonthSuffix')}</span>
+                        <span className="text-sm font-semibold text-slate-600">{t('perMonthSuffix')}</span>
                       )}
                     </div>
                     <p className="text-xs font-semibold text-blue-700 mt-1">{displayCycle}</p>
@@ -170,7 +170,7 @@ export default function PricingPage({ locale }: PricingPageProps) {
                     {plan.id === 'free' && (
                       <Link
                         to={ROUTE_MAP.workspace[locale]}
-                        className="w-full inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-900 hover:bg-slate-50 transition-colors whitespace-nowrap"
+                        className="w-full inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-900 hover:bg-slate-50 transition-colors sm:whitespace-nowrap text-center leading-snug"
                       >
                         {t('plans.free.cta')}
                       </Link>
@@ -180,7 +180,7 @@ export default function PricingPage({ locale }: PricingPageProps) {
                       (isPromo ? (
                         <Link
                           to={ROUTE_MAP.workspace[locale]}
-                          className="w-full inline-flex items-center justify-center rounded-xl bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-800 transition-colors whitespace-nowrap"
+                          className="w-full inline-flex items-center justify-center rounded-xl bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-800 transition-colors sm:whitespace-nowrap text-center leading-snug"
                         >
                           {t('plans.pro.promoCta')}
                         </Link>
@@ -188,14 +188,14 @@ export default function PricingPage({ locale }: PricingPageProps) {
                         <a
                           href={mollieUrl}
                           rel="noopener noreferrer"
-                          className="w-full inline-flex items-center justify-center rounded-xl bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-800 transition-colors whitespace-nowrap"
+                          className="w-full inline-flex items-center justify-center rounded-xl bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-800 transition-colors sm:whitespace-nowrap text-center leading-snug"
                         >
                           {t('plans.pro.cta')}
                         </a>
                       ) : (
                         <Link
                           to={`${ROUTE_MAP.assessment[locale]}?pkg=pro`}
-                          className="w-full inline-flex items-center justify-center rounded-xl bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-800 transition-colors whitespace-nowrap"
+                          className="w-full inline-flex items-center justify-center rounded-xl bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-800 transition-colors sm:whitespace-nowrap text-center leading-snug"
                         >
                           {t('plans.pro.fallbackCta')}
                         </Link>
@@ -205,7 +205,7 @@ export default function PricingPage({ locale }: PricingPageProps) {
                       <>
                         <Link
                           to={`${ROUTE_MAP.assessment[locale]}?pkg=team`}
-                          className="w-full inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-900 hover:bg-slate-50 transition-colors whitespace-nowrap"
+                          className="w-full inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-900 hover:bg-slate-50 transition-colors sm:whitespace-nowrap text-center leading-snug"
                         >
                           {isPromo ? t('plans.team.promoCta') : t('plans.team.cta')}
                         </Link>
@@ -213,7 +213,7 @@ export default function PricingPage({ locale }: PricingPageProps) {
                           <a
                             href={mollieUrl}
                             rel="noopener noreferrer"
-                            className="w-full inline-flex items-center justify-center rounded-xl border border-blue-200 bg-blue-50 px-4 py-2 text-xs font-semibold text-blue-900 hover:bg-blue-100 transition-colors whitespace-nowrap"
+                            className="w-full inline-flex items-center justify-center rounded-xl border border-blue-200 bg-blue-50 px-4 py-2 text-xs font-semibold text-blue-900 hover:bg-blue-100 transition-colors sm:whitespace-nowrap text-center leading-snug"
                           >
                             {t('plans.team.mollieCta')}
                           </a>
@@ -226,7 +226,7 @@ export default function PricingPage({ locale }: PricingPageProps) {
             })}
           </div>
 
-          <p className="text-xs text-slate-500 text-center">{t('vatFooterNote')}</p>
+          <p className="text-xs text-slate-600 text-center">{t('vatFooterNote')}</p>
 
           {/* Offline Pro / Team License Activation */}
           <LicenseActivationCard locale={locale} />

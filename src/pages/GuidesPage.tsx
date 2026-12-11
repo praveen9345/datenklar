@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight } from 'lucide-react';
 import type { SupportedLocale } from '../config/business';
@@ -13,12 +13,39 @@ interface GuidesPageProps {
   locale: SupportedLocale;
 }
 
-const CATEGORIES: Array<'all' | GuideCategory> = ['all', 'excel', 'pdf', 'reports', 'privacy'];
+const CATEGORIES: Array<'all' | GuideCategory> = ['all', 'excel', 'pdf', 'reports', 'einvoice', 'privacy'];
 
 export default function GuidesPage({ locale }: GuidesPageProps) {
   const { t } = useTranslation('guides');
-  const [selectedCategory, setSelectedCategory] = useState<'all' | GuideCategory>('all');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const queryCategory = searchParams.get('category');
+  const initialCategory: 'all' | GuideCategory = CATEGORIES.includes(queryCategory as 'all' | GuideCategory)
+    ? (queryCategory as 'all' | GuideCategory)
+    : 'all';
+  const [selectedCategory, setSelectedCategory] = useState<'all' | GuideCategory>(initialCategory);
   const [heroImgFailed, setHeroImgFailed] = useState(false);
+
+  useEffect(() => {
+    const paramCat = searchParams.get('category');
+    if (paramCat && CATEGORIES.includes(paramCat as 'all' | GuideCategory)) {
+      setSelectedCategory(paramCat as 'all' | GuideCategory);
+    } else if (!paramCat) {
+      setSelectedCategory('all');
+    }
+  }, [searchParams]);
+
+  const handleSelectCategory = (cat: 'all' | GuideCategory) => {
+    setSelectedCategory(cat);
+    if (cat === 'all') {
+      const next = new URLSearchParams(searchParams);
+      next.delete('category');
+      setSearchParams(next, { replace: true });
+    } else {
+      const next = new URLSearchParams(searchParams);
+      next.set('category', cat);
+      setSearchParams(next, { replace: true });
+    }
+  };
 
   const featuredArticle = GUIDE_ARTICLES[0];
   const filteredArticles =
@@ -49,7 +76,7 @@ export default function GuidesPage({ locale }: GuidesPageProps) {
                 <span>{t('heroCta')}</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
-              <span className="text-xs sm:text-sm text-slate-500">{t('heroNote')}</span>
+              <span className="text-xs sm:text-sm text-slate-600">{t('heroNote')}</span>
             </div>
           </header>
 
@@ -68,13 +95,13 @@ export default function GuidesPage({ locale }: GuidesPageProps) {
                 ) : (
                   <div className="p-8 text-center text-slate-600">
                     <p className="text-sm font-semibold">{t('featuredHeading')}</p>
-                    <p className="text-xs text-slate-500 mt-1">TabKlar DACH & EU</p>
+                    <p className="text-xs text-slate-600 mt-1">TabKlar DACH & EU</p>
                   </div>
                 )}
               </div>
               <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-5">
                 <div className="space-y-3">
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600">
                     <span className="font-semibold text-blue-700">{t('featuredHeading')}</span>
                     <span aria-hidden="true">·</span>
                     <span>{t(`categoryLabels.${featuredArticle.category}`)}</span>
@@ -124,10 +151,10 @@ export default function GuidesPage({ locale }: GuidesPageProps) {
                     <button
                       key={cat}
                       type="button"
-                      onClick={() => setSelectedCategory(cat)}
+                      onClick={() => handleSelectCategory(cat)}
                       aria-pressed={active}
-                      className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                        active ? 'bg-blue-700 text-white' : 'text-slate-600 hover:text-slate-950'
+                      className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                        active ? 'bg-blue-700 text-white' : 'text-slate-700 hover:text-slate-950'
                       }`}
                     >
                       {t(`categories.${cat}`)}

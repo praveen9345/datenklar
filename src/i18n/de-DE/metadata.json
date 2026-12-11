@@ -1,15 +1,15 @@
 {
   "siteName": "TabKlar",
-  "serviceName": "TabKlar – Strukturierte Excel-, CSV- und PDF-Datenaufbereitung",
-  "serviceDescription": "Strukturierte Datenaufbereitung für Unternehmen: automatisierte Excel- und CSV-Bereinigung, PDF-zu-Excel mit Regelprüfung und aktualisierbare Monatsberichte.",
+  "serviceName": "TabKlar – Strukturierte Excel-, CSV-, PDF- und E-Rechnungs-Werkzeuge",
+  "serviceDescription": "Lokale Browser-Werkzeuge für Unternehmen: automatisierte Excel- und CSV-Bereinigung, PDF-zu-Excel mit Rechenprobe, Monatsberichte und deterministische XRechnung-/EN-16931-XML-Prüfung.",
   "pages": {
     "home": {
-      "title": "TabKlar – Excel, CSV & PDF kostenlos im Browser bereinigen",
-      "description": "Excel & CSV bis 100.000 Zeilen, PDF-Tabellen bis 250 Seiten & Monatsberichte aktuell kostenlos (0 €) im Browser — 100 % lokal und DSGVO-konform."
+      "title": "TabKlar – Excel, CSV, PDF & XRechnung lokal prüfen",
+      "description": "Excel & CSV bis 100k Zeilen, 250 PDF-Seiten, Monatsberichte & XRechnung/EN 16931 XML aktuell kostenlos (0 €) im Browser — 100 % lokal & DSGVO-konform."
     },
     "services": {
-      "title": "Lösungen: Excel, PDF-zu-Excel & Monatsberichte | TabKlar",
-      "description": "Drei automatisierte Datenwerkzeuge für KMU: CSV/DATEV-Bereinigung, PDF-Tabellenextraktion und wiederkehrende Monatsberichte mit Kontrollsummen."
+      "title": "Lösungen: Excel, PDF, Berichte & E-Rechnung | TabKlar",
+      "description": "Vier lokale Datenwerkzeuge für KMU: CSV/DATEV-Bereinigung, PDF-Tabellenextraktion, Monatsberichte mit Kontrollsummen und XRechnung-XML-Prüfung."
     },
     "excelCleanup": {
       "title": "Excel & CSV bereinigen mit Prüfprotokoll | TabKlar",
@@ -23,25 +23,29 @@
       "title": "Excel-Monatsbericht automatisieren | TabKlar",
       "description": "Wiederkehrende CSV- und Excel-Exporte per Berichtsrezept verbinden, Kontrollsummen prüfen und aktualisierbare Monatsberichte ohne Kopieren erstellen."
     },
+    "einvoiceValidator": {
+      "title": "XRechnung & EN 16931 lokal im Browser prüfen | TabKlar",
+      "description": "XRechnung 3.0 & EN 16931 XML (UBL 2.1 & CII D16B) gegen XSD, Schematron und Dezimalarithmetik lokal im Browser prüfen — ohne Cloud-Upload."
+    },
     "workspace": {
-      "title": "Kostenloses Browser-Werkzeug: Excel, CSV & PDF | TabKlar",
-      "description": "Starten Sie Excel-Bereinigung bis 100.000 Zeilen, PDF-zu-Excel mit OCR bis 250 Seiten und Monatsberichte aktuell komplett kostenlos (0 €) im Browser."
+      "title": "Browser-Werkzeug: Excel, CSV, PDF & E-Rechnung | TabKlar",
+      "description": "Excel-Bereinigung (100k Zeilen), PDF-zu-Excel mit OCR (250 Seiten), Monatsberichte & XRechnung-XML-Prüfung aktuell kostenlos (0 €) lokal starten."
     },
     "guides": {
-      "title": "Ratgeber: Excel, CSV, PDF & DSGVO | TabKlar",
-      "description": "Praxisanleitungen für KMU in DACH & EU: DATEV-CSVs bereinigen, PDF-Tabellen lokal auslesen, Monatsberichte automatisieren und DSGVO einhalten."
+      "title": "Ratgeber: Excel, CSV, PDF, XRechnung & DSGVO | TabKlar",
+      "description": "Praxisanleitungen für DACH & EU: DATEV-CSVs bereinigen, PDF-Tabellen auslesen, XRechnung XML prüfen, Monatsberichte automatisieren und DSGVO wahren."
     },
     "assessment": {
       "title": "Team-Anfrage & Vorlagen-Setup | TabKlar",
-      "description": "Fordern Sie eine Team-Einrichtung (aktuell 0 € Start-Aktion, regulär 29 € / Monat) oder individuelle Power-Query-Vorlagen direkt per E-Mail an."
+      "description": "Team-Einrichtung (0 € Start-Aktion statt 29 €/Monat inkl. 5 Plätzen & XRechnung-Onboarding) oder individuelle Power-Query-Vorlagen direkt anfragen."
     },
     "pricing": {
       "title": "Preise & 0 € Start-Aktion | TabKlar",
-      "description": "Befristete Start-Aktion: Alle Pro-Funktionen (100k Zeilen, 250 PDF-Seiten) aktuell für 0 € statt regulär 5 € / 29 € pro Monat direkt im Browser nutzen."
+      "description": "Start-Aktion: Alle vier Werkzeuge (100k Zeilen, 250 PDF-Seiten, 50-XML-Stapel) aktuell für 0 € statt regulär 5 € / 29 € pro Monat direkt im Browser."
     },
     "example": {
-      "title": "Vorher-Nachher-Beispiel & Datenprüfung | TabKlar",
-      "description": "Interaktive Fallstudie Nordlicht Handel GmbH: Live-Datenbereinigung, Kontrollsummen-Abgleich und Änderungsprüfung Schritt für Schritt nachvollziehen."
+      "title": "Vorher-Nachher-Beispiel & E-Rechnung-Check | TabKlar",
+      "description": "Interaktive Live-Beispiele mit fiktiven Daten: Excel-Bereinigung (Nordlicht Handel GmbH) & XRechnung-3.0-XML-Prüfung Schritt für Schritt nachvollziehen."
     },
     "privacy": {
       "title": "Datenschutzhinweise & Löschkonzept | TabKlar",

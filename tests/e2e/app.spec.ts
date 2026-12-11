@@ -10,8 +10,13 @@ const PUBLIC_DE_ROUTES = [
   '/de/pdf-in-excel',
   '/de/monatsreport-automatisierung',
   '/de/werkzeug',
+  '/de/werkzeug/e-rechnung-pruefen',
   '/de/ratgeber',
   '/de/ratgeber/datev-csv-excel-bereinigen-ohne-cloud',
+  '/de/ratgeber/xrechnung-pruefen',
+  '/de/ratgeber/xrechnung-br-de-15-leitweg-id-bt10-beheben',
+  '/de/ratgeber/xrechnung-skonto-richtig-angeben-br-de-18',
+  '/de/ratgeber/eingangs-e-rechnungen-im-stapel-dsgvo-konform-pruefen',
   '/de/dateipruefung',
   '/de/preise',
   '/de/beispiel',
@@ -27,8 +32,13 @@ const PUBLIC_EN_ROUTES = [
   '/en/pdf-to-excel',
   '/en/monthly-report-automation',
   '/en/workspace',
+  '/en/tool/e-invoice-validator',
   '/en/guides',
   '/en/guides/clean-datev-csv-excel-without-cloud',
+  '/en/guides/check-xrechnung',
+  '/en/guides/fix-xrechnung-br-de-15-leitweg-id-bt10',
+  '/en/guides/xrechnung-skonto-early-payment-discount-br-de-18',
+  '/en/guides/batch-validate-received-einvoices-gdpr-without-upload',
   '/en/file-assessment',
   '/en/pricing',
   '/en/example',
@@ -995,6 +1005,52 @@ test.describe('TabKlar Full E2E Verification', () => {
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth
     );
     expect(overflowPx).toBeLessThanOrEqual(1);
+  });
+
+  test('26: Desktop header has unique destinations, Homepage cards have accessible link names, and 320px Pricing CTAs do not clip', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/de');
+
+    // 1. Desktop header links should have unique hrefs (no duplicate /werkzeug or overlapping /leistungen in top bar)
+    const headerHrefs = await page.evaluate(() => {
+      const header = document.querySelector('header');
+      if (!header) return [];
+      return Array.from(header.querySelectorAll('a[href]'))
+        .filter((el) => (el as HTMLElement).offsetParent !== null)
+        .map((el) => el.getAttribute('href') || '');
+    });
+    expect(new Set(headerHrefs).size).toBe(headerHrefs.length);
+    expect(headerHrefs).toContain('/de/werkzeug/e-rechnung-pruefen');
+    expect(headerHrefs).toContain('/de/werkzeug');
+
+    // 2. All links inside Homepage Quick-Tools cards must have non-empty accessible text
+    const emptyHomeLinks = await page.evaluate(() => {
+      return Array.from(document.querySelectorAll('main a[href]'))
+        .filter((a) => !(a.textContent || a.getAttribute('aria-label') || '').trim())
+        .map((a) => a.getAttribute('href'));
+    });
+    expect(emptyHomeLinks).toEqual([]);
+
+    // 3. Footer still exposes Solutions Overview & individual tool SEO routes
+    await expect(page.locator('footer a[href="/de/leistungen"]')).toBeVisible();
+    await expect(page.locator('footer a[href="/de/excel-bereinigung"]')).toBeVisible();
+    await expect(page.locator('footer a[href="/de/pdf-in-excel"]')).toBeVisible();
+    await expect(page.locator('footer a[href="/de/monatsreport-automatisierung"]')).toBeVisible();
+
+    // 4. At 320px viewport on Pricing and Home pages, no CTA button overflows horizontally
+    await page.setViewportSize({ width: 320, height: 740 });
+    for (const url of ['/de/preise', '/en/pricing', '/de', '/en']) {
+      await page.goto(url);
+      const metrics = await page.evaluate(() => {
+        const overflow = document.documentElement.scrollWidth - document.documentElement.clientWidth;
+        const clippedBtns = Array.from(document.querySelectorAll('main a[href], main button'))
+          .filter((el) => el.clientWidth > 0 && el.scrollWidth > el.clientWidth + 2)
+          .map((el) => `${el.textContent?.trim()} (${el.scrollWidth}>${el.clientWidth})`);
+        return { overflow, clippedBtns };
+      });
+      expect(metrics.overflow, `Horizontal overflow on ${url}`).toBeLessThanOrEqual(1);
+      expect(metrics.clippedBtns, `Clipped CTAs on ${url}`).toEqual([]);
+    }
   });
 });
 

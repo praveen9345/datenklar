@@ -160,10 +160,10 @@ function toCentsFromParts(sign: number, wholeDigits: string, fracDigits: string)
 }
 
 export function detectCurrencyToken(raw: string): { currency: CurrencyCode; explicit: boolean } {
-  if (/(?:CHF|SFr\.?|\bFr\.)/i.test(raw)) return { currency: 'CHF', explicit: true };
-  if (/£|\bGBP\b/i.test(raw)) return { currency: 'GBP', explicit: true };
-  if (/\$|\bUSD\b/i.test(raw)) return { currency: 'USD', explicit: true };
-  if (/€|\bEUR\b/i.test(raw)) return { currency: 'EUR', explicit: true };
+  if (/(?:CHF|SFr\.?|(?:^|[^A-Za-z])Fr\.)/i.test(raw)) return { currency: 'CHF', explicit: true };
+  if (/£|(?:^|[^A-Za-z])GBP(?:[^A-Za-z]|$)/i.test(raw)) return { currency: 'GBP', explicit: true };
+  if (/\$|(?:^|[^A-Za-z])USD(?:[^A-Za-z]|$)/i.test(raw)) return { currency: 'USD', explicit: true };
+  if (/€|(?:^|[^A-Za-z])EUR(?:[^A-Za-z]|$)/i.test(raw)) return { currency: 'EUR', explicit: true };
   return { currency: 'EUR', explicit: false };
 }
 

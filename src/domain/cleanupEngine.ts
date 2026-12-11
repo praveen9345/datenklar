@@ -2,6 +2,7 @@ import Papa from 'papaparse';
 import readXlsxFile from 'read-excel-file/universal';
 import { reconcileControlTotal, type ControlTotalReconciliation } from './controlTotal';
 import {
+  detectCurrencyToken,
   inferColumnDialects,
   parseLocaleDate,
   parseLocaleMoney,
@@ -496,10 +497,17 @@ function findLikelyHeaderRowIndex(
     if (nonEmpty.length === 0) continue;
 
     const pureNumericOrDateCount = nonEmpty.filter(
-      (c) => /^[+-]?\d[\d.,]*$/.test(c) || /^\d{1,2}[./-]\d{1,2}[./-]\d{2,4}$/.test(c)
+      (c) =>
+        /^[+-]?\d[\d.,]*$/.test(c) ||
+        /^\d{1,2}[./-]\d{1,2}[./-]\d{2,4}$/.test(c) ||
+        /^[-/.]$/.test(c)
     ).length;
+    const currencyUnitTokenCount = nonEmpty.filter((c) => /^(?:EUR|CHF|USD|GBP)$/i.test(c)).length;
     const longProseCount = nonEmpty.filter((c) => c.length > 30 || c.split(/\s+/).length >= 4).length;
-    const shortLabelCount = Math.max(0, nonEmpty.length - pureNumericOrDateCount - longProseCount);
+    const shortLabelCount = Math.max(
+      0,
+      nonEmpty.length - pureNumericOrDateCount - currencyUnitTokenCount - longProseCount
+    );
     const coreHits = countCoreHits(cells);
 
     // Only skip past row 0 if row 0 is a narrow banner (<= 1 non-empty) OR row i matches >= 2 core fields
@@ -507,7 +515,12 @@ function findLikelyHeaderRowIndex(
       continue;
     }
 
-    let score = coreHits * 15 + shortLabelCount * 3 - pureNumericOrDateCount * 4 - longProseCount * 5;
+    let score =
+      coreHits * 15 +
+      shortLabelCount * 3 -
+      pureNumericOrDateCount * 4 -
+      currencyUnitTokenCount * 6 -
+      longProseCount * 5;
     if (nonEmpty.length <= 1 && coreHits === 0) {
       score -= 12;
     }
@@ -728,18 +741,31 @@ export function inferColumnMapping(
 
   // Pass 2: partial alias matches only on remaining unmapped columns & fields
   const exactOnlyAliases = new Set(['id', 'name', 'order', 'datum', 'date']);
+  const samplePreview = sampleRows ? sampleRows.slice(0, 25) : [];
+  const columnIsProseForAmount = (colIdx: number): boolean => {
+    if (samplePreview.length === 0) return false;
+    const vals = samplePreview.map((r) => formatCellAsString(r[colIdx])).filter(Boolean);
+    if (vals.length < 3) return false;
+    const numHits = vals.filter((v) => !parseLocaleMoney(v).ambiguous).length;
+    const textHits = vals.filter((v) => /[a-zäöüß]{4,}/i.test(v) && !/(?:€|EUR|CHF|USD|GBP|\$|£)/i.test(v)).length;
+    return numHits === 0 && textHits / vals.length >= 0.6;
+  };
   allFields.forEach((field) => {
     if (mapping[field] !== undefined) return;
     const aliases = HEADER_ALIASES[field];
-    const partialIdx = normalisedHeaders.findIndex(
-      (h, idx) =>
-        !usedCols.has(idx) &&
-        aliases.some((a) => {
-          if (exactOnlyAliases.has(a)) return false;
-          const compactA = a.replace(/\s+/g, '');
-          return (a.length >= 4 && h.spaced.includes(a)) || (compactA.length >= 5 && h.compact.includes(compactA));
-        })
-    );
+    const partialIdx = normalisedHeaders.findIndex((h, idx) => {
+      if (usedCols.has(idx)) return false;
+      const matched = aliases.some((a) => {
+        if (exactOnlyAliases.has(a)) return false;
+        const compactA = a.replace(/\s+/g, '');
+        return (a.length >= 4 && h.spaced.includes(a)) || (compactA.length >= 5 && h.compact.includes(compactA));
+      });
+      if (!matched) return false;
+      if ((field === 'amount' || field === 'refundAmount') && columnIsProseForAmount(idx)) {
+        return false;
+      }
+      return true;
+    });
     if (partialIdx !== -1) {
       mapping[field] = partialIdx;
       usedCols.add(partialIdx);
@@ -1013,6 +1039,21 @@ export function runSpreadsheetCleanup(
     if (mapping.amount !== undefined) rawAmountsForProfile.push(formatCellAsString(rawRow[mapping.amount]));
   });
   const columnDialects = inferColumnDialects(rawDatesForProfile, rawAmountsForProfile);
+  const amountHeaderCurrency =
+    mapping.amount !== undefined
+      ? detectCurrencyToken(sheet.headers[mapping.amount] ?? '')
+      : { currency: 'EUR' as CurrencyCode, explicit: false };
+  if (
+    !columnDialects.hasMixedCurrencies &&
+    columnDialects.dominantCurrency === 'EUR' &&
+    amountHeaderCurrency.explicit &&
+    amountHeaderCurrency.currency !== 'EUR'
+  ) {
+    const anyCellExplicit = rawAmountsForProfile.some((v) => detectCurrencyToken(v).explicit);
+    if (!anyCellExplicit) {
+      columnDialects.dominantCurrency = amountHeaderCurrency.currency;
+    }
+  }
 
   const seenCompositeKeys = new Set<string>();
   const verifiedRows: CleanedDataRow[] = [];

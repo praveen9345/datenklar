@@ -1,0 +1,20 @@
+{
+  "name": "UNTDID 5305 Duty/Tax Category Code",
+  "version": "EN 16931 1.3.16",
+  "sourceRuleIds": [
+    "BR-CL-17",
+    "BR-CL-18"
+  ],
+  "codes": [
+    "AE",
+    "L",
+    "M",
+    "E",
+    "S",
+    "Z",
+    "G",
+    "O",
+    "K",
+    "B"
+  ]
+}

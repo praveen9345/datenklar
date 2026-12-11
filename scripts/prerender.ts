@@ -32,6 +32,7 @@ import ThankYouPage from '../src/pages/ThankYouPage';
 import WorkspacePage from '../src/pages/WorkspacePage';
 import GuidesPage from '../src/pages/GuidesPage';
 import ArticlePage from '../src/pages/ArticlePage';
+import EInvoiceValidatorPage from '../src/pages/EInvoiceValidatorPage';
 
 function escapeHtmlAttr(val: string): string {
   return val
@@ -73,6 +74,7 @@ function SsrRouterTree() {
     routeEl('/de/pdf-in-excel', 'de-DE', React.createElement(ServiceDetailPage, { locale: 'de-DE', serviceType: 'pdfToExcel' })),
     routeEl('/de/monatsreport-automatisierung', 'de-DE', React.createElement(ServiceDetailPage, { locale: 'de-DE', serviceType: 'reportAutomation' })),
     routeEl('/de/werkzeug', 'de-DE', React.createElement(WorkspacePage, { locale: 'de-DE' })),
+    routeEl('/de/werkzeug/e-rechnung-pruefen', 'de-DE', React.createElement(EInvoiceValidatorPage, { locale: 'de-DE' })),
     routeEl('/de/ratgeber', 'de-DE', React.createElement(GuidesPage, { locale: 'de-DE' })),
     routeEl('/de/ratgeber/:slug', 'de-DE', React.createElement(ArticlePage, { locale: 'de-DE' })),
     routeEl('/de/dateipruefung', 'de-DE', React.createElement(AssessmentWizardPage, { locale: 'de-DE' })),
@@ -88,6 +90,7 @@ function SsrRouterTree() {
     routeEl('/en/pdf-to-excel', 'en-GB', React.createElement(ServiceDetailPage, { locale: 'en-GB', serviceType: 'pdfToExcel' })),
     routeEl('/en/monthly-report-automation', 'en-GB', React.createElement(ServiceDetailPage, { locale: 'en-GB', serviceType: 'reportAutomation' })),
     routeEl('/en/workspace', 'en-GB', React.createElement(WorkspacePage, { locale: 'en-GB' })),
+    routeEl('/en/tool/e-invoice-validator', 'en-GB', React.createElement(EInvoiceValidatorPage, { locale: 'en-GB' })),
     routeEl('/en/guides', 'en-GB', React.createElement(GuidesPage, { locale: 'en-GB' })),
     routeEl('/en/guides/:slug', 'en-GB', React.createElement(ArticlePage, { locale: 'en-GB' })),
     routeEl('/en/file-assessment', 'en-GB', React.createElement(AssessmentWizardPage, { locale: 'en-GB' })),
@@ -169,7 +172,7 @@ async function main() {
     );
 
     const headInjection = [
-      `<meta name="content-language" content="${escapeHtmlAttr(seo.lang)}" />`,
+      `<meta name="keywords" content="${escapeHtmlAttr(seo.keywords.join(', '))}" />`,
       `<link rel="canonical" href="${escapeHtmlAttr(seo.canonicalUrl)}" />`,
       `<link rel="alternate" hreflang="de" href="${escapeHtmlAttr(seo.deUrl)}" />`,
       `<link rel="alternate" hreflang="de-DE" href="${escapeHtmlAttr(seo.deUrl)}" />`,
@@ -178,8 +181,6 @@ async function main() {
       `<link rel="alternate" hreflang="en" href="${escapeHtmlAttr(seo.enUrl)}" />`,
       `<link rel="alternate" hreflang="en-GB" href="${escapeHtmlAttr(seo.enUrl)}" />`,
       `<link rel="alternate" hreflang="x-default" href="${escapeHtmlAttr(seo.xDefaultUrl)}" />`,
-      `<meta property="og:locale" content="${escapeHtmlAttr(seo.ogLocale)}" />`,
-      `<meta property="og:locale:alternate" content="${escapeHtmlAttr(seo.ogLocaleAlternate)}" />`,
       `<meta property="og:url" content="${escapeHtmlAttr(seo.canonicalUrl)}" />`,
       `<meta property="og:image:alt" content="${escapeHtmlAttr(seo.title)}" />`,
       ...(seo.publishedIso ? [`<meta property="article:published_time" content="${escapeHtmlAttr(seo.publishedIso)}" />`] : []),
@@ -225,6 +226,18 @@ async function main() {
         `<meta name="twitter:description" content="${escapeHtmlAttr(seo.description)}" />`
       )
       .replace(
+        /<meta\s+name="content-language"\s+content="[^"]*"\s*\/?>/,
+        `<meta name="content-language" content="${escapeHtmlAttr(seo.lang)}" />`
+      )
+      .replace(
+        /<meta\s+property="og:locale"\s+content="[^"]*"\s*\/?>/,
+        `<meta property="og:locale" content="${escapeHtmlAttr(seo.ogLocale)}" />`
+      )
+      .replace(
+        /<meta\s+property="og:locale:alternate"\s+content="[^"]*"\s*\/?>/,
+        `<meta property="og:locale:alternate" content="${escapeHtmlAttr(seo.ogLocaleAlternate)}" />`
+      )
+      .replace(
         /<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/,
         `<meta name="twitter:image" content="${escapeHtmlAttr(seo.ogImageUrl)}" />`
       )
@@ -247,7 +260,7 @@ async function main() {
   // Enrich root dist/index.html with German-first canonical, full DACH+EU hreflang hints, and noscript crawl links
   const rootHomeSeo = computeSeoHeadData({ routeKey: 'home', locale: 'de-DE', origin });
   const rootHeadInjection = [
-    `<meta name="content-language" content="de-DE" />`,
+    `<meta name="keywords" content="${escapeHtmlAttr(rootHomeSeo.keywords.join(', '))}" />`,
     `<link rel="canonical" href="${escapeHtmlAttr(rootHomeSeo.deUrl)}" />`,
     `<link rel="alternate" hreflang="de" href="${escapeHtmlAttr(rootHomeSeo.deUrl)}" />`,
     `<link rel="alternate" hreflang="de-DE" href="${escapeHtmlAttr(rootHomeSeo.deUrl)}" />`,
@@ -256,9 +269,11 @@ async function main() {
     `<link rel="alternate" hreflang="en" href="${escapeHtmlAttr(rootHomeSeo.enUrl)}" />`,
     `<link rel="alternate" hreflang="en-GB" href="${escapeHtmlAttr(rootHomeSeo.enUrl)}" />`,
     `<link rel="alternate" hreflang="x-default" href="${escapeHtmlAttr(rootHomeSeo.xDefaultUrl)}" />`,
-    `<meta property="og:locale" content="de_DE" />`,
-    `<meta property="og:locale:alternate" content="en_GB" />`,
     `<meta property="og:url" content="${escapeHtmlAttr(rootHomeSeo.deUrl)}" />`,
+    `<meta property="og:image:alt" content="${escapeHtmlAttr(rootHomeSeo.title)}" />`,
+    ...rootHomeSeo.jsonLdScripts.map(
+      (schema) => `<script type="application/ld+json" data-tabklar-ld="true">${JSON.stringify(schema)}</script>`
+    ),
   ].join('\n    ');
   const rootNoscriptNav = `<noscript><nav aria-label="TabKlar DACH & EU Navigation"><a href="/de">TabKlar Deutschland &amp; DACH (Startseite)</a> · <a href="/de/werkzeug">Browser-Datenwerkzeug</a> · <a href="/de/ratgeber">Ratgeber</a> · <a href="/de/preise">Preise</a> · <a href="/en">English (EU)</a></nav></noscript>`;
   const updatedRootHtml = templateHtml

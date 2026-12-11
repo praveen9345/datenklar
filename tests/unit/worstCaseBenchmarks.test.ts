@@ -315,5 +315,57 @@ describe('Worst-Case Internet PDF Benchmarks & German SME Torture Suite', () => 
     expect(report.hasMixedCurrencies).toBe(true);
     expect(report.currencySummaries?.USD?.grossRevenueCents).toBe(10000);
     expect(report.currencySummaries?.EUR?.refundsCents).toBe(99000);
+
+    // E. German GovData/Destatis multi-banner statistical CSV: prose label "Haushaltsbruttoeinkommen"
+    // must NOT falsely match amount and EUR data row must NOT be chosen as header row.
+    const destatisCsv = [
+      'Tabelle: 63221-501i;;;;;',
+      'Einkommen/Einnahmen und Ausgaben privater Haushalte;;;;;',
+      'Nordrhein-Westfalen;;;;;',
+      ';;;Jahr;Jahr;Jahr',
+      ';;;2023;2022;2021',
+      'Einnahmen/Ausgaben (je Haushalt in EUR);Haushaltsbruttoeinkommen;EUR;5562;-;-',
+      'Einnahmen/Ausgaben (je Haushalt in EUR);  Bruttoeinkommen aus nichtselbststaendiger Arbeit;EUR;3263;-;-',
+      'Einnahmen/Ausgaben (je Haushalt in EUR);  Einnahmen aus Vermoegen;EUR;480;-;-',
+    ].join('\n');
+    const destatisSheet = await parseSpreadsheetBuffer(
+      new TextEncoder().encode(destatisCsv).buffer,
+      'destatis_haushalt.csv'
+    );
+    const destatisClean = runSpreadsheetCleanup(destatisSheet);
+    expect(destatisClean.mapping.amount).toBeUndefined();
+    expect(destatisClean.exceptionRows).toHaveLength(0);
+
+    // F. Swiss OpenData underscored currency header ("betrag_chf") propagates CHF currency cleanly
+    const swissCsv = [
+      'jahr,quelle,ziel,betrag_chf',
+      '2022,Juristische Personen,Steuerverwaltung,2019000',
+      '2022,Natuerliche Personen,Steuerverwaltung,1100500',
+    ].join('\n');
+    const swissSheet = await parseSpreadsheetBuffer(
+      new TextEncoder().encode(swissCsv).buffer,
+      'zug_steuerfluss.csv'
+    );
+    const swissClean = runSpreadsheetCleanup(swissSheet);
+    expect(swissClean.columnDialects?.dominantCurrency).toBe('CHF');
+    expect(swissClean.verifiedRows.every((r) => r.currency === 'CHF')).toBe(true);
+
+    // G. PDF intra-word kerning items ("Basisbetr" + "ag" at gap 0.5pt) must merge without space,
+    // while real spaced words ("Netto" + "Betrag" at gap 3.2pt) retain a single space.
+    const kerningPdf = extractTableFromPositionedItems(
+      [
+        { text: 'Position', x: 40, y: 700, width: 38, height: 10, pageNumber: 1 },
+        { text: 'Netto', x: 200, y: 700, width: 24, height: 10, pageNumber: 1 },
+        { text: 'Betr', x: 227.2, y: 700, width: 18, height: 10, pageNumber: 1 },
+        { text: 'ag', x: 245.6, y: 700, width: 10, height: 10, pageNumber: 1 },
+        { text: '1', x: 40, y: 680, width: 6, height: 10, pageNumber: 1 },
+        { text: '160,00', x: 215, y: 680, width: 32, height: 10, pageNumber: 1 },
+        { text: '2', x: 40, y: 660, width: 6, height: 10, pageNumber: 1 },
+        { text: '240,00', x: 215, y: 660, width: 32, height: 10, pageNumber: 1 },
+      ],
+      { totalPages: 1 }
+    );
+    expect(kerningPdf.headers).toEqual(['Position', 'Netto Betrag']);
+    expect(kerningPdf.rows).toHaveLength(2);
   });
 });

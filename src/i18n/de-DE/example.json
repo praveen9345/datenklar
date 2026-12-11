@@ -217,5 +217,65 @@
       "class_separate_quote_if_structural": "Nach Umfang im Team-&-Vorlage-Paket oder per Einzelangebot",
       "class_new_assessment": "Neue Machbarkeitsprüfung und gesondertes Angebot erforderlich"
     }
+  },
+  "einvoiceDemo": {
+    "heading": "E-Rechnung-Prüfung mit fiktiven XML-Daten (XRechnung 3.0.2 & EN 16931)",
+    "subtitle": "Vergleichen Sie eine technisch gültige XRechnung mit einer fehlerhaften Datei ohne Leitweg-ID (BT-10) – inkl. Regel-IDs, Dezimal-Abgleich & datensparsamem Nachweis.",
+    "scenarioLabel": "Beispiel-Szenario wählen",
+    "scenarios": {
+      "valid": "Gültige XRechnung (UBL)",
+      "faulty": "Fehlerhaft: Ohne BT-10 (BR-DE-15)"
+    },
+    "statusBadgeValid": "Technisch gültig (0 Fehler)",
+    "statusBadgeFaulty": "Technisch ungültig (BR-DE-15)",
+    "tabs": {
+      "xml": "Beispiel-XML & Felder",
+      "findingsValid": "Regelbefunde (0 Fehler)",
+      "findingsFaulty": "Regelbefunde (1 Fehler)",
+      "totals": "Dezimal-Summen",
+      "evidence": "Prüfnachweis (JSON)"
+    },
+    "fieldsHeading": "Extrahierte Kerndaten (Auswahl)",
+    "fields": {
+      "invoiceNo": "Rechnungsnummer",
+      "issueDate": "Ausstellungsdatum",
+      "buyerRef": "Käuferreferenz / Leitweg-ID",
+      "profile": "Erkanntes Profil",
+      "supplier": "Rechnungssteller",
+      "payable": "Zahlbetrag (brutto)",
+      "missingValue": "Fehlt im XML (<cbc:BuyerReference>)"
+    },
+    "findingsCols": {
+      "source": "Regelwerk",
+      "rule": "Regel-ID",
+      "severity": "Schweregrad",
+      "xpath": "XML-Fundstelle",
+      "guidance": "Prüfergebnis & Korrekturhilfe"
+    },
+    "severities": {
+      "fatal": "Fehler (Fatal)",
+      "passed": "Bestanden"
+    },
+    "bt10FixGuidance": "Pflichtfeld BT-10 (<cbc:BuyerReference>) auf oberster Rechnungsebene mit Leitweg-ID oder Bestellreferenz des Empfängers ergänzen.",
+    "passedNotes": {
+      "xsd": "Struktur und Element-Reihenfolge entsprechen OASIS UBL 2.1 Invoice.",
+      "math": "1.000,00 € Netto + 190,00 € USt (19 %) = 1.190,00 € Brutto auf den Cent exakt.",
+      "iban": "Prüfziffer (Modulo 97) der Zahlungs-IBAN im Browser lokal bestätigt."
+    },
+    "totals": {
+      "netLabel": "Summe Positionen / Netto",
+      "taxLabel": "Umsatzsteuer gesamt (19 %)",
+      "grossLabel": "Bruttosumme & Zahlbetrag",
+      "status": "Dezimalarithmetik (decimal.js) abgestimmt: Positionssumme, Steuerbetrag und Zahlbetrag ergeben exakt 0,00 € Abweichung."
+    },
+    "evidencePanel": {
+      "privacyTag": "Standardmäßig ohne Rechnungswerte",
+      "heading": "Datensparsamer Prüfnachweis (JSON & HTML)",
+      "description": "Im exportierten Prüfbericht werden standardmäßig nur Profil, Hash (SHA-256), Regelpaket-Version und Auslöser-IDs dokumentiert – Firmen- und Kontodaten bleiben optional.",
+      "guarantee": "0 Server-Uploads · 0 Cookies · 0 Bytes in localStorage oder Logs."
+    },
+    "textEquivalentValid": "Kurzfassung: Beispiel-XML DEMO-2026-01 besteht XSD-, CEN-EN-16931- und XRechnung-3.0.2-Regeln vollständig (Δ 0,00 €).",
+    "textEquivalentFaulty": "Kurzfassung: Durch das fehlende Element <cbc:BuyerReference> meldet das offizielle Regelwerk exakt einen Fatal-Fehler (BR-DE-15) inklusive Schritt-für-Schritt-Korrekturhilfe für BT-10.",
+    "openLiveCta": "Eigene XML im lokalen Prüfer testen"
   }
 }

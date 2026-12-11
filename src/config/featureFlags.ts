@@ -2,6 +2,7 @@ export interface FeatureFlags {
   ENABLE_LOCAL_PROCESSING: boolean;
   ENABLE_ANALYTICS: boolean;
   ENABLE_MARKETING_COOKIES: boolean;
+  ENABLE_EINVOICE_VALIDATOR: boolean;
 }
 
 function readEnvFlag(key: string, fallback = false): boolean {
@@ -24,6 +25,7 @@ export function getFeatureFlags(): FeatureFlags {
     ENABLE_LOCAL_PROCESSING: true,
     ENABLE_ANALYTICS: readEnvFlag('ENABLE_ANALYTICS', false),
     ENABLE_MARKETING_COOKIES: readEnvFlag('ENABLE_MARKETING_COOKIES', false),
+    ENABLE_EINVOICE_VALIDATOR: readEnvFlag('ENABLE_EINVOICE_VALIDATOR', true),
   };
 }
 

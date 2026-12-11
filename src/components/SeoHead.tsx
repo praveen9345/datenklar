@@ -68,6 +68,7 @@ export function SeoHead({ routeKey, locale, visibleFaqItems, article, noindex = 
     };
 
     upsertMeta('name', 'description', seo.description);
+    upsertMeta('name', 'keywords', seo.keywords.join(', '));
     upsertMeta('name', 'author', businessConfig.brandName);
     upsertMeta('name', 'robots', seo.robots);
     upsertMeta('name', 'content-language', seo.lang);

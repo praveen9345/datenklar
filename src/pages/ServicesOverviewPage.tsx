@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight, FileSpreadsheet, FileText, Layers } from 'lucide-react';
+import { ArrowRight, FileCheck2, FileSpreadsheet, FileText, Layers } from 'lucide-react';
 import type { SupportedLocale } from '../config/business';
 import { ROUTE_MAP } from '../i18n/routeMap';
 import { SeoHead } from '../components/SeoHead';
@@ -18,23 +18,30 @@ export default function ServicesOverviewPage({ locale }: ServicesOverviewPagePro
     {
       id: 'excelCleanup' as const,
       to: ROUTE_MAP.excelCleanup[locale],
-      workspaceTab: 'cleanup',
+      launchTo: `${ROUTE_MAP.workspace[locale]}?tab=cleanup`,
       icon: <FileSpreadsheet className="h-5 w-5" aria-hidden="true" />,
       recommended: false,
     },
     {
       id: 'pdfToExcel' as const,
       to: ROUTE_MAP.pdfToExcel[locale],
-      workspaceTab: 'pdf',
+      launchTo: `${ROUTE_MAP.workspace[locale]}?tab=pdf`,
       icon: <FileText className="h-5 w-5" aria-hidden="true" />,
       recommended: false,
     },
     {
       id: 'reportAutomation' as const,
       to: ROUTE_MAP.reportAutomation[locale],
-      workspaceTab: 'report',
+      launchTo: `${ROUTE_MAP.workspace[locale]}?tab=report`,
       icon: <Layers className="h-5 w-5" aria-hidden="true" />,
       recommended: true,
+    },
+    {
+      id: 'einvoiceValidator' as const,
+      to: isDe ? '/de/ratgeber/xrechnung-pruefen' : '/en/guides/check-xrechnung',
+      launchTo: ROUTE_MAP.einvoiceValidator[locale],
+      icon: <FileCheck2 className="h-5 w-5" aria-hidden="true" />,
+      recommended: false,
     },
   ];
 
@@ -54,7 +61,7 @@ export default function ServicesOverviewPage({ locale }: ServicesOverviewPagePro
             <h2 id="overview-cards-heading" className="text-xl font-bold text-slate-950 mb-6">
               {t('services:comparisonHeading')}
             </h2>
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               {cards.map((card) => (
                 <article
                   key={card.id}
@@ -85,9 +92,9 @@ export default function ServicesOverviewPage({ locale }: ServicesOverviewPagePro
                       {t(`services:cards.${card.id}.summary`)}
                     </p>
                   </div>
-                  <div className="mt-6 pt-4 border-t border-slate-200 flex items-center justify-between gap-3">
+                  <div className="mt-6 pt-4 border-t border-slate-200 flex items-center justify-between gap-3 flex-wrap">
                     <Link
-                      to={`${ROUTE_MAP.workspace[locale]}?tab=${card.workspaceTab}`}
+                      to={card.launchTo}
                       className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 hover:text-blue-900"
                     >
                       <span>{isDe ? 'Im Browser öffnen' : 'Open in Workspace'}</span>

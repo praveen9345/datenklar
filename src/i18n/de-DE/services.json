@@ -1,6 +1,6 @@
 {
   "title": "Werkzeuge & Lösungen im Überblick",
-  "subtitle": "Alle drei Werkzeuge laufen direkt auf Ihrem PC. Kein Upload und keine Anmeldung.",
+  "subtitle": "Alle vier Werkzeuge laufen direkt auf Ihrem PC. Kein Upload und keine Anmeldung.",
   "comparisonHeading": "Welches Werkzeug passt zu Ihrer Aufgabe?",
   "cards": {
     "excelCleanup": {
@@ -23,6 +23,13 @@
       "summary": "Mehrere Exporte nach einer Vorlage bündeln. Umsatz, Retouren und echte SUMME-Formeln sofort herunterladen.",
       "tag": "Mehrdatei · Vorlagen",
       "linkText": "Details zur Monatsbericht-Automatisierung"
+    },
+    "einvoiceValidator": {
+      "label": "BETA · XRechnung XML",
+      "title": "E-Rechnung prüfen",
+      "summary": "XRechnung 3.0 & EN 16931 XML deterministisch gegen XSD, Schematron und exakte Arithmetik direkt lokal prüfen.",
+      "tag": ".xml · UBL · CII",
+      "linkText": "Praxisleitfaden E-Rechnung"
     }
   },
   "segmentsHeading": "Wer nutzt TabKlar im Alltag?",

@@ -1,11 +1,12 @@
 {
   "title": "TabKlar Workspace – Automated Browser Data Tools",
-  "subtitle": "Clean spreadsheets, pull tables from PDFs, and build monthly reports right on your PC. Nothing leaves your device.",
+  "subtitle": "Clean spreadsheets, pull tables from PDFs, build monthly reports, and check XRechnung XML invoices right on your PC. Nothing leaves your device.",
   "privacyNotice": "100% local in your browser: zero file uploads and zero AI models.",
   "tabs": {
     "cleanup": "1. Excel & CSV Cleanup",
     "pdf": "2. PDF to Excel",
-    "report": "3. Monthly Report Automation"
+    "report": "3. Monthly Report Automation",
+    "einvoice": "4. Check E-Invoice (XML)"
   },
   "common": {
     "loadSample": "Load sample data",

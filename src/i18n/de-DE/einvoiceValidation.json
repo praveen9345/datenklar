@@ -1,0 +1,184 @@
+{
+  "summary": {
+    "resultHeading": "Lokaler XML-Prüfbericht",
+    "technicalResultLabel": "Technisches Ergebnis:",
+    "profileConflictNotice": "Hinweis zum Profilkonflikt: Sie haben das Zielprofil {{selected}} gewählt, das Dokument deklariert jedoch {{detected}}. Die Prüfung erfolgte gegen {{effective}}.",
+    "profileLabel": "Erkanntes Profil",
+    "selectedTargetLabel": "Zielwahl:",
+    "syntaxLabel": "Syntax & Dokumenttyp",
+    "documentTypeLabel": "Typ:",
+    "bundleLabel": "Regelpaket",
+    "timestampLabel": "Prüfzeitpunkt",
+    "checksumLabel": "Regelpaket SHA-256",
+    "fileChecksumLabel": "Datei SHA-256",
+    "recipientNote": "Hinweis: Empfänger- oder branchenspezifische Annahmeregeln (z. B. Portal-Freitextvorgaben) werden nicht geprüft."
+  },
+  "classifications": {
+    "TECHNICALLY_INVALID": "Technisch ungültig",
+    "NOT_READY_FOR_AUTOMATED_ACCEPTANCE": "Nicht für die automatische Annahme geeignet",
+    "TECHNICALLY_VALID_WITH_WARNINGS": "Technisch gültig mit Hinweisen",
+    "TECHNICALLY_VALID": "Technisch gültig",
+    "RECIPIENT_REQUIREMENTS_UNKNOWN": "Empfängeranforderungen nicht geprüft",
+    "UNSUPPORTED_PROFILE": "Profil wird nicht unterstützt",
+    "SECURITY_REJECTED": "Datei aus Sicherheitsgründen abgelehnt"
+  },
+  "classificationMeanings": {
+    "TECHNICALLY_INVALID": "Es liegen mindestens ein Schema-, EN-16931- oder XRechnung-Fehler (error/fatal) vor. Beheben Sie die aufgeführten Regelverstöße im Ausgangs-XML.",
+    "NOT_READY_FOR_AUTOMATED_ACCEPTANCE": "Die technische Automationsbereitschaft ist eingeschränkt (z. B. Schema-Abweichung oder gewählter Profilkonflikt).",
+    "TECHNICALLY_VALID_WITH_WARNINGS": "Es liegen keine offiziellen Fehler vor, jedoch offizielle Warnungen oder TabKlar-Plausibilitätshinweise.",
+    "TECHNICALLY_VALID": "Keine Fehler oder Warnungen in den geprüften versionierten Regelwerken (XSD, EN 16931 / XRechnung 3.0) sowie exakten Summenprüfungen.",
+    "RECIPIENT_REQUIREMENTS_UNKNOWN": "Die Basiskonformität wurde geprüft, zusätzliche empfängerspezifische Regeln konnten jedoch nicht bewertet werden.",
+    "UNSUPPORTED_PROFILE": "Die angegebene Spezifikationskennung (BT-24) passt zu keinem der gebündelten KoSIT-Szenarien (z. B. Legacy ZUGFeRD 1.0 oder unbekannte Extension).",
+    "SECURITY_REJECTED": "Die Datei wurde vor dem XML-Parsing durch die Sicherheitsschranke abgewiesen."
+  },
+  "counters": {
+    "officialErrors": "Offizielle Fehler",
+    "officialWarnings": "Offizielle Warnungen",
+    "schemaErrors": "Schema-Fehler",
+    "plausibilityNotices": "TabKlar-Hinweise"
+  },
+  "actions": {
+    "downloadJson": "Prüfbericht als JSON herunterladen",
+    "downloadHtml": "Prüfbericht als HTML herunterladen",
+    "printReport": "Prüfbericht drucken",
+    "validateAnother": "Weitere Datei prüfen",
+    "deleteSessionData": "Sitzungsdaten löschen",
+    "includeExtractedToggle": "Ausgewählte extrahierte Rechnungswerte (z. B. Belegnummer, Parteien, Summen) in den heruntergeladenen JSON-/HTML-Bericht aufnehmen"
+  },
+  "tabs": {
+    "ariaLabel": "Bereiche des Prüfergebnisses",
+    "overview": "Übersicht",
+    "errors": "Fehler",
+    "warnings": "Hinweise",
+    "corrections": "Korrektur-Leitfaden",
+    "invoiceData": "Rechnungsdaten",
+    "arithmetic": "Rechenprüfung",
+    "evidence": "Prüfnachweis",
+    "privacy": "Datenschutz"
+  },
+  "overview": {
+    "codeListHeading": "Geprüfte CEN-Codelisten (gebündelt)",
+    "noCodeListChecks": "Für dieses Dokument liegen keine Codelisten-Einträge vor.",
+    "codeListCaption": "Geprüfte Codelisten aus den Rechnungsdaten",
+    "codeColTerm": "Feld (BT)",
+    "codeColList": "Codeliste",
+    "codeColSupplied": "Übergebener Wert",
+    "codeColStatus": "Status",
+    "codeColAlternatives": "Beispiele gültiger Codes",
+    "valid": "Gültig",
+    "invalid": "Abweichend"
+  },
+  "findings": {
+    "heading": "Detaillierte Prüffunde",
+    "filterAll": "Alle",
+    "filterOfficial": "Offizielle Regelwerke",
+    "filterPlausibility": "TabKlar-Plausibilität",
+    "empty": "In dieser Ansicht liegen keine Meldungen vor.",
+    "showDetails": "Details & Prüffundstelle anzeigen",
+    "hideDetails": "Details schließen",
+    "sourceLabel": "Regelquelle",
+    "severityLabel": "Schweregrad",
+    "ruleIdLabel": "Regel-ID",
+    "locationLabel": "XPath-Fundstelle",
+    "testExprLabel": "Prüfausdruck",
+    "businessTermsLabel": "Betroffene Felder (BT/BG)",
+    "guideMeaningLabel": "Bedeutung",
+    "guideCausesLabel": "Häufige Ursachen",
+    "guideStepsLabel": "Konkrete Korrekturschritte",
+    "guideDocsLabel": "Spezifikationsverweise",
+    "guideReviewedLabel": "Kuratiert & geprüft am",
+    "markCorrected": "In dieser Sitzung als behoben markieren",
+    "unmarkCorrected": "Wieder als offen markieren",
+    "noGuideAvailable": "Für diese spezifische Regel-ID ist noch kein separater Korrektur-Leitfaden hinterlegt. Orientieren Sie sich an der offiziellen Meldung und XPath-Fundstelle."
+  },
+  "invoiceData": {
+    "heading": "Extrahierte Rechnungsdaten (nur flüchtiger Arbeitsspeicher)",
+    "previewHidden": "Die Rechnungsdaten-Vorschau wurde vor der Prüfung ausgeblendet.",
+    "enablePreviewButton": "Vorschau für diese Sitzung einblenden",
+    "summaryCaption": "Zusammenfassung wichtiger EN-16931-Kopfdaten",
+    "fields": {
+      "invoiceNumber": "Rechnungsnummer (BT-1)",
+      "issueDate": "Ausstellungsdatum (BT-2)",
+      "dueDate": "Fälligkeitsdatum (BT-9)",
+      "typeCode": "Rechnungsartcode (BT-3)",
+      "currency": "Währungscode (BT-5)",
+      "buyerReference": "Käuferreferenz / Leitweg-ID (BT-10)",
+      "seller": "Verkäufer (BT-27 / BT-40)",
+      "sellerVat": "USt-IdNr. Verkäufer (BT-31)",
+      "sellerEndpoint": "Elektronische Adresse Verkäufer (BT-34)",
+      "buyer": "Käufer (BT-44 / BT-55)",
+      "buyerEndpoint": "Elektronische Adresse Käufer (BT-49)",
+      "iban": "Zahlungs-IBAN (BT-84)",
+      "lineCount": "Anzahl Rechnungspositionen"
+    },
+    "taxCaption": "USt.-Aufschlüsselung (BG-23)",
+    "taxCols": {
+      "category": "Kategorie",
+      "rate": "Steuersatz %",
+      "taxable": "Bemessungsgrundlage",
+      "tax": "Steuerbetrag"
+    },
+    "linesCaption": "Vorschau der Rechnungspositionen (BG-25)",
+    "linesTruncatedNotice": "Aus Performancegründen zeigt die Vorschau die ersten 100 von insgesamt {{count}} Positionen. Geprüft und gerechnet wurden alle Positionen.",
+    "lineCols": {
+      "id": "Pos.",
+      "name": "Bezeichnung",
+      "qty": "Menge",
+      "price": "Nettopreis",
+      "net": "Positions-Netto",
+      "vat": "USt."
+    }
+  },
+  "arithmetic": {
+    "heading": "Exakte dezimale Summen- & Rechenprüfung (decimal.js)",
+    "intro": "Alle Beträge werden exakt im Dezimalsystem (ohne Gleitkomma-Ungenauigkeit) gegen EN-16931-Toleranzen abgeglichen.",
+    "noChecks": "Keine Rechenprüfungen für dieses Dokument ermittelt.",
+    "caption": "Ergebnisse der exakten dezimalen Rechenprüfung",
+    "cols": {
+      "check": "Prüfpunkt",
+      "supplied": "Im XML angegeben",
+      "calculated": "Exakt berechnet",
+      "diff": "Differenz",
+      "tolerance": "Toleranz",
+      "status": "Status"
+    },
+    "passed": "Stimmt überein",
+    "failed": "Abweichung"
+  },
+  "privacyTab": {
+    "heading": "Nachweisbare lokale Verarbeitung ohne Datenabfluss",
+    "lead": "TabKlar führt jede XML-Sicherheitsprüfung, XSD-Validierung und Schematron-Transformation isoliert in einem Web Worker auf Ihrem Gerät aus.",
+    "checks": [
+      "Keine Übertragung von XML-Bytes, Dateinamen oder Rechnungsinhalten an einen Server",
+      "Kein Schreiben von Rechnungsdaten in localStorage, sessionStorage, Cookies, IndexedDB oder Service-Worker-Caches",
+      "Kein Schreiben vertraulicher Rechnungsfelder in Browser-Konsole oder Telemetrie",
+      "Nach Abschluss wird der ArrayBuffer im Worker genullt; über 'Sitzungsdaten löschen' wird die gesamte Sitzung aus dem RAM entfernt"
+    ],
+    "deleteNotice": "Mit 'Sitzungsdaten löschen' beenden Sie den Web Worker, verwerfen alle Objekt-URLs und leeren den Speicher dieser Sitzung sofort."
+  },
+  "stages": {
+    "file_gate": "1/10 Sicherheits- & Dateiprüfung…",
+    "secure_parse": "2/10 UTF-8-, XXE- & Struktur-Scan…",
+    "syntax_detection": "3/10 Syntax- & Profilerkennung…",
+    "schema_validation": "4/10 XML-Schema-Prüfung (XSD)…",
+    "en16931_validation": "5/10 EN-16931-Regelwerk (Schematron)…",
+    "profile_validation": "6/10 XRechnung-3.0-Regelwerk…",
+    "arithmetic_validation": "7/10 Dezimale Summen- & Codelistenprüfung…",
+    "plausibility_validation": "8/10 TabKlar-Plausibilitätsregeln…",
+    "correction_guide": "9/10 Kuratierte Korrektur-Leitfäden zuordnen…",
+    "report_generation": "10/10 Prüfergebnis aufbereiten…"
+  },
+  "progressAnnouncement": "Schritt {{current}} von {{total}}: {{stageLabel}}",
+  "licensing": {
+    "limitTitle": "Pro-Pass-Funktion (regulär 5 € / Monat)",
+    "limitLinesMsg": "Diese Rechnung enthält {{actual}} Positionen. Im kostenlosen Tarif sind bis zu {{limit}} Positionen enthalten.",
+    "limitBatchFilesMsg": "Sie haben {{actual}} Dateien gewählt. Die lokale Stapelprüfung bis 50 XML-Dateien gehört zum Pro-Pass (Kostenlos: {{limit}} Datei).",
+    "limitEvidenceReportsMsg": "Der Export von JSON-/HTML-Prüfnachweisen und die Druckansicht stehen mit dem Pro-Pass (oder einem Team-Schlüssel) bereit.",
+    "limitCorrectionGuidesMsg": "Die schrittweisen deutsch-/englischsprachigen Korrektur-Leitfäden zu jeder Regel-ID gehören zum Pro-Pass.",
+    "unlockCta": "Pro-Pass ansehen (5 € / Monat)",
+    "keyPlaceholder": "TKPRO-XXXX-XXXX-XXXX",
+    "activatePrompt": "Pro- oder Team-Schlüssel eingeben",
+    "activateBtn": "Freischalten",
+    "invalidKey": "Ungültiger Schlüssel. Bitte prüfen Sie das Format (z. B. TKPRO-XXXX-XXXX-XXXX)."
+  }
+}

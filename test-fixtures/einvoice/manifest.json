@@ -1,0 +1,525 @@
+{
+  "version": "2026-12-08",
+  "description": "72 deterministic TabKlar e-invoice test fixtures across XRechnung 3.0, official EN 16931, decimal precision, mutations, and security corpus.",
+  "fixtures": [
+    {
+      "path": "xrechnung/xr-valid-ubl-invoice.xml",
+      "category": "xrechnung",
+      "targetProfile": "AUTO",
+      "expectedClassification": "TECHNICALLY_VALID",
+      "differentialApproved": true
+    },
+    {
+      "path": "xrechnung/xr-valid-ubl-creditnote.xml",
+      "category": "xrechnung",
+      "targetProfile": "XRECHNUNG",
+      "expectedClassification": "TECHNICALLY_VALID",
+      "differentialApproved": true
+    },
+    {
+      "path": "xrechnung/xr-valid-cii-invoice.xml",
+      "category": "xrechnung",
+      "targetProfile": "XRECHNUNG",
+      "expectedClassification": "TECHNICALLY_VALID",
+      "differentialApproved": true
+    },
+    {
+      "path": "xrechnung/xr-invalid-missing-buyer-ref.xml",
+      "category": "xrechnung",
+      "targetProfile": "XRECHNUNG",
+      "expectedClassification": "TECHNICALLY_INVALID",
+      "differentialApproved": true
+    },
+    {
+      "path": "xrechnung/unsupported-profile.xml",
+      "category": "xrechnung",
+      "targetProfile": "AUTO",
+      "expectedClassification": "UNSUPPORTED_PROFILE",
+      "differentialApproved": true
+    },
+    {
+      "path": "official-en16931/ubl/ubl-tc434-example1.xml",
+      "category": "official-en16931",
+      "targetProfile": "EN16931",
+      "expectedClassification": "TECHNICALLY_VALID",
+      "differentialApproved": true
+    },
+    {
+      "path": "official-en16931/ubl/ubl-tc434-example2.xml",
+      "category": "official-en16931",
+      "targetProfile": "EN16931",
+      "expectedClassification": "TECHNICALLY_VALID",
+      "differentialApproved": true
+    },
+    {
+      "path": "official-en16931/ubl/ubl-tc434-example3.xml",
+      "category": "official-en16931",
+      "targetProfile": "EN16931",
+      "expectedClassification": "TECHNICALLY_VALID",
+      "differentialApproved": true
+    },
+    {
+      "path": "official-en16931/ubl/ubl-tc434-example4.xml",
+      "category": "official-en16931",
+      "targetProfile": "EN16931",
+      "expectedClassification": "TECHNICALLY_VALID",
+      "differentialApproved": true
+    },
+    {
+      "path": "official-en16931/ubl/ubl-tc434-example5.xml",
+      "category": "official-en16931",
+      "targetProfile": "EN16931",
+      "expectedClassification": "TECHNICALLY_VALID",
+      "differentialApproved": true
+    },
+    {
+      "path": "official-en16931/ubl/ubl-tc434-example6.xml",
+      "category": "official-en16931",
+      "targetProfile": "EN16931",
+      "expectedClassification": "TECHNICALLY_VALID",
+      "differentialApproved": true
+    },
+    {
+      "path": "official-en16931/ubl/ubl-tc434-example7.xml",
+      "category": "official-en16931",
+      "targetProfile": "EN16931",
+      "expectedClassification": "TECHNICALLY_VALID",
+      "differentialApproved": true
+    },
+    {
+      "path": "official-en16931/ubl/ubl-tc434-example8.xml",
+      "category": "official-en16931",
+      "targetProfile": "EN16931",
+      "expectedClassification": "TECHNICALLY_VALID",
+      "differentialApproved": true
+    },
+    {
+      "path": "official-en16931/ubl/ubl-tc434-example9.xml",
+      "category": "official-en16931",
+      "targetProfile": "EN16931",
+      "expectedClassification": "TECHNICALLY_VALID",
+      "differentialApproved": true
+    },
+    {
+      "path": "official-en16931/ubl/ubl-tc434-example10.xml",
+      "category": "official-en16931",
+      "targetProfile": "EN16931",
+      "expectedClassification": "TECHNICALLY_VALID",
+      "differentialApproved": true
+    },
+    {
+      "path": "official-en16931/ubl/ubl-tc434-creditnote1.xml",
+      "category": "official-en16931",
+      "targetProfile": "EN16931",
+      "expectedClassification": "TECHNICALLY_VALID",
+      "differentialApproved": true
+    },
+    {
+      "path": "official-en16931/ubl/guide-example1.xml",
+      "category": "official-en16931",
+      "targetProfile": "EN16931",
+      "expectedClassification": "TECHNICALLY_VALID",
+      "differentialApproved": true
+    },
+    {
+      "path": "official-en16931/ubl/guide-example2.xml",
+      "category": "official-en16931",
+      "targetProfile": "EN16931",
+      "expectedClassification": "TECHNICALLY_VALID",
+      "differentialApproved": true
+    },
+    {
+      "path": "official-en16931/ubl/guide-example3.xml",
+      "category": "official-en16931",
+      "targetProfile": "EN16931",
+      "expectedClassification": "TECHNICALLY_VALID",
+      "differentialApproved": true
+    },
+    {
+      "path": "official-en16931/cii/CII_example1.xml",
+      "category": "official-en16931",
+      "targetProfile": "EN16931",
+      "expectedClassification": "TECHNICALLY_VALID",
+      "differentialApproved": true
+    },
+    {
+      "path": "official-en16931/cii/CII_example2.xml",
+      "category": "official-en16931",
+      "targetProfile": "EN16931",
+      "expectedClassification": "TECHNICALLY_VALID",
+      "differentialApproved": true
+    },
+    {
+      "path": "official-en16931/cii/CII_example3.xml",
+      "category": "official-en16931",
+      "targetProfile": "EN16931",
+      "expectedClassification": "TECHNICALLY_VALID",
+      "differentialApproved": true
+    },
+    {
+      "path": "official-en16931/cii/CII_example4.xml",
+      "category": "official-en16931",
+      "targetProfile": "EN16931",
+      "expectedClassification": "TECHNICALLY_VALID",
+      "differentialApproved": true
+    },
+    {
+      "path": "official-en16931/cii/CII_example5.xml",
+      "category": "official-en16931",
+      "targetProfile": "EN16931",
+      "expectedClassification": "TECHNICALLY_VALID",
+      "differentialApproved": true
+    },
+    {
+      "path": "official-en16931/cii/CII_example6.xml",
+      "category": "official-en16931",
+      "targetProfile": "EN16931",
+      "expectedClassification": "TECHNICALLY_VALID",
+      "differentialApproved": true
+    },
+    {
+      "path": "official-en16931/cii/CII_example7.xml",
+      "category": "official-en16931",
+      "targetProfile": "EN16931",
+      "expectedClassification": "TECHNICALLY_VALID",
+      "differentialApproved": true
+    },
+    {
+      "path": "official-en16931/cii/CII_example8.xml",
+      "category": "official-en16931",
+      "targetProfile": "EN16931",
+      "expectedClassification": "TECHNICALLY_VALID",
+      "differentialApproved": true
+    },
+    {
+      "path": "official-en16931/cii/CII_example9.xml",
+      "category": "official-en16931",
+      "targetProfile": "EN16931",
+      "expectedClassification": "TECHNICALLY_VALID",
+      "differentialApproved": true
+    },
+    {
+      "path": "official-en16931/cii/CII_business_example_01.xml",
+      "category": "official-en16931",
+      "targetProfile": "EN16931",
+      "expectedClassification": "TECHNICALLY_VALID",
+      "differentialApproved": true
+    },
+    {
+      "path": "official-en16931/cii/CII_business_example_02.xml",
+      "category": "official-en16931",
+      "targetProfile": "AUTO",
+      "expectedClassification": "UNSUPPORTED_PROFILE",
+      "differentialApproved": true
+    },
+    {
+      "path": "official-en16931/cii/CII_business_example_Z.xml",
+      "category": "official-en16931",
+      "targetProfile": "AUTO",
+      "expectedClassification": "UNSUPPORTED_PROFILE",
+      "differentialApproved": true
+    },
+    {
+      "path": "precision/01-fractional-qty-price.xml",
+      "category": "precision",
+      "targetProfile": "XRECHNUNG",
+      "expectedClassification": "TECHNICALLY_VALID",
+      "differentialApproved": true
+    },
+    {
+      "path": "precision/02-multi-vat-s-reduced-7.xml",
+      "category": "precision",
+      "targetProfile": "XRECHNUNG",
+      "expectedClassification": "TECHNICALLY_VALID",
+      "differentialApproved": true
+    },
+    {
+      "path": "precision/03-document-allowance-charge.xml",
+      "category": "precision",
+      "targetProfile": "XRECHNUNG",
+      "expectedClassification": "TECHNICALLY_VALID",
+      "differentialApproved": true
+    },
+    {
+      "path": "precision/04-prepaid-and-rounding.xml",
+      "category": "precision",
+      "targetProfile": "XRECHNUNG",
+      "expectedClassification": "TECHNICALLY_VALID",
+      "differentialApproved": true
+    },
+    {
+      "path": "precision/05-zero-rated-vat-exempt.xml",
+      "category": "precision",
+      "targetProfile": "XRECHNUNG",
+      "expectedClassification": "TECHNICALLY_VALID",
+      "differentialApproved": true
+    },
+    {
+      "path": "precision/06-cii-fractional-rounding.xml",
+      "category": "precision",
+      "targetProfile": "XRECHNUNG",
+      "expectedClassification": "TECHNICALLY_VALID",
+      "differentialApproved": true
+    },
+    {
+      "path": "precision/07-over-100-lines.xml",
+      "category": "precision",
+      "targetProfile": "XRECHNUNG",
+      "expectedClassification": "TECHNICALLY_VALID",
+      "differentialApproved": true
+    },
+    {
+      "path": "mutations/m01-missing-profile-id.xml",
+      "category": "mutations",
+      "targetProfile": "XRECHNUNG",
+      "expectedClassification": "TECHNICALLY_INVALID",
+      "differentialApproved": true
+    },
+    {
+      "path": "mutations/m02-missing-seller-contact-email.xml",
+      "category": "mutations",
+      "targetProfile": "XRECHNUNG",
+      "expectedClassification": "TECHNICALLY_INVALID",
+      "differentialApproved": true
+    },
+    {
+      "path": "mutations/m03-missing-seller-contact-phone.xml",
+      "category": "mutations",
+      "targetProfile": "XRECHNUNG",
+      "expectedClassification": "TECHNICALLY_INVALID",
+      "differentialApproved": true
+    },
+    {
+      "path": "mutations/m04-missing-seller-contact-name.xml",
+      "category": "mutations",
+      "targetProfile": "XRECHNUNG",
+      "expectedClassification": "TECHNICALLY_INVALID",
+      "differentialApproved": true
+    },
+    {
+      "path": "mutations/m05-missing-buyer-ref.xml",
+      "category": "mutations",
+      "targetProfile": "XRECHNUNG",
+      "expectedClassification": "TECHNICALLY_INVALID",
+      "differentialApproved": true
+    },
+    {
+      "path": "mutations/m06-invalid-typecode-386.xml",
+      "category": "mutations",
+      "targetProfile": "XRECHNUNG",
+      "expectedClassification": "TECHNICALLY_VALID_WITH_WARNINGS",
+      "differentialApproved": true
+    },
+    {
+      "path": "mutations/m07-invalid-payee-iban.xml",
+      "category": "mutations",
+      "targetProfile": "XRECHNUNG",
+      "expectedClassification": "TECHNICALLY_VALID_WITH_WARNINGS",
+      "differentialApproved": true
+    },
+    {
+      "path": "mutations/m08-wrong-line-extension-total.xml",
+      "category": "mutations",
+      "targetProfile": "XRECHNUNG",
+      "expectedClassification": "TECHNICALLY_INVALID",
+      "differentialApproved": true
+    },
+    {
+      "path": "mutations/m09-wrong-tax-exclusive-total.xml",
+      "category": "mutations",
+      "targetProfile": "XRECHNUNG",
+      "expectedClassification": "TECHNICALLY_INVALID",
+      "differentialApproved": true
+    },
+    {
+      "path": "mutations/m10-wrong-tax-total-amount.xml",
+      "category": "mutations",
+      "targetProfile": "XRECHNUNG",
+      "expectedClassification": "TECHNICALLY_INVALID",
+      "differentialApproved": true
+    },
+    {
+      "path": "mutations/m11-wrong-tax-inclusive-amount.xml",
+      "category": "mutations",
+      "targetProfile": "XRECHNUNG",
+      "expectedClassification": "TECHNICALLY_INVALID",
+      "differentialApproved": true
+    },
+    {
+      "path": "mutations/m12-wrong-payable-amount.xml",
+      "category": "mutations",
+      "targetProfile": "XRECHNUNG",
+      "expectedClassification": "TECHNICALLY_INVALID",
+      "differentialApproved": true
+    },
+    {
+      "path": "mutations/m13-wrong-vat-taxable-base.xml",
+      "category": "mutations",
+      "targetProfile": "XRECHNUNG",
+      "expectedClassification": "TECHNICALLY_INVALID",
+      "differentialApproved": true
+    },
+    {
+      "path": "mutations/m14-wrong-vat-category-amount.xml",
+      "category": "mutations",
+      "targetProfile": "XRECHNUNG",
+      "expectedClassification": "TECHNICALLY_INVALID",
+      "differentialApproved": true
+    },
+    {
+      "path": "mutations/m15-missing-seller-vat.xml",
+      "category": "mutations",
+      "targetProfile": "XRECHNUNG",
+      "expectedClassification": "TECHNICALLY_INVALID",
+      "differentialApproved": true
+    },
+    {
+      "path": "mutations/m16-missing-seller-city.xml",
+      "category": "mutations",
+      "targetProfile": "XRECHNUNG",
+      "expectedClassification": "TECHNICALLY_INVALID",
+      "differentialApproved": true
+    },
+    {
+      "path": "mutations/m17-xsd-invalid-element-order.xml",
+      "category": "mutations",
+      "targetProfile": "XRECHNUNG",
+      "expectedClassification": "TECHNICALLY_INVALID",
+      "differentialApproved": true
+    },
+    {
+      "path": "mutations/m18-cii-wrong-payable-amount.xml",
+      "category": "mutations",
+      "targetProfile": "XRECHNUNG",
+      "expectedClassification": "TECHNICALLY_INVALID",
+      "differentialApproved": true
+    },
+    {
+      "path": "mutations/m19-cii-missing-buyer-ref.xml",
+      "category": "mutations",
+      "targetProfile": "XRECHNUNG",
+      "expectedClassification": "TECHNICALLY_INVALID",
+      "differentialApproved": true
+    },
+    {
+      "path": "security/01-doctype.xml",
+      "category": "security",
+      "targetProfile": "AUTO",
+      "expectedClassification": "SECURITY_REJECTED",
+      "expectedErrorCode": "DISALLOWED_DOCTYPE",
+      "differentialApproved": false
+    },
+    {
+      "path": "security/02-entity-decl.xml",
+      "category": "security",
+      "targetProfile": "AUTO",
+      "expectedClassification": "SECURITY_REJECTED",
+      "expectedErrorCode": "DISALLOWED_ENTITY",
+      "differentialApproved": false
+    },
+    {
+      "path": "security/03-billion-laughs.xml",
+      "category": "security",
+      "targetProfile": "AUTO",
+      "expectedClassification": "SECURITY_REJECTED",
+      "expectedErrorCode": "DISALLOWED_DOCTYPE",
+      "differentialApproved": false
+    },
+    {
+      "path": "security/04-external-entity-ref.xml",
+      "category": "security",
+      "targetProfile": "AUTO",
+      "expectedClassification": "SECURITY_REJECTED",
+      "expectedErrorCode": "DISALLOWED_EXTERNAL_ENTITY_REF",
+      "differentialApproved": false
+    },
+    {
+      "path": "security/05-xinclude.xml",
+      "category": "security",
+      "targetProfile": "AUTO",
+      "expectedClassification": "SECURITY_REJECTED",
+      "expectedErrorCode": "DISALLOWED_XINCLUDE",
+      "differentialApproved": false
+    },
+    {
+      "path": "security/06-external-schema-location.xml",
+      "category": "security",
+      "targetProfile": "AUTO",
+      "expectedClassification": "SECURITY_REJECTED",
+      "expectedErrorCode": "DISALLOWED_EXTERNAL_SCHEMA_LOCATION",
+      "differentialApproved": false
+    },
+    {
+      "path": "security/07-unsafe-pi.xml",
+      "category": "security",
+      "targetProfile": "AUTO",
+      "expectedClassification": "SECURITY_REJECTED",
+      "expectedErrorCode": "UNSAFE_PROCESSING_INSTRUCTION",
+      "differentialApproved": false
+    },
+    {
+      "path": "security/08-multiple-roots.xml",
+      "category": "security",
+      "targetProfile": "AUTO",
+      "expectedClassification": "SECURITY_REJECTED",
+      "expectedErrorCode": "MULTIPLE_ROOTS",
+      "differentialApproved": false
+    },
+    {
+      "path": "security/09-excessive-depth-105.xml",
+      "category": "security",
+      "targetProfile": "AUTO",
+      "expectedClassification": "SECURITY_REJECTED",
+      "expectedErrorCode": "EXCESSIVE_DEPTH",
+      "differentialApproved": false
+    },
+    {
+      "path": "security/10-zip-renamed.xml",
+      "category": "security",
+      "targetProfile": "AUTO",
+      "expectedClassification": "SECURITY_REJECTED",
+      "expectedErrorCode": "DISALLOWED_ARCHIVE",
+      "differentialApproved": false
+    },
+    {
+      "path": "security/11-pdf-renamed.xml",
+      "category": "security",
+      "targetProfile": "AUTO",
+      "expectedClassification": "SECURITY_REJECTED",
+      "expectedErrorCode": "UNSUPPORTED_PDF_V1",
+      "differentialApproved": false
+    },
+    {
+      "path": "security/12-oversized-6mb.xml",
+      "category": "security",
+      "targetProfile": "AUTO",
+      "expectedClassification": "SECURITY_REJECTED",
+      "expectedErrorCode": "FILE_TOO_LARGE",
+      "differentialApproved": false
+    },
+    {
+      "path": "security/13-exe-renamed.xml",
+      "category": "security",
+      "targetProfile": "AUTO",
+      "expectedClassification": "SECURITY_REJECTED",
+      "expectedErrorCode": "DISALLOWED_EXECUTABLE",
+      "differentialApproved": false
+    },
+    {
+      "path": "security/14-utf16-bom.xml",
+      "category": "security",
+      "targetProfile": "AUTO",
+      "expectedClassification": "SECURITY_REJECTED",
+      "expectedErrorCode": "UNSUPPORTED_ENCODING",
+      "differentialApproved": false
+    },
+    {
+      "path": "security/15-nul-byte.xml",
+      "category": "security",
+      "targetProfile": "AUTO",
+      "expectedClassification": "SECURITY_REJECTED",
+      "expectedErrorCode": "DISALLOWED_BINARY_OR_NULL",
+      "differentialApproved": false
+    }
+  ]
+}

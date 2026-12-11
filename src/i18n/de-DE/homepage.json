@@ -1,19 +1,19 @@
 {
   "hero": {
-    "headline": "Wiederkehrende Excel-Berichte ohne monatliches Kopieren und Einfügen",
-    "supporting": "Bringen Sie Excel- und CSV-Dateien in Ordnung, lesen Sie PDF-Tabellen aus und fassen Sie Monatsberichte zusammen. Alles läuft lokal im Browser.",
+    "headline": "Excel-Berichte bereinigen, PDFs auslesen & XRechnungen lokal prüfen",
+    "supporting": "Bringen Sie Excel- und CSV-Dateien in Ordnung, lesen Sie PDF-Tabellen aus, bündeln Sie Monatsberichte und prüfen Sie XRechnung-/EN-16931-XML. Alles läuft lokal im Browser.",
     "primaryCta": "Datenwerkzeug jetzt öffnen",
     "secondaryCta": "Live-Beispiel ansehen",
     "customCta": "Team-Vorlage anfragen",
     "promoTag": "0 € Start-Aktion",
-    "promoDetail": "Volle Pro-Limits gratis (100k Zeilen & 250 PDF-Seiten) · Ohne Upload",
+    "promoDetail": "Volle Pro-Limits gratis (100k Zeilen, 250 PDF-Seiten & 50-XML-Stapel) · Ohne Upload",
     "trustLine": "100 % lokal im Browser · Keine Server-Uploads · Alle Pro-Funktionen aktuell 0 €",
     "flowLabel": "Vorher → Nachher direkt im Browser",
     "flowSteps": [
-      "PDF / Excel / CSV lokal ablegen",
-      "Spalten, Daten & Beträge bereinigen",
-      "Unklare Zeilen & Summen prüfen",
-      "Saubere Excel-Datei laden"
+      "Excel / CSV / PDF / XML lokal ablegen",
+      "Regelbasiert prüfen & bereinigen",
+      "Ausnahmen, Fehler-IDs & Summen ansehen",
+      "Saubere Mappe oder Nachweis laden"
     ],
     "quickTools": {
       "cleanup": {
@@ -44,8 +44,8 @@
     "result": "Mit TabKlar: Quelldateien lokal in den Browser ziehen, Kontrollsummen prüfen und fertige Excel-Mappe herunterladen."
   },
   "servicesSection": {
-    "heading": "Drei automatisierte Werkzeuge – sofort im Browser nutzbar",
-    "subtitle": "Alle drei Kernfunktionen laufen direkt lokal auf Ihrem Gerät – ohne Datei-Upload, ohne Konto und ohne Wartezeit.",
+    "heading": "Vier automatisierte Werkzeuge – sofort im Browser nutzbar",
+    "subtitle": "Alle vier Kernfunktionen laufen direkt lokal auf Ihrem Gerät – ohne Datei-Upload, ohne Konto und ohne Wartezeit.",
     "cards": {
       "excelCleanup": {
         "title": "Excel- und CSV-Bereinigung",
@@ -75,7 +75,7 @@
       {
         "step": "01",
         "title": "Dateien am PC auswählen",
-        "description": "Wählen Sie Excel-, CSV- oder PDF-Dateien direkt am Gerät aus. Oder testen Sie unser Beispiel."
+        "description": "Wählen Sie Excel-, CSV-, PDF- oder XML-E-Rechnungsdateien direkt am Gerät aus. Oder testen Sie ein integriertes Beispiel."
       },
       {
         "step": "02",
@@ -131,17 +131,17 @@
   },
   "privacyPreview": {
     "heading": "Sicher im Browser – nichts verlässt Ihren PC",
-    "lead": "Ihre Firmen- und Kundendaten bleiben auf Ihrem Rechner und gehen an keinen fremden Server.",
+    "lead": "Ihre Firmen-, Rechnungs- und Kundendaten bleiben auf Ihrem Rechner und gehen an keinen fremden Server.",
     "points": [
-      "Excel-, CSV- und PDF-Prüfung läuft zu 100 % lokal auf Ihrem Gerät",
+      "Excel-, CSV-, PDF- und XRechnung-XML-Prüfung läuft zu 100 % lokal auf Ihrem Gerät",
       "Kein Upload auf fremde Server, kein Tracking und kein KI-Training",
-      "Gespeicherte Vorlagen (.json) liegen nur auf Ihrem eigenen Rechner"
+      "Gespeicherte Vorlagen (.json) und Prüfergebnisse bleiben unter Ihrer Kontrolle"
     ],
     "linkText": "Mehr zum Datenschutz lesen"
   },
   "finalCta": {
     "heading": "Testen Sie Ihre eigenen Dateien direkt kostenlos im Browser.",
-    "text": "Bereinigen Sie bis zu 100.000 Zeilen, 250 PDF-Seiten und Monatsberichte direkt am PC. Kostenlos und ohne Anmeldung.",
+    "text": "Bereinigen Sie bis zu 100.000 Zeilen, lesen Sie 250 PDF-Seiten aus, bündeln Sie Monatsberichte und prüfen Sie XRechnung-XML direkt am PC. Kostenlos und ohne Anmeldung.",
     "button": "Datenwerkzeug öffnen",
     "secondaryButton": "Tarife vergleichen"
   }

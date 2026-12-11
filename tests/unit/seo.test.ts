@@ -6,8 +6,8 @@ import { translateRoutePath } from '../../src/i18n/routeMap';
 import { buildLocalizedSitemapXml, validateHreflangAndCanonical } from '../../src/i18n/sitemapAndHreflang';
 
 describe('DACH & EU SEO, GEO (llms.txt), Guides & Schema.org Graph', () => {
-  it('provides 12 bilingual guides with Answer-First blocks, HowTo steps, FAQs, and clean slug translation', () => {
-    expect(GUIDE_ARTICLES.length).toBe(12);
+  it('provides 23 bilingual guides with Answer-First blocks, HowTo steps, FAQs, and clean slug translation', () => {
+    expect(GUIDE_ARTICLES.length).toBe(23);
 
     for (const article of GUIDE_ARTICLES) {
       for (const locale of ['de-DE', 'en-GB'] as const) {
@@ -33,14 +33,20 @@ describe('DACH & EU SEO, GEO (llms.txt), Guides & Schema.org Graph', () => {
 
     expect(report.valid).toBe(true);
     expect(report.errors).toEqual([]);
-    expect(report.routePairCount).toBe(24);
-    expect(report.urlCount).toBe(48);
+    expect(report.routePairCount).toBe(36);
+    expect(report.urlCount).toBe(72);
     expect(xml).toContain('/de/ratgeber');
     expect(xml).toContain('/en/guides');
     expect(xml).toContain('/de/ratgeber/datev-csv-excel-bereinigen-ohne-cloud');
     expect(xml).toContain('/en/guides/clean-datev-csv-excel-without-cloud');
     expect(xml).toContain('/de/ratgeber/shopify-monatsreport-excel-automatisieren');
     expect(xml).toContain('/en/guides/automate-shopify-monthly-report-excel');
+    expect(xml).toContain('/de/ratgeber/xrechnung-br-de-15-leitweg-id-bt10-beheben');
+    expect(xml).toContain('/en/guides/fix-xrechnung-br-de-15-leitweg-id-bt10');
+    expect(xml).toContain('/de/ratgeber/xrechnung-skonto-richtig-angeben-br-de-18');
+    expect(xml).toContain('/en/guides/xrechnung-skonto-early-payment-discount-br-de-18');
+    expect(xml).toContain('/de/ratgeber/e-rechnung-sicherheit-zugferd-pdf-xml-xxe-abwehr');
+    expect(xml).toContain('/en/guides/einvoice-security-zugferd-pdf-spoofed-xml-xxe-triage');
     expect(xml).toContain('hreflang="de"');
     expect(xml).toContain('hreflang="de-AT"');
     expect(xml).toContain('hreflang="de-CH"');
@@ -62,8 +68,12 @@ describe('DACH & EU SEO, GEO (llms.txt), Guides & Schema.org Graph', () => {
     expect(llms).toContain('€5 / month');
     expect(llms).toContain('€29 / month');
     expect(llms).toContain('100,000 rows');
+    expect(llms).toContain('Alle 23 deutschen Praxisleitfäden');
+    expect(llms).toContain('All 23 practical B2B guides');
     expect(llms).toContain('https://tabklar.example/de/ratgeber/datev-csv-excel-bereinigen-ohne-cloud');
     expect(llms).toContain('https://tabklar.example/en/guides/clean-datev-csv-excel-without-cloud');
+    expect(llms).toContain('https://tabklar.example/de/ratgeber/xrechnung-br-de-15-leitweg-id-bt10-beheben');
+    expect(llms).toContain('https://tabklar.example/en/guides/fix-xrechnung-br-de-15-leitweg-id-bt10');
     expect(llms.indexOf('## Deutsche Hauptseiten')).toBeLessThan(llms.indexOf('## European English Secondary Market'));
 
     expect(llmsFull).toContain('# Frequently Asked Questions (DE)');
@@ -131,5 +141,32 @@ describe('DACH & EU SEO, GEO (llms.txt), Guides & Schema.org Graph', () => {
       Array.isArray(s['@type']) ? s['@type'] : [s['@type']]
     );
     expect(pricingTypes).toContain('SoftwareApplication');
+
+    const seoGuidesHub = computeSeoHeadData({
+      routeKey: 'guides',
+      locale: 'de-DE',
+      origin: 'https://tabklar.example',
+    });
+    const collection = seoGuidesHub.jsonLdScripts.find((s) => s['@type'] === 'CollectionPage');
+    const listItems = (collection?.mainEntity as { itemListElement?: unknown[] } | undefined)?.itemListElement;
+    expect(Array.isArray(listItems)).toBe(true);
+    expect(listItems?.length).toBe(23);
+
+    const seoHomeDe = computeSeoHeadData({
+      routeKey: 'home',
+      locale: 'de-DE',
+      origin: 'https://tabklar.example',
+    });
+    const orgSchema = seoHomeDe.jsonLdScripts.find((s) => s['@type'] === 'Organization');
+    expect((orgSchema?.contactPoint as { email?: string } | undefined)?.email).toBe('gratis.webseite26@gmail.com');
+    const webPage = seoHomeDe.jsonLdScripts.find((s) => s['@type'] === 'WebPage');
+    expect((webPage?.speakable as { '@type'?: string } | undefined)?.['@type']).toBe('SpeakableSpecification');
+
+    const llmsEn = buildLlmsTxt('https://tabklar.example');
+    expect(llmsEn).toContain('/en/excel-cleanup');
+    expect(llmsEn).toContain('/en/pdf-to-excel');
+    expect(llmsEn).toContain('/en/monthly-report-automation');
+    expect(llmsEn).toContain('/en/file-assessment');
+    expect(llmsEn).toContain('BR-DE-15');
   });
 });

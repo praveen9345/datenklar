@@ -7,6 +7,7 @@ export type PublicRouteKey =
   | 'excelCleanup'
   | 'pdfToExcel'
   | 'reportAutomation'
+  | 'einvoiceValidator'
   | 'workspace'
   | 'guides'
   | 'assessment'
@@ -36,6 +37,10 @@ export const ROUTE_MAP: Record<PublicRouteKey, Record<SupportedLocale, string>> 
   reportAutomation: {
     'de-DE': '/de/monatsreport-automatisierung',
     'en-GB': '/en/monthly-report-automation',
+  },
+  einvoiceValidator: {
+    'de-DE': '/de/werkzeug/e-rechnung-pruefen',
+    'en-GB': '/en/tool/e-invoice-validator',
   },
   workspace: {
     'de-DE': '/de/werkzeug',
@@ -104,7 +109,7 @@ export function getLocaleFromPath(pathname: string): SupportedLocale | null {
   return null;
 }
 
-const SAFE_QUERY_KEYS = new Set(['service', 'step', 'tab', 'month', 'ref', 'pkg']);
+const SAFE_QUERY_KEYS = new Set(['service', 'step', 'tab', 'month', 'ref', 'pkg', 'profile']);
 
 export function sanitizeQueryString(search: string): string {
   if (!search) return '';

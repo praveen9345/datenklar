@@ -1,11 +1,12 @@
 {
   "title": "TabKlar Werkzeug – Automatisierte Datenaufbereitung im Browser",
-  "subtitle": "Bereinigen Sie Tabellen, lesen Sie PDF-Tabellen aus und bauen Sie Monatsberichte direkt am PC. Nichts verlässt Ihr Gerät.",
+  "subtitle": "Bereinigen Sie Tabellen, lesen Sie PDF-Tabellen aus, bündeln Sie Monatsberichte und prüfen Sie XRechnung-XML direkt am PC. Nichts verlässt Ihr Gerät.",
   "privacyNotice": "100 % lokal im Browser: Kein Datei-Upload und keine KI.",
   "tabs": {
     "cleanup": "1. Excel & CSV bereinigen",
     "pdf": "2. PDF in Excel",
-    "report": "3. Monatsbericht automatisieren"
+    "report": "3. Monatsbericht automatisieren",
+    "einvoice": "4. E-Rechnung prüfen (XML)"
   },
   "common": {
     "loadSample": "Mit Beispieldaten testen",

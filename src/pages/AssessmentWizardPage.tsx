@@ -64,12 +64,15 @@ export default function AssessmentWizardPage({ locale }: AssessmentWizardPagePro
       serviceParam === 'excel_cleanup' ||
       serviceParam === 'pdf_to_excel' ||
       serviceParam === 'report_automation' ||
+      serviceParam === 'einvoice_onboarding' ||
       serviceParam === 'unsure'
     ) {
       patch.goal = serviceParam;
     }
     if (pkg === 'team') {
-      patch.goal = 'report_automation';
+      if (!patch.goal) {
+        patch.goal = 'report_automation';
+      }
       patch.frequency = 'monthly';
     }
     if (Object.keys(patch).length > 0) {
@@ -352,7 +355,15 @@ export default function AssessmentWizardPage({ locale }: AssessmentWizardPagePro
                   {t('assessment:step1.question')}
                 </legend>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {(['excel_cleanup', 'pdf_to_excel', 'report_automation', 'unsure'] as const).map((goal) => {
+                  {(
+                    [
+                      'excel_cleanup',
+                      'pdf_to_excel',
+                      'report_automation',
+                      'einvoice_onboarding',
+                      'unsure',
+                    ] as const
+                  ).map((goal) => {
                     const selected = draft.assessment.goal === goal;
                     return (
                       <label

@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import {
   ArrowRight,
   CheckCircle2,
+  FileCheck2,
   FileSpreadsheet,
   FileText,
   Layers,
@@ -25,15 +26,19 @@ const BeforeAfterDemo = React.lazy(() =>
 const FictionalCaseStudy = React.lazy(() =>
   import('../components/interactive/FictionalCaseStudy').then((m) => ({ default: m.FictionalCaseStudy }))
 );
+const EInvoiceDemo = React.lazy(() =>
+  import('../components/interactive/EInvoiceDemo').then((m) => ({ default: m.EInvoiceDemo }))
+);
 
 interface HomePageProps {
   locale: SupportedLocale;
 }
 
 export default function HomePage({ locale }: HomePageProps) {
-  const { t } = useTranslation(['homepage', 'pricing', 'faq', 'common', 'errors']);
+  const { t } = useTranslation(['homepage', 'pricing', 'faq', 'common', 'errors', 'einvoice']);
   const location = useLocation();
-  const [proofView, setProofView] = useState<'beforeAfter' | 'caseStudy'>('beforeAfter');
+  const [proofView, setProofView] = useState<'beforeAfter' | 'caseStudy' | 'einvoice'>('beforeAfter');
+  const [heroPreviewMode, setHeroPreviewMode] = useState<'spreadsheet' | 'einvoice'>('spreadsheet');
   const showMalformedNotice = Boolean(
     (location.state as { malformedUrlRedirect?: boolean } | null)?.malformedUrlRedirect
   );
@@ -56,6 +61,7 @@ export default function HomePage({ locale }: HomePageProps) {
       title: t('homepage:hero.quickTools.cleanup.title'),
       io: t('homepage:hero.quickTools.cleanup.io'),
       cta: t('homepage:hero.quickTools.cleanup.cta'),
+      specLabel: isDe ? 'Details' : 'Specs',
     },
     {
       id: 'pdf',
@@ -65,15 +71,29 @@ export default function HomePage({ locale }: HomePageProps) {
       title: t('homepage:hero.quickTools.pdf.title'),
       io: t('homepage:hero.quickTools.pdf.io'),
       cta: t('homepage:hero.quickTools.pdf.cta'),
+      specLabel: isDe ? 'Details' : 'Specs',
     },
     {
       id: 'report',
       to: `${ROUTE_MAP.workspace[locale]}?tab=report`,
       specTo: ROUTE_MAP.reportAutomation[locale],
       icon: Layers,
+      badge: undefined as string | undefined,
       title: t('homepage:hero.quickTools.report.title'),
       io: t('homepage:hero.quickTools.report.io'),
       cta: t('homepage:hero.quickTools.report.cta'),
+      specLabel: isDe ? 'Details' : 'Specs',
+    },
+    {
+      id: 'einvoice',
+      to: ROUTE_MAP.einvoiceValidator[locale],
+      specTo: isDe ? '/de/ratgeber/xrechnung-pruefen' : '/en/guides/check-xrechnung',
+      icon: FileCheck2,
+      badge: t('einvoice:badge'),
+      title: t('einvoice:homeCard.title'),
+      io: t('einvoice:homeCard.description'),
+      cta: t('einvoice:homeCard.primaryCta'),
+      specLabel: t('einvoice:homeCard.secondaryLink'),
     },
   ];
 
@@ -148,7 +168,7 @@ export default function HomePage({ locale }: HomePageProps) {
                 <span aria-hidden="true">·</span>
                 <span>{isDe ? 'Keine Registrierung' : 'No account required'}</span>
                 <span aria-hidden="true">·</span>
-                <span>DATEV / Excel / PDF / OCR</span>
+                <span>DATEV · Excel · PDF · XRechnung XML</span>
               </div>
             </div>
 
@@ -159,67 +179,141 @@ export default function HomePage({ locale }: HomePageProps) {
                 aria-label={t('homepage:hero.flowLabel')}
                 className="rounded-2xl border border-slate-200 bg-slate-950 text-white p-5 sm:p-6 shadow-xl space-y-3.5"
               >
-                <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
                   <div className="flex items-center gap-2 text-xs font-semibold text-slate-300">
                     <Sparkles className="h-3.5 w-3.5 text-blue-400" aria-hidden="true" />
                     <span>{t('homepage:hero.flowLabel')}</span>
                   </div>
-                  <span className="text-[11px] font-mono text-emerald-400">
-                    {isDe ? 'Lokal · Regelbasiert' : 'Local · Deterministic'}
-                  </span>
-                </div>
-
-                {/* Stage 1: Raw Input */}
-                <div className="rounded-xl bg-slate-900 border border-slate-800 p-3.5 space-y-1.5 text-xs font-mono">
-                  <div className="flex items-center justify-between font-sans">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                      {isDe ? 'Eingang · Gemischte Exporte' : 'Input · Mixed raw export'}
-                    </span>
-                    <span className="text-[11px] text-rose-300">
-                      {isDe ? 'Formatkonflikte' : 'Format conflicts'}
-                    </span>
+                  <div
+                    role="group"
+                    aria-label={isDe ? 'Vorschau-Modus wählen' : 'Switch preview mode'}
+                    className="inline-flex items-center rounded-lg border border-slate-800 bg-slate-900 p-0.5 text-xs font-semibold"
+                  >
+                    <button
+                      type="button"
+                      aria-pressed={heroPreviewMode === 'spreadsheet'}
+                      onClick={() => setHeroPreviewMode('spreadsheet')}
+                      className={`rounded-md px-2.5 py-1.5 transition-colors cursor-pointer whitespace-nowrap ${
+                        heroPreviewMode === 'spreadsheet'
+                          ? 'bg-blue-700 text-white'
+                          : 'text-slate-300 hover:text-white'
+                      }`}
+                    >
+                      {isDe ? 'Excel / CSV' : 'Excel / CSV'}
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed={heroPreviewMode === 'einvoice'}
+                      onClick={() => setHeroPreviewMode('einvoice')}
+                      className={`rounded-md px-2.5 py-1.5 transition-colors cursor-pointer whitespace-nowrap ${
+                        heroPreviewMode === 'einvoice'
+                          ? 'bg-blue-700 text-white'
+                          : 'text-slate-300 hover:text-white'
+                      }`}
+                    >
+                      {isDe ? 'XRechnung XML' : 'XRechnung XML'}
+                    </button>
                   </div>
-                  <p className="text-amber-300 truncate">26.11.2026 ; ord-104 ; münchen ; 1.250,50 €</p>
-                  <p className="text-rose-300 truncate">01/02/2026 ; ORD-105 ; Berlin ; 1.250</p>
                 </div>
 
-                {/* Stage 2: Reconciled Output */}
-                <div className="rounded-xl bg-slate-900/90 border border-emerald-500/35 p-3.5 space-y-1.5 text-xs font-mono">
-                  <div className="flex items-center justify-between font-sans">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-400">
-                      {isDe ? 'Ausgabe · Geprüfte Excel-Mappe' : 'Output · Verified Excel workbook'}
-                    </span>
-                    <span className="text-[11px] text-emerald-300 tabular-nums">
-                      {isDe ? '1 Geprüft · 1 Prüfliste' : '1 Verified · 1 Exception'}
-                    </span>
-                  </div>
-                  <p className="text-slate-100 truncate">
-                    2026-11-26 | ORD-104 | München | {isDe ? '1.250,50 €' : '€1,250.50'}
-                  </p>
-                  <p className="text-amber-300 truncate">
-                    ORD-105 → {isDe ? 'Prüfliste: Format bestätigen' : 'Exceptions: confirm 01/02'}
-                  </p>
-                </div>
+                {heroPreviewMode === 'spreadsheet' ? (
+                  <>
+                    {/* Stage 1: Raw Input */}
+                    <div className="rounded-xl bg-slate-900 border border-slate-800 p-3.5 space-y-1.5 text-xs font-mono">
+                      <div className="flex items-center justify-between font-sans">
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                          {isDe ? 'Eingang · Gemischte Exporte' : 'Input · Mixed raw export'}
+                        </span>
+                        <span className="text-[11px] text-rose-300">
+                          {isDe ? 'Formatkonflikte' : 'Format conflicts'}
+                        </span>
+                      </div>
+                      <p className="text-amber-300 truncate">26.11.2026 ; ord-104 ; münchen ; 1.250,50 €</p>
+                      <p className="text-rose-300 truncate">01/02/2026 ; ORD-105 ; Berlin ; 1.250</p>
+                    </div>
 
-                <div className="pt-2 border-t border-slate-800 flex items-center justify-between text-xs">
-                  <span className="text-slate-400">
-                    {isDe ? 'Cent-genaue Kontrollsumme' : 'Control total reconciliation'}
-                  </span>
-                  <span className="font-mono font-bold text-emerald-400 tabular-nums">
-                    Δ {isDe ? '0,00 €' : '€0.00'}
-                  </span>
-                </div>
+                    {/* Stage 2: Reconciled Output */}
+                    <div className="rounded-xl bg-slate-900/90 border border-emerald-500/35 p-3.5 space-y-1.5 text-xs font-mono">
+                      <div className="flex items-center justify-between font-sans">
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-400">
+                          {isDe ? 'Ausgabe · Geprüfte Excel-Mappe' : 'Output · Verified Excel workbook'}
+                        </span>
+                        <span className="text-[11px] text-emerald-300 tabular-nums">
+                          {isDe ? '1 Geprüft · 1 Prüfliste' : '1 Verified · 1 Exception'}
+                        </span>
+                      </div>
+                      <p className="text-slate-100 truncate">
+                        2026-11-26 | ORD-104 | München | {isDe ? '1.250,50 €' : '€1,250.50'}
+                      </p>
+                      <p className="text-amber-300 truncate">
+                        ORD-105 → {isDe ? 'Prüfliste: Format bestätigen' : 'Exceptions: confirm 01/02'}
+                      </p>
+                    </div>
+
+                    <div className="pt-2 border-t border-slate-800 flex items-center justify-between text-xs">
+                      <span className="text-slate-400">
+                        {isDe ? 'Cent-genaue Kontrollsumme' : 'Control total reconciliation'}
+                      </span>
+                      <span className="font-mono font-bold text-emerald-400 tabular-nums">
+                        Δ {isDe ? '0,00 €' : '€0.00'}
+                      </span>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    {/* Stage 1: Raw UBL/CII XML Input */}
+                    <div className="rounded-xl bg-slate-900 border border-slate-800 p-3.5 space-y-1.5 text-xs font-mono">
+                      <div className="flex items-center justify-between font-sans">
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                          {isDe ? 'Eingang · UBL 2.1 / CII D16B XML' : 'Input · UBL 2.1 / CII D16B XML'}
+                        </span>
+                        <span className="text-[11px] text-blue-300">
+                          XRechnung 3.0.2
+                        </span>
+                      </div>
+                      <p className="text-slate-200 truncate">&lt;cbc:ID&gt;DEMO-2026-01&lt;/cbc:ID&gt;</p>
+                      <p className="text-amber-300 truncate">&lt;cbc:BuyerReference&gt;04011000-99999-42&lt;/cbc:BuyerReference&gt;</p>
+                    </div>
+
+                    {/* Stage 2: XSD + Schematron + Decimal Output */}
+                    <div className="rounded-xl bg-slate-900/90 border border-emerald-500/35 p-3.5 space-y-1.5 text-xs font-mono">
+                      <div className="flex items-center justify-between font-sans">
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-400">
+                          {isDe ? 'Ausgabe · XSD + Schematron + Arithmetik' : 'Output · XSD + Schematron + Decimal math'}
+                        </span>
+                        <span className="text-[11px] text-emerald-300 tabular-nums">
+                          {isDe ? '0 Fehler' : '0 Errors'}
+                        </span>
+                      </div>
+                      <p className="text-slate-100 truncate">
+                        {isDe ? 'Netto 1.000,00 € + USt 190,00 € = 1.190,00 €' : 'Net €1,000.00 + VAT €190.00 = €1,190.00'}
+                      </p>
+                      <p className="text-emerald-300 truncate">
+                        BR-DE-15 · PECH-01 · {isDe ? 'JSON-/HTML-Nachweis bereit' : 'JSON/HTML evidence ready'}
+                      </p>
+                    </div>
+
+                    <div className="pt-2 border-t border-slate-800 flex items-center justify-between text-xs">
+                      <span className="text-slate-400">
+                        {isDe ? 'Web Worker · SHA-256 verifiziert' : 'Web Worker · SHA-256 verified'}
+                      </span>
+                      <span className="font-mono font-bold text-emerald-400 tabular-nums">
+                        {isDe ? 'Technisch gültig' : 'Technically valid'}
+                      </span>
+                    </div>
+                  </>
+                )}
               </div>
             </div>
           </div>
 
-          {/* Direct 3-Tool Quick-Launcher Strip inside Hero */}
+          {/* Direct 4-Tool Quick-Launcher Strip inside Hero */}
           <div className="mt-8 pt-7 border-t border-slate-200">
             <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3.5">
               {t('homepage:servicesSection.heading')}
             </h2>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
               {quickTools.map((tool) => {
                 const Icon = tool.icon;
                 return (
@@ -232,11 +326,16 @@ export default function HomePage({ locale }: HomePageProps) {
                         <Icon className="h-4 w-4" aria-hidden="true" />
                       </span>
                       <div className="min-w-0">
+                        {tool.badge && (
+                          <p className="text-xs font-bold uppercase tracking-wider text-blue-800 mb-0.5">
+                            {tool.badge}
+                          </p>
+                        )}
                         <h3 className="text-base font-bold text-slate-950">{tool.title}</h3>
                         <p className="text-xs text-slate-600 mt-1 leading-relaxed">{tool.io}</p>
                       </div>
                     </div>
-                    <div className="mt-3.5 pt-2.5 border-t border-slate-200/80 flex items-center justify-between gap-3">
+                    <div className="mt-3.5 pt-2.5 border-t border-slate-200/80 flex items-center justify-between gap-2 flex-wrap">
                       <Link
                         to={tool.to}
                         className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 hover:text-blue-900 whitespace-nowrap"
@@ -244,12 +343,14 @@ export default function HomePage({ locale }: HomePageProps) {
                         <span>{tool.cta}</span>
                         <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </Link>
-                      <Link
-                        to={tool.specTo}
-                        className="text-xs font-medium text-slate-500 hover:text-slate-900 hover:underline whitespace-nowrap"
-                      >
-                        {isDe ? 'Details' : 'Specs'}
-                      </Link>
+                      {tool.specLabel && (
+                        <Link
+                          to={tool.specTo}
+                          className="text-xs font-semibold text-slate-600 hover:text-slate-950 hover:underline whitespace-nowrap"
+                        >
+                          {tool.specLabel}
+                        </Link>
+                      )}
                     </div>
                   </div>
                 );
@@ -292,6 +393,18 @@ export default function HomePage({ locale }: HomePageProps) {
               >
                 {isDe ? '2. Monatsabschluss' : '2. Monthly Case Study'}
               </button>
+              <button
+                type="button"
+                aria-pressed={proofView === 'einvoice'}
+                onClick={() => setProofView('einvoice')}
+                className={`rounded-lg px-3 sm:px-3.5 py-2 text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                  proofView === 'einvoice'
+                    ? 'bg-blue-700 text-white shadow-xs'
+                    : 'text-slate-600 hover:text-slate-950'
+                }`}
+              >
+                {isDe ? '3. E-Rechnung-Prüfung' : '3. E-Invoice Check'}
+              </button>
             </div>
 
             <Link
@@ -305,8 +418,10 @@ export default function HomePage({ locale }: HomePageProps) {
           <Suspense fallback={<p className="text-sm text-slate-500">{t('common:loading')}</p>}>
             {proofView === 'beforeAfter' ? (
               <BeforeAfterDemo locale={locale} />
-            ) : (
+            ) : proofView === 'caseStudy' ? (
               <FictionalCaseStudy locale={locale} compact />
+            ) : (
+              <EInvoiceDemo locale={locale} />
             )}
           </Suspense>
         </div>
@@ -433,7 +548,7 @@ export default function HomePage({ locale }: HomePageProps) {
                     <div className="mt-2.5 flex flex-wrap items-baseline gap-2">
                       {isPromo && plan.billingCycle === 'monthly' ? (
                         <>
-                          <del className="text-xl font-bold text-slate-400 line-through decoration-rose-600 decoration-2 tabular-nums">
+                          <del className="text-xl font-bold text-slate-500 line-through decoration-rose-600 decoration-2 tabular-nums">
                             {regularPrice}
                           </del>
                           <p className="text-3xl font-extrabold text-slate-950 tabular-nums">{zeroPrice}</p>
@@ -442,14 +557,14 @@ export default function HomePage({ locale }: HomePageProps) {
                         <p className="text-3xl font-extrabold text-slate-950 tabular-nums">{regularPrice}</p>
                       )}
                       {plan.billingCycle === 'monthly' && (
-                        <span className="text-sm font-semibold text-slate-500">{t('pricing:perMonthSuffix')}</span>
+                        <span className="text-sm font-semibold text-slate-600">{t('pricing:perMonthSuffix')}</span>
                       )}
                     </div>
                     <p className="text-xs font-semibold text-blue-700 mt-1">
                       {isPromo ? t(`pricing:plans.${plan.id}.promoCycle`) : t(`pricing:plans.${plan.id}.cycle`)}
                     </p>
                     <ul className="mt-4 space-y-2 text-sm text-slate-700">
-                      {features.slice(0, 4).map((f) => (
+                      {features.slice(0, 5).map((f) => (
                         <li key={f} className="flex items-start gap-2">
                           <CheckCircle2 className="h-4 w-4 text-blue-700 shrink-0 mt-0.5" aria-hidden="true" />
                           <span>{f}</span>
@@ -462,7 +577,7 @@ export default function HomePage({ locale }: HomePageProps) {
                     {plan.id === 'free' && (
                       <Link
                         to={ROUTE_MAP.workspace[locale]}
-                        className="w-full inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-50 transition-colors whitespace-nowrap"
+                        className="w-full inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-50 transition-colors sm:whitespace-nowrap text-center leading-snug"
                       >
                         {t('pricing:plans.free.cta')}
                       </Link>
@@ -471,7 +586,7 @@ export default function HomePage({ locale }: HomePageProps) {
                       (isPromo ? (
                         <Link
                           to={ROUTE_MAP.workspace[locale]}
-                          className="w-full inline-flex items-center justify-center rounded-lg bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-800 transition-colors whitespace-nowrap"
+                          className="w-full inline-flex items-center justify-center rounded-lg bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-800 transition-colors sm:whitespace-nowrap text-center leading-snug"
                         >
                           {t('pricing:plans.pro.promoCta')}
                         </Link>
@@ -479,14 +594,14 @@ export default function HomePage({ locale }: HomePageProps) {
                         <a
                           href={mollieUrl}
                           rel="noopener noreferrer"
-                          className="w-full inline-flex items-center justify-center rounded-lg bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-800 transition-colors whitespace-nowrap"
+                          className="w-full inline-flex items-center justify-center rounded-lg bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-800 transition-colors sm:whitespace-nowrap text-center leading-snug"
                         >
                           {t('pricing:plans.pro.cta')}
                         </a>
                       ) : (
                         <Link
                           to={ROUTE_MAP.pricing[locale]}
-                          className="w-full inline-flex items-center justify-center rounded-lg bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-800 transition-colors whitespace-nowrap"
+                          className="w-full inline-flex items-center justify-center rounded-lg bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-800 transition-colors sm:whitespace-nowrap text-center leading-snug"
                         >
                           {t('pricing:plans.pro.fallbackCta')}
                         </Link>
@@ -494,7 +609,7 @@ export default function HomePage({ locale }: HomePageProps) {
                     {plan.id === 'team' && (
                       <Link
                         to={`${ROUTE_MAP.assessment[locale]}?pkg=team`}
-                        className="w-full inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-50 transition-colors whitespace-nowrap"
+                        className="w-full inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-50 transition-colors sm:whitespace-nowrap text-center leading-snug"
                       >
                         {isPromo ? t('pricing:plans.team.promoCta') : t('pricing:plans.team.cta')}
                       </Link>
@@ -517,8 +632,8 @@ export default function HomePage({ locale }: HomePageProps) {
               </h2>
               <p className="text-sm text-slate-600 mt-1">
                 {isDe
-                  ? 'Anleitungen zu DATEV-CSVs, lokaler PDF-Extraktion und sicheren Monatsabschlüssen.'
-                  : 'Guides covering European CSV dialects, confidential PDF extraction and safe monthly closes.'}
+                  ? 'Anleitungen zu DATEV-CSVs, lokaler PDF-Extraktion, XRechnung-XML-Prüfung und sicheren Monatsabschlüssen.'
+                  : 'Guides covering European CSV dialects, confidential PDF extraction, XRechnung XML checks and safe monthly closes.'}
               </p>
             </div>
             <Link
@@ -530,7 +645,11 @@ export default function HomePage({ locale }: HomePageProps) {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {GUIDE_ARTICLES.slice(0, 3).map((article) => {
+            {[
+              GUIDE_ARTICLES[0],
+              GUIDE_ARTICLES[1],
+              GUIDE_ARTICLES.find((a) => a.id === 'check-xrechnung-locally') ?? GUIDE_ARTICLES[2],
+            ].map((article) => {
               const content = article.locales[locale];
               return (
                 <article

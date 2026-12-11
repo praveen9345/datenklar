@@ -40,9 +40,9 @@ export function ControlTotalDesigner({ locale }: ControlTotalDesignerProps) {
   return (
     <section aria-labelledby="control-total-heading" className="border border-slate-200 rounded-2xl bg-white p-5 sm:p-8 shadow-xs">
       <p className="text-xs font-semibold text-blue-700">{t('common:fictionalExampleLabel')}</p>
-      <h3 id="control-total-heading" className="text-xl sm:text-2xl font-extrabold text-slate-950 mt-1">
+      <h2 id="control-total-heading" className="text-xl sm:text-2xl font-extrabold text-slate-950 mt-1">
         {t('example:controlTotalDesigner.heading')}
-      </h3>
+      </h2>
       <p className="text-sm text-slate-600 mt-1">{t('example:controlTotalDesigner.subtitle')}</p>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
@@ -99,7 +99,7 @@ export function ControlTotalDesigner({ locale }: ControlTotalDesignerProps) {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6 tabular-nums">
         <div className="border border-slate-200 rounded-md p-4 bg-slate-50">
-          <p className="text-xs font-semibold text-slate-500">{t('example:controlTotalDesigner.sourceLabel')}</p>
+          <p className="text-xs font-semibold text-slate-600">{t('example:controlTotalDesigner.sourceLabel')}</p>
           <p className="text-base font-medium text-slate-900 mt-1">
             {formatInteger(1250, locale)} {t('example:controlTotalDesigner.recordsUnit')}
           </p>
@@ -109,7 +109,7 @@ export function ControlTotalDesigner({ locale }: ControlTotalDesignerProps) {
         </div>
 
         <div className="border border-slate-200 rounded-md p-4 bg-slate-50">
-          <p className="text-xs font-semibold text-slate-500">{t('example:controlTotalDesigner.outputLabel')}</p>
+          <p className="text-xs font-semibold text-slate-600">{t('example:controlTotalDesigner.outputLabel')}</p>
           <p className="text-base font-medium text-slate-900 mt-1">
             {formatInteger(1247, locale)} {t('example:controlTotalDesigner.validRecordsUnit')} ·{' '}
             {formatInteger(3, locale)} {t('example:controlTotalDesigner.exceptionRecordsUnit')}

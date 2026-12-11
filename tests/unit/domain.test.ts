@@ -1,9 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import {
   checkCleanupQuota,
+  checkEInvoiceBatchQuota,
+  checkEInvoiceLineQuota,
   checkPdfQuota,
   checkReportQuota,
   FREE_TIER_LIMITS,
+  getEInvoiceEntitlements,
   PRICING_PLANS,
 } from '../../src/config/pricing';
 import {
@@ -173,6 +176,40 @@ describe('Pricing Quotas, Offline Licensing, Assessment Rules & Control Totals',
       exceededMetric: 'rows',
     });
     expect(checkReportQuota(12, 50000, true).allowed).toBe(true);
+
+    expect(FREE_TIER_LIMITS.maxEInvoiceLines).toBe(100);
+    expect(checkEInvoiceLineQuota(100, false).allowed).toBe(true);
+    expect(checkEInvoiceLineQuota(101, false)).toMatchObject({
+      allowed: false,
+      exceededMetric: 'einvoiceLines',
+      actualCount: 101,
+      limitCount: 100,
+    });
+    expect(checkEInvoiceLineQuota(120, true).allowed).toBe(true);
+    expect(checkEInvoiceBatchQuota(1, false).allowed).toBe(true);
+    expect(checkEInvoiceBatchQuota(3, false)).toMatchObject({
+      allowed: false,
+      exceededMetric: 'einvoiceBatchFiles',
+      actualCount: 3,
+      limitCount: 1,
+    });
+    expect(checkEInvoiceBatchQuota(50, true).allowed).toBe(true);
+    expect(getEInvoiceEntitlements(false)).toMatchObject({
+      tier: 'free',
+      maxLines: 100,
+      maxBatchFiles: 1,
+      canBatch: false,
+      canDownloadEvidenceReports: false,
+      canViewCorrectionGuides: false,
+    });
+    expect(getEInvoiceEntitlements(true)).toMatchObject({
+      tier: 'pro',
+      maxLines: 10_000,
+      maxBatchFiles: 50,
+      canBatch: true,
+      canDownloadEvidenceReports: true,
+      canViewCorrectionGuides: true,
+    });
   });
 
   it('generates and verifies deterministic offline Pro & Team license keys cleanly', () => {
@@ -217,6 +254,12 @@ describe('Pricing Quotas, Offline Licensing, Assessment Rules & Control Totals',
     });
     expect(reviewRes.complexity).toBe('individual_review');
     expect(reviewRes.suitabilityScore).toBeLessThan(simpleRes.suitabilityScore);
+
+    const einvoiceRes = evaluateAssessment({
+      ...DEFAULT_ASSESSMENT_INPUT,
+      goal: 'einvoice_onboarding',
+    });
+    expect(einvoiceRes.likelyStarterPackage).toBe('refresh_report');
   });
 
   it('reconciles control totals with integer cents and exceptions', () => {

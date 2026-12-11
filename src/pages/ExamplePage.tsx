@@ -9,6 +9,7 @@ import { FictionalCaseStudy } from '../components/interactive/FictionalCaseStudy
 import { DataQualityPreview } from '../components/interactive/DataQualityPreview';
 import { ControlTotalDesigner } from '../components/interactive/ControlTotalDesigner';
 import { ChangeImpactChecker } from '../components/interactive/ChangeImpactChecker';
+import { EInvoiceDemo } from '../components/interactive/EInvoiceDemo';
 
 interface ExamplePageProps {
   locale: SupportedLocale;
@@ -38,6 +39,7 @@ export default function ExamplePage({ locale }: ExamplePageProps) {
           </div>
 
           <BeforeAfterDemo locale={locale} />
+          <EInvoiceDemo locale={locale} />
           <FictionalCaseStudy locale={locale} />
           <DataQualityPreview locale={locale} />
           <ControlTotalDesigner locale={locale} />

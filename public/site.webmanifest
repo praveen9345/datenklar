@@ -1,7 +1,7 @@
 {
-  "name": "TabKlar – Excel, CSV & PDF kostenlos im Browser bereinigen",
+  "name": "TabKlar – Excel, CSV, PDF & XRechnung lokal im Browser",
   "short_name": "TabKlar",
-  "description": "100 % lokale Browser-Werkzeuge für Excel- & CSV-Bereinigung, PDF-zu-Excel und Monatsberichte (DACH & EU).",
+  "description": "100 % lokale Browser-Werkzeuge für Excel-/CSV-Bereinigung, PDF-zu-Excel, Monatsberichte und XRechnung-XML-Prüfung (DACH & EU).",
   "lang": "de-DE",
   "start_url": "/de",
   "display": "standalone",

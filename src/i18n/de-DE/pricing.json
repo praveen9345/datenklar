@@ -1,9 +1,9 @@
 {
   "title": "Klare, faire Preise — monatlich kündbar",
-  "subtitle": "Starten Sie kostenlos direkt im Browser. Für große Exporte bis 100.000 Zeilen, mehrseitige PDFs oder maßgeschneiderte Team-Vorlagen wählen Sie flexibel Pro-Pass oder Team & Vorlage.",
+  "subtitle": "Starten Sie kostenlos direkt im Browser. Für große Exporte bis 100.000 Zeilen, mehrseitige PDFs, 50-XML-E-Rechnungsstapel oder Team-Vorlagen wählen Sie flexibel Pro-Pass oder Team & Vorlage.",
   "promoEyebrow": "0 € Start-Aktion · Befristet",
   "promoTitle": "Klare, faire Preise — 0 € Start-Aktion",
-  "promoSubtitle": "Alle drei Werkzeuge sind aktuell kostenlos. Bis zu 100.000 Zeilen und 250 PDF-Seiten für 0 € testen.",
+  "promoSubtitle": "Alle vier Werkzeuge sind aktuell kostenlos. Bis zu 100.000 Zeilen, 250 PDF-Seiten & 10.000 E-Rechnungs-Positionen für 0 € testen.",
   "bindingNotice": "100 % lokal im Browser (DSGVO-konform) · Jederzeit monatlich kündbar · 20 % Rabatt bei jährlicher Abrechnung.",
   "promoBindingNotice": "100 % lokal im Browser · Keine Registrierung · Pro-Limits automatisch freigeschaltet.",
   "billingToggle": {
@@ -15,21 +15,21 @@
   "promoPlanTag": "0 € Start-Aktion",
   "teamRegularTag": "B2B-Team",
   "regularPriceAria": "Regulärer Preis {{price}}",
-  "vatFooterNote": "Während der Start-Aktion sind Pro-Limits (100.000 Zeilen & 250 PDF-Seiten) automatisch kostenlos aktiv · Reguläre Preise später zzgl. gesetzl. USt.",
+  "vatFooterNote": "Während der Start-Aktion sind Pro-Limits (100.000 Zeilen, 250 PDF-Seiten & 10.000 E-Rechnungs-Positionen) automatisch kostenlos aktiv · Reguläre Preise später zzgl. gesetzl. USt.",
   "workspaceBanner": {
     "title": "Sofort kostenlos im Browser starten (0 €)",
-    "description": "Excel-/CSV-Bereinigung bis 1.000 Zeilen, PDF-Tabellen bis 5 Seiten und Monatsberichte bis 5 Dateien laufen lokal ohne Anmeldung.",
+    "description": "Excel-/CSV-Bereinigung bis 1.000 Zeilen, PDF-Tabellen bis 5 Seiten, Monatsberichte bis 5 Dateien und einzelne XML-E-Rechnungen bis 100 Positionen laufen lokal ohne Anmeldung.",
     "promoTitle": "Sofort kostenlos mit vollen Pro-Limits starten (0 €)",
-    "promoDescription": "Vorübergehend für alle freigeschaltet: bis 100.000 Zeilen, bis 250 PDF-Seiten (inkl. lokalem OCR) und unbegrenzte Monatsberichte ohne Anmeldung.",
+    "promoDescription": "Vorübergehend für alle freigeschaltet: bis 100.000 Zeilen, 250 PDF-Seiten (inkl. OCR), unbegrenzte Berichte sowie XRechnung-Stapelprüfung & Nachweisberichte ohne Anmeldung.",
     "cta": "Datenwerkzeug öffnen"
   },
   "recommendedBadge": "Am beliebtesten",
   "licenseBox": {
     "heading": "Pro- oder Team-Schlüssel aktivieren",
     "description": "Sie haben bereits einen Aktivierungsschlüssel nach Ihrer Buchung erhalten? Geben Sie ihn hier ein, um alle Browser-Limits auf diesem Gerät sofort freizuschalten.",
-    "promoDescription": "Alle Pro-Limits (100.000 Zeilen, 250 PDF-Seiten & unbegrenzte Berichte) sind während der Start-Aktion automatisch für 0 € aktiv. Einen vorhandenen Offline-Schlüssel können Sie hier optional zusätzlich hinterlegen.",
+    "promoDescription": "Alle Pro-Limits (100.000 Zeilen, 250 PDF-Seiten, unbegrenzte Berichte sowie XRechnung-Nachweise, Korrektur-Leitfäden & Stapelprüfung bis 50 XMLs) sind während der Start-Aktion automatisch für 0 € aktiv.",
     "activeTitle": "{{tier}} auf diesem Gerät aktiv",
-    "activeDetail": "Schlüssel {{key}} · Bis 100.000 Zeilen, unbegrenzte PDF-Seiten & Berichte freigeschaltet.",
+    "activeDetail": "Schlüssel {{key}} · Bis 100.000 Zeilen, 250 PDF-Seiten, 10.000 E-Rechnungs-Positionen & Stapelprüfung freigeschaltet.",
     "placeholder": "TKPRO-XXXX-XXXX-XXXX",
     "activateButton": "Schlüssel aktivieren",
     "deactivateButton": "Schlüssel entfernen",
@@ -44,17 +44,17 @@
       "promoCycle": "Dauerhaft kostenlos · Basis-Tarif",
       "audience": "Ideal für tägliche Prüfungen und kleine bis mittlere Exporte",
       "features": [
+        "E-Rechnung prüfen (XRechnung 3.0.2 & EN 16931): Einzel-XML bis 100 Positionen inkl. Regel-IDs & Rechenprüfung",
         "Excel- & CSV-Bereinigung bis 1.000 Zeilen pro Datei",
         "PDF-zu-Excel bis 5 Seiten pro Dokument",
         "Monatsbericht-Konsolidierung bis 5 Quelldateien",
-        "Cent-genauer Kontrollsummen-Abgleich & Excel-Export",
         "100 % lokale Verarbeitung im Browser"
       ],
       "promoFeatures": [
+        "E-Rechnung prüfen: bis 10.000 Positionen, 50-XML-Stapel, Nachweisberichte & DE/EN-Leitfäden",
         "Excel- & CSV-Bereinigung bis 100.000 Zeilen pro Datei",
         "PDF-zu-Excel bis 250 Seiten inkl. lokalem OCR",
         "Unbegrenzte Quelldateien & JSON-Berichtsrezepte",
-        "Cent-genauer Kontrollsummen-Abgleich & Excel-Export",
         "100 % lokale Verarbeitung im Browser ohne Konto"
       ],
       "cta": "Kostenlos im Browser starten"
@@ -67,13 +67,13 @@
       "annualCycle": "48 € jährlich (-20 %) · 2 Monate geschenkt",
       "promoCycle": "Regulär 5 € / Monat · Sofort freigeschaltet",
       "promoAnnualCycle": "Regulär 4 € / Monat (48 € / Jahr) · Sofort aktiv",
-      "audience": "Für Buchhaltung, E-Commerce & KMU mit großen Monatsabschlüssen und langen PDFs",
+      "audience": "Für Buchhaltung, E-Commerce & KMU mit großen Monatsabschlüssen und E-Rechnungen",
       "features": [
-        "Bis zu 100.000 Zeilen pro Datei lokal im Browser",
+        "E-Rechnung Pro: JSON-/HTML-Prüfnachweise, DE/EN-Korrektur-Leitfäden, 10.000 Positionen & 50er-XML-Stapel",
+        "Bis zu 100.000 Zeilen pro Excel-/CSV-Datei lokal im Browser",
         "Bis zu 250 PDF-Seiten inkl. lokalem Stapel-OCR (DE & EN)",
-        "Unbegrenzte Quelldateien für Monatsberichte",
-        "Wiederverwendbare Berichtsrezepte (.json) speichern & laden",
-        "Alle laufenden Engine-Updates & Formate inklusive"
+        "Unbegrenzte Quelldateien & wiederverwendbare JSON-Berichtsrezepte",
+        "Alle laufenden Regel- & Engine-Updates inklusive"
       ],
       "cta": "Pro-Pass buchen (5 € / Monat)",
       "fallbackCta": "Pro-Pass anfragen (5 € / Monat)",
@@ -83,17 +83,17 @@
       "name": "TEAM & VORLAGE",
       "price": "29 €",
       "annualPrice": "23 €",
-      "cycle": "Monatlich kündbar · Bis zu 5 Arbeitsplätze & Rechnungskauf",
-      "annualCycle": "276 € jährlich (-20 %) · Bis zu 5 Arbeitsplätze",
-      "promoCycle": "Regulär 29 € / Monat · Bis zu 5 Arbeitsplätze & Vorlagen",
+      "cycle": "Monatlich kündbar · 5 Arbeitsplätze, Onboarding & Rechnungskauf",
+      "annualCycle": "276 € jährlich (-20 %) · 5 Arbeitsplätze & Onboarding",
+      "promoCycle": "Regulär 29 € / Monat · 5 Arbeitsplätze & B2B-Onboarding",
       "promoAnnualCycle": "Regulär 23 € / Monat (276 € / Jahr) · 5 Plätze",
-      "audience": "Für Teams in DACH & EU mit gemeinsamen Berichtsrezepten, DATEV-Exporten & Vorlagenpflege",
+      "audience": "Für Teams in DACH & EU mit gemeinsamen Berichtsrezepten, B2B-XRechnung-Onboarding & Rechnungskauf",
       "features": [
-        "Bis zu 5 Pro-Arbeitsplätze für Ihr Team",
+        "5 Pro-Arbeitsplätze für E-Rechnung, Excel, PDF & Monatsberichte",
+        "B2B-XRechnung- & ERP-Export-Onboarding inkl. Fehleranalyse",
         "Individuelle Berichtsrezepte & Power-Query-Vorlagen eingerichtet",
-        "Laufende Anpassung bei geänderten Lieferanten- oder Shop-Spalten",
-        "Kauf auf Rechnung mit ausgewiesener USt. & AVV-Unterlagen",
-        "Direkter E-Mail-Support auf Deutsch & Englisch"
+        "Laufende Anpassung bei geänderten Lieferanten- oder ERP-Spalten",
+        "Kauf auf Rechnung mit ausgewiesener USt. & AVV-Unterlagen"
       ],
       "cta": "Team & Vorlage auf Rechnung anfragen",
       "promoCta": "Kostenlose Team-Einrichtung anfragen (0 €)",
@@ -109,7 +109,7 @@
       },
       {
         "title": "DSGVO-Sicherheit ohne Cloud-Upload",
-        "text": "Alle drei Werkzeuge laufen zu 100 % auf Ihrem PC. Kein fremder Server sieht Ihre Rechnungen oder Kundendaten."
+        "text": "Alle vier Werkzeuge laufen zu 100 % auf Ihrem PC. Kein fremder Server sieht Ihre Rechnungen oder Kundendaten."
       },
       {
         "title": "Direkte Team- & Vorlagen-Anfrage per E-Mail",

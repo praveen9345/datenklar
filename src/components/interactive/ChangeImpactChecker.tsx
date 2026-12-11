@@ -31,9 +31,9 @@ export function ChangeImpactChecker() {
 
   return (
     <section aria-labelledby="change-impact-heading" className="border border-slate-200 rounded-2xl bg-white p-5 sm:p-8 shadow-xs">
-      <h3 id="change-impact-heading" className="text-xl sm:text-2xl font-extrabold text-slate-950">
+      <h2 id="change-impact-heading" className="text-xl sm:text-2xl font-extrabold text-slate-950">
         {t('changeImpact.heading')}
-      </h3>
+      </h2>
       <p className="text-sm text-slate-600 mt-1">{t('changeImpact.subtitle')}</p>
 
       <div className="mt-5 max-w-md">
@@ -61,7 +61,7 @@ export function ChangeImpactChecker() {
         </div>
 
         <div className="rounded-md border border-slate-200 bg-slate-50 p-4">
-          <p className="text-xs font-semibold text-slate-500">{t('changeImpact.labels.classification')}</p>
+          <p className="text-xs font-semibold text-slate-600">{t('changeImpact.labels.classification')}</p>
           <p className="text-sm font-semibold text-slate-900 mt-1">
             {tDyn(t, `changeImpact.classifications.${result.maintenanceClassKey}`)}
           </p>

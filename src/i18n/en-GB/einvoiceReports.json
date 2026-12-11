@@ -1,0 +1,20 @@
+{
+  "title": "Technical Validation Evidence Report",
+  "lead": "This deterministic report records the bundled rule-set version, SHA-256 checksums, official rule results, and exact arithmetic reconciliation generated locally without server upload.",
+  "limitationHeading": "Validation scope & disclaimer",
+  "limitationNotice": "Technical validation, not legal or tax advice. TabKlar checks the file against the stated technical rule sets and additional plausibility rules. A technically valid result does not guarantee factual correctness, acceptance by the recipient, or tax recognition.",
+  "privacyNotice": "Privacy default: downloaded JSON/HTML evidence reports omit extracted invoice fields unless you explicitly tick the opt-in checkbox below.",
+  "metadataCaption": "Validation evidence version and checksum metadata",
+  "fields": {
+    "tabklarVersion": "TabKlar app version",
+    "engineVersion": "Validator engine version",
+    "guideVersion": "Correction guide revision",
+    "bundleManifest": "Bundled rule set",
+    "bundleSha256": "Rule bundle SHA-256",
+    "fileSha256": "Validated XML SHA-256",
+    "classification": "Technical classification",
+    "extractedIncluded": "Extracted invoice values in downloads",
+    "yes": "Yes (explicitly opted in)",
+    "no": "No (redacted by default)"
+  }
+}

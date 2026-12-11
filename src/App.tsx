@@ -9,18 +9,37 @@ import { setActiveLocale } from './i18n/index';
 import { persistLocalePreference, resolveInitialLocale } from './i18n/localeConfig';
 import { normalizePathname, ROUTE_MAP } from './i18n/routeMap';
 
+import HomePage from './pages/HomePage';
+
+function lazyWithRetry<T extends React.ComponentType<any>>(
+  importer: () => Promise<{ default: T }>
+): React.LazyExoticComponent<T> {
+  return React.lazy(async () => {
+    try {
+      return await importer();
+    } catch (firstError) {
+      await new Promise((resolve) => setTimeout(resolve, 600));
+      try {
+        return await importer();
+      } catch {
+        throw firstError;
+      }
+    }
+  });
+}
+
 // Route-level code splitting so admin code is never loaded on public pages
-const HomePage = React.lazy(() => import('./pages/HomePage'));
-const ServicesOverviewPage = React.lazy(() => import('./pages/ServicesOverviewPage'));
-const ServiceDetailPage = React.lazy(() => import('./pages/ServiceDetailPage'));
-const AssessmentWizardPage = React.lazy(() => import('./pages/AssessmentWizardPage'));
-const PricingPage = React.lazy(() => import('./pages/PricingPage'));
-const ExamplePage = React.lazy(() => import('./pages/ExamplePage'));
-const LegalPage = React.lazy(() => import('./pages/LegalPages'));
-const ThankYouPage = React.lazy(() => import('./pages/ThankYouPage'));
-const WorkspacePage = React.lazy(() => import('./pages/WorkspacePage'));
-const GuidesPage = React.lazy(() => import('./pages/GuidesPage'));
-const ArticlePage = React.lazy(() => import('./pages/ArticlePage'));
+const ServicesOverviewPage = lazyWithRetry(() => import('./pages/ServicesOverviewPage'));
+const ServiceDetailPage = lazyWithRetry(() => import('./pages/ServiceDetailPage'));
+const AssessmentWizardPage = lazyWithRetry(() => import('./pages/AssessmentWizardPage'));
+const PricingPage = lazyWithRetry(() => import('./pages/PricingPage'));
+const ExamplePage = lazyWithRetry(() => import('./pages/ExamplePage'));
+const LegalPage = lazyWithRetry(() => import('./pages/LegalPages'));
+const ThankYouPage = lazyWithRetry(() => import('./pages/ThankYouPage'));
+const WorkspacePage = lazyWithRetry(() => import('./pages/WorkspacePage'));
+const GuidesPage = lazyWithRetry(() => import('./pages/GuidesPage'));
+const ArticlePage = lazyWithRetry(() => import('./pages/ArticlePage'));
+const EInvoiceValidatorPage = lazyWithRetry(() => import('./pages/EInvoiceValidatorPage'));
 
 function LocaleSync({ locale, children }: { locale: SupportedLocale; children: React.ReactNode }) {
   useEffect(() => {
@@ -55,6 +74,56 @@ function LoadingFallback() {
   );
 }
 
+class RouteErrorBoundary extends React.Component<
+  { pathname: string; children: React.ReactNode },
+  { hasError: boolean; lastPathname: string }
+> {
+  constructor(props: { pathname: string; children: React.ReactNode }) {
+    super(props);
+    this.state = { hasError: false, lastPathname: props.pathname };
+  }
+
+  static getDerivedStateFromError(): { hasError: boolean } {
+    return { hasError: true };
+  }
+
+  static getDerivedStateFromProps(
+    nextProps: { pathname: string },
+    prevState: { hasError: boolean; lastPathname: string }
+  ) {
+    if (nextProps.pathname !== prevState.lastPathname) {
+      return { hasError: false, lastPathname: nextProps.pathname };
+    }
+    return null;
+  }
+
+  render() {
+    if (this.state.hasError) {
+      const isDe = !this.props.pathname.startsWith('/en');
+      return (
+        <div className="mx-auto max-w-xl px-4 py-16 text-center space-y-4" role="alert">
+          <h1 className="text-xl font-bold text-slate-900">
+            {isDe ? 'Ansicht konnte nicht geladen werden' : 'Could not load this view'}
+          </h1>
+          <p className="text-sm text-slate-600">
+            {isDe
+              ? 'Bitte laden Sie die Seite neu, um die aktuelle Ansicht abzurufen.'
+              : 'Please reload the page to load the latest view.'}
+          </p>
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            className="inline-flex items-center rounded-xl bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800 cursor-pointer"
+          >
+            {isDe ? 'Seite neu laden' : 'Reload page'}
+          </button>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 export function AppRoutes() {
   const location = useLocation();
   if (location.pathname.length > 1 && location.pathname.endsWith('/')) {
@@ -64,8 +133,9 @@ export function AppRoutes() {
 
   return (
     <FeedbackProvider>
-      <Suspense fallback={<LoadingFallback />}>
-        <Routes>
+      <RouteErrorBoundary pathname={location.pathname}>
+        <Suspense fallback={<LoadingFallback />}>
+          <Routes>
           <Route path="/" element={<RootRedirect />} />
 
         {/* German Routes */}
@@ -114,6 +184,14 @@ export function AppRoutes() {
           element={
             <LocaleSync locale="de-DE">
               <WorkspacePage locale="de-DE" />
+            </LocaleSync>
+          }
+        />
+        <Route
+          path="/de/werkzeug/e-rechnung-pruefen"
+          element={
+            <LocaleSync locale="de-DE">
+              <EInvoiceValidatorPage locale="de-DE" />
             </LocaleSync>
           }
         />
@@ -232,6 +310,14 @@ export function AppRoutes() {
           }
         />
         <Route
+          path="/en/tool/e-invoice-validator"
+          element={
+            <LocaleSync locale="en-GB">
+              <EInvoiceValidatorPage locale="en-GB" />
+            </LocaleSync>
+          }
+        />
+        <Route
           path="/en/guides"
           element={
             <LocaleSync locale="en-GB">
@@ -299,7 +385,8 @@ export function AppRoutes() {
         {/* Fallback for malformed language prefixes */}
         <Route path="*" element={<RootRedirect fromUnknownPath />} />
       </Routes>
-    </Suspense>
+        </Suspense>
+      </RouteErrorBoundary>
     </FeedbackProvider>
   );
 }

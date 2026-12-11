@@ -1,0 +1,12 @@
+{
+  "name": "UNTDID 2005 Date Event Code",
+  "version": "EN 16931 1.3.16",
+  "sourceRuleIds": [
+    "BR-CL-06"
+  ],
+  "codes": [
+    "3",
+    "35",
+    "432"
+  ]
+}

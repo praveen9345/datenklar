@@ -1,6 +1,11 @@
 import type { PackageId } from '../config/pricing';
 
-export type GoalOption = 'excel_cleanup' | 'pdf_to_excel' | 'report_automation' | 'unsure';
+export type GoalOption =
+  | 'excel_cleanup'
+  | 'pdf_to_excel'
+  | 'report_automation'
+  | 'einvoice_onboarding'
+  | 'unsure';
 export type FrequencyOption = 'one_off' | 'weekly' | 'monthly' | 'quarterly' | 'irregular';
 export type TimeSpentOption = 'under_30m' | '30_to_60m' | '1_to_3h' | '3_to_8h' | 'over_8h';
 export type FileTypeOption = 'xlsx' | 'xls' | 'csv' | 'pdf' | 'image' | 'other';
@@ -240,8 +245,13 @@ export function evaluateAssessment(input: AssessmentInput): AssessmentResult {
     }
   }
 
-  // Report automation rules
-  const isAutomation = input.goal === 'report_automation' || input.frequency === 'monthly' || input.frequency === 'weekly' || input.frequency === 'quarterly';
+  // Report automation & B2B onboarding rules
+  const isAutomation =
+    input.goal === 'report_automation' ||
+    input.goal === 'einvoice_onboarding' ||
+    input.frequency === 'monthly' ||
+    input.frequency === 'weekly' ||
+    input.frequency === 'quarterly';
   if (isAutomation) {
     if (input.sourceSystemsCount > 1 || input.fileCount > 1) {
       elevate('medium');
@@ -378,7 +388,7 @@ export function evaluateAssessment(input: AssessmentInput): AssessmentResult {
   }
 
   let likelyStarterPackage: PackageId = 'excel_rescue';
-  if (input.goal === 'report_automation') {
+  if (input.goal === 'report_automation' || input.goal === 'einvoice_onboarding') {
     likelyStarterPackage = 'refresh_report';
   } else if (input.goal === 'pdf_to_excel' || input.fileType === 'pdf') {
     likelyStarterPackage = 'pdf_data_rescue';

@@ -3,23 +3,31 @@
   "items": [
     {
       "q": "Welche Dateien können direkt im Browser verarbeitet werden?",
-      "a": "Im Browser-Werkzeug werden Excel-Dateien (.xlsx), CSV-Exporte (.csv, .txt) und PDF-Dokumente (.pdf) lokal ausgewertet. Makro-Dateien (.xlsm) und ausführbare Dateien werden aus Sicherheitsgründen blockiert."
+      "a": "Im Browser-Werkzeug werden Excel-Dateien (.xlsx), CSV-Exporte (.csv, .tsv, .txt), PDF-Dokumente (.pdf) sowie reine XML-E-Rechnungen (.xml: UBL 2.1 Invoice/CreditNote & UN/CEFACT CII D16B) lokal ausgewertet. Makro-Dateien (.xlsm), ausführbare Dateien und schädliche XML-Konstrukte (DTD/XXE) werden aus Sicherheitsgründen blockiert."
+    },
+    {
+      "q": "Was prüft die lokale E-Rechnungsprüfung für XRechnung und EN 16931?",
+      "a": "Der Prüfer kontrolliert reine XML-Rechnungen deterministisch direkt im Web Worker gegen das gebündelte XSD-Schema (UBL 2.1 / CII D16B), offizielle CEN EN 16931- und XRechnung-3.0.2-Schematron-Regeln sowie exakte Dezimalarithmetik über decimal.js. Es handelt sich um eine technische Vorprüfung ohne Rechts-, Steuer- oder Annahmegarantie."
+    },
+    {
+      "q": "Unterstützt TabKlar auch ZUGFeRD- oder Factur-X-PDFs?",
+      "a": "Nein. In der aktuellen Version v1.0 unterstützt der E-Rechnungsprüfer ausschließlich reine XML-Dateien (.xml). Hochgeladene PDF-Dateien oder ZUGFeRD-/Factur-X-Hybrid-PDFs werden ausdrücklich abgelehnt."
     },
     {
       "q": "Funktioniert jede PDF-Datei?",
       "a": "Nein. Textbasierte PDFs mit klarer Tabellenstruktur werden per präziser Koordinaten-Erkennung sehr genau ausgelesen. Bei eingescannten Belegen hilft optionales lokales Browser-OCR; handschriftliche oder stark verschachtelte Layouts müssen im Einzelfall geprüft werden."
     },
     {
-      "q": "Können gescannte PDFs verarbeitet werden?",
-      "a": "Gescannte PDFs werden direkt lokal im Browser per Texterkennung (OCR) und automatischer Konfidenzprüfung ausgelesen. Werte mit geringer Erkennungssicherheit werden automatisch zur Bestätigung markiert."
-    },
-    {
       "q": "Was passiert mit meinen Dateien?",
-      "a": "Alle Bereinigungen, PDF-Extraktionen und Monatsberichte laufen zu 100 % lokal auf Ihrem eigenen Gerät im Browser. Keine Datei wird an einen Server übertragen. Nur bei freiwilligen Team-Anfragen gilt unsere 14-tägige Löschfrist für übermittelte Hinweise."
+      "a": "Alle Bereinigungen, PDF-Extraktionen, Monatsberichte und E-Rechnungsprüfungen laufen zu 100 % lokal auf Ihrem eigenen Gerät im Browser. Keine Datei verlässt Ihren Rechner, und es landen keine Rechnungsfelder in Cookies, localStorage oder Logs."
     },
     {
       "q": "Was ist dauerhaft kostenlos und wofür gibt es den Pro-Pass?",
-      "a": "Während unserer aktuellen Start-Aktion (0 €) sind alle Pro-Funktionen ohne Konto freigeschaltet: bis 100.000 Zeilen pro Datei, bis 250 PDF-Seiten inkl. lokalem OCR und unbegrenzte Monatsberichte. Regulär liegt die kostenlose Basis bei 1.000 Zeilen / 5 PDF-Seiten, der Pro-Pass bei 5 € / Monat und Team & Vorlage bei 29 € / Monat."
+      "a": "Während der aktuellen 0-€-Start-Aktion sind alle Pro-Funktionen ohne Konto freigeschaltet: bis 100.000 Excel-Zeilen, 250 PDF-Seiten, unbegrenzte Berichte sowie bei E-Rechnungen bis 10.000 Positionen, 50-XML-Stapel, JSON-/HTML-Prüfnachweise & DE/EN-Korrektur-Leitfäden. Regulär umfasst Free 1.000 Zeilen / 5 PDF-Seiten / Einzel-XML bis 100 Positionen, Pro-Pass 5 € / Monat und Team & Vorlage 29 € / Monat (inkl. 5 Plätzen & Onboarding)."
+    },
+    {
+      "q": "Können gescannte PDFs verarbeitet werden?",
+      "a": "Gescannte PDFs werden direkt lokal im Browser per Texterkennung (OCR) und automatischer Konfidenzprüfung ausgelesen. Werte mit geringer Erkennungssicherheit werden automatisch zur Bestätigung markiert."
     },
     {
       "q": "Muss ich Microsoft 365 besitzen?",

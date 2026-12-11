@@ -1,0 +1,184 @@
+{
+  "summary": {
+    "resultHeading": "Local XML Validation Report",
+    "technicalResultLabel": "Technical result:",
+    "profileConflictNotice": "Profile conflict notice: you selected target profile {{selected}}, whereas the file declares {{detected}}. Rules ran under {{effective}}.",
+    "profileLabel": "Detected profile",
+    "selectedTargetLabel": "Target:",
+    "syntaxLabel": "Syntax & document type",
+    "documentTypeLabel": "Type:",
+    "bundleLabel": "Rule bundle",
+    "timestampLabel": "Validated at",
+    "checksumLabel": "Bundle SHA-256",
+    "fileChecksumLabel": "File SHA-256",
+    "recipientNote": "Limitation: recipient-specific or bespoke industry portal rules are not checked."
+  },
+  "classifications": {
+    "TECHNICALLY_INVALID": "Technically invalid",
+    "NOT_READY_FOR_AUTOMATED_ACCEPTANCE": "Not ready for automated acceptance",
+    "TECHNICALLY_VALID_WITH_WARNINGS": "Technically valid with warnings",
+    "TECHNICALLY_VALID": "Technically valid",
+    "RECIPIENT_REQUIREMENTS_UNKNOWN": "Recipient requirements not checked",
+    "UNSUPPORTED_PROFILE": "Profile is not supported",
+    "SECURITY_REJECTED": "File rejected for security reasons"
+  },
+  "classificationMeanings": {
+    "TECHNICALLY_INVALID": "At least one XSD schema, EN 16931, or XRechnung error/fatal violation was found. Fix the reported findings in your source XML.",
+    "NOT_READY_FOR_AUTOMATED_ACCEPTANCE": "Technical automation readiness is blocked (for example due to schema errors or a profile target conflict).",
+    "TECHNICALLY_VALID_WITH_WARNINGS": "Zero official errors, but one or more official warnings or TabKlar plausibility advisories were raised.",
+    "TECHNICALLY_VALID": "Zero errors or warnings across the bundled versioned rule sets (XSD, EN 16931 / XRechnung 3.0) and exact decimal arithmetic checks.",
+    "RECIPIENT_REQUIREMENTS_UNKNOWN": "Base syntax conformance ran cleanly, while recipient-specific requirements could not be evaluated.",
+    "UNSUPPORTED_PROFILE": "The declared specification identifier (BT-24) does not match any bundled KoSIT scenario (e.g. legacy ZUGFeRD 1.0 or unknown extension).",
+    "SECURITY_REJECTED": "The file was rejected by the pre-parse security safety gate."
+  },
+  "counters": {
+    "officialErrors": "Official errors",
+    "officialWarnings": "Official warnings",
+    "schemaErrors": "Schema errors",
+    "plausibilityNotices": "TabKlar advisories"
+  },
+  "actions": {
+    "downloadJson": "Download JSON validation report",
+    "downloadHtml": "Download HTML validation report",
+    "printReport": "Print report",
+    "validateAnother": "Validate another file",
+    "deleteSessionData": "Delete session data",
+    "includeExtractedToggle": "Include selected extracted invoice values (such as invoice number, parties, and totals) in downloaded JSON/HTML evidence reports"
+  },
+  "tabs": {
+    "ariaLabel": "Validation report sections",
+    "overview": "Overview",
+    "errors": "Errors",
+    "warnings": "Warnings",
+    "corrections": "Correction Guide",
+    "invoiceData": "Invoice Data",
+    "arithmetic": "Arithmetic",
+    "evidence": "Evidence Report",
+    "privacy": "Privacy"
+  },
+  "overview": {
+    "codeListHeading": "Bundled CEN Code-List Verification",
+    "noCodeListChecks": "No applicable code-list checks for this document.",
+    "codeListCaption": "Code-list checks derived from invoice elements",
+    "codeColTerm": "Term (BT)",
+    "codeColList": "Code list",
+    "codeColSupplied": "Supplied code",
+    "codeColStatus": "Status",
+    "codeColAlternatives": "Example valid codes",
+    "valid": "Valid",
+    "invalid": "Invalid"
+  },
+  "findings": {
+    "heading": "Detailed Rule Findings",
+    "filterAll": "All",
+    "filterOfficial": "Official rule sets",
+    "filterPlausibility": "TabKlar plausibility",
+    "empty": "No findings match this filter.",
+    "showDetails": "Show details & location",
+    "hideDetails": "Hide details",
+    "sourceLabel": "Rule source",
+    "severityLabel": "Severity",
+    "ruleIdLabel": "Rule ID",
+    "locationLabel": "XPath location",
+    "testExprLabel": "Test expression",
+    "businessTermsLabel": "Affected Business Terms",
+    "guideMeaningLabel": "Meaning",
+    "guideCausesLabel": "Likely causes",
+    "guideStepsLabel": "Step-by-step fix",
+    "guideDocsLabel": "Specification references",
+    "guideReviewedLabel": "Curated & reviewed",
+    "markCorrected": "Mark as fixed in this session",
+    "unmarkCorrected": "Mark as open again",
+    "noGuideAvailable": "No curated guide is mapped for this specific rule ID yet. Follow the official rule message and XPath location above."
+  },
+  "invoiceData": {
+    "heading": "Extracted Invoice Data (Volatile RAM Only)",
+    "previewHidden": "Invoice data preview was turned off before running validation.",
+    "enablePreviewButton": "Show preview for this session",
+    "summaryCaption": "Summary of key EN 16931 header fields",
+    "fields": {
+      "invoiceNumber": "Invoice number (BT-1)",
+      "issueDate": "Issue date (BT-2)",
+      "dueDate": "Due date (BT-9)",
+      "typeCode": "Invoice type code (BT-3)",
+      "currency": "Currency code (BT-5)",
+      "buyerReference": "Buyer reference / Leitweg-ID (BT-10)",
+      "seller": "Seller (BT-27 / BT-40)",
+      "sellerVat": "Seller VAT ID (BT-31)",
+      "sellerEndpoint": "Seller electronic endpoint (BT-34)",
+      "buyer": "Buyer (BT-44 / BT-55)",
+      "buyerEndpoint": "Buyer electronic endpoint (BT-49)",
+      "iban": "Payee IBAN (BT-84)",
+      "lineCount": "Total invoice lines"
+    },
+    "taxCaption": "VAT breakdown summary (BG-23)",
+    "taxCols": {
+      "category": "Category",
+      "rate": "VAT rate %",
+      "taxable": "Taxable base",
+      "tax": "Tax amount"
+    },
+    "linesCaption": "Invoice line preview (BG-25)",
+    "linesTruncatedNotice": "Preview shows the first 100 of {{count}} lines for UI responsiveness. All lines were reconciled deterministically.",
+    "lineCols": {
+      "id": "Line",
+      "name": "Item name",
+      "qty": "Quantity",
+      "price": "Net price",
+      "net": "Line net",
+      "vat": "VAT"
+    }
+  },
+  "arithmetic": {
+    "heading": "Exact Decimal Arithmetic Reconciliation (decimal.js)",
+    "intro": "Every line, VAT subtotal, and header total is reconciled with arbitrary-precision decimal arithmetic against EN 16931 tolerances.",
+    "noChecks": "No arithmetic checks available for this file.",
+    "caption": "Exact decimal arithmetic check results",
+    "cols": {
+      "check": "Check",
+      "supplied": "Supplied XML value",
+      "calculated": "Exact calculated",
+      "diff": "Difference",
+      "tolerance": "Tolerance",
+      "status": "Status"
+    },
+    "passed": "Matched",
+    "failed": "Mismatch"
+  },
+  "privacyTab": {
+    "heading": "Verifiable Local Execution Without Data Leakage",
+    "lead": "TabKlar runs all XML safety scans, XSD schema checks, and Schematron transformations inside an isolated browser Web Worker on your machine.",
+    "checks": [
+      "Zero transmission of XML bytes, filenames, or extracted invoice values to any server",
+      "Zero invoice values written to localStorage, sessionStorage, cookies, IndexedDB, or Service Worker caches",
+      "Zero sensitive invoice strings printed to browser console or telemetry",
+      "Worker byte buffers are overwritten with zeroes immediately after completion; 'Delete session data' wipes volatile memory instantly"
+    ],
+    "deleteNotice": "Clicking 'Delete session data' terminates the Web Worker, revokes temporary download object URLs, and clears all volatile session state."
+  },
+  "stages": {
+    "file_gate": "1/10 Running file & safety gate…",
+    "secure_parse": "2/10 Checking UTF-8, XXE & limits…",
+    "syntax_detection": "3/10 Detecting syntax & profile…",
+    "schema_validation": "4/10 Running XSD schema check…",
+    "en16931_validation": "5/10 Running EN 16931 Schematron…",
+    "profile_validation": "6/10 Running XRechnung 3.0 Schematron…",
+    "arithmetic_validation": "7/10 Reconciling decimal math & code lists…",
+    "plausibility_validation": "8/10 Running TabKlar plausibility rules…",
+    "correction_guide": "9/10 Attaching curated correction guides…",
+    "report_generation": "10/10 Finalising deterministic report…"
+  },
+  "progressAnnouncement": "Step {{current}} of {{total}}: {{stageLabel}}",
+  "licensing": {
+    "limitTitle": "Pro Pass capability (regularly €5 / month)",
+    "limitLinesMsg": "This invoice contains {{actual}} line items. The Free tier validates single XMLs up to {{limit}} lines.",
+    "limitBatchFilesMsg": "You selected {{actual}} files. Sequential local batch validation (up to 50 XMLs) requires Pro Pass (Free: {{limit}} file).",
+    "limitEvidenceReportsMsg": "Downloadable JSON/HTML validation evidence reports and printing unlock with Pro Pass or Team & Custom.",
+    "limitCorrectionGuidesMsg": "Step-by-step DE/EN correction instructions for rule findings unlock with Pro Pass or Team & Custom.",
+    "unlockCta": "Get Pro Pass (€5 / month)",
+    "keyPlaceholder": "TKPRO-XXXX-XXXX-XXXX",
+    "activatePrompt": "Enter Pro or Team key",
+    "activateBtn": "Unlock",
+    "invalidKey": "Invalid license key format. Please check the full key (e.g. TKPRO-XXXX-XXXX-XXXX)."
+  }
+}

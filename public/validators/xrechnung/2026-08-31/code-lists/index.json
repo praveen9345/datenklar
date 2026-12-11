@@ -1,0 +1,125 @@
+{
+  "generatedFrom": "EN16931-UBL-codes.sch",
+  "version": "1.3.16",
+  "lists": {
+    "untdid_1001": {
+      "name": "UNTDID 1001 Document Type Code",
+      "version": "D20B / EN 16931 1.3.16",
+      "count": 62,
+      "sourceRuleIds": [
+        "BR-CL-01"
+      ]
+    },
+    "iso4217": {
+      "name": "ISO 4217 Currency Code",
+      "version": "EN 16931 1.3.16",
+      "count": 178,
+      "sourceRuleIds": [
+        "BR-CL-03",
+        "BR-CL-04",
+        "BR-CL-05"
+      ]
+    },
+    "untdid_2005": {
+      "name": "UNTDID 2005 Date Event Code",
+      "version": "EN 16931 1.3.16",
+      "count": 3,
+      "sourceRuleIds": [
+        "BR-CL-06"
+      ]
+    },
+    "untdid_1153": {
+      "name": "UNTDID 1153 Object Identifier Scheme",
+      "version": "EN 16931 1.3.16",
+      "count": 818,
+      "sourceRuleIds": [
+        "BR-CL-07"
+      ]
+    },
+    "icd": {
+      "name": "ISO 6523 ICD Identifier Scheme",
+      "version": "EN 16931 1.3.16",
+      "count": 243,
+      "sourceRuleIds": [
+        "BR-CL-10",
+        "BR-CL-11",
+        "BR-CL-21",
+        "BR-CL-26"
+      ]
+    },
+    "untdid_7143": {
+      "name": "UNTDID 7143 Item Type Identification",
+      "version": "EN 16931 1.3.16",
+      "count": 185,
+      "sourceRuleIds": [
+        "BR-CL-13"
+      ]
+    },
+    "iso3166": {
+      "name": "ISO 3166-1 Alpha-2 Country Code",
+      "version": "EN 16931 1.3.16",
+      "count": 251,
+      "sourceRuleIds": [
+        "BR-CL-14",
+        "BR-CL-15"
+      ]
+    },
+    "untdid_4461": {
+      "name": "UNTDID 4461 Payment Means Code",
+      "version": "EN 16931 1.3.16",
+      "count": 84,
+      "sourceRuleIds": [
+        "BR-CL-16"
+      ]
+    },
+    "untdid_5305": {
+      "name": "UNTDID 5305 Duty/Tax Category Code",
+      "version": "EN 16931 1.3.16",
+      "count": 10,
+      "sourceRuleIds": [
+        "BR-CL-17",
+        "BR-CL-18"
+      ]
+    },
+    "uncl5189": {
+      "name": "UNCL 5189 Allowance Reason Code",
+      "version": "EN 16931 1.3.16",
+      "count": 19,
+      "sourceRuleIds": [
+        "BR-CL-19"
+      ]
+    },
+    "uncl7161": {
+      "name": "UNCL 7161 Charge Reason Code",
+      "version": "EN 16931 1.3.16",
+      "count": 178,
+      "sourceRuleIds": [
+        "BR-CL-20"
+      ]
+    },
+    "vatex": {
+      "name": "CEF VATEX Exemption Reason Code",
+      "version": "EN 16931 1.3.16",
+      "count": 88,
+      "sourceRuleIds": [
+        "BR-CL-22"
+      ]
+    },
+    "unece_rec20_21": {
+      "name": "UN/ECE Rec 20 & Rec 21 Unit Code",
+      "version": "EN 16931 1.3.16",
+      "count": 2162,
+      "sourceRuleIds": [
+        "BR-CL-23"
+      ]
+    },
+    "eas": {
+      "name": "CEF EAS Electronic Address Scheme",
+      "version": "EN 16931 1.3.16",
+      "count": 104,
+      "sourceRuleIds": [
+        "BR-CL-25"
+      ]
+    }
+  }
+}

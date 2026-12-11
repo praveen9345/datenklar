@@ -106,8 +106,10 @@ function computeMedian(values: number[], fallback: number): number {
   return sorted.length % 2 === 1 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
 }
 
-function estimateWordMergeGap(items: PdfPositionedTextItem[], explicitMinGap?: number): number {
-  if (explicitMinGap !== undefined) return explicitMinGap;
+function estimateWordAndKerningGaps(
+  items: PdfPositionedTextItem[],
+  explicitMinGap?: number
+): { wordGap: number; intraWordGap: number } {
   const charWidths: number[] = [];
   for (const item of items) {
     if (item.text.length >= 2 && item.width > 1) {
@@ -116,8 +118,11 @@ function estimateWordMergeGap(items: PdfPositionedTextItem[], explicitMinGap?: n
     }
   }
   const medianChar = computeMedian(charWidths, 5.0);
-  // Word spacing is typically ~0.35-0.8x char width; distinct PDF column gutters are typically >= 1.4x char width
-  return Math.max(4.0, Math.min(12.5, medianChar * 1.4));
+  // Word spacing is typically ~0.35-0.8x char width; distinct PDF column gutters are typically >= 1.4x char width.
+  // Intra-word glyph kerning splits (e.g. "Betr"+"ag") have gaps well below ~0.22x char width.
+  const wordGap = explicitMinGap !== undefined ? explicitMinGap : Math.max(4.0, Math.min(12.5, medianChar * 1.4));
+  const intraWordGap = Math.max(0.8, Math.min(1.4, medianChar * 0.22));
+  return { wordGap, intraWordGap };
 }
 
 function isStandaloneNumberToken(text: string): boolean {
@@ -150,20 +155,32 @@ function buildLineSpans(
     }
   }
 
-  const lines: Array<{ pageNumber: number; y: number; items: PdfPositionedTextItem[]; pageGap: number }> = [];
+  const lines: Array<{
+    pageNumber: number;
+    y: number;
+    items: PdfPositionedTextItem[];
+    pageGap: number;
+    intraWordGap: number;
+  }> = [];
   const sortedPages = Array.from(byPage.keys()).sort((a, b) => a - b);
 
   for (const pageNum of sortedPages) {
     const rawPageItems = byPage.get(pageNum) ?? [];
-    const pageGap = estimateWordMergeGap(rawPageItems, explicitMinGap);
+    const { wordGap: pageGap, intraWordGap } = estimateWordAndKerningGaps(rawPageItems, explicitMinGap);
     const pageItems = [...rawPageItems].sort((a, b) => b.y - a.y || a.x - b.x);
-    const pageLines: Array<{ pageNumber: number; y: number; items: PdfPositionedTextItem[]; pageGap: number }> = [];
+    const pageLines: Array<{
+      pageNumber: number;
+      y: number;
+      items: PdfPositionedTextItem[];
+      pageGap: number;
+      intraWordGap: number;
+    }> = [];
     for (const item of pageItems) {
       const existing = pageLines.find((l) => Math.abs(l.y - item.y) <= yTolerance);
       if (existing) {
         existing.items.push(item);
       } else {
-        pageLines.push({ pageNumber: pageNum, y: item.y, items: [item], pageGap });
+        pageLines.push({ pageNumber: pageNum, y: item.y, items: [item], pageGap, intraWordGap });
       }
     }
     lines.push(...pageLines);
@@ -196,7 +213,15 @@ function buildLineSpans(
         isStandaloneNumberToken(item.text) &&
         gap >= Math.max(2.5, line.pageGap * 0.55);
       if (prev && gap < line.pageGap && !numericPairBoundary && !crossesVerticalDivider) {
-        prev.text = `${prev.text} ${item.text}`.trim();
+        const hasExplicitSpace = /\s$/.test(prev.text) || /^\s/.test(item.text);
+        const isKerningContinuation =
+          !hasExplicitSpace &&
+          gap <= line.intraWordGap &&
+          /[A-Za-zÄÖÜäöüß0-9.,-]$/i.test(prev.text) &&
+          /^[A-Za-zÄÖÜäöüß0-9.,-]/i.test(item.text);
+        prev.text = isKerningContinuation
+          ? `${prev.text}${item.text}`.trim()
+          : `${prev.text} ${item.text}`.trim();
         prev.width = Math.max(prev.width, item.x + item.width - prev.x);
         if (item.ocrConfidence !== undefined) {
           prev.ocrConfidence =

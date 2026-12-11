@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   ChevronDown,
   Download,
+  FileCheck2,
   FileSpreadsheet,
   FileText,
   Layers,
@@ -676,34 +677,40 @@ export default function WorkspacePage({ locale }: WorkspacePageProps) {
             </div>
           </div>
 
-          {/* Segmented Workbench Tool Switcher */}
-          <div
-            role="tablist"
-            aria-label={t('workspace:title')}
-            className="grid grid-cols-1 sm:grid-cols-3 gap-2 rounded-xl border border-slate-200 bg-white p-1.5 shadow-xs"
-          >
-            {tabItems.map((tab) => {
-              const selected = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  id={`workspace-tab-${tab.id}`}
-                  aria-selected={selected}
-                  aria-controls={`workspace-panel-${tab.id}`}
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`inline-flex items-center justify-center gap-2.5 rounded-lg px-4 py-2.5 text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
-                    selected
-                      ? 'bg-blue-700 text-white shadow-xs'
-                      : 'text-slate-600 hover:bg-slate-50 hover:text-slate-950'
-                  }`}
-                >
-                  {tab.icon}
-                  <span>{tab.label}</span>
-                </button>
-              );
-            })}
+          {/* Segmented Workbench Tool Switcher (3 Worker Tabs + Direct 4th E-Invoice Engine Link) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 rounded-xl border border-slate-200 bg-white p-1.5 shadow-xs">
+            <div role="tablist" aria-label={t('workspace:title')} className="contents">
+              {tabItems.map((tab) => {
+                const selected = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    id={`workspace-tab-${tab.id}`}
+                    aria-selected={selected}
+                    aria-controls={`workspace-panel-${tab.id}`}
+                    onClick={() => setActiveTab(tab.id)}
+                    className={`inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2.5 text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                      selected
+                        ? 'bg-blue-700 text-white shadow-xs'
+                        : 'text-slate-600 hover:bg-slate-50 hover:text-slate-950'
+                    }`}
+                  >
+                    {tab.icon}
+                    <span className="truncate">{tab.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+            <Link
+              id="workspace-tab-einvoice"
+              to={ROUTE_MAP.einvoiceValidator[locale]}
+              className="inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-800 transition-all whitespace-nowrap"
+            >
+              <FileCheck2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span className="truncate">{t('workspace:tabs.einvoice')}</span>
+            </Link>
           </div>
 
           {/* ============================================================== */}
@@ -1002,25 +1009,25 @@ export default function WorkspacePage({ locale }: WorkspacePageProps) {
                       <div className="p-4">
                         <p className="text-[11px] font-semibold text-slate-500">{t('workspace:common.sourceTotal')}</p>
                         <p className="text-sm font-mono font-bold text-slate-950 mt-1.5">
-                          {formatCurrencyCents(cleanupResult.sourceAmountCents, locale)}
+                          {formatCurrencyCents(cleanupResult.sourceAmountCents, locale, cleanupResult.columnDialects?.dominantCurrency)}
                         </p>
                       </div>
                       <div className="p-4">
                         <p className="text-[11px] font-semibold text-slate-500">{t('workspace:common.outputTotal')}</p>
                         <p className="text-sm font-mono font-bold text-emerald-700 mt-1.5">
-                          {formatCurrencyCents(cleanupResult.outputAmountCents, locale)}
+                          {formatCurrencyCents(cleanupResult.outputAmountCents, locale, cleanupResult.columnDialects?.dominantCurrency)}
                         </p>
                       </div>
                       <div className="p-4">
                         <p className="text-[11px] font-semibold text-slate-500">{t('workspace:common.excludedTotal')}</p>
                         <p className="text-sm font-mono font-bold text-amber-700 mt-1.5">
-                          {formatCurrencyCents(cleanupResult.excludedAmountCents, locale)}
+                          {formatCurrencyCents(cleanupResult.excludedAmountCents, locale, cleanupResult.columnDialects?.dominantCurrency)}
                         </p>
                       </div>
                       <div className="p-4">
                         <p className="text-[11px] font-semibold text-slate-500">{t('workspace:common.difference')}</p>
                         <p className="text-sm font-mono font-bold text-slate-950 mt-1.5">
-                          {formatCurrencyCents(cleanupResult.controlTotal.adjustedAmountDifferenceCents, locale)}
+                          {formatCurrencyCents(cleanupResult.controlTotal.adjustedAmountDifferenceCents, locale, cleanupResult.columnDialects?.dominantCurrency)}
                         </p>
                       </div>
                     </div>
@@ -1271,7 +1278,7 @@ export default function WorkspacePage({ locale }: WorkspacePageProps) {
                                       >
                                         {row.resolutionCandidates.amounts.map((cand) => (
                                           <option key={cand.cents} value={cand.cents}>
-                                            {formatCurrencyCents(cand.cents, locale)}
+                                            {formatCurrencyCents(cand.cents, locale, row.currency ?? cleanupResult.columnDialects?.dominantCurrency)}
                                           </option>
                                         ))}
                                       </select>
@@ -1442,7 +1449,11 @@ export default function WorkspacePage({ locale }: WorkspacePageProps) {
                       <div className="p-4">
                         <p className="text-xs font-semibold text-slate-500">{t('workspace:pdf.detectedSum')}</p>
                         <p className="text-2xl font-extrabold font-mono text-emerald-700 mt-1">
-                          {formatCurrencyCents(pdfResult.detectedAmountSumCents, locale)}
+                          {formatCurrencyCents(
+                            pdfResult.detectedAmountSumCents,
+                            locale,
+                            pdfResult.rows.flatMap((r) => r.cells).find((c) => c.currency && c.currency !== 'EUR')?.currency ?? 'EUR'
+                          )}
                         </p>
                       </div>
                     </div>
@@ -1469,12 +1480,24 @@ export default function WorkspacePage({ locale }: WorkspacePageProps) {
                         {pdfResult.arithmeticProofMatch
                           ? t('workspace:pdf.arithmeticMatch')
                           : t('workspace:pdf.arithmeticMismatch', {
-                              footer: formatCurrencyCents(pdfResult.detectedFooterTotalCents, locale),
+                              footer: formatCurrencyCents(
+                                pdfResult.detectedFooterTotalCents,
+                                locale,
+                                pdfResult.rows.flatMap((r) => r.cells).find((c) => c.currency && c.currency !== 'EUR')?.currency ?? 'EUR'
+                              ),
                             })}
                       </span>
                       <span className="font-mono font-bold">
-                        {formatCurrencyCents(pdfResult.detectedAmountSumCents, locale)} /{' '}
-                        {formatCurrencyCents(pdfResult.detectedFooterTotalCents, locale)}
+                        {formatCurrencyCents(
+                          pdfResult.detectedAmountSumCents,
+                          locale,
+                          pdfResult.rows.flatMap((r) => r.cells).find((c) => c.currency && c.currency !== 'EUR')?.currency ?? 'EUR'
+                        )} /{' '}
+                        {formatCurrencyCents(
+                          pdfResult.detectedFooterTotalCents,
+                          locale,
+                          pdfResult.rows.flatMap((r) => r.cells).find((c) => c.currency && c.currency !== 'EUR')?.currency ?? 'EUR'
+                        )}
                       </span>
                     </div>
                   )}

@@ -8,6 +8,7 @@ import { AppRoutes } from '../../src/App';
 import { createOfflineLicenseKey } from '../../src/config/licensing';
 import { ControlTotalDesigner } from '../../src/components/interactive/ControlTotalDesigner';
 import { DataQualityPreview } from '../../src/components/interactive/DataQualityPreview';
+import { EInvoiceDemo } from '../../src/components/interactive/EInvoiceDemo';
 
 function renderAtRoute(initialPath: string) {
   window.localStorage.clear();
@@ -123,7 +124,7 @@ describe('Bilingual Integration Tests', () => {
     expect(
       await screen.findByRole('heading', {
         level: 1,
-        name: /Wiederkehrende Excel-Berichte|Recurring Excel reports/i,
+        name: /Excel-Berichte bereinigen|Clean spreadsheets/i,
       })
     ).toBeInTheDocument();
     expect(
@@ -156,7 +157,7 @@ describe('Bilingual Integration Tests', () => {
     expect(
       await screen.findByRole('heading', {
         level: 1,
-        name: /Recurring Excel reports|Wiederkehrende Excel-Berichte/i,
+        name: /Clean spreadsheets|Excel-Berichte bereinigen/i,
       })
     ).toBeInTheDocument();
   });
@@ -210,6 +211,9 @@ describe('Bilingual Integration Tests', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'PDF & OCR' }));
     expect(screen.getByText(/PDF-Tabellen und Kontoauszüge DSGVO-konform/i)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'E-Rechnungen' }));
+    expect(screen.getByText(/XRechnung lokal im Browser prüfen/i)).toBeInTheDocument();
     hubView.unmount();
 
     renderAtRoute('/de/ratgeber/datev-csv-excel-bereinigen-ohne-cloud');
@@ -231,5 +235,32 @@ describe('Bilingual Integration Tests', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: /How to Clean EU, UK & DATEV CSV Exports/i })
     ).toBeInTheDocument();
+  });
+
+  it('renders EInvoiceDemo across DE/EN, switches valid/faulty scenarios, and toggles inspection tabs', async () => {
+    await i18n.changeLanguage('en-GB');
+    render(
+      <I18nextProvider i18n={i18n}>
+        <MemoryRouter>
+          <EInvoiceDemo locale="en-GB" />
+        </MemoryRouter>
+      </I18nextProvider>
+    );
+
+    expect(screen.getByText(/E-invoice validation with fictional XML data/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/DEMO-2026-01/).length).toBeGreaterThanOrEqual(1);
+
+    // Switch to faulty scenario missing BT-10
+    fireEvent.click(screen.getByRole('button', { name: /Faulty: Missing BT-10/i }));
+    fireEvent.click(screen.getByRole('tab', { name: /Rule findings/i }));
+    expect(screen.getAllByText(/BR-DE-15/).length).toBeGreaterThanOrEqual(1);
+
+    // Switch to decimal totals tab
+    fireEvent.click(screen.getByRole('tab', { name: /Decimal totals/i }));
+    expect(screen.getAllByText(/1,190\.00/).length).toBeGreaterThanOrEqual(1);
+
+    // Switch to redacted evidence JSON tab
+    fireEvent.click(screen.getByRole('tab', { name: /Evidence report/i }));
+    expect(screen.getAllByText(/"extractedValuesIncluded": false/).length).toBeGreaterThanOrEqual(1);
   });
 });

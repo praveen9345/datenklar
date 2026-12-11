@@ -3,23 +3,31 @@
   "items": [
     {
       "q": "Which files can be processed in the browser?",
-      "a": "TabKlar processes Excel workbooks (.xlsx), CSV/text exports (.csv, .txt) and PDF documents (.pdf) locally in your browser. Macro-enabled files (.xlsm) and executables are blocked for safety."
+      "a": "TabKlar processes Excel workbooks (.xlsx), CSV/text exports (.csv, .tsv, .txt), PDF documents (.pdf) and standalone e-invoice XML files (.xml: UBL 2.1 Invoice/CreditNote & UN/CEFACT CII D16B) locally in your browser. Macro-enabled files (.xlsm), executables and unsafe XML entities (DTD/XXE) are blocked."
+    },
+    {
+      "q": "What does local XRechnung and EN 16931 e-invoice validation check?",
+      "a": "The validator checks standalone XML invoices deterministically inside a browser Web Worker against bundled XSD schemas (UBL 2.1 / CII D16B), CEN EN 16931 & XRechnung 3.0.2 Schematron rules, and exact decimal arithmetic via decimal.js. It provides technical pre-validation only—with zero legal, tax or acceptance guarantees."
+    },
+    {
+      "q": "Are ZUGFeRD or Factur-X hybrid PDFs supported?",
+      "a": "No. Release v1.0 validates standalone XML files (.xml) only. Hybrid ZUGFeRD / Factur-X PDFs and arbitrary PDF files uploaded to the e-invoice validator are explicitly rejected."
     },
     {
       "q": "Does every PDF work?",
       "a": "No. Digital text-based PDFs with clear tables extract with high precision via coordinate clustering. Scanned documents can use optional local browser OCR; handwriting or irregular nested layouts may require custom handling."
     },
     {
-      "q": "Can scanned PDFs be processed?",
-      "a": "Scanned PDFs are processed directly in the browser using local text recognition (OCR) with automated confidence checks. Any values below threshold are automatically flagged for confirmation."
-    },
-    {
       "q": "What happens to my files?",
-      "a": "All cleanup, PDF extraction and monthly consolidation runs 100% locally inside your browser. Zero files leave your computer. For optional team setup requests, any submitted enquiry notes follow a 14-day retention schedule."
+      "a": "All cleanup, PDF extraction, monthly consolidation and e-invoice checks run 100% locally inside your browser. Zero files leave your PC, and no invoice data is written to cookies, localStorage or logs."
     },
     {
       "q": "What is free forever and what does the Pro Pass unlock?",
-      "a": "During our current €0 Launch Promotion, all Pro features are unlocked automatically with no account: up to 100,000 rows per file, up to 250 PDF pages incl. local OCR and unlimited monthly consolidations. Regularly, the Free baseline covers 1,000 rows / 5 PDF pages, Pro Pass is €5 / month and Team & Custom is €29 / month."
+      "a": "During our €0 Launch Promotion, all Pro capabilities are unlocked automatically: up to 100,000 Excel rows, 250 PDF pages, unlimited reports, plus up to 10,000 e-invoice lines, 50-XML batch checks, JSON/HTML evidence reports & DE/EN correction guides. Regularly, Free covers 1,000 rows / 5 PDF pages / single XML up to 100 lines, Pro Pass is €5 / month and Team & Custom is €29 / month (with 5 seats & B2B onboarding)."
+    },
+    {
+      "q": "Can scanned PDFs be processed?",
+      "a": "Scanned PDFs are processed directly in the browser using local text recognition (OCR) with automated confidence checks. Any values below threshold are automatically flagged for confirmation."
     },
     {
       "q": "Do I need Microsoft 365?",

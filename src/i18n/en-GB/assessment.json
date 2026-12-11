@@ -24,6 +24,7 @@
       "excel_cleanup": "Clean an Excel or CSV file",
       "pdf_to_excel": "Transfer a PDF table to Excel",
       "report_automation": "Automate a recurring monthly report",
+      "einvoice_onboarding": "Set up B2B XRechnung onboarding & 5 team seats",
       "unsure": "I am not sure yet"
     }
   },

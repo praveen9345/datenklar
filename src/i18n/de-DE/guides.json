@@ -1,20 +1,22 @@
 {
   "kicker": "Wissensbasis & Praxisanleitungen für DACH & Europa",
   "title": "Ratgeber für automatisierte Excel-, CSV- & PDF-Prozesse",
-  "subtitle": "Konkrete Lösungswege für Buchhaltung, Controlling und E-Commerce: von DATEV EXTF-Exporten über lokale PDF-Extraktion bis zur DSGVO-konformen Berichtsautomatisierung.",
-  "heroNote": "Start-Aktion (0 €): Alle beschriebenen Abläufe laufen bis 100.000 Zeilen & 250 PDF-Seiten kostenlos direkt im Browser — ohne Konto.",
+  "subtitle": "Konkrete Lösungswege für Buchhaltung, Controlling und E-Commerce: von DATEV EXTF-Exporten über lokale PDF-Extraktion und XRechnung-XML-Prüfung bis zur DSGVO-konformen Berichtsautomatisierung.",
+  "heroNote": "Start-Aktion (0 €): Alle beschriebenen Abläufe laufen bis 100.000 Zeilen, 250 PDF-Seiten & 10.000 E-Rechnungs-Positionen kostenlos direkt im Browser — ohne Konto.",
   "heroCta": "Werkzeug kostenlos öffnen",
   "categories": {
     "all": "Alle Themen",
     "excel": "Excel & CSV",
     "pdf": "PDF & OCR",
     "reports": "Monatsberichte",
+    "einvoice": "E-Rechnungen",
     "privacy": "DSGVO & Sicherheit"
   },
   "categoryLabels": {
     "excel": "Excel & CSV",
     "pdf": "PDF & OCR",
     "reports": "Monatsberichte",
+    "einvoice": "E-Rechnungen",
     "privacy": "DSGVO & Sicherheit"
   },
   "featuredHeading": "Empfohlener Leitfaden",
@@ -25,10 +27,11 @@
   "updatedLabel": "Aktualisiert",
   "backToGuides": "Alle Ratgeber-Artikel",
   "tryWorkspaceBannerTitle": "Direkt mit eigenen Dateien im Browser ausprobieren",
-  "tryWorkspaceBannerText": "Start-Aktion (0 €): Testen Sie den Ablauf bis 100.000 Zeilen & 250 PDF-Seiten kostenlos lokal auf Ihrem Gerät — keine Registrierung nötig.",
+  "tryWorkspaceBannerText": "Start-Aktion (0 €): Testen Sie den Ablauf bis 100.000 Zeilen, 250 PDF-Seiten & 50-XML-Stapel kostenlos lokal auf Ihrem Gerät — keine Registrierung nötig.",
   "tryWorkspaceCta": "Im Browser-Werkzeug starten",
+  "tryEinvoiceCta": "Im E-Rechnungs-Prüfer starten",
   "relatedHeading": "Weiterführende Ratgeber",
-  "verificationNote": "Fachlich geprüft anhand der aktiven TabKlar Browser-Engine · Alle genannten Blattnamen, Grenzwerte und Formate entsprechen dem tatsächlichen Funktionsumfang (keine Steuer-, Rechts- oder Buchhaltungsberatung).",
+  "verificationNote": "Fachlich geprüft anhand der aktiven TabKlar Browser-Engine · Alle genannten Blattnamen, Regelwerke, Grenzwerte und Formate entsprechen dem tatsächlichen Funktionsumfang (keine Steuer-, Rechts- oder Buchhaltungsberatung).",
   "notFoundTitle": "Artikel nicht gefunden",
   "notFoundBody": "Der angeforderte Ratgeber-Artikel wurde leider nicht gefunden. In unserer Übersicht finden Sie alle aktuellen Anleitungen.",
   "ctaSection": {

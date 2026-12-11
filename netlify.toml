@@ -35,6 +35,12 @@
   force = true
 
 [[redirects]]
+  from = "/de/werkzeug"
+  to = "/de/werkzeug.html"
+  status = 200
+  force = true
+
+[[redirects]]
   from = "/de/ratgeber"
   to = "/de/ratgeber.html"
   status = 200

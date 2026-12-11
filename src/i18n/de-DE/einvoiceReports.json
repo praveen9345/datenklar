@@ -1,0 +1,20 @@
+{
+  "title": "Technischer Prüfnachweis (Revisions- & Nachweisbericht)",
+  "lead": "Dieser deterministische Prüfbericht dokumentiert Regelpaket-Version, SHA-256-Prüfsummen, offizielle Regelfunde und exakte Rechenprüfungen — erzeugt lokal ohne Datei-Upload.",
+  "limitationHeading": "Geltungsbereich & rechtlicher Hinweis",
+  "limitationNotice": "Technische Prüfung, keine Rechts- oder Steuerberatung. TabKlar prüft die Datei gegen die angegebenen technischen Regelwerke und zusätzliche Plausibilitätsregeln. Ein technisch gültiges Ergebnis garantiert weder die sachliche Richtigkeit noch die Annahme durch den Rechnungsempfänger oder die steuerliche Anerkennung.",
+  "privacyNotice": "Datenschutz-Standard: Heruntergeladene JSON-/HTML-Nachweise lassen extrahierte Rechnungswerte standardmäßig weg, sofern Sie die Checkbox unten nicht ausdrücklich aktivieren.",
+  "metadataCaption": "Versionierungs- und Prüfsummen-Metadaten des Prüfnachweises",
+  "fields": {
+    "tabklarVersion": "TabKlar-App-Version",
+    "engineVersion": "Prüf-Engine-Version",
+    "guideVersion": "Korrektur-Leitfaden-Stand",
+    "bundleManifest": "Gebündeltes Regelwerk",
+    "bundleSha256": "Regelpaket SHA-256",
+    "fileSha256": "Geprüfte XML-Datei SHA-256",
+    "classification": "Technische Einordnung",
+    "extractedIncluded": "Extrahierte Rechnungswerte im Download enthalten",
+    "yes": "Ja (bewusst durch Benutzer eingeschlossen)",
+    "no": "Nein (standardmäßig ausgeblendet)"
+  }
+}

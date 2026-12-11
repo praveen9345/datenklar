@@ -1,15 +1,15 @@
 {
   "siteName": "TabKlar",
-  "serviceName": "TabKlar – Structured Excel, CSV and PDF Business Data Service",
-  "serviceDescription": "Structured business-data service for automated Excel and CSV cleanup, PDF-to-Excel conversion with validation checks, and refreshable monthly report automation.",
+  "serviceName": "TabKlar – Structured Excel, CSV, PDF and E-Invoice Browser Tools",
+  "serviceDescription": "Local browser tools for SMEs: automated Excel & CSV cleanup, PDF-to-Excel with arithmetic proof, monthly report automation and deterministic XRechnung / EN 16931 XML validation.",
   "pages": {
     "home": {
-      "title": "TabKlar – Clean Excel, CSV & PDF Free in Your Browser",
-      "description": "Clean Excel & CSV up to 100k rows, extract 250 PDF pages & automate monthly reports temporarily free (€0) — 100% local in browser with zero uploads."
+      "title": "TabKlar – Clean Excel, PDF & E-Invoices Locally",
+      "description": "Clean Excel & CSV (100k rows), extract 250 PDF pages, merge reports & check XRechnung/EN 16931 XML free (€0) in browser — 100% local GDPR execution."
     },
     "services": {
-      "title": "Solutions: Excel, PDF & Monthly Reports | TabKlar",
-      "description": "Explore three client-side business data tools: deterministic CSV/DATEV cleanup, PDF-to-Excel table extraction, and automated monthly reporting."
+      "title": "Solutions: Excel, PDF, Reports & E-Invoices | TabKlar",
+      "description": "Explore four client-side SME tools: deterministic CSV/DATEV cleanup, PDF-to-Excel extraction, automated monthly reporting and XRechnung XML validation."
     },
     "excelCleanup": {
       "title": "Excel & CSV Cleanup with Change Log | TabKlar",
@@ -23,25 +23,29 @@
       "title": "Monthly Excel Report Automation | TabKlar",
       "description": "Combine recurring CSV and Excel exports with portable JSON recipes, verify control totals, and build refreshable monthly reports without manual work."
     },
+    "einvoiceValidator": {
+      "title": "Validate XRechnung & EN 16931 XML Locally | TabKlar",
+      "description": "Validate XRechnung 3.0 & EN 16931 XML (UBL 2.1 & CII D16B) deterministically against XSD, Schematron and decimal math locally in browser — zero uploads."
+    },
     "workspace": {
-      "title": "Free Browser Workspace: Excel, CSV & PDF | TabKlar",
-      "description": "Run Excel cleanup up to 100,000 rows, PDF-to-Excel with local OCR up to 250 pages and monthly consolidation temporarily €0 free right in your browser."
+      "title": "Free Browser Workspace: Excel, PDF & E-Invoices | TabKlar",
+      "description": "Run Excel cleanup (100k rows), PDF-to-Excel OCR (250 pages), monthly consolidation & XRechnung XML validation free (€0) right inside your browser."
     },
     "guides": {
-      "title": "Guides: EU CSVs, PDF to Excel & GDPR | TabKlar",
-      "description": "Practical guides for European SMEs: clean DATEV & UK CSVs, convert confidential PDFs to Excel locally, automate closes and prevent CSV injection."
+      "title": "Guides: EU CSVs, PDF, XRechnung & GDPR | TabKlar",
+      "description": "Practical guides for European SMEs: clean DATEV & UK CSVs, convert PDFs to Excel locally, validate XRechnung XML, automate closes and prevent injection."
     },
     "assessment": {
       "title": "Free Team Setup & Custom Request | TabKlar",
-      "description": "Request a Team & Custom setup (currently €0 Launch Promo vs reg. €29 / month) or a tailored Power Query workbook sent directly by email."
+      "description": "Request a Team & Custom setup (€0 Launch Promo vs reg. €29/mo incl. 5 seats & XRechnung onboarding) or request a tailored workbook by email."
     },
     "pricing": {
       "title": "Pricing & €0 Free Launch Offer | TabKlar",
-      "description": "Temporary €0 Launch Promo: unlock all Pro tools (100k rows, 250 PDF pages, JSON recipes) free — regular Pro €5/mo & Team €29/mo plans noted."
+      "description": "Temporary €0 Launch Promo: unlock all four Pro tools (100k rows, 250 PDF pages, 50-XML e-invoice batch) free — regular Pro €5/mo & Team €29/mo plans noted."
     },
     "example": {
-      "title": "Before-and-After Example & Data Checks | TabKlar",
-      "description": "Explore the fictional Nordlicht Handel GmbH case study with sample Excel cleanup, control-total reconciliation, and exception-list verification."
+      "title": "Before-and-After & E-Invoice Examples | TabKlar",
+      "description": "Explore fictional interactive demos step-by-step: Excel spreadsheet cleanup (Nordlicht Handel GmbH) and XRechnung 3.0 XML rule & decimal validation."
     },
     "privacy": {
       "title": "Privacy Policy & Deletion Schedule | TabKlar",

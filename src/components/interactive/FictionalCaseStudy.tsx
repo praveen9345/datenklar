@@ -26,9 +26,9 @@ export function FictionalCaseStudy({ locale, compact = false }: FictionalCaseStu
           <p className="text-xs font-semibold text-blue-700">
             {t('common:fictionalExampleLabel')} · {t('common:demoNotice')}
           </p>
-          <h3 id="case-study-heading" className="text-xl sm:text-2xl font-extrabold text-slate-950 mt-1 break-words">
+          <h2 id="case-study-heading" className="text-xl sm:text-2xl font-extrabold text-slate-950 mt-1 break-words">
             {t('example:caseStudy.heading')}
-          </h3>
+          </h2>
           <p className="text-sm text-slate-600 mt-1 max-w-2xl">{t('example:caseStudy.intro')}</p>
           <p className="text-xs font-mono text-slate-500 mt-2 break-words">
             {t('example:caseStudy.inputsLabel')}: shop-orders.csv · marketplace-orders.xlsx · refunds.csv
@@ -64,37 +64,37 @@ export function FictionalCaseStudy({ locale, compact = false }: FictionalCaseStu
       {/* KPI Strip */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mt-6 tabular-nums" aria-live="polite">
         <div className="border border-slate-200 rounded-md p-3.5 bg-slate-50">
-          <p className="text-xs text-slate-500">{t('example:caseStudy.kpis.revenue')}</p>
+          <p className="text-xs text-slate-600">{t('example:caseStudy.kpis.revenue')}</p>
           <p className="text-base sm:text-lg font-bold text-slate-900 mt-1">
             {formatCurrencyCents(currentMonth.revenueCents, locale)}
           </p>
         </div>
         <div className="border border-slate-200 rounded-md p-3.5 bg-slate-50">
-          <p className="text-xs text-slate-500">{t('example:caseStudy.kpis.orders')}</p>
+          <p className="text-xs text-slate-600">{t('example:caseStudy.kpis.orders')}</p>
           <p className="text-base sm:text-lg font-bold text-slate-900 mt-1">
             {formatInteger(currentMonth.ordersCount, locale)}
           </p>
         </div>
         <div className="border border-slate-200 rounded-md p-3.5 bg-slate-50">
-          <p className="text-xs text-slate-500">{t('example:caseStudy.kpis.refunds')}</p>
+          <p className="text-xs text-slate-600">{t('example:caseStudy.kpis.refunds')}</p>
           <p className="text-base sm:text-lg font-bold text-slate-900 mt-1">
             {formatCurrencyCents(-currentMonth.refundsCents, locale)}
           </p>
         </div>
         <div className="border border-slate-200 rounded-md p-3.5 bg-slate-50">
-          <p className="text-xs text-slate-500">{t('example:caseStudy.kpis.fees')}</p>
+          <p className="text-xs text-slate-600">{t('example:caseStudy.kpis.fees')}</p>
           <p className="text-base sm:text-lg font-bold text-slate-900 mt-1">
             {formatCurrencyCents(-currentMonth.feesCents, locale)}
           </p>
         </div>
         <div className="border border-slate-200 rounded-md p-3.5 bg-slate-50">
-          <p className="text-xs text-slate-500">{t('example:caseStudy.kpis.netRevenue')}</p>
+          <p className="text-xs text-slate-600">{t('example:caseStudy.kpis.netRevenue')}</p>
           <p className="text-base sm:text-lg font-bold text-emerald-800 mt-1">
             {formatCurrencyCents(currentMonth.netRevenueCents, locale)}
           </p>
         </div>
         <div className="border border-slate-200 rounded-md p-3.5 bg-slate-50">
-          <p className="text-xs text-slate-500">{t('example:caseStudy.kpis.dataIssues')}</p>
+          <p className="text-xs text-slate-600">{t('example:caseStudy.kpis.dataIssues')}</p>
           <p className="text-base sm:text-lg font-bold text-amber-800 mt-1">
             {formatInteger(currentMonth.dataIssuesCount, locale)}
           </p>
@@ -104,7 +104,7 @@ export function FictionalCaseStudy({ locale, compact = false }: FictionalCaseStu
       {/* Control Totals + Top Products Accessible Chart */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
         <div className="border border-slate-200 rounded-md p-4">
-          <h4 className="text-sm font-semibold text-slate-900">{t('example:caseStudy.topProductsHeading')}</h4>
+          <h3 className="text-sm font-semibold text-slate-900">{t('example:caseStudy.topProductsHeading')}</h3>
           <p className="text-xs text-slate-500 mt-0.5">{t('example:caseStudy.chartHeading')}</p>
           <div className="mt-4 space-y-3" role="region" aria-label={t('example:caseStudy.chartHeading')}>
             {currentMonth.topProducts.map((prod) => {
@@ -131,7 +131,7 @@ export function FictionalCaseStudy({ locale, compact = false }: FictionalCaseStu
 
         <div className="border border-slate-200 rounded-md p-4 flex flex-col justify-between">
           <div>
-            <h4 className="text-sm font-semibold text-slate-900">{t('example:caseStudy.controlTotalsLabel')}</h4>
+            <h3 className="text-sm font-semibold text-slate-900">{t('example:caseStudy.controlTotalsLabel')}</h3>
             <dl className="mt-3 space-y-2 text-sm tabular-nums">
               <div className="flex items-center justify-between py-1.5 border-b border-slate-100">
                 <dt className="text-slate-600">{t('example:caseStudy.sourceTotal')}</dt>
@@ -149,9 +149,9 @@ export function FictionalCaseStudy({ locale, compact = false }: FictionalCaseStu
           </div>
 
           <div className="mt-4">
-            <h5 className="text-xs font-semibold text-slate-700 mb-2">
+            <h4 className="text-xs font-semibold text-slate-700 mb-2">
               {t('example:caseStudy.exceptionsHeading')}
-            </h5>
+            </h4>
             <ul className="space-y-1.5 text-xs">
               {currentMonth.exceptions.map((exc) => (
                 <li
@@ -172,8 +172,8 @@ export function FictionalCaseStudy({ locale, compact = false }: FictionalCaseStu
       </div>
 
       {/* Transactions Table */}
-      <div className="mt-6 overflow-x-auto">
-        <h4 className="text-sm font-semibold text-slate-900 mb-2">{t('example:caseStudy.transactionsHeading')}</h4>
+      <div role="region" tabIndex={0} aria-label={t('example:caseStudy.transactionsHeading')} className="mt-6 overflow-x-auto focus:outline-2 focus:outline-blue-700 rounded-md">
+        <h3 className="text-sm font-semibold text-slate-900 mb-2">{t('example:caseStudy.transactionsHeading')}</h3>
         <table className="min-w-full border-collapse text-left text-xs sm:text-sm">
           <thead>
             <tr className="border-b border-slate-200 bg-slate-50 text-slate-700">
@@ -205,7 +205,7 @@ export function FictionalCaseStudy({ locale, compact = false }: FictionalCaseStu
       {!compact && (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mt-8 pt-6 border-t border-slate-200 text-sm">
           <div>
-            <h4 className="font-semibold text-slate-900 mb-2">{t('example:caseStudy.problemTitle')}</h4>
+            <h3 className="font-semibold text-slate-900 mb-2">{t('example:caseStudy.problemTitle')}</h3>
             <ul className="space-y-1.5 text-slate-600 list-disc pl-4">
               {(t('example:caseStudy.problems', { returnObjects: true }) as string[]).map((p) => (
                 <li key={p}>{p}</li>
@@ -213,7 +213,7 @@ export function FictionalCaseStudy({ locale, compact = false }: FictionalCaseStu
             </ul>
           </div>
           <div>
-            <h4 className="font-semibold text-slate-900 mb-2">{t('example:caseStudy.solutionTitle')}</h4>
+            <h3 className="font-semibold text-slate-900 mb-2">{t('example:caseStudy.solutionTitle')}</h3>
             <ul className="space-y-1.5 text-slate-600 list-disc pl-4">
               {(t('example:caseStudy.solutions', { returnObjects: true }) as string[]).map((s) => (
                 <li key={s}>{s}</li>
@@ -221,7 +221,7 @@ export function FictionalCaseStudy({ locale, compact = false }: FictionalCaseStu
             </ul>
           </div>
           <div>
-            <h4 className="font-semibold text-slate-900 mb-2">{t('example:caseStudy.resultTitle')}</h4>
+            <h3 className="font-semibold text-slate-900 mb-2">{t('example:caseStudy.resultTitle')}</h3>
             <ul className="space-y-1.5 text-slate-700 list-disc pl-4">
               {(t('example:caseStudy.results', { returnObjects: true }) as string[]).map((r) => (
                 <li key={r}>{r}</li>

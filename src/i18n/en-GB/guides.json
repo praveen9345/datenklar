@@ -1,20 +1,22 @@
 {
   "kicker": "DACH & European SME Knowledge Base",
-  "title": "Practical Guides for Excel, CSV, PDF & GDPR Workflows",
-  "subtitle": "Step-by-step engineering and accounting guides: fixing DATEV EXTF and European CSV exports, extracting PDF tables locally, automating monthly closes and hardening security.",
-  "heroNote": "€0 Launch Promo: Run every workflow covered below up to 100,000 rows & 250 PDF pages free in your browser — zero sign-up.",
+  "title": "Practical Guides for Excel, CSV, PDF & E-Invoice Workflows",
+  "subtitle": "Step-by-step engineering and accounting guides: fixing DATEV EXTF and European CSV exports, extracting PDF tables locally, validating XRechnung / EN 16931 XML and hardening security.",
+  "heroNote": "€0 Launch Promo: Run every workflow covered below up to 100,000 rows, 250 PDF pages & 10,000 e-invoice lines free in your browser — zero sign-up.",
   "heroCta": "Launch Browser Workspace",
   "categories": {
     "all": "All topics",
     "excel": "Excel & CSV",
     "pdf": "PDF & OCR",
     "reports": "Monthly Reports",
+    "einvoice": "E-Invoices",
     "privacy": "GDPR & Security"
   },
   "categoryLabels": {
     "excel": "Excel & CSV",
     "pdf": "PDF & OCR",
     "reports": "Monthly Reports",
+    "einvoice": "E-Invoicing",
     "privacy": "GDPR & Security"
   },
   "featuredHeading": "Featured Guide",
@@ -25,10 +27,11 @@
   "updatedLabel": "Updated",
   "backToGuides": "Back to all guides",
   "tryWorkspaceBannerTitle": "Try this workflow locally on your own export",
-  "tryWorkspaceBannerText": "€0 Launch Promo: Process up to 100,000 rows & 250 PDF pages free inside your browser — zero server uploads and zero account.",
+  "tryWorkspaceBannerText": "€0 Launch Promo: Process up to 100,000 rows, 250 PDF pages & 50-XML batches free inside your browser — zero server uploads and zero account.",
   "tryWorkspaceCta": "Open in Browser Workspace",
+  "tryEinvoiceCta": "Open E-Invoice Validator",
   "relatedHeading": "Related Guides",
-  "verificationNote": "Verified against the active TabKlar browser engine · Sheet names, row/page limits and behaviours reflect real client-side functionality (not tax, legal or accounting advice).",
+  "verificationNote": "Verified against the active TabKlar browser engine · Sheet names, rule bundles, limits and behaviours reflect real client-side functionality (not tax, legal or accounting advice).",
   "notFoundTitle": "Guide article not found",
   "notFoundBody": "We could not find the requested article. Browse all available spreadsheet, PDF and GDPR guides below.",
   "ctaSection": {

@@ -8,6 +8,8 @@
     "reportAutomation": "Monthly report",
     "excelCleanup": "Excel cleanup",
     "pdfToExcel": "PDF to Excel",
+    "einvoiceValidator": "Check an e-invoice",
+    "headerEinvoice": "E-Invoice",
     "workspace": "Workspace",
     "guides": "Guides",
     "pricing": "Pricing",

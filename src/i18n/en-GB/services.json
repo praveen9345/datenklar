@@ -1,6 +1,6 @@
 {
   "title": "Tools & Solutions Overview",
-  "subtitle": "All three tools run locally inside your browser. Zero uploads and zero sign-up.",
+  "subtitle": "All four tools run locally inside your browser. Zero uploads and zero sign-up.",
   "comparisonHeading": "Which tool solves your task?",
   "cards": {
     "excelCleanup": {
@@ -21,8 +21,15 @@
       "label": "Tool 03 · Core solution",
       "title": "Build recurring monthly reports",
       "summary": "Merge monthly Excel or CSV exports using a saved setup. Export sales totals, refunds and live SUM formulas.",
-      "tag": "Multi-file · Templates",
+      "tag": "Multi-file · Recipes",
       "linkText": "View report automation details"
+    },
+    "einvoiceValidator": {
+      "label": "BETA · XRechnung XML",
+      "title": "Check an e-invoice",
+      "summary": "Validate XRechnung 3.0 & EN 16931 XML deterministically against XSD, Schematron and exact decimal math locally.",
+      "tag": ".xml · UBL · CII",
+      "linkText": "View e-invoice guide"
     }
   },
   "segmentsHeading": "Typical business users",

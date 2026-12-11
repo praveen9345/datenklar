@@ -33,9 +33,9 @@ export function BeforeAfterDemo({ locale }: BeforeAfterDemoProps) {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-5 border-b border-slate-200">
         <div>
           <p className="text-xs font-semibold text-blue-700">{t('common:demoNotice')}</p>
-          <h3 id="demo-heading" className="text-xl sm:text-2xl font-extrabold text-slate-950 mt-1">
+          <h2 id="demo-heading" className="text-xl sm:text-2xl font-extrabold text-slate-950 mt-1">
             {t('example:beforeAfter.heading')}
-          </h3>
+          </h2>
           <p className="text-sm text-slate-600 mt-1">{t('example:beforeAfter.subtitle')}</p>
         </div>
       </div>
@@ -72,7 +72,7 @@ export function BeforeAfterDemo({ locale }: BeforeAfterDemoProps) {
       {/* Tab Panels */}
       <div className="mt-5">
         {activeTab === 'raw' && (
-          <div id="demo-panel-raw" role="tabpanel" aria-labelledby="demo-tab-raw" className="overflow-x-auto">
+          <div id="demo-panel-raw" role="tabpanel" aria-labelledby="demo-tab-raw" tabIndex={0} className="overflow-x-auto focus:outline-2 focus:outline-blue-700 rounded-md">
             <table className="min-w-full border-collapse text-left text-xs sm:text-sm">
               <thead>
                 <tr className="border-b border-slate-200 bg-slate-50 text-slate-700">
@@ -105,7 +105,7 @@ export function BeforeAfterDemo({ locale }: BeforeAfterDemoProps) {
         )}
 
         {activeTab === 'cleaned' && (
-          <div id="demo-panel-cleaned" role="tabpanel" aria-labelledby="demo-tab-cleaned" className="overflow-x-auto">
+          <div id="demo-panel-cleaned" role="tabpanel" aria-labelledby="demo-tab-cleaned" tabIndex={0} className="overflow-x-auto focus:outline-2 focus:outline-blue-700 rounded-md">
             <table className="min-w-full border-collapse text-left text-xs sm:text-sm">
               <thead>
                 <tr className="border-b border-slate-200 bg-slate-50 text-slate-700">
@@ -150,7 +150,7 @@ export function BeforeAfterDemo({ locale }: BeforeAfterDemoProps) {
         )}
 
         {activeTab === 'exceptions' && (
-          <div id="demo-panel-exceptions" role="tabpanel" aria-labelledby="demo-tab-exceptions" className="overflow-x-auto">
+          <div id="demo-panel-exceptions" role="tabpanel" aria-labelledby="demo-tab-exceptions" tabIndex={0} className="overflow-x-auto focus:outline-2 focus:outline-blue-700 rounded-md">
             <table className="min-w-full border-collapse text-left text-xs sm:text-sm">
               <thead>
                 <tr className="border-b border-slate-200 bg-slate-50 text-slate-700">
@@ -186,19 +186,19 @@ export function BeforeAfterDemo({ locale }: BeforeAfterDemoProps) {
           <div id="demo-panel-report" role="tabpanel" aria-labelledby="demo-tab-report" className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 tabular-nums">
               <div className="border border-slate-200 rounded-md p-4 bg-slate-50">
-                <p className="text-xs text-slate-500">{t('example:beforeAfter.reconciliationBox.sourceLabel')}</p>
+                <p className="text-xs text-slate-600">{t('example:beforeAfter.reconciliationBox.sourceLabel')}</p>
                 <p className="text-lg font-bold text-slate-900 mt-1">
                   {formatCurrencyCents(sourceComparableTotalCents, locale)}
                 </p>
               </div>
               <div className="border border-slate-200 rounded-md p-4 bg-slate-50">
-                <p className="text-xs text-slate-500">{t('example:beforeAfter.reconciliationBox.outputLabel')}</p>
+                <p className="text-xs text-slate-600">{t('example:beforeAfter.reconciliationBox.outputLabel')}</p>
                 <p className="text-lg font-bold text-emerald-800 mt-1">
                   {formatCurrencyCents(verifiedTotalCents, locale)}
                 </p>
               </div>
               <div className="border border-slate-200 rounded-md p-4 bg-slate-50">
-                <p className="text-xs text-slate-500">{t('example:beforeAfter.reconciliationBox.excludedLabel')}</p>
+                <p className="text-xs text-slate-600">{t('example:beforeAfter.reconciliationBox.excludedLabel')}</p>
                 <p className="text-lg font-bold text-amber-800 mt-1">
                   {formatCurrencyCents(exceptionAmountsKnownCents, locale)} ({exceptionRows.length})
                 </p>

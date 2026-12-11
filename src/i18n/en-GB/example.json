@@ -217,5 +217,65 @@
       "class_separate_quote_if_structural": "Covered in Report Care or separate quotation depending on scope",
       "class_new_assessment": "New feasibility assessment and separate quotation required"
     }
+  },
+  "einvoiceDemo": {
+    "heading": "E-invoice validation with fictional XML data (XRechnung 3.0.2 & EN 16931)",
+    "subtitle": "Compare a technically valid XRechnung against a faulty file missing Buyer Reference (BT-10) — with rule IDs, exact decimal math & redacted evidence.",
+    "scenarioLabel": "Select sample scenario",
+    "scenarios": {
+      "valid": "Valid XRechnung (UBL)",
+      "faulty": "Faulty: Missing BT-10 (BR-DE-15)"
+    },
+    "statusBadgeValid": "Technically valid (0 errors)",
+    "statusBadgeFaulty": "Technically invalid (BR-DE-15)",
+    "tabs": {
+      "xml": "Sample XML & fields",
+      "findingsValid": "Rule findings (0 errors)",
+      "findingsFaulty": "Rule findings (1 error)",
+      "totals": "Decimal totals",
+      "evidence": "Evidence report (JSON)"
+    },
+    "fieldsHeading": "Extracted core fields (sample)",
+    "fields": {
+      "invoiceNo": "Invoice number",
+      "issueDate": "Issue date",
+      "buyerRef": "Buyer reference / Leitweg-ID",
+      "profile": "Detected profile",
+      "supplier": "Seller legal name",
+      "payable": "Payable gross total",
+      "missingValue": "Missing in XML (<cbc:BuyerReference>)"
+    },
+    "findingsCols": {
+      "source": "Rule set",
+      "rule": "Rule ID",
+      "severity": "Severity",
+      "xpath": "XML location",
+      "guidance": "Check outcome & fix guidance"
+    },
+    "severities": {
+      "fatal": "Error (Fatal)",
+      "passed": "Passed"
+    },
+    "bt10FixGuidance": "Add mandatory BT-10 (<cbc:BuyerReference>) at root invoice level with your buyer's Leitweg-ID or purchase reference.",
+    "passedNotes": {
+      "xsd": "XML syntax and element sequence conform to OASIS UBL 2.1 Invoice.",
+      "math": "€1,000.00 net + €190.00 VAT (19%) = €1,190.00 gross reconciled to the exact cent.",
+      "iban": "Payee IBAN mod-97 check digits verified locally inside browser memory."
+    },
+    "totals": {
+      "netLabel": "Line & tax-exclusive net sum",
+      "taxLabel": "Total VAT amount (19%)",
+      "grossLabel": "Gross & payable amount",
+      "status": "Exact decimal reconciliation (decimal.js) verified: line items, tax subtotal, and payable total match with €0.00 variance."
+    },
+    "evidencePanel": {
+      "privacyTag": "Omitted invoice values by default",
+      "heading": "Privacy-minimised validation evidence (JSON & HTML)",
+      "description": "Exported reports document profile, file SHA-256 digest, rule-bundle checksum, and triggered rule IDs by default — seller/buyer details stay excluded unless opted in.",
+      "guarantee": "0 server uploads · 0 cookies · 0 bytes written to localStorage or logs."
+    },
+    "textEquivalentValid": "Text summary: Fictional sample DEMO-2026-01 passes OASIS XSD, CEN EN 16931, and XRechnung 3.0.2 checks with €0.00 arithmetic drift.",
+    "textEquivalentFaulty": "Text summary: Omitting <cbc:BuyerReference> triggers a single Fatal official rule (BR-DE-15) paired with actionable BT-10 remediation steps.",
+    "openLiveCta": "Test your own XML in live validator"
   }
 }

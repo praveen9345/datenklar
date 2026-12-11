@@ -5,7 +5,11 @@ export default defineConfig({
   plugins: [react()],
   test: {
     environment: 'jsdom',
-    include: ['tests/unit/**/*.test.ts', 'tests/integration/**/*.test.tsx'],
+    include: [
+      'tests/unit/**/*.test.ts',
+      'tests/integration/**/*.test.tsx',
+      'src/features/einvoice/tests/**/*.test.ts',
+    ],
     setupFiles: ['./tests/setup.ts'],
   },
 });
