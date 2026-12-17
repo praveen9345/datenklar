@@ -613,7 +613,7 @@ test.describe('TabKlar Full E2E Verification', () => {
 
     // Server-verified license card: old forgeable offline keys must fail,
     // and only a server-confirmed TK1 key activates.
-    await page.route('**/.netlify/functions/verify-license', async (route) => {
+    await page.route('**/api/verify-license', async (route) => {
       const body = JSON.parse(route.request().postData() || '{}');
       const valid = typeof body.key === 'string' && body.key.startsWith('TK1.pro.');
       await route.fulfill({

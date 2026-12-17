@@ -3,7 +3,7 @@ import type { PaidPlanId } from './pricing';
 /**
  * Server-verified licensing.
  *
- * Keys are HMAC-SHA256 signed on the server (netlify/functions/verify-license.mjs)
+ * Keys are HMAC-SHA256 signed on the server (functions/api/verify-license.js (Cloudflare Pages))
  * with a secret that never reaches the browser, so they cannot be forged from
  * the client bundle. This module contains NO key generator and NO signing
  * material — only a shape check plus a POST to the verification function.
@@ -36,7 +36,7 @@ interface StoredLicenseRecord {
 const STORAGE_KEY = 'tabklar_license_v2';
 // Pre-2026-12 offline keys were forgeable; any v1 record is discarded, never honoured.
 const LEGACY_STORAGE_KEY = 'tabklar_license_v1';
-const VERIFY_ENDPOINT = '/.netlify/functions/verify-license';
+const VERIFY_ENDPOINT = '/api/verify-license';
 const KEY_SHAPE_RE = /^TK1\.(pro|team)\.(\d{10})\.([A-Za-z0-9_-]{8,32})\.([A-Za-z0-9_-]{43})$/;
 
 let sessionVerified: ActiveLicenseState | null = null;

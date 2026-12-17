@@ -1,10 +1,15 @@
+# Cloudflare Pages redirects (also valid on Netlify except force syntax).
 # Parent routes (/de, /en, /de/werkzeug, /de/ratgeber, /en/guides) are
-# directory index pages: Netlify serves /de/ directly and redirects /de -> /de/.
+# directory index pages: Pages serves /de/ directly and redirects /de -> /de/.
+# Leaf pages are flat .html files: Pages serves them extensionless
+# (/de/preise -> de/preise.html) automatically.
 # Do NOT add flat-file rewrites to de.html or slash-strip splat rules here: combined with the de/ directory they made
 # /de and /en redirect to themselves forever (ERR_TOO_MANY_REDIRECTS).
-/de.html /de/ 301!
-/en.html /en/ 301!
-/de/werkzeug.html /de/werkzeug/ 301!
-/de/ratgeber.html /de/ratgeber/ 301!
-/en/guides.html /en/guides/ 301!
+/de.html /de/ 301
+/en.html /en/ 301
+/de/werkzeug.html /de/werkzeug/ 301
+/de/ratgeber.html /de/ratgeber/ 301
+/en/guides.html /en/guides/ 301
+# SPA fallback: Pages checks static assets first, so prerendered pages and
+# files win; only unmatched paths fall through to the SPA shell.
 /* /index.html 200

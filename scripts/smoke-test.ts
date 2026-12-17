@@ -59,7 +59,7 @@ async function main() {
       const ok =
         res.status === 200 &&
         (html.includes('<!doctype html') || html.includes('<!DOCTYPE html')) &&
-        html.includes('tabklar-assessment');
+        html.includes('TabKlar');
       record(`GET ${path}`, ok, `status=${res.status}`);
     } catch (err) {
       record(`GET ${path}`, false, String(err));

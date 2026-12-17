@@ -180,12 +180,13 @@ export default function AssessmentWizardPage({ locale }: AssessmentWizardPagePro
         typeof window !== 'undefined' &&
         (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
 
-      // Enquiries go only to Netlify Forms (the hosting provider of this site,
-      // hidden form "tabklar-assessment" in index.html). No external form
-      // processor receives enquiry data.
+      // Enquiries go to our own Cloudflare Pages Function (/api/assessment),
+      // which forwards to the operator's Google Apps Script / Sheet. If that
+      // backend is not configured the function returns 501 and we show the
+      // mailto fallback instead of pretending delivery.
       let resp: Response | null = null;
       try {
-        resp = await fetch('/', {
+        resp = await fetch('/api/assessment', {
           method: 'POST',
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
           body: formParams.toString(),
@@ -194,7 +195,7 @@ export default function AssessmentWizardPage({ locale }: AssessmentWizardPagePro
         resp = null;
       }
 
-      // Local dev servers have no Netlify Forms endpoint (404/405); only there
+      // Local dev servers have no Pages Function endpoint (404/405); only there
       // is a missing endpoint tolerated so the flow can be previewed.
       const delivered =
         resp !== null &&

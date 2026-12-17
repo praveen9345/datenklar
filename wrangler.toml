@@ -1,0 +1,11 @@
+# Cloudflare Pages project config. Deploy WITHOUT connecting GitHub
+# (auto-builds eat free credits): build locally, then
+#   npx wrangler pages deploy dist --project-name tabklar
+# or upload dist/ in the Cloudflare dashboard (Pages > Upload assets).
+name = "tabklar"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-01"
+# Pages Functions live in functions/ (api/verify-license, api/assessment).
+# Required env vars (dashboard > Pages > tabklar > Settings > Variables):
+#   LICENSE_SIGNING_SECRET  (secret, min 32 chars; without it licensing fails closed)
+#   APPS_SCRIPT_EXEC_URL    (optional override; default in functions/api/assessment.js)

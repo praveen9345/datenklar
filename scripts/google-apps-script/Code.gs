@@ -15,6 +15,7 @@ var SHEET_NAMES = {
   DASHBOARD: 'Dashboard',
   USAGE: 'Usage_Events',
   FEEDBACK: 'Feedback',
+  ASSESSMENTS: 'Assessments',
 };
 
 // Notification mode for feedback submissions:
@@ -255,7 +256,7 @@ function doPost(e) {
       rawBody = e.parameter.payload;
     }
 
-    if (!rawBody || rawBody.length > 16384) {
+    if (!rawBody || rawBody.length > 65536) {
       return jsonResponse_({ ok: false, error: 'invalid_payload_size' });
     }
 
@@ -377,6 +378,60 @@ function doPost(e) {
       }
 
       return jsonResponse_({ ok: true, kind: 'feedback', feedbackId: feedbackId });
+    }
+
+
+    if (payload.type === 'assessment') {
+      if (!checkRateLimit_('assessment', 30)) {
+        return jsonResponse_({ ok: false, error: 'rate_limited' });
+      }
+      var company = String(payload.companyName || '').trim();
+      var email = String(payload.businessEmail || '').trim().slice(0, 160);
+      if (!company || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+        return jsonResponse_({ ok: false, error: 'invalid_assessment_fields' });
+      }
+      var sheet = ss.getSheetByName(SHEET_NAMES.ASSESSMENTS) || ss.insertSheet(SHEET_NAMES.ASSESSMENTS);
+      if (sheet.getLastRow() === 0) {
+        sheet.appendRow(['Received (UTC)','Reference','Company','Contact','Email','Telephone','City','Country','Language','Contact method','Goal','Frequency','File type','Complexity','Score','Package','Note','Summary JSON','Status']);
+        sheet.setFrozenRows(1);
+      }
+      sheet.appendRow([
+        nowIso,
+        cleanString_(payload.projectReference || '', 40),
+        cleanString_(company, 200),
+        cleanString_(payload.contactPerson || '', 200),
+        cleanString_(email, 160),
+        cleanString_(payload.telephone || '', 60),
+        cleanString_(payload.city || '', 120),
+        cleanString_(payload.country || '', 60),
+        cleanString_(payload.preferredLanguage || '', 20),
+        cleanString_(payload.preferredContactMethod || '', 40),
+        cleanString_(payload.goal || '', 120),
+        cleanString_(payload.frequency || '', 60),
+        cleanString_(payload.fileType || '', 60),
+        cleanString_(payload.complexity || '', 60),
+        cleanString_(payload.suitabilityScore || '', 20),
+        cleanString_(payload.recommendedPackage || '', 40),
+        cleanString_(payload.projectNote || '', 2000),
+        cleanString_(payload.assessmentSummaryJson || '', 8000),
+        'New',
+      ]);
+      if (config.notifyEmail) {
+        try {
+          MailApp.sendEmail({
+            to: config.notifyEmail,
+            subject: '[TabKlar Anfrage] ' + cleanString_(payload.projectReference || '', 40) + ' - ' + company.slice(0, 80),
+            body: 'Company: ' + company + '\nContact: ' + String(payload.contactPerson || '') +
+              '\nEmail: ' + email + '\nTelephone: ' + String(payload.telephone || '-') +
+              '\nPackage: ' + String(payload.recommendedPackage || '') +
+              '\nGoal: ' + String(payload.goal || '') +
+              '\nNote: ' + String(payload.projectNote || '-').slice(0, 2000),
+          });
+        } catch (mailErr) {
+          console.warn('Assessment email notification failed:', mailErr);
+        }
+      }
+      return jsonResponse_({ ok: true, kind: 'assessment' });
     }
 
     return jsonResponse_({ ok: false, error: 'unknown_event_type' });

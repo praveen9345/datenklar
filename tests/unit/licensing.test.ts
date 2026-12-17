@@ -1,7 +1,7 @@
 import { createHmac } from 'node:crypto';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-// @ts-ignore - plain .mjs Netlify function, exercised directly
-import verifyLicense from '../../netlify/functions/verify-license.mjs';
+// @ts-ignore - plain .js Cloudflare Pages Function, exercised directly
+import { onRequest } from '../../functions/api/verify-license.js';
 import {
   activateLicense,
   clearActiveLicense,
@@ -20,15 +20,18 @@ function signKey(tier: 'pro' | 'team', expirySec: number, secret = TEST_SECRET):
 
 const future = () => Math.floor(Date.now() / 1000) + 365 * 24 * 3600;
 
+const verifyLicense = (req: Request) =>
+  onRequest({ request: req, env: { LICENSE_SIGNING_SECRET: process.env.LICENSE_SIGNING_SECRET } });
+
 function post(key: string) {
-  return new Request('https://tabklar.example/.netlify/functions/verify-license', {
+  return new Request('https://tabklar.example/api/verify-license', {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ key }),
   });
 }
 
-describe('verify-license Netlify function (HMAC, server-side)', () => {
+describe('verify-license Pages Function (HMAC, server-side)', () => {
   beforeEach(() => {
     process.env.LICENSE_SIGNING_SECRET = TEST_SECRET;
   });
@@ -64,7 +67,7 @@ describe('verify-license Netlify function (HMAC, server-side)', () => {
   });
 
   it('rejects non-POST requests', async () => {
-    const res = await verifyLicense(new Request('https://tabklar.example/.netlify/functions/verify-license'));
+    const res = await verifyLicense(new Request('https://tabklar.example/api/verify-license'));
     expect(res.status).toBe(405);
   });
 });
@@ -123,7 +126,7 @@ describe('client licensing (localStorage alone never grants a tier)', () => {
     expect(res.ok).toBe(true);
     expect(readActiveLicense()).toMatchObject({ tier: 'pro' });
     expect(fetchMock).toHaveBeenCalledWith(
-      '/.netlify/functions/verify-license',
+      '/api/verify-license',
       expect.objectContaining({ method: 'POST' })
     );
 

@@ -100,3 +100,11 @@ LICENSE_SIGNING_SECRET='<same secret>' node scripts/generate-license.mjs --tier 
 Send the printed `TK1.…` key to the customer. The client re-verifies it with
 the server on every page load; editing localStorage cannot grant a tier.
 While the free launch promo is active, everyone keeps Pro limits regardless.
+
+## Cloudflare Pages (prepared 2026-12-17, not yet deployed)
+
+- Build: `VITE_PRODUCTION_DOMAIN=https://tabklar.com bun run build` -> `dist/` (188 files, ~49 MB, largest file ~10 MB; within Pages free limits).
+- Deploy WITHOUT GitHub connection (saves build credits): dashboard Pages > Create > Upload assets, or `npx wrangler pages deploy dist --project-name tabklar`. `wrangler.toml` carries project name + output dir; `functions/` deploys automatically with wrangler (dashboard drag-drop of dist alone does NOT include functions — use wrangler or `wrangler pages deploy` from repo root).
+- Functions: `functions/api/verify-license.js` (env `LICENSE_SIGNING_SECRET`, fail-closed 503 without it), `functions/api/assessment.js` (forwards to Google Apps Script; returns 501 + client mailto fallback until the updated `scripts/google-apps-script/Code.gs` with the `assessment` handler is pasted + redeployed in Apps Script).
+- `_redirects`/`_headers` in `public/` are Pages-compatible (no Netlify `!` force syntax). Pages serves directory indexes (`/de/`) and extensionless leaf pages (`/de/preise`) natively; SPA fallback `/* /index.html 200` only catches unmatched paths.
+- DNS switch (Spaceship, only after test-URL verification): copy ALL records incl. Google Search Console TXT verification, point apex + www to the Pages project, keep Netlify 3-7 days as rollback, resubmit sitemap in Search Console + Bing, IndexNow ping.

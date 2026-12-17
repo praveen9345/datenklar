@@ -77,8 +77,9 @@ describe('Netlify Static Production: Readiness, Netlify Drop Files & Mollie Conf
     expect(netlifyToml).not.toContain(':splat');
     const redirects = fs.readFileSync(path.join(root, 'public/_redirects'), 'utf-8');
     expect(redirects).not.toMatch(/^\/(?:de|en)\/\s+\/(?:de|en)\s+301!?/m);
-    expect(redirects).toContain('/de.html /de/ 301!');
-    expect(redirects).toContain('/en.html /en/ 301!');
+    expect(redirects).toContain('/de.html /de/ 301');
+    expect(redirects).toContain('/en.html /en/ 301');
+    expect(redirects).not.toContain('301!'); // Netlify force syntax is not valid on Cloudflare Pages
     expect(redirects).not.toContain('/de /de.html');
     expect(redirects).not.toContain(':splat');
     expect(redirects).toContain('/* /index.html 200');
@@ -87,8 +88,9 @@ describe('Netlify Static Production: Readiness, Netlify Drop Files & Mollie Conf
     expect(headers).toContain('X-Content-Type-Options: nosniff');
 
     const indexHtml = fs.readFileSync(path.join(root, 'index.html'), 'utf-8');
-    expect(indexHtml).toContain('name="tabklar-assessment"');
-    expect(indexHtml).toContain('data-netlify="true"');
+    expect(indexHtml).not.toContain('data-netlify'); // Cloudflare Pages: no Netlify Forms
+    expect(fs.existsSync(path.join(root, 'functions/api/assessment.js'))).toBe(true);
+    expect(fs.existsSync(path.join(root, 'functions/api/verify-license.js'))).toBe(true);
 
     const flags = getFeatureFlags();
     expect(flags.ENABLE_LOCAL_PROCESSING).toBe(true);
