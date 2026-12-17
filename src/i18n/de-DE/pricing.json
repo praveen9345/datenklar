@@ -30,10 +30,10 @@
     "promoDescription": "Alle Pro-Limits (100.000 Zeilen, 250 PDF-Seiten, unbegrenzte Berichte sowie XRechnung-Nachweise, Korrektur-Leitfäden & Stapelprüfung bis 50 XMLs) sind während der Start-Aktion automatisch für 0 € aktiv.",
     "activeTitle": "{{tier}} auf diesem Gerät aktiv",
     "activeDetail": "Schlüssel {{key}} · Bis 100.000 Zeilen, 250 PDF-Seiten, 10.000 E-Rechnungs-Positionen & Stapelprüfung freigeschaltet.",
-    "placeholder": "TKPRO-XXXX-XXXX-XXXX",
+    "placeholder": "TK1.pro.…",
     "activateButton": "Schlüssel aktivieren",
     "deactivateButton": "Schlüssel entfernen",
-    "invalidKey": "Ungültiger Schlüssel. Bitte prüfen Sie die vollständige Schreibweise (z. B. TKPRO-XXXX-XXXX-XXXX).",
+    "invalidKey": "Ungültiger Schlüssel. Bitte prüfen Sie die vollständige Schreibweise (z. B. TK1.pro.…).",
     "activatedNotice": "Pro-Funktionen wurden lokal auf diesem Gerät freigeschaltet."
   },
   "plans": {

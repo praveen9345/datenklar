@@ -25,7 +25,7 @@
     },
     {
       "heading": "6. Cookies, anonymer Nutzungszähler & freiwilliges Feedback",
-      "body": "Diese Anwendung verwendet keine Werbe-Pixel, kein Nutzungsverhalten-Tracking und keine Marketing-Cookies. Ihre Sprachauswahl sowie ein lokaler Hinweis zur Feedback-Abfrage werden ausschließlich im Browser gespeichert. Beim Herunterladen einer exportierten Datei wird lediglich ein streng anonymisierter Erfolgszähler (Werkzeugtyp, Exportformat, Sprache, grobe Größenklasse – ohne Dateinamen, Zellinhalte oder IP-Profile) sowie optional von Ihnen aktiv abgesendetes Feedback erfasst."
+      "body": "Diese Anwendung verwendet keine Werbe-Pixel, kein Nutzungsverhalten-Tracking und keine Marketing-Cookies. Ihre Sprachauswahl sowie ein lokaler Hinweis zur Feedback-Abfrage werden ausschließlich im Browser gespeichert. Der streng anonymisierte Erfolgszähler beim Herunterladen einer exportierten Datei (Werkzeugtyp, Exportformat, Sprache, grobe Größenklasse – ohne Dateinamen, Zellinhalte oder IP-Profile) ist standardmäßig deaktiviert und wird nur übermittelt, wenn die Analysefunktion im Build aktiviert ist; in diesem Fall erfolgt die Übermittlung an Google Apps Script (Google) als Auftragsverarbeiter. Von Ihnen aktiv abgesendetes Feedback wird ebenfalls über Google Apps Script (Google) übermittelt. Projektanfragen über das Anfrageformular werden über Netlify Forms (Netlify, Hosting-Anbieter dieser Website) übermittelt und dort gespeichert; eine Übermittlung an sonstige externe Formular-Dienste erfolgt nicht."
     }
   ]
 }

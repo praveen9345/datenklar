@@ -53,6 +53,7 @@ describe('Google Apps Script Telemetry & Feedback Configuration', () => {
   });
 
   afterEach(() => {
+    delete process.env.ENABLE_ANALYTICS;
     setTelemetryEndpointForTests(null);
     vi.unstubAllGlobals();
   });
@@ -150,6 +151,19 @@ describe('Google Apps Script Telemetry & Feedback Configuration', () => {
 
     const testUrl = 'https://script.google.com/macros/s/AKfycbxTestDeploy999/exec';
     setTelemetryEndpointForTests(testUrl);
+
+    // ENABLE_ANALYTICS defaults to off: usage telemetry must not send.
+    const gatedResult = await trackSuccessfulUse({
+      tool: 'report',
+      action: 'export_xlsx',
+      locale: 'de-DE',
+      isSample: false,
+      scaleBucket: '1001-10000-rows',
+    });
+    expect(gatedResult.delivered).toBe(false);
+    expect(fetchSpy).not.toHaveBeenCalled();
+
+    process.env.ENABLE_ANALYTICS = 'true';
 
     const sentResult = await trackSuccessfulUse({
       tool: 'report',

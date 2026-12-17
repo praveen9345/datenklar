@@ -45,6 +45,7 @@ export default function AssessmentWizardPage({ locale }: AssessmentWizardPagePro
   const [startedAt] = useState(() => Date.now() - 3500);
   const [validationErrors, setValidationErrors] = useState<ValidationErrorItem[]>([]);
   const [serverError, setServerError] = useState<string | null>(null);
+  const [mailtoFallback, setMailtoFallback] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const errorSummaryRef = useRef<HTMLDivElement | null>(null);
@@ -132,6 +133,7 @@ export default function AssessmentWizardPage({ locale }: AssessmentWizardPagePro
 
     setValidationErrors([]);
     setServerError(null);
+    setMailtoFallback(null);
     setIsSubmitting(true);
 
     try {
@@ -178,68 +180,48 @@ export default function AssessmentWizardPage({ locale }: AssessmentWizardPagePro
         typeof window !== 'undefined' &&
         (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
 
-      if (isLocalPreview) {
-        const resp = await fetch('/', {
+      // Enquiries go only to Netlify Forms (the hosting provider of this site,
+      // hidden form "tabklar-assessment" in index.html). No external form
+      // processor receives enquiry data.
+      let resp: Response | null = null;
+      try {
+        resp = await fetch('/', {
           method: 'POST',
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
           body: formParams.toString(),
         });
+      } catch {
+        resp = null;
+      }
 
-        if (!resp.ok && resp.status !== 404 && resp.status !== 405) {
-          setServerError(t('errors:serverUnavailable'));
-          setIsSubmitting(false);
-          return;
-        }
-      } else {
+      // Local dev servers have no Netlify Forms endpoint (404/405); only there
+      // is a missing endpoint tolerated so the flow can be previewed.
+      const delivered =
+        resp !== null &&
+        (resp.ok || (isLocalPreview && (resp.status === 404 || resp.status === 405)));
+
+      if (!delivered) {
         const recommendedPkg = requestedPlanId ?? evaluation.likelyStarterPackage;
-        const emailPayload = {
-          _subject: `[TabKlar ${recommendedPkg.toUpperCase()}] Neue Anfrage ${projectId} – ${draft.contact.companyName.trim()}`,
-          _replyto: draft.contact.businessEmail.trim(),
-          _template: 'table',
-          _captcha: 'false',
-          projectReference: projectId,
-          recommendedPackage: recommendedPkg,
-          promoActive: FREE_LAUNCH_PROMO_ACTIVE ? '0 EUR Launch Promo' : 'Regular',
-          goal: draft.assessment.goal,
-          frequency: draft.assessment.frequency,
-          fileType: draft.assessment.fileType,
-          fileCount: String(draft.assessment.fileCount),
-          pageCount: String(draft.assessment.pageCount),
-          rowCount: String(draft.assessment.rowCount),
-          desiredOutputFormat: draft.assessment.desiredOutputFormat,
-          complexity: evaluation.complexity,
-          suitabilityScore: `${evaluation.suitabilityScore}/100`,
-          companyName: draft.contact.companyName.trim(),
-          contactPerson: draft.contact.contactPerson.trim(),
-          businessEmail: draft.contact.businessEmail.trim(),
-          telephone: draft.contact.telephone.trim() || '-',
-          country: draft.contact.country,
-          preferredLanguage: effectivePreferredLang,
-          requiredColumns: draft.outputDetails.requiredColumns.trim() || '-',
-          projectNote: draft.contact.projectNote.trim() || '-',
-        };
-
-        const mailResp = await fetch(`https://formsubmit.co/ajax/${CONTACT_RECIPIENT_EMAIL}`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json',
-          },
-          body: JSON.stringify(emailPayload),
-        });
-
-        // Best-effort backup capture on Netlify Forms (non-blocking)
-        void fetch('/', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: formParams.toString(),
-        }).catch(() => undefined);
-
-        if (!mailResp.ok) {
-          setServerError(t('errors:serverUnavailable'));
-          setIsSubmitting(false);
-          return;
-        }
+        const mailSubject = `[TabKlar ${recommendedPkg.toUpperCase()}] Neue Anfrage ${projectId} – ${draft.contact.companyName.trim()}`;
+        const mailBody = [
+          `Projekt-Referenz / Project reference: ${projectId}`,
+          `Paket / Package: ${recommendedPkg}`,
+          `Firma / Company: ${draft.contact.companyName.trim()}`,
+          `Ansprechpartner / Contact: ${draft.contact.contactPerson.trim()}`,
+          `E-Mail: ${draft.contact.businessEmail.trim()}`,
+          `Telefon / Telephone: ${draft.contact.telephone.trim() || '-'}`,
+          `Land / Country: ${draft.contact.country}`,
+          `Ziel / Goal: ${draft.assessment.goal}`,
+          `Häufigkeit / Frequency: ${draft.assessment.frequency}`,
+          `Dateityp / File type: ${draft.assessment.fileType}`,
+          `Notiz / Note: ${draft.contact.projectNote.trim() || '-'}`,
+        ].join('\n');
+        setMailtoFallback(
+          `mailto:${CONTACT_RECIPIENT_EMAIL}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`
+        );
+        setServerError(t('errors:serverUnavailable'));
+        setIsSubmitting(false);
+        return;
       }
 
       resetDraft();
@@ -330,7 +312,14 @@ export default function AssessmentWizardPage({ locale }: AssessmentWizardPagePro
 
           {serverError && (
             <div role="alert" className="rounded-xl border border-red-300 bg-red-50 p-4 text-sm text-red-900">
-              {serverError}
+              <p>{serverError}</p>
+              {mailtoFallback && (
+                <p className="mt-2">
+                  <a href={mailtoFallback} className="font-semibold underline">
+                    {t('errors:assessmentMailtoFallback')}
+                  </a>
+                </p>
+              )}
             </div>
           )}
 

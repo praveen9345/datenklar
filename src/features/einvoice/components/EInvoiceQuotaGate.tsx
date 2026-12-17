@@ -47,10 +47,10 @@ export function EInvoiceQuotaGate({
           ? t('licensing.limitEvidenceReportsMsg')
           : t('licensing.limitCorrectionGuidesMsg');
 
-  const handleActivate = (e: React.FormEvent) => {
+  const handleActivate = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
-    const res = activate(keyInput);
+    const res = await activate(keyInput);
     if (!res.ok) {
       setErrorMsg(t('licensing.invalidKey'));
       return;

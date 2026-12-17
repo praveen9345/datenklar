@@ -105,6 +105,26 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [
+      // tesseract.js ships CDN defaults for its worker script; OCR assets are
+      // self-hosted under /tesseract/ (see public/tesseract/README.md), so
+      // rewrite the bundled default to the local path as well. The explicit
+      // workerPath/corePath/langPath in src/utils/pdfProcessor.ts remain primary.
+      {
+        name: 'tesseract-local-assets',
+        enforce: 'pre' as const,
+        transform(code: string, id: string): string | null {
+          if (id.includes('tesseract.js/src/worker/browser/defaultOptions')) {
+            return code.replace(
+              /workerPath: `https:\/\/cdn\.jsdelivr\.net\/npm\/tesseract\.js@v\$\{version\}\/dist\/worker\.min\.js`/,
+              "workerPath: '/tesseract/worker.min.js'"
+            );
+          }
+          if (id.includes('tesseract.js/package.json')) {
+            return code.replace('"jsdelivr":', '"xdelivr":');
+          }
+          return null;
+        },
+      },
       react(),
       tailwindcss(),
       // Serves localized sitemap.xml, robots.txt, llms.txt & llms-full.txt in dev and emits them into dist/

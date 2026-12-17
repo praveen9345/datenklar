@@ -84,7 +84,15 @@ export async function processPdfBuffer(
     if (options.runOcrOnScanned && scannedPagesDetected.length > 0 && typeof document !== 'undefined') {
       const { createWorker, PSM } = await import('tesseract.js');
       const langs = options.ocrLanguages || 'deu+eng';
-      const ocrWorker = await createWorker(langs);
+      // Self-hosted OCR assets (public/tesseract/): tesseract.js otherwise
+      // downloads worker, core and language data from a CDN at runtime,
+      // which would break the 100%-local privacy claim and the CSP.
+      const ocrWorker = await createWorker(langs, undefined, {
+        workerPath: '/tesseract/worker.min.js',
+        corePath: '/tesseract/core',
+        langPath: '/tesseract/lang',
+        gzip: true,
+      });
       try {
         await ocrWorker.setParameters({
           tessedit_pageseg_mode: PSM.SINGLE_BLOCK,

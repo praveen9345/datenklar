@@ -43,11 +43,28 @@ export function isProductionOriginValid(origin: string | undefined | null): bool
   }
 }
 
+/**
+ * Routes that have child routes are prerendered as directory index pages
+ * (e.g. dist/de/index.html) because a flat dist/de.html next to a dist/de/
+ * directory makes Netlify emit a self-redirect loop for /de and /en.
+ * Their canonical URLs therefore carry a trailing slash; all leaf routes
+ * stay flat .html files served extensionless without a slash.
+ */
+export const DIRECTORY_INDEX_PATHS: ReadonlySet<string> = new Set([
+  '/de',
+  '/en',
+  '/de/werkzeug',
+  '/de/ratgeber',
+  '/en/guides',
+]);
+
 export function buildCanonicalUrl(origin: string, routePath: string): string {
   const cleanOrigin = normalizeOrigin(origin) || 'https://example.invalid';
   const cleanPath = routePath.startsWith('/') ? routePath : `/${routePath}`;
   if (cleanPath === '/') {
     return cleanOrigin;
   }
-  return `${cleanOrigin}${cleanPath.replace(/\/+$/, '')}`;
+  const withoutSlash = cleanPath.replace(/\/+$/, '');
+  const suffix = DIRECTORY_INDEX_PATHS.has(withoutSlash) ? '/' : '';
+  return `${cleanOrigin}${withoutSlash}${suffix}`;
 }

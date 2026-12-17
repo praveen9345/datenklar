@@ -3,7 +3,7 @@ dotenv.config();
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { isProductionOriginValid, normalizeOrigin } from '../src/config/domain';
+import { DIRECTORY_INDEX_PATHS, isProductionOriginValid, normalizeOrigin } from '../src/config/domain';
 import { ROUTE_MAP } from '../src/i18n/routeMap';
 import {
   buildLocalizedSitemapXml,
@@ -56,19 +56,23 @@ if (fs.existsSync(distDir)) {
   const builtSitemap = fs.existsSync(path.join(distDir, 'sitemap.xml'))
     ? fs.readFileSync(path.join(distDir, 'sitemap.xml'), 'utf-8')
     : '';
-  if (builtSitemap && !builtSitemap.includes(`<loc>${origin}/de</loc>`)) {
+  if (builtSitemap && !builtSitemap.includes(`<loc>${origin}/de/</loc>`)) {
     report.errors.push(`Built dist/sitemap.xml does not match expected canonical origin (${origin})`);
   }
   const entries = getIndexableSitemapEntries(origin);
   for (const entry of entries) {
     const pathname = new URL(entry.loc).pathname.replace(/^\/+|\/+$/g, '');
-    const htmlPath = path.join(distDir, `${pathname}.html`);
+    const flatPath = path.join(distDir, `${pathname}.html`);
     const dirIndexPath = path.join(distDir, pathname, 'index.html');
-    if (fs.existsSync(dirIndexPath)) {
-      report.errors.push(`Directory index.html causes trailing-slash 301 redirect in Netlify: /${pathname}/index.html`);
+    // Parent routes are directory index pages; leaf routes are flat .html.
+    // Having both forms for one route makes Netlify redirect /de to itself.
+    const isDirectoryIndex = DIRECTORY_INDEX_PATHS.has(`/${pathname}`);
+    const htmlPath = isDirectoryIndex ? dirIndexPath : flatPath;
+    if (fs.existsSync(flatPath) && fs.existsSync(dirIndexPath)) {
+      report.errors.push(`Both flat .html and directory index.html exist (Netlify redirect loop): /${pathname}`);
     }
     if (!fs.existsSync(htmlPath)) {
-      report.errors.push(`Missing pre-rendered HTML for sitemap URL: /${pathname}.html`);
+      report.errors.push(`Missing pre-rendered HTML for sitemap URL: /${pathname}`);
     } else {
       const html = fs.readFileSync(htmlPath, 'utf-8');
       if (!html.includes('rel="canonical"')) {

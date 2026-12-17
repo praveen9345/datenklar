@@ -1,6 +1,6 @@
 # Static Deployment & Operations Guide (TabKlar on Netlify)
 
-> **Scope Notice**: **TabKlar** builds to a 100% static `dist/` folder with **zero backend servers, zero databases, and zero server-side file uploads**. Automated Excel/CSV cleanup, PDF-to-Excel table extraction, and monthly report consolidation execute locally inside the user's browser via Web Workers. Enquiries submit through static **Netlify Forms**, and optional future payments use public **Mollie Payment Links**.
+> **Scope Notice**: **TabKlar** builds to a static `dist/` folder plus **one Netlify Function** (`verify-license`, license-key verification only — no databases and zero server-side file uploads). Automated Excel/CSV cleanup, PDF-to-Excel table extraction, and monthly report consolidation execute locally inside the user's browser via Web Workers. Enquiries submit through static **Netlify Forms**, and optional future payments use public **Mollie Payment Links**.
 
 ---
 
@@ -15,6 +15,7 @@ Never place secret keys in `VITE_*` variables — everything in `dist/` is stati
 | `VITE_ENABLE_LOCAL_PROCESSING` | Build | No | `true` | Enables `/de/werkzeug` & `/en/workspace` browser tools |
 | `VITE_ENABLE_ANALYTICS` | Build | No | `false` | Optional analytics flag (off by default) |
 | `VITE_ENABLE_MARKETING_COOKIES` | Build | No | `false` | Marketing cookies disabled by default |
+| `LICENSE_SIGNING_SECRET` | **Functions only (secret)** | Yes for paid licenses | — | HMAC secret for license keys. Set in Netlify env vars, scope **Functions** (never `VITE_*`, never in code/git) |
 
 ---
 
@@ -74,3 +75,28 @@ npm run smoke-test -- --url https://your-domain.de
 Checks `/de`, `/en`, `/de/werkzeug`, `/en/workspace`, `/de/datenschutz`, `/en/privacy`, `/robots.txt`, and `/sitemap.xml`.
 
 - **Rollback**: In Netlify Dashboard -> **Deploys**, click any prior verified deploy and select **Publish deploy** (instant atomic CDN rollback).
+
+
+## 6. License Keys (Server-Verified)
+
+License keys are HMAC-SHA256 signed; the browser can never forge or verify
+them by itself. Verification runs in `netlify/functions/verify-license.mjs`.
+
+**Owner setup (once):**
+1. Generate a secret: `openssl rand -hex 32`
+2. In Netlify: **Site configuration -> Environment variables -> Add**
+   `LICENSE_SIGNING_SECRET` = that value, scope **Functions** only.
+3. Redeploy (Git-connected deploy, or `netlify deploy --prod` — note: plain
+   Netlify Drop of `dist/` does **not** deploy functions; use Git or CLI so
+   `netlify/functions/` is included).
+4. Keep the secret in your password manager. Rotating it invalidates all
+   issued keys.
+
+**Issuing a key (owner machine only):**
+```bash
+LICENSE_SIGNING_SECRET='<same secret>' node scripts/generate-license.mjs --tier pro --days 365
+LICENSE_SIGNING_SECRET='<same secret>' node scripts/generate-license.mjs --tier team --expiry 2027-12-31
+```
+Send the printed `TK1.…` key to the customer. The client re-verifies it with
+the server on every page load; editing localStorage cannot grant a tier.
+While the free launch promo is active, everyone keeps Pro limits regardless.

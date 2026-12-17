@@ -30,10 +30,10 @@
     "promoDescription": "All Pro limits (100,000 rows, 250 PDF pages, unlimited reports plus XRechnung evidence reports, correction guides & 50-XML batch queue) are already unlocked for €0 during the launch promotion.",
     "activeTitle": "{{tier}} active on this device",
     "activeDetail": "Key {{key}} · Up to 100,000 rows, 250 PDF pages, 10,000 e-invoice lines & batch validation unlocked.",
-    "placeholder": "TKPRO-XXXX-XXXX-XXXX",
+    "placeholder": "TK1.pro.…",
     "activateButton": "Activate Key",
     "deactivateButton": "Remove key",
-    "invalidKey": "Invalid license key format. Please check the full key (e.g. TKPRO-XXXX-XXXX-XXXX).",
+    "invalidKey": "Invalid license key format. Please check the full key (e.g. TK1.pro.…).",
     "activatedNotice": "Pro limits unlocked locally on this device."
   },
   "plans": {

@@ -32,7 +32,7 @@ describe('Netlify Static Production: Domain, Sitemap & Hreflang', () => {
     expect(xml).toContain('<loc>https://tabklar.de/de/werkzeug/e-rechnung-pruefen</loc>');
     expect(xml).toContain('<loc>https://tabklar.de/en/tool/e-invoice-validator</loc>');
     expect(xml).toContain('<loc>https://tabklar.de/en/workspace</loc>');
-    expect(xml).toContain('<loc>https://tabklar.de/de/werkzeug</loc>');
+    expect(xml).toContain('<loc>https://tabklar.de/de/werkzeug/</loc>');
     expect(xml).toContain('hreflang="en-GB" href="https://tabklar.de/en/pdf-to-excel"');
     expect(xml).toContain('hreflang="x-default" href="https://tabklar.de/de/pdf-in-excel"');
     expect(xml).not.toContain('/admin');
@@ -69,8 +69,18 @@ describe('Netlify Static Production: Readiness, Netlify Drop Files & Mollie Conf
     expect(envExample).not.toContain('GEMINI_API_KEY');
     expect(envExample).toContain('VITE_PRODUCTION_DOMAIN');
 
-    expect(fs.existsSync(path.join(root, 'netlify.toml'))).toBe(true);
+    const netlifyToml = fs.readFileSync(path.join(root, 'netlify.toml'), 'utf-8');
+    expect(netlifyToml).not.toMatch(/from\s*=\s*"\/(?:de|en)\/"/);
+    expect(netlifyToml).toContain('from = "/de.html"');
+    expect(netlifyToml).toContain('to = "/de/"');
+    expect(netlifyToml).not.toContain('to = "/de.html"');
+    expect(netlifyToml).not.toContain(':splat');
     const redirects = fs.readFileSync(path.join(root, 'public/_redirects'), 'utf-8');
+    expect(redirects).not.toMatch(/^\/(?:de|en)\/\s+\/(?:de|en)\s+301!?/m);
+    expect(redirects).toContain('/de.html /de/ 301!');
+    expect(redirects).toContain('/en.html /en/ 301!');
+    expect(redirects).not.toContain('/de /de.html');
+    expect(redirects).not.toContain(':splat');
     expect(redirects).toContain('/* /index.html 200');
     const headers = fs.readFileSync(path.join(root, 'public/_headers'), 'utf-8');
     expect(headers).toContain('Strict-Transport-Security');

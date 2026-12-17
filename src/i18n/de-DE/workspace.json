@@ -147,8 +147,8 @@
     "limitPagesMsg": "Dieses PDF hat {{actual}} Seiten. Im kostenlosen Tarif sind bis zu {{limit}} Seiten enthalten.",
     "limitFilesMsg": "Sie haben {{actual}} Dateien gewählt. Im kostenlosen Tarif sind bis zu {{limit}} Quelldateien enthalten.",
     "unlockCta": "Pro-Pass ansehen (5 € / Monat)",
-    "keyPlaceholder": "TKPRO-XXXX-XXXX-XXXX",
+    "keyPlaceholder": "TK1.pro.…",
     "activateBtn": "Freischalten",
-    "invalidKey": "Ungültiger Schlüssel. Bitte prüfen Sie das Format (z. B. TKPRO-XXXX-XXXX-XXXX)."
+    "invalidKey": "Ungültiger Schlüssel. Bitte prüfen Sie das Format (z. B. TK1.pro.…)."
   }
 }

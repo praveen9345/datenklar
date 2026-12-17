@@ -10,9 +10,7 @@ import {
   PRICING_PLANS,
 } from '../../src/config/pricing';
 import {
-  activateOfflineLicense,
   clearActiveLicense,
-  createOfflineLicenseKey,
   readActiveLicense,
   verifyLicenseKeyFormat,
 } from '../../src/config/licensing';
@@ -212,25 +210,22 @@ describe('Pricing Quotas, Offline Licensing, Assessment Rules & Control Totals',
     });
   });
 
-  it('generates and verifies deterministic offline Pro & Team license keys cleanly', () => {
-    const proKey = createOfflineLicenseKey('pro', '2026', 'AB12');
-    expect(proKey).toMatch(/^TKPRO-2026-AB12-[2-9A-HJ-NP-Z]{4}$/);
-    expect(verifyLicenseKeyFormat(proKey.toLowerCase())).toMatchObject({ valid: true, tier: 'pro' });
-
-    const teamKey = createOfflineLicenseKey('team', 'TEAM', '9001');
-    expect(teamKey).toMatch(/^TKTEAM-TEAM-9001-[2-9A-HJ-NP-Z]{4}$/);
-    expect(verifyLicenseKeyFormat(teamKey)).toMatchObject({ valid: true, tier: 'team' });
-
-    // Tampered checksum fails verification
-    const tampered = `${proKey.slice(0, -1)}${proKey.endsWith('A') ? 'B' : 'A'}`;
-    expect(verifyLicenseKeyFormat(tampered).valid).toBe(false);
+  it('rejects old forgeable offline keys; shape check only accepts server-signed format', () => {
+    // Old TKPRO-XXXX-XXXX-CCCC keys were forgeable from the client bundle and
+    // must never validate again. Full HMAC verification is covered in
+    // tests/unit/licensing.test.ts against the Netlify function.
+    expect(verifyLicenseKeyFormat('TKPRO-2026-AB12-XXXX').valid).toBe(false);
+    expect(verifyLicenseKeyFormat('TKTEAM-TEAM-9001-XXXX').valid).toBe(false);
     expect(verifyLicenseKeyFormat('RANDOM-INVALID-KEY').valid).toBe(false);
 
     clearActiveLicense();
     expect(readActiveLicense()).toBeNull();
-    const act = activateOfflineLicense(proKey);
-    expect(act.ok).toBe(true);
-    expect(readActiveLicense()).toMatchObject({ tier: 'pro' });
+    // A forged localStorage record alone never grants a tier.
+    window.localStorage.setItem(
+      'tabklar_license_v1',
+      JSON.stringify({ tier: 'team', keyMasked: 'TKTEAM-••••', activatedAtIso: new Date().toISOString() })
+    );
+    expect(readActiveLicense()).toBeNull();
     clearActiveLicense();
   });
 

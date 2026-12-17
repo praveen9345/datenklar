@@ -179,7 +179,8 @@ describe('Worst-Case Internet PDF Benchmarks & German SME Torture Suite', () => 
     expect(tabRot.rows).toHaveLength(26);
     expect(tabRot.rows[0].cells[0].raw).toContain('Defense');
     expect(tabRot.rows[0].cells[1].raw).toBe('699');
-  });
+    // 10 real PDFs via pdf.js: exceeds the 5s default under parallel suite load
+  }, 60000);
 
   it('estimates OCR document skew angle within ±0.75° on synthetic skewed grayscale scans', () => {
     const posSkew = buildSyntheticSkewedGray(600, 420, 4.5);
@@ -335,6 +336,48 @@ describe('Worst-Case Internet PDF Benchmarks & German SME Torture Suite', () => 
     const destatisClean = runSpreadsheetCleanup(destatisSheet);
     expect(destatisClean.mapping.amount).toBeUndefined();
     expect(destatisClean.exceptionRows).toHaveLength(0);
+
+    // E2. Generic non-financial table (UCI bank-additional shape): statistical
+    // headers "cons.price.idx" / "emp.var.rate" must not be guessed as amount,
+    // otherwise 3-decimal index values flag nearly every row ambiguous_amount.
+    const genericCsv = [
+      'age;job;month;emp.var.rate;cons.price.idx;cons.conf.idx;euribor3m;y',
+      ...Array.from({ length: 20 }, (_, i) => `${30 + i};admin.;may;1.1;93.994;-36.4;4.857;no`),
+    ].join('\n');
+    const genericSheet = await parseSpreadsheetBuffer(
+      new TextEncoder().encode(genericCsv).buffer,
+      'bank-additional-like.csv'
+    );
+    const genericClean = runSpreadsheetCleanup(genericSheet);
+    expect(genericClean.mapping.amount).toBeUndefined();
+    expect(genericClean.verifiedRows).toHaveLength(20);
+    expect(genericClean.exceptionRows).toHaveLength(0);
+
+    // E3. Lone partial amount guess with mostly ambiguous values is demoted
+    // (generic pass-through), but the same partial header in a financial file
+    // with date/order columns keeps its mapping and per-row exceptions.
+    const lonePartialCsv = [
+      'label;gesamt wert',
+      ...Array.from({ length: 10 }, (_, i) => `row${i};93.99${i}`),
+    ].join('\n');
+    const loneSheet = await parseSpreadsheetBuffer(
+      new TextEncoder().encode(lonePartialCsv).buffer,
+      'lone-partial.csv'
+    );
+    const loneClean = runSpreadsheetCleanup(loneSheet);
+    expect(loneClean.exceptionRows).toHaveLength(0);
+
+    const financialCsv = [
+      'Datum;Bestellnummer;Total Price',
+      ...Array.from({ length: 10 }, (_, i) => `01.11.2026;ORD-${i};93.99${i}`),
+    ].join('\n');
+    const financialSheet = await parseSpreadsheetBuffer(
+      new TextEncoder().encode(financialCsv).buffer,
+      'financial-partial.csv'
+    );
+    const financialClean = runSpreadsheetCleanup(financialSheet);
+    expect(financialClean.mapping.amount).toBe(2);
+    expect(financialClean.exceptionRows.length).toBeGreaterThan(0);
 
     // F. Swiss OpenData underscored currency header ("betrag_chf") propagates CHF currency cleanly
     const swissCsv = [

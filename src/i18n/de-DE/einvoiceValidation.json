@@ -176,9 +176,9 @@
     "limitEvidenceReportsMsg": "Der Export von JSON-/HTML-Prüfnachweisen und die Druckansicht stehen mit dem Pro-Pass (oder einem Team-Schlüssel) bereit.",
     "limitCorrectionGuidesMsg": "Die schrittweisen deutsch-/englischsprachigen Korrektur-Leitfäden zu jeder Regel-ID gehören zum Pro-Pass.",
     "unlockCta": "Pro-Pass ansehen (5 € / Monat)",
-    "keyPlaceholder": "TKPRO-XXXX-XXXX-XXXX",
+    "keyPlaceholder": "TK1.pro.…",
     "activatePrompt": "Pro- oder Team-Schlüssel eingeben",
     "activateBtn": "Freischalten",
-    "invalidKey": "Ungültiger Schlüssel. Bitte prüfen Sie das Format (z. B. TKPRO-XXXX-XXXX-XXXX)."
+    "invalidKey": "Ungültiger Schlüssel. Bitte prüfen Sie das Format (z. B. TK1.pro.…)."
   }
 }

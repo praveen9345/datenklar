@@ -750,6 +750,20 @@ export function inferColumnMapping(
     const textHits = vals.filter((v) => /[a-zäöüß]{4,}/i.test(v) && !/(?:€|EUR|CHF|USD|GBP|\$|£)/i.test(v)).length;
     return numHits === 0 && textHits / vals.length >= 0.6;
   };
+  // Statistical qualifiers mean the column is an index/rate, not money:
+  // "cons.price.idx" must not partial-match the amount alias "price".
+  const statisticalHeaderTokens = new Set([
+    'idx',
+    'index',
+    'rate',
+    'ratio',
+    'percent',
+    'percentage',
+    'prozent',
+    'quote',
+    'score',
+  ]);
+  const partialFields = new Set<CleanupFieldKey>();
   allFields.forEach((field) => {
     if (mapping[field] !== undefined) return;
     const aliases = HEADER_ALIASES[field];
@@ -761,14 +775,20 @@ export function inferColumnMapping(
         return (a.length >= 4 && h.spaced.includes(a)) || (compactA.length >= 5 && h.compact.includes(compactA));
       });
       if (!matched) return false;
-      if ((field === 'amount' || field === 'refundAmount') && columnIsProseForAmount(idx)) {
-        return false;
+      if (field === 'amount' || field === 'refundAmount') {
+        if (h.spaced.split(' ').some((token) => statisticalHeaderTokens.has(token))) {
+          return false;
+        }
+        if (columnIsProseForAmount(idx)) {
+          return false;
+        }
       }
       return true;
     });
     if (partialIdx !== -1) {
       mapping[field] = partialIdx;
       usedCols.add(partialIdx);
+      partialFields.add(field);
     }
   });
 
@@ -812,6 +832,13 @@ export function inferColumnMapping(
       const amountIdx = headers.findIndex((h, colIdx) => {
         if (usedCols.has(colIdx)) return false;
         if (/id|nr|no|num|code|zip|plz|phone|tel|note|notiz/i.test(h)) return false;
+        if (
+          normalisedHeaders[colIdx].spaced
+            .split(' ')
+            .some((token) => statisticalHeaderTokens.has(token))
+        ) {
+          return false;
+        }
         const vals = sample.map((r) => formatCellAsString(r[colIdx])).filter(Boolean);
         if (vals.length === 0) return false;
         const hits = vals.filter((v) => {
@@ -824,6 +851,41 @@ export function inferColumnMapping(
       if (amountIdx !== -1) {
         mapping.amount = amountIdx;
         usedCols.add(amountIdx);
+      }
+    }
+  }
+
+  // Low-confidence demotion: a lone partial amount/date guess (no other core
+  // field mapped, e.g. a generic non-financial table) whose sampled values are
+  // mostly ambiguous must not flag nearly every row as an exception. Drop the
+  // guess so rows pass through as generic verified table rows; an explicit
+  // exact header or a financial file with other core columns keeps its mapping
+  // (and its legitimate per-row exceptions).
+  if (sampleRows && sampleRows.length > 0) {
+    const otherCoreMapped = (except: CleanupFieldKey) =>
+      CORE_CLEANUP_FIELDS.some((f) => f !== except && mapping[f] !== undefined);
+    const sampledCells = (colIdx: number) =>
+      sampleRows
+        .slice(0, 100)
+        .map((r) => r[colIdx])
+        .filter((c) => formatCellAsString(c) !== '');
+
+    if (mapping.amount !== undefined && partialFields.has('amount') && !otherCoreMapped('amount')) {
+      const cells = sampledCells(mapping.amount);
+      if (cells.length >= 5) {
+        const ambiguous = cells.filter((c) => parseCellAmount(c).ambiguous).length;
+        if (ambiguous / cells.length > 0.5) {
+          delete mapping.amount;
+        }
+      }
+    }
+    if (mapping.date !== undefined && partialFields.has('date') && !otherCoreMapped('date')) {
+      const cells = sampledCells(mapping.date);
+      if (cells.length >= 5) {
+        const ambiguous = cells.filter((c) => parseCellDate(c).ambiguous).length;
+        if (ambiguous / cells.length > 0.5) {
+          delete mapping.date;
+        }
       }
     }
   }

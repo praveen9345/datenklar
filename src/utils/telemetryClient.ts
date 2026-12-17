@@ -1,4 +1,5 @@
 import type { SupportedLocale } from '../config/business';
+import { getFeatureFlags } from '../config/featureFlags';
 import {
   APPS_SCRIPT_EXEC_URL,
   FEEDBACK_COOLDOWN_MS,
@@ -80,6 +81,10 @@ export function buildUsageTrackingPayload(params: {
 
 /**
  * Records a strictly anonymized successful export event to Google Apps Script.
+ * Sends only when the ENABLE_ANALYTICS feature flag is on (default: off, so
+ * no usage telemetry leaves the browser). Explicitly submitted user feedback
+ * (submitUserFeedback) is a separate, user-initiated submission and is not
+ * gated by this flag; both are disclosed in the privacy policy.
  * Uses `Content-Type: text/plain;charset=utf-8` + `mode: 'no-cors'` + `keepalive: true`
  * so browsers send a simple POST with zero CORS preflight issues and never block downloads.
  */
@@ -91,6 +96,9 @@ export async function trackSuccessfulUse(params: {
   scaleBucket: string;
 }): Promise<{ delivered: boolean; payload: UsageTrackingPayload }> {
   const payload = buildUsageTrackingPayload(params);
+  if (!getFeatureFlags().ENABLE_ANALYTICS) {
+    return { delivered: false, payload };
+  }
   const endpoint = getActiveTelemetryEndpoint();
   if (!endpoint || typeof fetch !== 'function') {
     return { delivered: false, payload };

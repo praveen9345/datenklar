@@ -1,14 +1,15 @@
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import { describe, expect, it, beforeEach } from 'vitest';
+import { describe, expect, it, beforeEach, vi, afterEach } from 'vitest';
 import { I18nextProvider } from 'react-i18next';
 import i18n from '../../src/i18n/index';
 import { AssessmentProvider } from '../../src/context/AssessmentContext';
 import { AppRoutes } from '../../src/App';
-import { createOfflineLicenseKey } from '../../src/config/licensing';
 import { ControlTotalDesigner } from '../../src/components/interactive/ControlTotalDesigner';
 import { DataQualityPreview } from '../../src/components/interactive/DataQualityPreview';
 import { EInvoiceDemo } from '../../src/components/interactive/EInvoiceDemo';
+
+afterEach(() => { vi.unstubAllGlobals(); });
 
 function renderAtRoute(initialPath: string) {
   window.localStorage.clear();
@@ -89,7 +90,7 @@ describe('Bilingual Integration Tests', () => {
     });
   });
 
-  it('renders temporary 0 EUR launch promo with strikethrough regular prices, switches monthly/annual, and activates offline Pro license cleanly across DE/EN', async () => {
+  it('renders temporary 0 EUR launch promo with strikethrough regular prices, switches monthly/annual, and activates server-verified Pro license cleanly across DE/EN', async () => {
     const { container } = renderAtRoute('/de/preise');
     expect(await screen.findByRole('heading', { level: 1, name: /Klare, faire Preise|Start-Aktion/i })).toBeInTheDocument();
     expect(document.body.textContent).toContain('0 €');
@@ -103,8 +104,13 @@ describe('Bilingual Integration Tests', () => {
     expect(document.body.textContent).toContain('23 €');
     fireEvent.click(screen.getByRole('button', { name: /^Monatlich$/i }));
 
-    const proKey = createOfflineLicenseKey('pro', 'TEST', '2026');
-    const input = screen.getByPlaceholderText('TKPRO-XXXX-XXXX-XXXX');
+    // Server-verified licensing: mock the Netlify verification function.
+    const expiryIso = new Date(Date.now() + 365 * 24 * 3600 * 1000).toISOString();
+    vi.stubGlobal('fetch', vi.fn(async () =>
+      new Response(JSON.stringify({ valid: true, tier: 'pro', expiry: expiryIso }), { status: 200 })
+    ));
+    const proKey = `TK1.pro.${Math.floor(Date.now() / 1000) + 365 * 24 * 3600}.testnonce1.${'A'.repeat(43)}`;
+    const input = screen.getByPlaceholderText('TK1.pro.…');
     fireEvent.change(input, { target: { value: proKey } });
     fireEvent.click(screen.getByRole('button', { name: /Schlüssel aktivieren/i }));
 

@@ -15,7 +15,7 @@ import enFaq from '../src/i18n/en-GB/faq.json';
 import { AssessmentProvider } from '../src/context/AssessmentContext';
 import { FeedbackProvider } from '../src/context/FeedbackContext';
 import { Layout } from '../src/components/Layout';
-import { normalizeOrigin } from '../src/config/domain';
+import { DIRECTORY_INDEX_PATHS, normalizeOrigin } from '../src/config/domain';
 import { computeSeoHeadData, type FaqItem } from '../src/config/seoMetadata';
 import { getArticleFromPath, getRouteKeyFromPath, type PublicRouteKey } from '../src/i18n/routeMap';
 import { getIndexableSitemapEntries } from '../src/i18n/sitemapAndHreflang';
@@ -248,10 +248,14 @@ async function main() {
       .replace('</head>', `    ${headInjection}\n  </head>`)
       .replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`);
 
-    // Write flat .html files (e.g. dist/de.html, dist/de/ratgeber.html, dist/en/guides/<slug>.html)
-    // so static hosts never emit trailing-slash directory 301 redirects against non-slash canonicals.
+    // Leaf routes are flat .html files (dist/de/preise.html) served extensionless.
+    // Parent routes with children (DIRECTORY_INDEX_PATHS) must be directory index
+    // pages (dist/de/index.html): a flat dist/de.html beside a dist/de/ directory
+    // makes Netlify answer /de with a 301 to itself (ERR_TOO_MANY_REDIRECTS).
     const cleanRelative = target.pathname.replace(/^\/+|\/+$/g, '');
-    const outFile = path.join(distDir, `${cleanRelative}.html`);
+    const outFile = DIRECTORY_INDEX_PATHS.has(`/${cleanRelative}`)
+      ? path.join(distDir, cleanRelative, 'index.html')
+      : path.join(distDir, `${cleanRelative}.html`);
     fs.mkdirSync(path.dirname(outFile), { recursive: true });
     fs.writeFileSync(outFile, html, 'utf-8');
     count += 1;
@@ -287,7 +291,7 @@ async function main() {
     .replace('<div id="root"></div>', `<div id="root"></div>\n    ${rootNoscriptNav}`);
   fs.writeFileSync(templatePath, updatedRootHtml, 'utf-8');
 
-  console.log(`Static SEO pre-rendering complete: ${count} flat localized HTML pages generated in dist/.`);
+  console.log(`Static SEO pre-rendering complete: ${count} localized HTML pages generated in dist/.`);
 }
 
 main().catch((err) => {

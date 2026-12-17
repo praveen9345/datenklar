@@ -176,9 +176,9 @@
     "limitEvidenceReportsMsg": "Downloadable JSON/HTML validation evidence reports and printing unlock with Pro Pass or Team & Custom.",
     "limitCorrectionGuidesMsg": "Step-by-step DE/EN correction instructions for rule findings unlock with Pro Pass or Team & Custom.",
     "unlockCta": "Get Pro Pass (€5 / month)",
-    "keyPlaceholder": "TKPRO-XXXX-XXXX-XXXX",
+    "keyPlaceholder": "TK1.pro.…",
     "activatePrompt": "Enter Pro or Team key",
     "activateBtn": "Unlock",
-    "invalidKey": "Invalid license key format. Please check the full key (e.g. TKPRO-XXXX-XXXX-XXXX)."
+    "invalidKey": "Invalid license key format. Please check the full key (e.g. TK1.pro.…)."
   }
 }

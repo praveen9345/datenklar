@@ -2,60 +2,44 @@
   command = "npm run build"
   publish = "dist"
 
-# Permanently consolidate trailing-slash URLs to canonical non-slash URLs (resolves GSC duplicate indexing)
+# Server-verified licensing (verify-license.mjs). Needs LICENSE_SIGNING_SECRET
+# set in Netlify env vars; never put that secret in VITE_* or client code.
+[functions]
+  directory = "netlify/functions"
+
+# Parent routes (/de, /en, /de/werkzeug, /de/ratgeber, /en/guides) are
+# directory index pages: Netlify serves /de/ directly and redirects /de -> /de/.
+# Do NOT add flat-file rewrites (/de -> /de.html) or slash-strip splats here:
+# combined with the de/ directory they made /de and /en redirect to
+# themselves forever (ERR_TOO_MANY_REDIRECTS). See public/_redirects.
 [[redirects]]
-  from = "/de/"
-  to = "/de"
+  from = "/de.html"
+  to = "/de/"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/en/"
-  to = "/en"
+  from = "/en.html"
+  to = "/en/"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/de/*/"
-  to = "/de/:splat"
+  from = "/de/werkzeug.html"
+  to = "/de/werkzeug/"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/en/*/"
-  to = "/en/:splat"
+  from = "/de/ratgeber.html"
+  to = "/de/ratgeber/"
   status = 301
   force = true
 
-# Serve flat pre-rendered HTML for routes that share a parent directory name without triggering folder 301s
 [[redirects]]
-  from = "/de"
-  to = "/de.html"
-  status = 200
-  force = true
-
-[[redirects]]
-  from = "/de/werkzeug"
-  to = "/de/werkzeug.html"
-  status = 200
-  force = true
-
-[[redirects]]
-  from = "/de/ratgeber"
-  to = "/de/ratgeber.html"
-  status = 200
-  force = true
-
-[[redirects]]
-  from = "/en"
-  to = "/en.html"
-  status = 200
-  force = true
-
-[[redirects]]
-  from = "/en/guides"
-  to = "/en/guides.html"
-  status = 200
+  from = "/en/guides.html"
+  to = "/en/guides/"
+  status = 301
   force = true
 
 [[redirects]]
@@ -66,6 +50,9 @@
 [[headers]]
   for = "/*"
   [headers.values]
+    # CSP notes: wasm-unsafe-eval+blob workers for libxml2/SaxonJS/pdf.js; style unsafe-inline for React/motion inline styles; script.google.com = telemetry endpoint (src/config/telemetry.ts); OCR worker/core/lang are self-hosted under /tesseract/ (src/utils/pdfProcessor.ts), no CDN. formsubmit.co intentionally NOT allowed (undisclosed processor, being removed).
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://script.google.com; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; manifest-src 'self'"
+    X-Frame-Options = "DENY"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
@@ -96,6 +83,11 @@
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/tesseract/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
 
 [[headers]]
   for = "/sitemap.xml"

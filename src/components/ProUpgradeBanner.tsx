@@ -4,9 +4,10 @@ import { useTranslation } from 'react-i18next';
 import { CheckCircle2, KeyRound, Lock, Sparkles } from 'lucide-react';
 import type { SupportedLocale } from '../config/business';
 import {
-  activateOfflineLicense,
+  activateLicense,
   clearActiveLicense,
   readActiveLicense,
+  verifyStoredLicense,
   type ActiveLicenseState,
 } from '../config/licensing';
 import { FREE_LAUNCH_PROMO_ACTIVE } from '../config/pricing';
@@ -18,17 +19,23 @@ export function useLicenseState() {
   const [license, setLicense] = useState<ActiveLicenseState | null>(() => readActiveLicense());
 
   useEffect(() => {
+    // Tier is granted only after the server confirms the stored key.
+    let cancelled = false;
+    void verifyStoredLicense().then((state) => {
+      if (!cancelled) setLicense(state);
+    });
     const sync = () => setLicense(readActiveLicense());
     window.addEventListener('tabklar-license-changed', sync);
     window.addEventListener('storage', sync);
     return () => {
+      cancelled = true;
       window.removeEventListener('tabklar-license-changed', sync);
       window.removeEventListener('storage', sync);
     };
   }, []);
 
-  const activate = (rawKey: string) => {
-    const res = activateOfflineLicense(rawKey);
+  const activate = async (rawKey: string) => {
+    const res = await activateLicense(rawKey);
     if (res.ok) {
       setLicense(res.state);
       window.dispatchEvent(new Event('tabklar-license-changed'));
@@ -62,11 +69,11 @@ export function LicenseActivationCard({ locale }: LicenseActivationCardProps) {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
     setSuccessMsg(null);
-    const res = activate(keyInput);
+    const res = await activate(keyInput);
     if (!res.ok) {
       setErrorMsg(t('licenseBox.invalidKey'));
       return;
@@ -93,7 +100,7 @@ export function LicenseActivationCard({ locale }: LicenseActivationCardProps) {
         <div className="max-w-xl space-y-1.5">
           <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-700">
             <KeyRound className="h-4 w-4" aria-hidden="true" />
-            <span>{locale === 'de-DE' ? 'Offline-Aktivierung' : 'Offline activation'}</span>
+            <span>{locale === 'de-DE' ? 'Servergeprüfte Aktivierung' : 'Server-verified activation'}</span>
           </div>
           <h2 id="license-activation-heading" className="text-xl font-bold text-slate-950">
             {t('licenseBox.heading')}
@@ -194,10 +201,10 @@ export function WorkspaceQuotaGate({
         ? t('licensing.limitFilesMsg', { actual: formattedActual, limit: formattedLimit })
         : t('licensing.limitRowsMsg', { actual: formattedActual, limit: formattedLimit });
 
-  const handleActivate = (e: React.FormEvent) => {
+  const handleActivate = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
-    const res = activate(keyInput);
+    const res = await activate(keyInput);
     if (!res.ok) {
       setErrorMsg(t('licensing.invalidKey'));
       return;

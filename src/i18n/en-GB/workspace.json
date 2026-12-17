@@ -147,8 +147,8 @@
     "limitPagesMsg": "This PDF has {{actual}} pages. The Free tier includes up to {{limit}} pages per document.",
     "limitFilesMsg": "You selected {{actual}} files. The Free tier includes up to {{limit}} source files per consolidation.",
     "unlockCta": "Get Pro Pass (€5 / month)",
-    "keyPlaceholder": "TKPRO-XXXX-XXXX-XXXX",
+    "keyPlaceholder": "TK1.pro.…",
     "activateBtn": "Unlock",
-    "invalidKey": "Invalid license key. Please check the full format (e.g. TKPRO-XXXX-XXXX-XXXX)."
+    "invalidKey": "Invalid license key. Please check the full format (e.g. TK1.pro.…)."
   }
 }

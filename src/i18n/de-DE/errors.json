@@ -12,5 +12,6 @@
   "emailUnavailable": "Der automatische E-Mail-Versand ist derzeit deaktiviert.",
   "malformedUrlLanguage": "Unbekanntes Sprachpräfix in der URL – Weiterleitung auf die passende Sprache.",
   "missingTranslation": "Übersetzungsschlüssel fehlt",
-  "localProgressRestoreFailed": "Zwischengespeicherter Fortschritt konnte nicht geladen werden; Standardwerte wurden verwendet."
+  "localProgressRestoreFailed": "Zwischengespeicherter Fortschritt konnte nicht geladen werden; Standardwerte wurden verwendet.",
+  "assessmentMailtoFallback": "Anfrage stattdessen per E-Mail senden (Ihre Angaben werden in Ihr E-Mail-Programm übernommen)"
 }

@@ -611,30 +611,27 @@ test.describe('TabKlar Full E2E Verification', () => {
     await expect(page.getByRole('button', { name: /Verified Records \(1,050\)/i })).toBeVisible();
     await expect(page.getByRole('button', { name: /Download Excel Workbook/i })).toBeVisible();
 
-    // Verify optional offline license key card still validates & activates cleanly on Pricing
+    // Server-verified license card: old forgeable offline keys must fail,
+    // and only a server-confirmed TK1 key activates.
+    await page.route('**/.netlify/functions/verify-license', async (route) => {
+      const body = JSON.parse(route.request().postData() || '{}');
+      const valid = typeof body.key === 'string' && body.key.startsWith('TK1.pro.');
+      await route.fulfill({
+        contentType: 'application/json',
+        body: JSON.stringify(
+          valid
+            ? { valid: true, tier: 'pro', expiry: new Date(Date.now() + 365 * 24 * 3600 * 1000).toISOString() }
+            : { valid: false }
+        ),
+      });
+    });
     await page.goto('/en/pricing');
-    const keyInput = page.getByPlaceholder('TKPRO-XXXX-XXXX-XXXX');
+    const keyInput = page.getByPlaceholder('TK1.pro.…');
     await keyInput.fill('TKPRO-BAD1-KEY2-ZZZZ');
     await page.getByRole('button', { name: 'Activate Key' }).click();
     await expect(page.getByText(/Invalid license key/i)).toBeVisible();
 
-    const validKey = await page.evaluate(() => {
-      const alphabet = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
-      let hash = 0x811c9dc5;
-      const salted = 'TK-LOCAL-V1:TKPRO-TEST-2026';
-      for (let i = 0; i < salted.length; i += 1) {
-        hash ^= salted.charCodeAt(i);
-        hash = Math.imul(hash, 0x01000193);
-      }
-      let val = hash >>> 0;
-      let tag = '';
-      for (let i = 0; i < 4; i += 1) {
-        tag += alphabet[val % alphabet.length];
-        val = Math.floor(val / alphabet.length);
-      }
-      return `TKPRO-TEST-2026-${tag}`;
-    });
-
+    const validKey = `TK1.pro.${Math.floor(Date.now() / 1000) + 365 * 24 * 3600}.testnonce1.${'A'.repeat(43)}`;
     await keyInput.fill(validKey);
     await page.getByRole('button', { name: 'Activate Key' }).click();
     await expect(page.getByText(/PRO PASS active on this device/i)).toBeVisible();
@@ -982,8 +979,9 @@ test.describe('TabKlar Full E2E Verification', () => {
     await dialog.getByRole('button', { name: 'Schließen', exact: true }).click();
     await expect(dialog).toBeHidden();
 
-    // Verify usage + feedback payloads hit the configured Web App endpoint without PII leakage
-    expect(capturedRequests.some((r) => r.body.type === 'usage' && r.body.tool === 'cleanup' && r.body.isSample === false)).toBe(true);
+    // Usage telemetry is OFF by default (ENABLE_ANALYTICS unset): no usage
+    // payload may leave the browser. Explicitly submitted feedback still sends.
+    expect(capturedRequests.some((r) => r.body.type === 'usage')).toBe(false);
     expect(capturedRequests.some((r) => r.body.type === 'feedback' && r.body.rating === 5 && r.body.tool === 'cleanup')).toBe(true);
 
     // 2. English Workspace at 320px mobile: open FeedbackDialog from header button, check zero horizontal overflow

@@ -12,5 +12,6 @@
   "emailUnavailable": "Automated email delivery is currently disabled.",
   "malformedUrlLanguage": "Unrecognised URL language prefix – redirected to a supported locale.",
   "missingTranslation": "Missing translation key",
-  "localProgressRestoreFailed": "Saved local progress could not be restored; default values were loaded."
+  "localProgressRestoreFailed": "Saved local progress could not be restored; default values were loaded.",
+  "assessmentMailtoFallback": "Send your enquiry by email instead (your details are pre-filled in your email app)"
 }

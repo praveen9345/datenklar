@@ -52,8 +52,8 @@ describe('DACH & EU SEO, GEO (llms.txt), Guides & Schema.org Graph', () => {
     expect(xml).toContain('hreflang="de-CH"');
     expect(xml).toContain('hreflang="en"');
     // German URLs appear first in sitemap before European English fallback URLs
-    expect(xml.indexOf('<loc>https://tabklar.example/de/ratgeber</loc>')).toBeLessThan(
-      xml.indexOf('<loc>https://tabklar.example/en</loc>')
+    expect(xml.indexOf('<loc>https://tabklar.example/de/ratgeber/</loc>')).toBeLessThan(
+      xml.indexOf('<loc>https://tabklar.example/en/</loc>')
     );
   });
 

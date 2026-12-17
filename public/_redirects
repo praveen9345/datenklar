@@ -1,10 +1,10 @@
-/de/ /de 301!
-/en/ /en 301!
-/de/*/ /de/:splat 301!
-/en/*/ /en/:splat 301!
-/de /de.html 200!
-/de/werkzeug /de/werkzeug.html 200!
-/de/ratgeber /de/ratgeber.html 200!
-/en /en.html 200!
-/en/guides /en/guides.html 200!
+# Parent routes (/de, /en, /de/werkzeug, /de/ratgeber, /en/guides) are
+# directory index pages: Netlify serves /de/ directly and redirects /de -> /de/.
+# Do NOT add flat-file rewrites to de.html or slash-strip splat rules here: combined with the de/ directory they made
+# /de and /en redirect to themselves forever (ERR_TOO_MANY_REDIRECTS).
+/de.html /de/ 301!
+/en.html /en/ 301!
+/de/werkzeug.html /de/werkzeug/ 301!
+/de/ratgeber.html /de/ratgeber/ 301!
+/en/guides.html /en/guides/ 301!
 /* /index.html 200
