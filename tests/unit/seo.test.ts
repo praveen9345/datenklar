@@ -6,8 +6,8 @@ import { translateRoutePath } from '../../src/i18n/routeMap';
 import { buildLocalizedSitemapXml, validateHreflangAndCanonical } from '../../src/i18n/sitemapAndHreflang';
 
 describe('DACH & EU SEO, GEO (llms.txt), Guides & Schema.org Graph', () => {
-  it('provides 23 bilingual guides with Answer-First blocks, HowTo steps, FAQs, and clean slug translation', () => {
-    expect(GUIDE_ARTICLES.length).toBe(23);
+  it('provides 33 bilingual guides with Answer-First blocks, HowTo steps, FAQs, and clean slug translation', () => {
+    expect(GUIDE_ARTICLES.length).toBe(33);
 
     for (const article of GUIDE_ARTICLES) {
       for (const locale of ['de-DE', 'en-GB'] as const) {
@@ -33,8 +33,8 @@ describe('DACH & EU SEO, GEO (llms.txt), Guides & Schema.org Graph', () => {
 
     expect(report.valid).toBe(true);
     expect(report.errors).toEqual([]);
-    expect(report.routePairCount).toBe(36);
-    expect(report.urlCount).toBe(72);
+    expect(report.routePairCount).toBe(46);
+    expect(report.urlCount).toBe(92);
     expect(xml).toContain('/de/ratgeber');
     expect(xml).toContain('/en/guides');
     expect(xml).toContain('/de/ratgeber/datev-csv-excel-bereinigen-ohne-cloud');
@@ -68,8 +68,8 @@ describe('DACH & EU SEO, GEO (llms.txt), Guides & Schema.org Graph', () => {
     expect(llms).toContain('€5 / month');
     expect(llms).toContain('€29 / month');
     expect(llms).toContain('100,000 rows');
-    expect(llms).toContain('Alle 23 deutschen Praxisleitfäden');
-    expect(llms).toContain('All 23 practical B2B guides');
+    expect(llms).toContain('Alle 33 deutschen Praxisleitfäden');
+    expect(llms).toContain('All 33 practical B2B guides');
     expect(llms).toContain('https://tabklar.example/de/ratgeber/datev-csv-excel-bereinigen-ohne-cloud');
     expect(llms).toContain('https://tabklar.example/en/guides/clean-datev-csv-excel-without-cloud');
     expect(llms).toContain('https://tabklar.example/de/ratgeber/xrechnung-br-de-15-leitweg-id-bt10-beheben');
@@ -150,7 +150,7 @@ describe('DACH & EU SEO, GEO (llms.txt), Guides & Schema.org Graph', () => {
     const collection = seoGuidesHub.jsonLdScripts.find((s) => s['@type'] === 'CollectionPage');
     const listItems = (collection?.mainEntity as { itemListElement?: unknown[] } | undefined)?.itemListElement;
     expect(Array.isArray(listItems)).toBe(true);
-    expect(listItems?.length).toBe(23);
+    expect(listItems?.length).toBe(33);
 
     const seoHomeDe = computeSeoHeadData({
       routeKey: 'home',

@@ -1,5 +1,7 @@
 import type { SupportedLocale } from '../config/business';
 import { EINVOICE_GUIDE_ARTICLES } from './einvoiceArticles';
+import { EINVOICE_ERROR_ARTICLES_A } from './einvoiceErrorArticlesA';
+import { EINVOICE_ERROR_ARTICLES_B } from './einvoiceErrorArticlesB';
 
 export type GuideCategory = 'excel' | 'pdf' | 'reports' | 'einvoice' | 'privacy';
 
@@ -2848,6 +2850,8 @@ export const GUIDE_ARTICLES: readonly GuideArticle[] = [
     },
   },
   ...EINVOICE_GUIDE_ARTICLES,
+  ...EINVOICE_ERROR_ARTICLES_A,
+  ...EINVOICE_ERROR_ARTICLES_B,
 ];
 
 export function getGuideById(id: string): GuideArticle | undefined {
