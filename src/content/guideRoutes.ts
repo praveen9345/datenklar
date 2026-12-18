@@ -795,6 +795,23 @@ export const GUIDE_ROUTES: readonly GuideRouteEntry[] = [
       "de-DE": "So prüfen Sie Profil, Regeln und Abweichungen zum sichtbaren Beleg — lokal im Browser, auch im Stapel.",
       "en-GB": "Check the profile, rules and any mismatch with the visible page — locally, in batches too."
     }
+  },
+  {
+    "id": "e-rechnung-nicht-verschoben-dezember-2026",
+    "slugs": {
+      "de-DE": "e-rechnungspflicht-nicht-verschoben-bmf-dezember-2026",
+      "en-GB": "germany-e-invoice-mandate-not-postponed-december-2026"
+    },
+    "updatedIso": "2026-12-18",
+    "readingMinutes": 6,
+    "titles": {
+      "de-DE": "Nicht verschoben, nur entschärft: Ihr PDF sieht richtig aus, die XML entscheidet",
+      "en-GB": "Not Postponed, Only Softened: Your PDF Looks Right, the XML Decides"
+    },
+    "excerpts": {
+      "de-DE": "Drei Daten in vier Wochen: BMF-Erleichterung am 3. Dezember, ZUGFeRD 2.6 ab 4. Januar, Versandpflicht ab 1. Januar 2027. Wer sie verwechselt, rechnet im Januar falsch ab.",
+      "en-GB": "Three dates in four weeks: BMF relief on 3 December, ZUGFeRD 2.6 from 4 January, the issuing mandate from 1 January 2027. Confuse them and January invoicing goes wrong."
+    }
   }
 ];
 

@@ -10,10 +10,10 @@ export function buildLlmsTxt(origin: string): string {
   const cleanOrigin = normalizeOrigin(origin) || 'https://example.invalid';
   const url = (path: string) => buildCanonicalUrl(cleanOrigin, path);
   const guidesDe = GUIDE_ARTICLES.map(
-    (art) => `- [${art.locales['de-DE'].title}](${url(getGuidePath(art, 'de-DE'))})`
+    (art) => `- [${art.locales['de-DE'].seoTitle.replace(/ \| TabKlar$/, '')}](${url(getGuidePath(art, 'de-DE'))})`
   ).join('\n');
   const guidesEn = GUIDE_ARTICLES.map(
-    (art) => `- [${art.locales['en-GB'].title}](${url(getGuidePath(art, 'en-GB'))})`
+    (art) => `- [${art.locales['en-GB'].seoTitle.replace(/ \| TabKlar$/, '')}](${url(getGuidePath(art, 'en-GB'))})`
   ).join('\n');
 
   return `# TabKlar
