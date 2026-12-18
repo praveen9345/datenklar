@@ -10,7 +10,7 @@ interface FeedbackDialogProps {
   locale: SupportedLocale;
 }
 
-const TOOLS: readonly FeedbackTool[] = ['cleanup', 'pdf', 'report', 'general'];
+const TOOLS: readonly FeedbackTool[] = ['cleanup', 'pdf', 'report', 'einvoice', 'general'];
 const CATEGORIES: readonly FeedbackCategory[] = ['praise', 'bug_or_format', 'feature_request'];
 const RATING_KEYS = {
   1: 'feedback.ratingText.1',

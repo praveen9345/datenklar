@@ -117,7 +117,7 @@
       },
       {
         "title": "100 % lokale Verarbeitung im Browser",
-        "text": "Alle Berechnungen laufen lokal in Ihrem Browser direkt auf Ihrem Gerät – ohne Server-Uploads, Tracking oder KI-Training."
+        "text": "Alle Berechnungen laufen lokal in Ihrem Browser direkt auf Ihrem Gerät – ohne Server-Uploads, Tracking-Cookies oder KI-Training."
       },
       {
         "title": "Wiederverwendbare Berichtsrezepte",
@@ -130,11 +130,11 @@
     ]
   },
   "privacyPreview": {
-    "heading": "Sicher im Browser – nichts verlässt Ihren PC",
+    "heading": "Sicher im Browser – Ihre Dateien bleiben auf Ihrem PC",
     "lead": "Ihre Firmen-, Rechnungs- und Kundendaten bleiben auf Ihrem Rechner und gehen an keinen fremden Server.",
     "points": [
       "Excel-, CSV-, PDF- und XRechnung-XML-Prüfung läuft zu 100 % lokal auf Ihrem Gerät",
-      "Kein Upload auf fremde Server, kein Tracking und kein KI-Training",
+      "Kein Upload auf fremde Server, keine Tracking-Cookies und kein KI-Training",
       "Gespeicherte Vorlagen (.json) und Prüfergebnisse bleiben unter Ihrer Kontrolle"
     ],
     "linkText": "Mehr zum Datenschutz lesen"

@@ -1,7 +1,7 @@
 {
   "INVALID_EXTENSION": {
     "title": "Ungültige Dateiendung",
-    "message": "Bitte wählen Sie eine XML-Rechnungsdatei (.xml) aus."
+    "message": "Bitte wählen Sie eine XML-Rechnungsdatei (.xml) oder ein ZUGFeRD-/Factur-X-PDF (.pdf) aus."
   },
   "INVALID_MIME": {
     "title": "Nicht unterstützter Dateityp",
@@ -9,19 +9,19 @@
   },
   "EMPTY_FILE": {
     "title": "Leere Datei",
-    "message": "Die ausgewählte XML-Datei enthält keinen Inhalt."
+    "message": "Die ausgewählte Datei enthält keinen Inhalt."
   },
   "FILE_TOO_LARGE": {
     "title": "Datei überschreitet 5 MB",
-    "message": "XML-E-Rechnungen sind lokal auf maximal 5 MB begrenzt."
+    "message": "E-Rechnungen (XML oder ZUGFeRD-/Factur-X-PDF) sind lokal auf maximal 5 MB begrenzt."
   },
   "DISALLOWED_ARCHIVE": {
     "title": "Archiv- oder ZIP-Container abgelehnt",
     "message": "Archivdateien (z. B. ZIP, GZIP, Office-Container) werden aus Sicherheitsgründen abgelehnt."
   },
   "UNSUPPORTED_PDF_V1": {
-    "title": "PDF / ZUGFeRD/Factur-X wird hier nicht geprüft",
-    "message": "PDF-Dateien (inklusive ZUGFeRD/Factur-X Hybrid-PDFs) werden in dieser Version nicht unterstützt. Bitte wählen Sie das eingebettete Rechnungs-XML (.xml)."
+    "title": "PDF-Inhalt in einer .xml-Datei erkannt",
+    "message": "Diese Datei ist ein PDF (z. B. ZUGFeRD/Factur-X), trägt aber die Endung .xml. Bitte wählen Sie sie als .pdf aus — TabKlar extrahiert dann lokal das eingebettete Rechnungs-XML und prüft es."
   },
   "DISALLOWED_EXECUTABLE": {
     "title": "Ausführbare oder binäre Datei abgelehnt",
@@ -122,5 +122,13 @@
   "ENGINE_FAILURE": {
     "title": "Interner Prüffehler",
     "message": "Die lokale Prüf-Engine konnte das Dokument nicht vollständig verarbeiten."
+  },
+  "PDF_NO_EMBEDDED_XML": {
+    "title": "Kein eingebettetes Rechnungs-XML im PDF gefunden",
+    "message": "Dieses PDF enthält kein eingebettetes E-Rechnungs-XML (factur-x.xml, zugferd-invoice.xml oder xrechnung.xml) und ist daher keine prüfbare ZUGFeRD-/Factur-X-Rechnung. Bitte fordern Sie beim Absender eine E-Rechnung als XML oder ZUGFeRD-/Factur-X-PDF an."
+  },
+  "PDF_EXTRACTION_FAILED": {
+    "title": "PDF konnte nicht gelesen werden",
+    "message": "Dieses PDF ist beschädigt, passwortgeschützt oder kein gültiges PDF, sodass kein eingebettetes Rechnungs-XML extrahiert werden konnte. Bitte wählen Sie die Originaldatei als .pdf oder das Rechnungs-XML (.xml)."
   }
 }

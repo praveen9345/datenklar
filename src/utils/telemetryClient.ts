@@ -80,9 +80,11 @@ export function buildUsageTrackingPayload(params: {
 }
 
 /**
- * Records a strictly anonymized successful export event to Google Apps Script.
- * Sends only when the ENABLE_ANALYTICS feature flag is on (default: off, so
- * no usage telemetry leaves the browser). Explicitly submitted user feedback
+ * Records a strictly anonymized successful-use event (export or e-invoice
+ * validation) to Google Apps Script. Sends when the ENABLE_ANALYTICS
+ * feature flag is on (default: on; VITE_ENABLE_ANALYTICS=false disables).
+ * Payload is tool/action/locale/coarse scale bucket/sample flag only — never
+ * file contents, filenames or personal data. Explicitly submitted user feedback
  * (submitUserFeedback) is a separate, user-initiated submission and is not
  * gated by this flag; both are disclosed in the privacy policy.
  * Uses `Content-Type: text/plain;charset=utf-8` + `mode: 'no-cors'` + `keepalive: true`

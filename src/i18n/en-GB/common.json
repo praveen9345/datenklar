@@ -25,7 +25,7 @@
   "disclaimerNoAdvice": "No tax, legal or accounting advice.",
   "copyright": "© {{year}} TabKlar. All rights reserved.",
   "uploadDisabledNotice": "If required, you will receive a secure transfer method after submitting your request.",
-  "analyticsDisabledNotice": "Analytics and marketing cookies are disabled by default.",
+  "analyticsDisabledNotice": "No marketing cookies — anonymous usage counter only, no file contents.",
   "months": {
     "2026-09": "September 2026",
     "2026-10": "October 2026",
@@ -52,6 +52,7 @@
       "cleanup": "Excel & CSV Cleanup",
       "pdf": "PDF to Excel",
       "report": "Monthly Report",
+      "einvoice": "E-Invoice Validator",
       "general": "General / Website"
     },
     "categoryLabel": "Feedback type",

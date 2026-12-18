@@ -351,8 +351,8 @@ describe('E-Invoice Validator Integration Suite (Real Bundled XSD + CEN + KoSIT 
     expect(
       translateRoutePath('/en/guides/check-xrechnung', 'de-DE')
     ).toBe('/de/ratgeber/xrechnung-pruefen');
-    expect(i18n.getResource('de-DE', 'einvoice', 'badge')).toBe('BETA · XRechnung XML');
-    expect(i18n.getResource('en-GB', 'einvoice', 'badge')).toBe('BETA · XRechnung XML');
+    expect(i18n.getResource('de-DE', 'einvoice', 'badge')).toBe('BETA · XRechnung XML & ZUGFeRD-PDF');
+    expect(i18n.getResource('en-GB', 'einvoice', 'badge')).toBe('BETA · XRechnung XML & ZUGFeRD PDF');
   });
 
   it('18. Enforces Free tier maxAllowedLines=100 quota while allowing 120-line invoices under Pro/Launch Promo', async () => {

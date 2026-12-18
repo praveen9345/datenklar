@@ -32,8 +32,13 @@ import { EInvoiceResultsWorkspace } from '../features/einvoice/components/EInvoi
 import {
   buildSampleXRechnungFaultyBt10File,
   buildSampleXRechnungValidFile,
+  SAMPLE_XR_FAULTY_FILENAME,
+  SAMPLE_XR_VALID_FILENAME,
 } from '../features/einvoice/samples/syntheticSamples';
+import { getRowsScaleBucket } from '../config/telemetry';
+import { trackSuccessfulUse } from '../utils/telemetryClient';
 import type {
+  ExtractedFromPdfInfo,
   SafeValidationError,
   ValidationProgressStage,
   ValidationResult,
@@ -41,6 +46,7 @@ import type {
   ValidatorBundleManifest,
 } from '../features/einvoice/types';
 import type { EInvoiceValidationController } from '../features/einvoice/engine/workerClient';
+import { isPdfInvoiceFile } from '../features/einvoice/engine/pdfEmbeddedXml';
 
 interface EInvoiceValidatorPageProps {
   locale: SupportedLocale;
@@ -53,6 +59,7 @@ interface EInvoiceBatchItem {
   status: 'pending' | 'running' | 'done' | 'error';
   result?: ValidationResult;
   error?: SafeValidationError;
+  extractedFromPdf?: ExtractedFromPdfInfo;
 }
 
 export default function EInvoiceValidatorPage({ locale }: EInvoiceValidatorPageProps) {
@@ -102,6 +109,8 @@ export default function EInvoiceValidatorPage({ locale }: EInvoiceValidatorPageP
   const [totalStages, setTotalStages] = useState(10);
 
   const [result, setResult] = useState<ValidationResult | null>(null);
+  const [resultExtractedFromPdf, setResultExtractedFromPdf] =
+    useState<ExtractedFromPdfInfo | null>(null);
   const [safeError, setSafeError] = useState<SafeValidationError | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -175,6 +184,7 @@ export default function EInvoiceValidatorPage({ locale }: EInvoiceValidatorPageP
     setActiveBatchResultIdx(null);
     setBatchQuotaError(null);
     setResult(null);
+    setResultExtractedFromPdf(null);
     setSafeError(null);
     setValidating(false);
     setProgressStage(null);
@@ -197,6 +207,7 @@ export default function EInvoiceValidatorPage({ locale }: EInvoiceValidatorPageP
     setActiveBatchResultIdx(null);
     setBatchQuotaError(null);
     setResult(null);
+    setResultExtractedFromPdf(null);
     setSafeError(null);
     setValidating(false);
     setProgressStage(null);
@@ -213,6 +224,7 @@ export default function EInvoiceValidatorPage({ locale }: EInvoiceValidatorPageP
     }
     revokeAllObjectUrls();
     setResult(null);
+    setResultExtractedFromPdf(null);
     setSafeError(null);
     setBatchItems([]);
     setActiveBatchResultIdx(null);
@@ -253,6 +265,7 @@ export default function EInvoiceValidatorPage({ locale }: EInvoiceValidatorPageP
 
     const runSeq = ++activeRunSeqRef.current;
     setResult(null);
+    setResultExtractedFromPdf(null);
     setSafeError(null);
     setValidating(true);
     setProgressStage('file_gate');
@@ -292,6 +305,16 @@ export default function EInvoiceValidatorPage({ locale }: EInvoiceValidatorPageP
 
       if (outcome.status === 'completed' && outcome.result) {
         setResult(outcome.result);
+        setResultExtractedFromPdf(outcome.extractedFromPdf ?? null);
+        void trackSuccessfulUse({
+          tool: 'einvoice',
+          action: 'validate',
+          locale,
+          isSample:
+            selectedFile.name === SAMPLE_XR_VALID_FILENAME ||
+            selectedFile.name === SAMPLE_XR_FAULTY_FILENAME,
+          scaleBucket: getRowsScaleBucket(outcome.result.extractedData?.lineCount ?? 0),
+        });
         // Move keyboard/screen-reader focus to result summary ONLY after completion
         requestAnimationFrame(() => {
           summaryHeadingRef.current?.focus();
@@ -377,11 +400,28 @@ export default function EInvoiceValidatorPage({ locale }: EInvoiceValidatorPageP
 
         if (activeRunSeqRef.current !== runSeq) return;
 
+        if (outcome.status === 'completed' && outcome.result) {
+          void trackSuccessfulUse({
+            tool: 'einvoice',
+            action: 'validate',
+            locale,
+            isSample:
+              batchQueue[i].name === SAMPLE_XR_VALID_FILENAME ||
+              batchQueue[i].name === SAMPLE_XR_FAULTY_FILENAME,
+            scaleBucket: getRowsScaleBucket(outcome.result.extractedData?.lineCount ?? 0),
+          });
+        }
+
         setBatchItems((prev) =>
           prev.map((item) => {
             if (item.index !== i) return item;
             if (outcome.status === 'completed' && outcome.result) {
-              return { ...item, status: 'done', result: outcome.result };
+              return {
+                ...item,
+                status: 'done',
+                result: outcome.result,
+                extractedFromPdf: outcome.extractedFromPdf,
+              };
             }
             return {
               ...item,
@@ -478,6 +518,10 @@ export default function EInvoiceValidatorPage({ locale }: EInvoiceValidatorPageP
   const activeBatchResult =
     activeBatchResultIdx !== null ? batchItems[activeBatchResultIdx]?.result ?? null : null;
   const displayedResult = activeBatchResult ?? result;
+  const displayedExtractedFromPdf =
+    activeBatchResultIdx !== null
+      ? batchItems[activeBatchResultIdx]?.extractedFromPdf ?? null
+      : resultExtractedFromPdf;
 
   return (
     <>
@@ -594,7 +638,7 @@ export default function EInvoiceValidatorPage({ locale }: EInvoiceValidatorPageP
                     id="einvoice-file-input"
                     type="file"
                     multiple
-                    accept=".xml,application/xml,text/xml"
+                    accept=".xml,.pdf,application/xml,text/xml,application/pdf"
                     onChange={(e) => handleFilesChosen(e.target.files)}
                     className="block w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-900 file:mr-4 file:rounded-md file:border-0 file:bg-blue-700 file:px-3.5 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-blue-800 cursor-pointer"
                   />
@@ -673,6 +717,13 @@ export default function EInvoiceValidatorPage({ locale }: EInvoiceValidatorPageP
                     </div>
                   )}
 
+                  {((selectedFile && isPdfInvoiceFile(selectedFile.name, selectedFile.type)) ||
+                    batchQueue.some((file) => isPdfInvoiceFile(file.name, file.type))) && (
+                    <p className="rounded-lg border border-blue-200 bg-blue-50/60 px-3.5 py-2.5 text-xs sm:text-sm text-blue-950">
+                      {t('einvoice:workspace.pdfSelectedHint')}
+                    </p>
+                  )}
+
                   {batchQueue.length > 1 && (
                     <div className="rounded-xl border border-blue-200 bg-blue-50/50 p-4 space-y-2">
                       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -743,9 +794,9 @@ export default function EInvoiceValidatorPage({ locale }: EInvoiceValidatorPageP
                   </label>
                 </div>
 
-                {/* Unsupported PDF Notice */}
-                <p className="rounded-xl border border-amber-200 bg-amber-50/70 px-4 py-3 text-xs sm:text-sm text-amber-950">
-                  {t('einvoice:workspace.unsupportedNotice')}
+                {/* ZUGFeRD/Factur-X PDF Notice */}
+                <p className="rounded-xl border border-blue-200 bg-blue-50/70 px-4 py-3 text-xs sm:text-sm text-blue-950">
+                  {t('einvoice:workspace.pdfNotice')}
                 </p>
 
                 {/* Live Progress (aria-live polite, zero focus jump) */}
@@ -946,6 +997,13 @@ export default function EInvoiceValidatorPage({ locale }: EInvoiceValidatorPageP
                               <tr key={`${item.index}-${item.filename}`}>
                                 <td className="px-3 py-2 font-mono font-semibold text-slate-900">
                                   {item.filename}
+                                  {item.extractedFromPdf && (
+                                    <span className="block font-sans text-xs font-medium text-blue-800">
+                                      {t('einvoice:workspace.extractedFromPdfShort', {
+                                        attachment: item.extractedFromPdf.attachmentFilename,
+                                      })}
+                                    </span>
+                                  )}
                                 </td>
                                 <td className="px-3 py-2 font-mono tabular-nums">
                                   {item.result?.extractedData?.lineCount ?? '-'}
@@ -1067,6 +1125,25 @@ export default function EInvoiceValidatorPage({ locale }: EInvoiceValidatorPageP
                   </Link>
                 </div>
               </aside>
+            </div>
+          )}
+
+          {/* Extracted-from-PDF provenance banner */}
+          {displayedResult && displayedExtractedFromPdf && (
+            <div
+              role="status"
+              className="rounded-2xl border border-blue-300 bg-blue-50 p-4 sm:p-5 text-blue-950"
+            >
+              <p className="text-sm sm:text-base font-bold flex items-center gap-2">
+                <FileText className="h-5 w-5 text-blue-800 shrink-0" aria-hidden="true" />
+                <span>{t('einvoice:workspace.extractedFromPdfTitle')}</span>
+              </p>
+              <p className="text-xs sm:text-sm leading-relaxed mt-1">
+                {t('einvoice:workspace.extractedFromPdf', {
+                  attachment: displayedExtractedFromPdf.attachmentFilename,
+                  pdf: displayedExtractedFromPdf.pdfFilename,
+                })}
+              </p>
             </div>
           )}
 

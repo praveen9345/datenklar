@@ -2,6 +2,7 @@ import type { SupportedLocale } from '../config/business';
 import { EINVOICE_GUIDE_ARTICLES } from './einvoiceArticles';
 import { EINVOICE_ERROR_ARTICLES_A } from './einvoiceErrorArticlesA';
 import { EINVOICE_ERROR_ARTICLES_B } from './einvoiceErrorArticlesB';
+import { EINVOICE_ERROR_ARTICLES_C } from './einvoiceErrorArticlesC';
 
 export type GuideCategory = 'excel' | 'pdf' | 'reports' | 'einvoice' | 'privacy';
 
@@ -88,7 +89,7 @@ export const GUIDE_ARTICLES: readonly GuideArticle[] = [
     relatedIds: ['fix-csv-delimiters-decimals', 'gdpr-local-vs-ai-cloud'],
     locales: {
       'de-DE': {
-        title: 'DATEV-, Lexware- & Shop-CSV-Dateien DSGVO-konform in Excel bereinigen (ohne Cloud-Upload)',
+        title: 'DATEV-, Lexware- & Shop-CSV-Dateien DSGVO-freundlich in Excel bereinigen (ohne Cloud-Upload)',
         seoTitle: 'DATEV & Shop-CSV in Excel bereinigen | TabKlar',
         metaDescription:
           'DATEV EXTF-Kopfzeilen überspringen, Windows-1252-Umlaute dekodieren, Duplikate isolieren und Beträge Cent-genau abstimmen — 100 % lokal im Browser.',
@@ -285,7 +286,7 @@ export const GUIDE_ARTICLES: readonly GuideArticle[] = [
     relatedIds: ['datev-csv-excel-cleanup', 'gdpr-local-vs-ai-cloud'],
     locales: {
       'de-DE': {
-        title: 'PDF-Tabellen und Kontoauszüge DSGVO-konform in Excel umwandeln – Digital & Lokal-OCR',
+        title: 'PDF-Tabellen und Kontoauszüge DSGVO-freundlich in Excel umwandeln – Digital & Lokal-OCR',
         seoTitle: 'PDF-Tabelle in Excel umwandeln ohne Upload | TabKlar',
         metaDescription:
           'Mehrseitige PDF-Rechnungen, Kontoauszüge und Berichte bis 250 Seiten direkt im Browser per Linien-, Koordinaten-Analyse & lokalem OCR in Excel umwandeln.',
@@ -2652,7 +2653,7 @@ export const GUIDE_ARTICLES: readonly GuideArticle[] = [
             heading: 'Grenzen der technischen Prüfung & ZUGFeRD/PDF-Status',
             paragraphs: [
               'Eine technische Prüfung ersetzt weder Steuer- noch Rechtsberatung und prüft keine individuellen Empfängerregeln, Peppol-Transportwege oder elektronische Signaturen.',
-              'ZUGFeRD- und Factur-X-PDF-Dateien (PDF/A-3) werden in Version 1.0 noch vorbereitet und beim Hochladen bewusst mit einem klaren Hinweis abgelehnt, damit keine ungeprüfte Teilauswertung entsteht.',
+              'ZUGFeRD- und Factur-X-PDF-Dateien: TabKlar extrahiert die eingebettete XML-Datei lokal im Browser und prüft sie vollständig; das sichtbare PDF-Bild (Sichtbeleg) wird nicht geprüft. PDFs ohne eingebettete XML werden mit klarem Hinweis abgelehnt.',
             ],
           },
         ],
@@ -2662,7 +2663,7 @@ export const GUIDE_ARTICLES: readonly GuideArticle[] = [
           rows: [
             ['UBL 2.1 & CII D16B XSD + EN 16931 + XRechnung 3.0', 'Ja (Bundle v2026-08-31)', 'SHA-256-verifizierte lokale Regelartefakte'],
             ['Dezimalarithmetik (BT-106 bis BT-115)', 'Ja (decimal.js 10.6.0)', 'Keine binären Gleitkomma-Rundungsfehler'],
-            ['ZUGFeRD / Factur-X PDF & Peppol-Routing', 'Nein (v1.0 lehnt PDFs ab)', 'Kein Ersatz für SMP/SML oder Signaturprüfung'],
+            ['ZUGFeRD / Factur-X PDF (eingebettete XML) & Peppol-Routing', 'XML-Extraktion ja, Routing nein', 'Kein Ersatz für SMP/SML oder Signaturprüfung'],
             ['Datenspeicherung & Upload', 'Zero Upload / Zero Storage', 'Prüfberichte optional ohne Rohwerte ladbar'],
           ],
         },
@@ -2807,8 +2808,8 @@ export const GUIDE_ARTICLES: readonly GuideArticle[] = [
             a: 'No. Once static SHA-256-verified validator assets load, validation runs strictly inside browser memory inside a Web Worker with zero uploads, AI calls or persistent storage.',
           },
           {
-            q: 'Why does version 1.0 reject ZUGFeRD PDF files?',
-            a: 'ZUGFeRD/Factur-X PDF and PDF/A-3 support is currently being prepared. Version 1.0 explicitly rejects PDF files so users are never shown partial or misleading results.',
+            q: 'How are ZUGFeRD PDF files checked?',
+            a: 'TabKlar extracts the embedded XML from ZUGFeRD/Factur-X PDFs locally in your browser and validates it fully; the visible PDF rendering is not checked. PDFs without embedded XML are rejected with a clear message.',
           },
           {
             q: 'Does a Technically valid status guarantee recipient acceptance?',
@@ -2852,6 +2853,7 @@ export const GUIDE_ARTICLES: readonly GuideArticle[] = [
   ...EINVOICE_GUIDE_ARTICLES,
   ...EINVOICE_ERROR_ARTICLES_A,
   ...EINVOICE_ERROR_ARTICLES_B,
+  ...EINVOICE_ERROR_ARTICLES_C,
 ];
 
 export function getGuideById(id: string): GuideArticle | undefined {

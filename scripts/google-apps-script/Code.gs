@@ -118,6 +118,7 @@ function initializeSheets() {
     ['Excel & CSV Cleanup Exports (Real)', '=COUNTIFS(Usage_Events!C:C, "cleanup", Usage_Events!F:F, FALSE)', 'Tab 1 real user downloads'],
     ['PDF to Excel Exports (Real)', '=COUNTIFS(Usage_Events!C:C, "pdf", Usage_Events!F:F, FALSE)', 'Tab 2 real user downloads'],
     ['Monthly Report Exports (Real)', '=COUNTIFS(Usage_Events!C:C, "report", Usage_Events!F:F, FALSE)', 'Tab 3 real user downloads + recipes'],
+    ['E-Invoice Validations (Real)', '=COUNTIFS(Usage_Events!C:C, "einvoice", Usage_Events!F:F, FALSE)', 'Completed XRechnung/EN 16931 validations'],
     ['German Market (de-DE) Real Exports', '=COUNTIFS(Usage_Events!E:E, "de-DE", Usage_Events!F:F, FALSE)', 'DACH users'],
     ['European English (en-GB) Real Exports', '=COUNTIFS(Usage_Events!E:E, "en-GB", Usage_Events!F:F, FALSE)', 'EU English users'],
     ['Total Feedback Submissions', '=MAX(0, COUNTA(Feedback!A:A)-1)', 'User feedback dialog count'],
@@ -126,7 +127,7 @@ function initializeSheets() {
   dashSheet.getRange(1, 1, dashRows.length, 3).setValues(dashRows);
   dashSheet.setFrozenRows(1);
   dashSheet.getRange('A1:C1').setFontWeight('bold').setBackground('#1d4ed8').setFontColor('#ffffff');
-  dashSheet.getRange('B2:B10').setFontWeight('bold').setHorizontalAlignment('right');
+  dashSheet.getRange('B2:B11').setFontWeight('bold').setHorizontalAlignment('right');
   dashSheet.setColumnWidth(1, 340);
   dashSheet.setColumnWidth(2, 140);
   dashSheet.setColumnWidth(3, 300);
@@ -284,8 +285,8 @@ function doPost(e) {
         return jsonResponse_({ ok: false, error: 'rate_limited' });
       }
       if (
-        !isAllowedEnum_(payload.tool, ['cleanup', 'pdf', 'report']) ||
-        !isAllowedEnum_(payload.action, ['export_xlsx', 'export_csv', 'export_recipe']) ||
+        !isAllowedEnum_(payload.tool, ['cleanup', 'pdf', 'report', 'einvoice']) ||
+        !isAllowedEnum_(payload.action, ['export_xlsx', 'export_csv', 'export_recipe', 'validate']) ||
         !isAllowedEnum_(payload.locale, ['de-DE', 'en-GB'])
       ) {
         return jsonResponse_({ ok: false, error: 'invalid_usage_fields' });
@@ -317,7 +318,7 @@ function doPost(e) {
         !Number.isInteger(rating) ||
         rating < 1 ||
         rating > 5 ||
-        !isAllowedEnum_(payload.tool, ['cleanup', 'pdf', 'report', 'general']) ||
+        !isAllowedEnum_(payload.tool, ['cleanup', 'pdf', 'report', 'einvoice', 'general']) ||
         !isAllowedEnum_(payload.category, ['praise', 'bug_or_format', 'feature_request']) ||
         !isAllowedEnum_(payload.locale, ['de-DE', 'en-GB']) ||
         messageRaw.length < 3
@@ -460,7 +461,7 @@ function doGet() {
 
   var usageValues = usageSheet.getDataRange().getValues();
   var realTotal = 0;
-  var byTool = { cleanup: 0, pdf: 0, report: 0 };
+  var byTool = { cleanup: 0, pdf: 0, report: 0, einvoice: 0 };
   for (var i = 1; i < usageValues.length; i++) {
     var row = usageValues[i];
     var isSample = row[5] === true || String(row[5]).toUpperCase() === 'TRUE';

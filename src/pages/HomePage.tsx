@@ -16,7 +16,7 @@ import type { SupportedLocale } from '../config/business';
 import { FREE_LAUNCH_PROMO_ACTIVE, PRICING_PLANS } from '../config/pricing';
 import { getMolliePaymentLink } from '../config/payments';
 import { ROUTE_MAP } from '../i18n/routeMap';
-import { GUIDE_ARTICLES, getGuidePath } from '../content/articles';
+import { GUIDE_ROUTES, getGuideRoutePath } from '../content/guideRoutes';
 import { SeoHead } from '../components/SeoHead';
 import { FaqSection, type FaqEntry } from '../components/FaqSection';
 
@@ -646,11 +646,11 @@ export default function HomePage({ locale }: HomePageProps) {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
-              GUIDE_ARTICLES[0],
-              GUIDE_ARTICLES[1],
-              GUIDE_ARTICLES.find((a) => a.id === 'check-xrechnung-locally') ?? GUIDE_ARTICLES[2],
+              GUIDE_ROUTES[0],
+              GUIDE_ROUTES[1],
+              GUIDE_ROUTES.find((a) => a.id === 'check-xrechnung-locally') ?? GUIDE_ROUTES[2],
             ].map((article) => {
-              const content = article.locales[locale];
+              const content = { title: article.titles[locale], excerpt: article.excerpts[locale] };
               return (
                 <article
                   key={article.id}
@@ -665,7 +665,7 @@ export default function HomePage({ locale }: HomePageProps) {
                       </span>
                     </div>
                     <h3 className="text-base font-bold text-slate-950 leading-snug">
-                      <Link to={getGuidePath(article, locale)} className="hover:text-blue-700 transition-colors">
+                      <Link to={getGuideRoutePath(article, locale)} className="hover:text-blue-700 transition-colors">
                         {content.title}
                       </Link>
                     </h3>
@@ -673,7 +673,7 @@ export default function HomePage({ locale }: HomePageProps) {
                   </div>
                   <div className="pt-3.5 mt-3.5 border-t border-slate-100">
                     <Link
-                      to={getGuidePath(article, locale)}
+                      to={getGuideRoutePath(article, locale)}
                       className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 hover:underline whitespace-nowrap shrink-0"
                     >
                       <span>{isDe ? 'Anleitung lesen' : 'Read guide'}</span>

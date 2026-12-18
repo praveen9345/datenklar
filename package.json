@@ -16,7 +16,7 @@
     "check:seo": "tsx scripts/validate-seo.ts",
     "check:production": "tsx scripts/check-production.ts",
     "check:einvoice-assets": "node scripts/einvoice/verify-validation-assets.mjs",
-    "test:einvoice": "vitest run src/features/einvoice/tests/unit.test.ts src/features/einvoice/tests/integration.test.ts",
+    "test:einvoice": "vitest run src/features/einvoice/tests/unit.test.ts src/features/einvoice/tests/integration.test.ts src/features/einvoice/tests/pdfEmbeddedXml.test.ts",
     "test:einvoice-diff": "node scripts/einvoice/compare-browser-reference.mjs",
     "perf:einvoice": "vitest run src/features/einvoice/tests/performance.test.ts",
     "release:check:einvoice": "npm run lint && npm run check:i18n && npm run check:einvoice-assets && npm run test:einvoice-diff && npm test && npm run build && npm run check:seo",

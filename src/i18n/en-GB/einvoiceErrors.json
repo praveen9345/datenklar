@@ -1,7 +1,7 @@
 {
   "INVALID_EXTENSION": {
     "title": "Invalid file extension",
-    "message": "Please select an XML invoice file (.xml)."
+    "message": "Please select an XML invoice file (.xml) or a ZUGFeRD/Factur-X PDF (.pdf)."
   },
   "INVALID_MIME": {
     "title": "Unsupported file MIME type",
@@ -9,19 +9,19 @@
   },
   "EMPTY_FILE": {
     "title": "Empty file",
-    "message": "The selected XML file contains no content."
+    "message": "The selected file contains no content."
   },
   "FILE_TOO_LARGE": {
     "title": "File exceeds 5 MB limit",
-    "message": "XML e-invoice files are limited to 5 MB for safe browser processing."
+    "message": "E-invoices (XML or ZUGFeRD/Factur-X PDF) are limited to 5 MB for safe browser processing."
   },
   "DISALLOWED_ARCHIVE": {
     "title": "Archive or ZIP container rejected",
     "message": "Archive containers (ZIP, GZIP, OOXML) are rejected for security reasons."
   },
   "UNSUPPORTED_PDF_V1": {
-    "title": "PDF / ZUGFeRD/Factur-X is not supported",
-    "message": "PDF documents (including ZUGFeRD/Factur-X PDFs) are not supported in this validator. Please select an extracted XML invoice (.xml)."
+    "title": "PDF content detected in an .xml file",
+    "message": "This file is a PDF (e.g. ZUGFeRD/Factur-X) but carries an .xml extension. Please select it as .pdf — TabKlar then extracts the embedded invoice XML locally and validates it."
   },
   "DISALLOWED_EXECUTABLE": {
     "title": "Executable or binary file rejected",
@@ -122,5 +122,13 @@
   "ENGINE_FAILURE": {
     "title": "Internal validation engine failure",
     "message": "The local validation engine could not complete execution."
+  },
+  "PDF_NO_EMBEDDED_XML": {
+    "title": "No embedded invoice XML found in this PDF",
+    "message": "This PDF contains no embedded e-invoice XML (factur-x.xml, zugferd-invoice.xml or xrechnung.xml), so it is not a validatable ZUGFeRD/Factur-X invoice. Please ask the sender for an e-invoice as XML or a ZUGFeRD/Factur-X PDF."
+  },
+  "PDF_EXTRACTION_FAILED": {
+    "title": "PDF could not be read",
+    "message": "This PDF is damaged, password-protected or not a valid PDF, so no embedded invoice XML could be extracted. Please select the original file as .pdf or the invoice XML (.xml)."
   }
 }

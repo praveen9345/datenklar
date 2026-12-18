@@ -3,7 +3,7 @@
 ## Out-of-Scope Formats & Features in v1.0
 
 1. **ZUGFeRD / Factur-X Hybrid PDFs (PDF/A-3)**:
-   PDF files (including renamed `.pdf` files starting with `%PDF-`) are intentionally not parsed or validated in v1.0 and fail cleanly with `UNSUPPORTED_PDF_V1`. Users should extract or supply the underlying XRechnung/EN 16931 XML file directly.
+   Hybrid PDFs are accepted: the embedded invoice XML (`factur-x.xml`, `zugferd-invoice.xml` or `xrechnung.xml`) is extracted locally in the browser with pdf.js (`src/features/einvoice/engine/pdfEmbeddedXml.ts`, 5 MB cap on both the PDF and the extracted XML, no network fetch, no rendering) and validated through the same pipeline as a standalone `.xml` file. The result is labelled as extracted from PDF. What is **not** checked: the visible PDF rendering (Sichtbeleg), PDF/A-3 conformance, and consistency between the PDF image and the embedded XML. Plain PDFs without an embedded invoice XML fail closed with `PDF_NO_EMBEDDED_XML`; unreadable/encrypted PDFs with `PDF_EXTRACTION_FAILED`; a PDF renamed to `.xml` with `UNSUPPORTED_PDF_V1`.
 2. **Peppol BIS / Transport / SMP Reachability**:
    TabKlar does not validate Peppol BIS Billing 3.0 CIUS extensions, AS4 transmission envelopes, SBDH headers, or live Peppol participant lookup.
 3. **Recipient-Specific Portal & Authority Rules**:

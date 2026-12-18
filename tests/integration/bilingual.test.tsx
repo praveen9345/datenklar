@@ -216,7 +216,7 @@ describe('Bilingual Integration Tests', () => {
     ).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'PDF & OCR' }));
-    expect(screen.getByText(/PDF-Tabellen und Kontoauszüge DSGVO-konform/i)).toBeInTheDocument();
+    expect(screen.getByText(/PDF-Tabellen und Kontoauszüge DSGVO-freundlich/i)).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'E-Rechnungen' }));
     expect(screen.getByText(/XRechnung lokal im Browser prüfen/i)).toBeInTheDocument();
@@ -224,7 +224,7 @@ describe('Bilingual Integration Tests', () => {
 
     renderAtRoute('/de/ratgeber/datev-csv-excel-bereinigen-ohne-cloud');
     expect(
-      await screen.findByRole('heading', { level: 1, name: /DATEV-, Lexware- & Shop-CSV-Dateien DSGVO-konform/i })
+      await screen.findByRole('heading', { level: 1, name: /DATEV-, Lexware- & Shop-CSV-Dateien DSGVO-freundlich/i })
     ).toBeInTheDocument();
 
     await waitFor(() => {

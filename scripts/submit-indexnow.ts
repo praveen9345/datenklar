@@ -1,4 +1,6 @@
 import dotenv from 'dotenv';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 dotenv.config();
 
 import { isProductionOriginValid, normalizeOrigin } from '../src/config/domain';
@@ -14,7 +16,14 @@ async function main() {
     normalizeOrigin(
       readArg('--origin') || process.env.VITE_PRODUCTION_DOMAIN || process.env.PRODUCTION_DOMAIN || process.env.URL || ''
     ) || 'https://tabklar.com';
-  const key = (readArg('--key') || process.env.VITE_INDEXNOW_KEY || '').trim();
+  let key = (readArg('--key') || process.env.VITE_INDEXNOW_KEY || '').trim();
+  if (!key) {
+    // Fall back to the deployed public/<key>.txt file (key is public by design).
+    try {
+      const f = readdirSync(join(process.cwd(), 'public')).find((n) => /^[A-Za-z0-9-]{8,128}\.txt$/.test(n) && n !== 'robots.txt');
+      if (f) key = readFileSync(join(process.cwd(), 'public', f), 'utf8').trim();
+    } catch { /* handled below */ }
+  }
 
   if (!isProductionOriginValid(origin)) {
     console.error(

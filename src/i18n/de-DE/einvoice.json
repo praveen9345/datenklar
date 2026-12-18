@@ -1,5 +1,5 @@
 {
-  "badge": "BETA · XRechnung XML",
+  "badge": "BETA · XRechnung XML & ZUGFeRD-PDF",
   "homeCard": {
     "title": "E-Rechnung prüfen (XRechnung & EN 16931)",
     "description": "UBL- & CII-XML lokal gegen gebündelte XSD- und KoSIT-/EN-16931-Regeln prüfen",
@@ -8,15 +8,15 @@
   },
   "workspace": {
     "heading": "E-Rechnung lokal prüfen (XRechnung & EN 16931)",
-    "supporting": "Wählen Sie eine oder mehrere XML-Rechnungen (UBL Invoice, UBL CreditNote oder UN/CEFACT CII D16B). Alle XSD- und Schematron-Prüfungen laufen deterministisch im Web Worker direkt in Ihrem Browser.",
+    "supporting": "Wählen Sie eine oder mehrere E-Rechnungen als XML (UBL Invoice, UBL CreditNote oder UN/CEFACT CII D16B) oder als ZUGFeRD-/Factur-X-PDF — das eingebettete Rechnungs-XML wird dann lokal extrahiert. Alle XSD- und Schematron-Prüfungen laufen deterministisch im Web Worker direkt in Ihrem Browser.",
     "productStatement": "Deterministische technische Prüfung gegen die gebündelten versionierten Regelwerke (Bundle 2026-08-31 · XRechnung 3.0.2 · EN 16931 1.3.16). Keine KI, kein Raten und kein Datei-Upload.",
     "localIndicator": "100 % lokal im Browser — Ihre E-Rechnung verlässt dieses Gerät nicht",
     "bundleUnavailableTitle": "Lokales Regelpaket derzeit nicht verfügbar",
     "bundleUnavailableMessage": "Die SHA-256-Prüfung oder das Laden des lokalen XSD-/Schematron-Pakets ist fehlgeschlagen. Ohne verifiziertes Regelpaket führt TabKlar keine ungefähre Prüfung durch.",
     "bundleChecking": "Verifiziertes lokales Regelpaket wird vorbereitet…",
-    "fileLabel": "XML-Rechnungsdatei(en) (.xml) auswählen",
-    "dropzoneTitle": "XML-E-Rechnung(en) hierher ziehen oder oben auswählen",
-    "dropzoneHint": "Max. 5 MB pro XML-Datei · Einzeldatei bis 100 Positionen kostenlos · Stapelprüfung bis 50 XMLs mit Pro-Pass",
+    "fileLabel": "E-Rechnungsdatei(en) (.xml oder ZUGFeRD-/Factur-X-.pdf) auswählen",
+    "dropzoneTitle": "E-Rechnung(en) als XML oder ZUGFeRD-/Factur-X-PDF hierher ziehen oder oben auswählen",
+    "dropzoneHint": "Max. 5 MB pro Datei · Einzeldatei bis 100 Positionen kostenlos · Stapelprüfung bis 50 Dateien mit Pro-Pass",
     "selectedFileLabel": "Ausgewählte Datei:",
     "clearSelectedFile": "Auswahl entfernen",
     "sampleHint": "Fiktive UBL-3.0-Beispieldateien lokal im Arbeitsspeicher — kein Netzwerkabruf:",
@@ -30,12 +30,12 @@
     },
     "plausibilityLabel": "Zusätzliche deterministische TabKlar-Plausibilitätshinweise anzeigen (getrennt von offiziellen Regelwerken)",
     "includePreviewLabel": "Rechnungsdaten-Vorschau im Ergebnis anzeigen (nur lokal im Arbeitsspeicher, abwählbar)",
-    "unsupportedNotice": "Hinweis: In dieser Beta-Version werden ausschließlich reine XML-Dateien (.xml: UBL 2.1 Invoice/CreditNote & UN/CEFACT CII D16B) geprüft. Hybrid-PDFs (ZUGFeRD/Factur-X PDF) werden abgelehnt.",
+    "pdfNotice": "Hinweis: ZUGFeRD-/Factur-X-PDFs (.pdf) werden akzeptiert — TabKlar extrahiert lokal das eingebettete Rechnungs-XML (factur-x.xml, zugferd-invoice.xml oder xrechnung.xml) und prüft es wie eine XML-Datei. Reine PDFs ohne eingebettetes XML können nicht geprüft werden. Geprüft wird das XML, nicht das sichtbare PDF-Bild (Sichtbeleg).",
     "startButton": "Technische Prüfung starten",
     "cancelButton": "Prüfung abbrechen",
     "specsSummaryHeading": "Gebündeltes Regelpaket & Grenzen",
     "supportedFormatsLabel": "Unterstützte XML-Syntax & Profile",
-    "supportedFormatsValue": "UBL 2.1 Invoice/CreditNote, UN/CEFACT CII D16B (XRechnung 3.0.2 & EN 16931)",
+    "supportedFormatsValue": "UBL 2.1 Invoice/CreditNote, UN/CEFACT CII D16B (XRechnung 3.0.2 & EN 16931) — als .xml oder als eingebettetes XML in ZUGFeRD-/Factur-X-PDF",
     "maxSizeLabel": "Sicherheitslimits",
     "maxSizeValue": "Max. 5 MB · 100 XML-Tiefe · 200.000 Elemente · kostenlos bis 100 Positionen (Pro bis 10.000)",
     "bundleVersionLabel": "Regelpaket-Version",
@@ -68,6 +68,10 @@
     "batchError": "Abgelehnt / Fehler",
     "guidesHeading": "Praxis-Ratgeber zu häufigen XML-Fehlern",
     "guidesIntro": "Schritt-für-Schritt-Lösungen mit UBL- & CII-Beispielen:",
-    "guidesBrowseAll": "Alle E-Rechnungs-Ratgeber ansehen"
+    "guidesBrowseAll": "Alle E-Rechnungs-Ratgeber ansehen",
+    "pdfSelectedHint": "ZUGFeRD-/Factur-X-PDF erkannt: Beim Start wird das eingebettete Rechnungs-XML lokal in Ihrem Browser extrahiert und geprüft — kein Upload.",
+    "extractedFromPdfTitle": "Aus PDF extrahiert (ZUGFeRD/Factur-X)",
+    "extractedFromPdf": "Geprüft wurde das eingebettete Rechnungs-XML „{{attachment}}“, das lokal aus dem PDF „{{pdf}}“ extrahiert wurde. Das sichtbare PDF-Bild (Sichtbeleg) wurde nicht geprüft.",
+    "extractedFromPdfShort": "XML aus PDF extrahiert: {{attachment}}"
   }
 }

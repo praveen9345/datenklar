@@ -979,9 +979,9 @@ test.describe('TabKlar Full E2E Verification', () => {
     await dialog.getByRole('button', { name: 'Schließen', exact: true }).click();
     await expect(dialog).toBeHidden();
 
-    // Usage telemetry is OFF by default (ENABLE_ANALYTICS unset): no usage
-    // payload may leave the browser. Explicitly submitted feedback still sends.
-    expect(capturedRequests.some((r) => r.body.type === 'usage')).toBe(false);
+    // Anonymous usage counter is ON by default: a usage payload (tool/action/
+    // locale/scale bucket only) is sent on export. Feedback also sends.
+    expect(capturedRequests.some((r) => r.body.type === 'usage' && r.body.tool === 'cleanup')).toBe(true);
     expect(capturedRequests.some((r) => r.body.type === 'feedback' && r.body.rating === 5 && r.body.tool === 'cleanup')).toBe(true);
 
     // 2. English Workspace at 320px mobile: open FeedbackDialog from header button, check zero horizontal overflow

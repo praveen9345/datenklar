@@ -40,7 +40,21 @@
 /llms.txt
   Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=3600
+  X-Robots-Tag: noindex
 
 /llms-full.txt
   Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=3600
+  X-Robots-Tag: noindex
+
+/de/danke
+  X-Robots-Tag: noindex, nofollow
+
+/de/danke.html
+  X-Robots-Tag: noindex, nofollow
+
+/en/thank-you
+  X-Robots-Tag: noindex, nofollow
+
+/en/thank-you.html
+  X-Robots-Tag: noindex, nofollow

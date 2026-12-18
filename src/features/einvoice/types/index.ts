@@ -263,6 +263,8 @@ export type SafeErrorCode =
   | 'FILE_TOO_LARGE'
   | 'DISALLOWED_ARCHIVE'
   | 'UNSUPPORTED_PDF_V1'
+  | 'PDF_NO_EMBEDDED_XML'
+  | 'PDF_EXTRACTION_FAILED'
   | 'DISALLOWED_EXECUTABLE'
   | 'DISALLOWED_BINARY_OR_NULL'
   | 'MALFORMED_UTF8'
@@ -298,6 +300,13 @@ export interface SafeValidationError {
   fallbackTitle: string;
   fallbackMessage: string;
   detailParams?: Record<string, string | number>;
+}
+
+/** Provenance shown when the validated XML was extracted from a hybrid PDF. */
+export interface ExtractedFromPdfInfo {
+  pdfFilename: string;
+  pdfSizeBytes: number;
+  attachmentFilename: string;
 }
 
 export interface WorkerValidationRequest {

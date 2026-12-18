@@ -456,7 +456,7 @@ export const EINVOICE_ERROR_ARTICLES_B: readonly GuideArticle[] = [
       },
       'en-GB': {
         title: 'Fix XRechnung Error BR-DE-16: Seller VAT ID (BT-31) or Tax Number (BT-32) Missing',
-        seoTitle: 'Fix BR-DE-16 Seller VAT ID BT-31 or Tax Number BT-32 | TabKlar',
+        seoTitle: 'Fix BR-DE-16 Seller VAT ID BT-31 / Tax No. BT-32 | TabKlar',
         metaDescription:
           'BR-DE-16 means neither the seller VAT ID (BT-31) nor the tax number (BT-32) is present in the XML. Here is how to add the tax registration in UBL and CII.',
         keywords: [
@@ -1203,7 +1203,7 @@ export const EINVOICE_ERROR_ARTICLES_B: readonly GuideArticle[] = [
     locales: {
       'de-DE': {
         title: 'Fehler BR-CO-16 beheben: Zahlbetrag BT-115 = Brutto BT-112 minus Anzahlung BT-113 plus Rundung BT-114',
-        seoTitle: 'BR-CO-16 Zahlbetrag BT-115 Anzahlung BT-113 beheben | TabKlar',
+        seoTitle: 'BR-CO-16 Zahlbetrag BT-115 / Anzahlung beheben | TabKlar',
         metaDescription:
           'BR-CO-16 bedeutet: Der fällige Zahlbetrag BT-115 ergibt sich nicht aus BT-112 minus Vorauszahlung BT-113 plus Rundungsbetrag BT-114. So korrigieren Sie ihn.',
         keywords: [

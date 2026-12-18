@@ -533,7 +533,7 @@ export const EINVOICE_GUIDE_ARTICLES: readonly GuideArticle[] = [
         title: '1-Cent-Rundungsfehler in XRechnung lösen: BR-CO-10, BR-CO-15 & BR-S-08 einfach erklärt',
         seoTitle: 'XRechnung Rundungsfehler BR-CO-10 & BR-CO-15 lösen | TabKlar',
         metaDescription:
-          'Warum 1 Cent Unterschied zwischen Positionssumme, Steueraufschlüsselung und Bruttobetrag zu BR-CO-10, BR-CO-15 oder BR-S-08 führt — lokal prüfbar mit decimal.js.',
+          'Warum 1 Cent Differenz zwischen Positionssumme, Steueraufschlüsselung und Bruttobetrag BR-CO-10/BR-CO-15/BR-S-08 auslöst — lokal prüfbar.',
         keywords: [
           'BR-CO-15 XRechnung Fehler',
           'BR-CO-10 Sum of invoice line net amounts',
@@ -660,7 +660,7 @@ export const EINVOICE_GUIDE_ARTICLES: readonly GuideArticle[] = [
         title: 'Fixing €0.01 Rounding & VAT Mismatches in EN 16931 XML (BR-CO-10, BR-CO-15 & BR-S-08)',
         seoTitle: 'Fix EN 16931 Rounding Errors BR-CO-10 & BR-CO-15 | TabKlar',
         metaDescription:
-          'Diagnose 1-cent VAT rounding drift, TaxSubtotal mismatches (BR-S-08, BR-CO-17) and comma-formatted numbers in XML invoices locally using exact decimal arithmetic.',
+          'Diagnose 1-cent VAT rounding drift, TaxSubtotal mismatches (BR-S-08, BR-CO-17) and comma numbers in XML invoices with exact decimal arithmetic.',
         keywords: [
           'fix BR-CO-15 e-invoice rounding error',
           'BR-CO-10 line net amount mismatch',
@@ -802,9 +802,9 @@ export const EINVOICE_GUIDE_ARTICLES: readonly GuideArticle[] = [
     locales: {
       'de-DE': {
         title: 'Stornorechnung & Gutschrift als XRechnung: CreditNote (381), BR-DE-17 & Vorzeichen-Fallen',
-        seoTitle: 'Stornorechnung & CreditNote 381 in XRechnung prüfen | TabKlar',
+        seoTitle: 'CreditNote 381 & Stornorechnung prüfen | TabKlar',
         metaDescription:
-          'Korrekturrechnungen und Stornos sicher validieren: Unterschied zwischen UBL CreditNote (381) und negativem Invoice (380), Typcode BR-DE-17 und Vorzeichen-Konsistenz.',
+          'Korrekturrechnungen sicher validieren: UBL CreditNote (381) vs. negativer Invoice (380), Typcode BR-DE-17 und Vorzeichen-Konsistenz.',
         keywords: [
           'Stornorechnung XRechnung XML',
           'CreditNote 381 vs Invoice 380',
@@ -929,7 +929,7 @@ export const EINVOICE_GUIDE_ARTICLES: readonly GuideArticle[] = [
         title: 'Validating XML Credit Notes (Type 381 / Stornorechnung) in XRechnung & EN 16931',
         seoTitle: 'Validate XML Credit Notes (381 / Storno) Locally | TabKlar',
         metaDescription:
-          'Avoid BR-DE-17 type-code errors and sign-mismatch rejections on XML credit notes: validate UBL CreditNote (381) and CII cancellations locally inside your browser.',
+          'Avoid BR-DE-17 type-code and sign-mismatch rejections on XML credit notes: validate UBL CreditNote (381) and CII cancellations in your browser.',
         keywords: [
           'validate UBL CreditNote 381 XRechnung',
           'BR-DE-17 invoice type code error',
@@ -1070,7 +1070,7 @@ export const EINVOICE_GUIDE_ARTICLES: readonly GuideArticle[] = [
     locales: {
       'de-DE': {
         title: 'Kleinunternehmer (§ 19 UStG) & Reverse Charge (AE) in XRechnung: Steuercodes E, AE & Z prüfen',
-        seoTitle: 'XRechnung Kleinunternehmer § 19 & Reverse Charge AE | TabKlar',
+        seoTitle: 'XRechnung Kleinunternehmer §19 & Reverse Charge | TabKlar',
         metaDescription:
           'Fehler BR-E-08, BR-AE-08 & fehlende Steuerbefreiungsgründe (BT-120) vermeiden: Wie Sie §-19-UStG- und EU-Reverse-Charge-XMLs lokal gegen EN 16931 prüfen.',
         keywords: [
@@ -1199,7 +1199,7 @@ export const EINVOICE_GUIDE_ARTICLES: readonly GuideArticle[] = [
         title: 'EU Reverse Charge (AE), VAT-Exempt (E) & Zero-Rated (Z) Rules in XRechnung & EN 16931 XML',
         seoTitle: 'Validate Reverse Charge AE & Exempt E XML Invoices | TabKlar',
         metaDescription:
-          'Avoid BR-AE-08 and BR-E-08 errors on 0% VAT XML invoices: check UNCL5305 category codes (AE, E, Z, K), VATEX reasons (BT-120) and VAT IDs locally in your browser.',
+          'Avoid BR-AE-08/BR-E-08 errors on 0% VAT XML invoices: check UNCL5305 codes (AE, E, Z, K), VATEX reasons (BT-120) and VAT IDs in your browser.',
         keywords: [
           'EN 16931 Reverse Charge AE XML validation',
           'BR-AE-08 BR-E-08 error fix',
@@ -1642,7 +1642,7 @@ export const EINVOICE_GUIDE_ARTICLES: readonly GuideArticle[] = [
             ['Sitzungsbereinigung', 'Server-Retention oft unklar', 'Keine Speicherung + Button „Sitzungsdaten löschen“'],
           ],
         },
-        howToTitle: 'Eingangsrechnungen im 50-XML-Stapel DSGVO-konform prüfen',
+        howToTitle: 'Eingangsrechnungen im 50-XML-Stapel DSGVO-freundlich prüfen',
         howToSteps: [
           {
             name: 'Alle neuen Lieferanten-XMLs in einem Ordner sammeln',
@@ -2100,7 +2100,7 @@ export const EINVOICE_GUIDE_ARTICLES: readonly GuideArticle[] = [
         title: 'Kryptische Codelisten-Fehler in XRechnung lösen: EAS-IDs, ISO 4217 & UNECE-Einheiten (C62, HUR)',
         seoTitle: 'XRechnung Codelisten: EAS, ISO 4217 & UNECE Rec 20 | TabKlar',
         metaDescription:
-          'Warum „Stück“ oder „Std.“ statt C62/HUR sowie falsche EAS-Endpunktcodes (BT-34/BT-49) XML-Rechnungen abbrechen — alle CEN-Codelisten direkt lokal im Browser prüfen.',
+          'Warum „Stück“/„Std.“ statt C62/HUR und falsche EAS-Codes (BT-34/BT-49) XML-Rechnungen abbrechen — CEN-Codelisten lokal im Browser prüfen.',
         keywords: [
           'UNECE Rec 20 Einheiten C62 HUR H87',
           'EAS Code BT-34 BT-49 elektronische Adresse',
@@ -2355,7 +2355,7 @@ export const EINVOICE_GUIDE_ARTICLES: readonly GuideArticle[] = [
           'Für Kreditorenbuchhaltung & IT-Sicherheit: Warum unbekannte Lieferanten-Anhänge zuerst durch ein striktes Browser-Sicherheitstor laufen sollten und wie ZUGFeRD-PDFs korrekt eingeordnet werden.',
         directAnswerHeading: 'Kurzantwort für Buchhaltung & IT-Security',
         directAnswer:
-          'Im Rechnungseingang treffen oft gemischte Dateien ein: echte XRechnung-XMLs, hybride ZUGFeRD-/Factur-X-PDFs, einfache Bild-PDFs („sonstige Rechnungen“) sowie gelegentlich umbenannte ZIP-/PDF-Anhänge oder XML mit DOCTYPE-Deklarationen. Ein sicheres Prüfwerkzeug blockiert DOCTYPE, ENTITY, XInclude und getarnte Container vor dem Parsen und weist nicht unterstützte ZUGFeRD-PDFs klar ab.',
+          'Im Rechnungseingang treffen oft gemischte Dateien ein: echte XRechnung-XMLs, hybride ZUGFeRD-/Factur-X-PDFs, einfache Bild-PDFs („sonstige Rechnungen“) sowie gelegentlich umbenannte ZIP-/PDF-Anhänge oder XML mit DOCTYPE-Deklarationen. Ein sicheres Prüfwerkzeug blockiert DOCTYPE, ENTITY, XInclude und getarnte Container vor dem Parsen und extrahiert bei ZUGFeRD-PDFs nur die eingebettete XML zur Prüfung.',
         sections: [
           {
             heading: 'Praxisbeispiel: Unbekannte Datei „rechnung_lieferant.xml“ im Kreditoren-Postfach',
@@ -2374,7 +2374,7 @@ export const EINVOICE_GUIDE_ARTICLES: readonly GuideArticle[] = [
             },
             bullets: [
               'Keine XXE- oder Billion-Laughs-Angriffe: DOCTYPE, <!ENTITY>, XInclude, Schemalocation-Nachladungen sowie über 200.000 Knoten werden ohne Netzwerkaufruf sofort abgewiesen.',
-              'Ehrliche Format-Abgrenzung: ZUGFeRD-/Factur-X-PDFs (PDF/A-3) werden in TabKlar v1.0 ausdrücklich mit klarem Hinweis abgelehnt statt ungefähr geprüft. Extrahiertes CII-XML lässt sich hingegen direkt als .xml prüfen.',
+              'Ehrliche Format-Abgrenzung: Bei ZUGFeRD-/Factur-X-PDFs extrahiert TabKlar die eingebettete XML lokal und prüft sie vollständig; das sichtbare PDF-Bild wird nicht geprüft. PDFs ohne eingebettete XML werden klar abgelehnt.',
               'Dateinamen-Prüfung auf Anlagen (BG-24): Der Plausibilitätscheck TK-PL-UNSAFE-ATTACHMENT-NAME warnt zusätzlich vor Pfadtraversals („../“) in eingebetteten Anlagenamen.',
             ],
           },
@@ -2384,7 +2384,7 @@ export const EINVOICE_GUIDE_ARTICLES: readonly GuideArticle[] = [
           headers: ['Eingangsdatei', 'Erkennung im Safety Gate', 'Verhalten in TabKlar v1.0'],
           rows: [
             ['Reine UBL / CII .xml (bis 5 MB)', 'Gültige XML ohne DOCTYPE', 'Vollständige 10-Stufen-Prüfung lokal im Worker'],
-            ['ZUGFeRD / Factur-X .pdf', '.pdf-Endung oder %PDF-Magic-Bytes', 'Klare Ablehnung (kein unvollständiger PDF-Check in v1.0)'],
+            ['ZUGFeRD / Factur-X .pdf', '.pdf-Endung oder %PDF-Magic-Bytes', 'Eingebettete XML wird extrahiert und geprüft; ohne XML klare Ablehnung'],
             ['XML mit <!DOCTYPE> / <!ENTITY>', 'Pre-Parse Byte- & Regex-Gate', 'Sofortige Sicherheitsablehnung vor DOM-/XSD-Parser'],
             ['Umbenanntes ZIP / Binärdatei als .xml', 'Magickennung PK / Null-Bytes', 'Sofortige Ablehnung ohne Parser-Absturz'],
           ],
@@ -2521,7 +2521,7 @@ export const EINVOICE_GUIDE_ARTICLES: readonly GuideArticle[] = [
         faqs: [
           {
             q: 'Why does version 1.0 refuse ZUGFeRD PDFs outright?',
-            a: 'Because the embedded XML inside a ZUGFeRD PDF/A-3 governs machine validity. Rather than approximating PDF text, v1.0 rejects PDF files cleanly while PDF/A-3 container support is prepared.',
+            a: 'Because the embedded XML inside a ZUGFeRD PDF/A-3 governs machine validity. TabKlar extracts that XML locally and validates it fully instead of approximating PDF text; the visible rendering is not checked.',
           },
           {
             q: 'Does blocking DOCTYPE stop XXE attacks completely?',

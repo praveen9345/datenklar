@@ -25,7 +25,7 @@
   "disclaimerNoAdvice": "Keine Steuer-, Rechts- oder Buchhaltungsberatung.",
   "copyright": "© {{year}} TabKlar. Alle Rechte vorbehalten.",
   "uploadDisabledNotice": "Nach Ihrer Anfrage erhalten Sie bei Bedarf einen sicheren Übertragungsweg.",
-  "analyticsDisabledNotice": "Analysefunktionen und Marketing-Cookies sind standardmäßig deaktiviert.",
+  "analyticsDisabledNotice": "Keine Marketing-Cookies – nur ein anonymer Nutzungszähler ohne Dateiinhalte.",
   "months": {
     "2026-09": "September 2026",
     "2026-10": "Oktober 2026",
@@ -52,6 +52,7 @@
       "cleanup": "Excel- & CSV-Bereinigung",
       "pdf": "PDF zu Excel",
       "report": "Monatsbericht",
+      "einvoice": "E-Rechnungsprüfung",
       "general": "Allgemein / Website"
     },
     "categoryLabel": "Art der Rückmeldung",

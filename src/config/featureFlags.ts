@@ -23,7 +23,8 @@ function readEnvFlag(key: string, fallback = false): boolean {
 export function getFeatureFlags(): FeatureFlags {
   return {
     ENABLE_LOCAL_PROCESSING: true,
-    ENABLE_ANALYTICS: readEnvFlag('ENABLE_ANALYTICS', false),
+    // Anonymous usage counter on by default; set VITE_ENABLE_ANALYTICS=false to disable.
+    ENABLE_ANALYTICS: readEnvFlag('ENABLE_ANALYTICS', true),
     ENABLE_MARKETING_COOKIES: readEnvFlag('ENABLE_MARKETING_COOKIES', false),
     ENABLE_EINVOICE_VALIDATOR: readEnvFlag('ENABLE_EINVOICE_VALIDATOR', true),
   };

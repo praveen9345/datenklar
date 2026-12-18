@@ -14,8 +14,8 @@ import type { SupportedLocale } from './business';
 export const APPS_SCRIPT_EXEC_URL =
   'https://script.google.com/macros/s/AKfycbzAVqLBL4JRhpgOmRKcCuPTmvWOVxKygh1w6keEgntUvEIw9UtV4ULHJo66re2jxkLT/exec';
 
-export type UsageTool = 'cleanup' | 'pdf' | 'report';
-export type UsageAction = 'export_xlsx' | 'export_csv' | 'export_recipe';
+export type UsageTool = 'cleanup' | 'pdf' | 'report' | 'einvoice';
+export type UsageAction = 'export_xlsx' | 'export_csv' | 'export_recipe' | 'validate';
 export type FeedbackTool = UsageTool | 'general';
 export type FeedbackCategory = 'praise' | 'bug_or_format' | 'feature_request';
 

@@ -43,7 +43,7 @@ Every result carries `recipientRequirementsChecked: false` and explicit scope no
 
 ## Explicitly Excluded in v1.0
 
-- **ZUGFeRD / Factur-X PDF & PDF/A-3**: Binary PDF files (even renamed to `.xml`) are rejected cleanly with `UNSUPPORTED_PDF_V1`.
+- **ZUGFeRD / Factur-X PDF rendering & PDF/A-3 conformance**: The embedded invoice XML of hybrid PDFs is extracted locally and validated (see Limitations); the visible PDF rendering (Sichtbeleg), PDF/A-3 conformance and PDF/XML consistency are not checked. Plain PDFs without embedded invoice XML fail closed with `PDF_NO_EMBEDDED_XML`.
 - **Peppol BIS / Peppol Transport / Participant Reachability**.
 - **Recipient-Specific Portal Rules or Procurement-Authority Special Profiles**.
 - **Digital Signatures / XAdES / Timestamp Cryptographic Verification**.

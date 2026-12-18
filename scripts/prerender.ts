@@ -17,7 +17,8 @@ import { FeedbackProvider } from '../src/context/FeedbackContext';
 import { Layout } from '../src/components/Layout';
 import { DIRECTORY_INDEX_PATHS, normalizeOrigin } from '../src/config/domain';
 import { computeSeoHeadData, type FaqItem } from '../src/config/seoMetadata';
-import { getArticleFromPath, getRouteKeyFromPath, type PublicRouteKey } from '../src/i18n/routeMap';
+import { getRouteKeyFromPath, type PublicRouteKey } from '../src/i18n/routeMap';
+import { getGuideBySlug, type GuideArticle } from '../src/content/articles';
 import { getIndexableSitemapEntries } from '../src/i18n/sitemapAndHreflang';
 import type { SupportedLocale } from '../src/config/business';
 
@@ -121,11 +122,15 @@ async function main() {
     pathname: string;
     locale: SupportedLocale;
     routeKey: PublicRouteKey;
-    article?: ReturnType<typeof getArticleFromPath> extends infer R ? Exclude<R, null> : never;
+    article?: GuideArticle;
     noindex?: boolean;
   }> = entries.map((entry) => {
     const pathname = new URL(entry.loc).pathname;
-    const article = getArticleFromPath(pathname) ?? undefined;
+    const article = pathname.startsWith('/de/ratgeber/')
+      ? getGuideBySlug(pathname.slice('/de/ratgeber/'.length), 'de-DE')
+      : pathname.startsWith('/en/guides/')
+        ? getGuideBySlug(pathname.slice('/en/guides/'.length), 'en-GB')
+        : undefined;
     const routeKey: PublicRouteKey = article ? 'guides' : getRouteKeyFromPath(pathname) ?? 'home';
     return { pathname, locale: entry.locale, routeKey, article };
   });

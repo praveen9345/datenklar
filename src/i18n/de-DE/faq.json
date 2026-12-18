@@ -11,7 +11,7 @@
     },
     {
       "q": "Unterstützt TabKlar auch ZUGFeRD- oder Factur-X-PDFs?",
-      "a": "Nein. In der aktuellen Version v1.0 unterstützt der E-Rechnungsprüfer ausschließlich reine XML-Dateien (.xml). Hochgeladene PDF-Dateien oder ZUGFeRD-/Factur-X-Hybrid-PDFs werden ausdrücklich abgelehnt."
+      "a": "Ja. Der E-Rechnungsprüfer akzeptiert ZUGFeRD-/Factur-X-PDFs (.pdf) und extrahiert lokal im Browser das eingebettete Rechnungs-XML (factur-x.xml, zugferd-invoice.xml oder xrechnung.xml), das dann wie eine XML-Datei geprüft wird. Reine PDFs ohne eingebettetes XML werden mit einem klaren Hinweis abgelehnt."
     },
     {
       "q": "Funktioniert jede PDF-Datei?",

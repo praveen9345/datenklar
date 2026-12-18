@@ -11,7 +11,7 @@
     },
     {
       "q": "Are ZUGFeRD or Factur-X hybrid PDFs supported?",
-      "a": "No. Release v1.0 validates standalone XML files (.xml) only. Hybrid ZUGFeRD / Factur-X PDFs and arbitrary PDF files uploaded to the e-invoice validator are explicitly rejected."
+      "a": "Yes. The e-invoice validator accepts ZUGFeRD/Factur-X PDFs (.pdf) and extracts the embedded invoice XML (factur-x.xml, zugferd-invoice.xml or xrechnung.xml) locally in your browser, then validates it like an XML file. Plain PDFs without embedded XML are rejected with a clear notice."
     },
     {
       "q": "Does every PDF work?",

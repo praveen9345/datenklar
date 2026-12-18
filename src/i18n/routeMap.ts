@@ -1,5 +1,5 @@
 import type { SupportedLocale } from '../config/business';
-import { getAllGuideRoutePairs, getGuideBySlug, getGuidePath } from '../content/articles';
+import { getAllGuideRoutePairsLight, getGuideRouteBySlug, getGuideRoutePath } from '../content/guideRoutes';
 
 export type PublicRouteKey =
   | 'home'
@@ -94,10 +94,10 @@ export function getRouteKeyFromPath(pathname: string): PublicRouteKey | null {
 export function getArticleFromPath(pathname: string) {
   const norm = normalizePathname(pathname);
   if (norm.startsWith('/de/ratgeber/')) {
-    return getGuideBySlug(norm.slice('/de/ratgeber/'.length), 'de-DE') ?? null;
+    return getGuideRouteBySlug(norm.slice('/de/ratgeber/'.length), 'de-DE') ?? null;
   }
   if (norm.startsWith('/en/guides/')) {
-    return getGuideBySlug(norm.slice('/en/guides/'.length), 'en-GB') ?? null;
+    return getGuideRouteBySlug(norm.slice('/en/guides/'.length), 'en-GB') ?? null;
   }
   return null;
 }
@@ -128,7 +128,7 @@ export function translateRoutePath(pathname: string, targetLocale: SupportedLoca
   const safeSearch = sanitizeQueryString(search);
   const article = getArticleFromPath(pathname);
   if (article) {
-    return `${getGuidePath(article, targetLocale)}${safeSearch}`;
+    return `${getGuideRoutePath(article, targetLocale)}${safeSearch}`;
   }
   const key = getRouteKeyFromPath(pathname);
   if (key) {
@@ -142,7 +142,7 @@ export function getAllPublicLocalizedPaths(): string[] {
   for (const routes of Object.values(ROUTE_MAP)) {
     paths.push(routes['de-DE'], routes['en-GB']);
   }
-  for (const pair of getAllGuideRoutePairs()) {
+  for (const pair of getAllGuideRoutePairsLight()) {
     paths.push(pair['de-DE'], pair['en-GB']);
   }
   return paths;

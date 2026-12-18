@@ -324,7 +324,7 @@ export const EINVOICE_ERROR_ARTICLES_A: readonly GuideArticle[] = [
               'Jede Position zählt mit ihrem Vorzeichen: Negative Korrekturzeilen (BT-131 < 0) müssen in BT-106 eingerechnet, nicht übersprungen werden.',
               'BT-131 selbst prüfen: Menge (BT-129) × Nettopreis (BT-146) zuzüglich Positionszuschläge (BT-141) und abzüglich Positionsrabatte (BT-136), gerundet auf zwei Nachkommastellen.',
               'Dokumentenrabatte und -zuschläge nicht in BT-106 verstecken — sie gehören in BT-107/BT-108 und wirken erst auf BT-109 (BR-CO-13).',
-              'TabKlar rechnet die Summenkette lokal im Browser nach (UBL und CII, fail-closed bei nicht lesbaren Dateien; keine ZUGFeRD-PDF-Prüfung).',
+              'TabKlar rechnet die Summenkette lokal im Browser nach (UBL und CII, fail-closed bei nicht lesbaren Dateien; ZUGFeRD-PDFs über eingebettete XML).',
             ],
           },
           {
@@ -451,7 +451,7 @@ export const EINVOICE_ERROR_ARTICLES_A: readonly GuideArticle[] = [
               'Every line counts with its sign: negative correction lines (BT-131 < 0) must be included in BT-106, not skipped.',
               'Check BT-131 itself: quantity (BT-129) × net price (BT-146) plus line charges (BT-141) minus line allowances (BT-136), rounded to two decimals.',
               'Do not hide document allowances or charges inside BT-106 — they belong in BT-107/BT-108 and only affect BT-109 (BR-CO-13).',
-              'TabKlar recalculates the totals chain locally in your browser (UBL and CII, fail-closed on unreadable files; no ZUGFeRD PDF checking).',
+              'TabKlar recalculates the totals chain locally in your browser (UBL and CII, fail-closed on unreadable files; ZUGFeRD PDFs via embedded XML).',
             ],
           },
           {
@@ -551,7 +551,7 @@ export const EINVOICE_ERROR_ARTICLES_A: readonly GuideArticle[] = [
         title: 'XRechnung-Fehler BR-CO-13 beheben: Gesamtbetrag ohne USt. BT-109 falsch berechnet',
         seoTitle: 'BR-CO-13 Fehler beheben: BT-109 Berechnung | TabKlar',
         metaDescription:
-          'BR-CO-13 heißt: BT-109 muss BT-106 minus Dokumentenrabatte BT-107 plus Dokumentenzuschläge BT-108 sein. Doppelt abgezogene Rabatte und fehlende Fracht lokal finden.',
+          'BR-CO-13: BT-109 muss BT-106 minus Rabatte BT-107 plus Zuschläge BT-108 sein. Doppelt abgezogene Rabatte und fehlende Fracht lokal finden.',
         keywords: [
           'BR-CO-13 XRechnung Fehler',
           'BT-109 Gesamtbetrag ohne Umsatzsteuer',
@@ -676,7 +676,7 @@ export const EINVOICE_ERROR_ARTICLES_A: readonly GuideArticle[] = [
         title: 'Fix XRechnung Error BR-CO-13: Total Without VAT BT-109 Calculated Incorrectly',
         seoTitle: 'Fix BR-CO-13 Error: BT-109 Calculation | TabKlar',
         metaDescription:
-          'BR-CO-13 means BT-109 must equal BT-106 minus document allowances BT-107 plus document charges BT-108. Find double-counted discounts and missing freight locally.',
+          'BR-CO-13: BT-109 must equal BT-106 minus allowances BT-107 plus charges BT-108. Find double-counted discounts and missing freight locally.',
         keywords: [
           'fix BR-CO-13 e-invoice error',
           'BT-109 invoice total without VAT',
@@ -873,7 +873,7 @@ export const EINVOICE_ERROR_ARTICLES_A: readonly GuideArticle[] = [
               'IBAN immer ohne Leerzeichen und ohne „IBAN:“-Vorsatz exportieren; die Vierergruppierung ist nur eine Druckdarstellung.',
               'Code 58 (SEPA-Überweisung) braucht die Empfänger-IBAN in BT-84 (BG-17); Code 59 (SEPA-Lastschrift) braucht Gläubiger-ID (BT-90), Mandatsreferenz (BT-89) und Käufer-IBAN in BT-91 (BG-19).',
               'Code 30 ist die allgemeine Überweisung — BR-DE-19 greift nur bei 58. Wer SEPA meint, sollte 58 verwenden und eine gültige IBAN liefern statt auf 30 auszuweichen.',
-              'TabKlar prüft UBL- und CII-XML lokal im Browser, sodass IBANs das Gerät nicht verlassen (fail-closed bei nicht lesbaren Dateien; keine ZUGFeRD-PDF-Prüfung).',
+              'TabKlar prüft UBL- und CII-XML lokal im Browser, sodass IBANs das Gerät nicht verlassen (fail-closed bei nicht lesbaren Dateien; ZUGFeRD-PDFs über eingebettete XML).',
             ],
           },
           {
@@ -1007,7 +1007,7 @@ export const EINVOICE_ERROR_ARTICLES_A: readonly GuideArticle[] = [
               'Always export the IBAN without spaces and without an "IBAN:" prefix; grouping in fours is only a print layout.',
               'Code 58 (SEPA credit transfer) needs the payee IBAN in BT-84 (BG-17); code 59 (SEPA direct debit) needs the creditor identifier (BT-90), mandate reference (BT-89) and buyer IBAN in BT-91 (BG-19).',
               'Code 30 is the generic credit transfer — BR-DE-19 only applies to 58. If you mean SEPA, use 58 with a valid IBAN instead of dodging to 30.',
-              'TabKlar validates UBL and CII XML locally in your browser, so IBANs never leave your device (fail-closed on unreadable files; no ZUGFeRD PDF checking).',
+              'TabKlar validates UBL and CII XML locally in your browser, so IBANs never leave your device (fail-closed on unreadable files; ZUGFeRD PDFs via embedded XML).',
             ],
           },
           {

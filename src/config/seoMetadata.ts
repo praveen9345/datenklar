@@ -1,7 +1,8 @@
 import { businessConfig, type SupportedLocale } from './business';
 import { buildCanonicalUrl, normalizeOrigin } from './domain';
 import { FREE_LAUNCH_PROMO_ACTIVE } from './pricing';
-import { GUIDE_ARTICLES, getGuidePath, type GuideArticle } from '../content/articles';
+import type { GuideArticle } from '../content/articles';
+import { GUIDE_ROUTES, getGuideRoutePath } from '../content/guideRoutes';
 import { ROUTE_MAP, type PublicRouteKey } from '../i18n/routeMap';
 import deMetadata from '../i18n/de-DE/metadata.json';
 import enMetadata from '../i18n/en-GB/metadata.json';
@@ -77,8 +78,8 @@ export function computeSeoHeadData(params: {
     ? 'noindex, nofollow'
     : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1';
 
-  const dePath = article ? getGuidePath(article, 'de-DE') : ROUTE_MAP[routeKey]['de-DE'];
-  const enPath = article ? getGuidePath(article, 'en-GB') : ROUTE_MAP[routeKey]['en-GB'];
+  const dePath = article ? `/de/ratgeber/${article.slugs['de-DE']}` : ROUTE_MAP[routeKey]['de-DE'];
+  const enPath = article ? `/en/guides/${article.slugs['en-GB']}` : ROUTE_MAP[routeKey]['en-GB'];
   const currentPath = locale === 'de-DE' ? dePath : enPath;
 
   const canonicalUrl = buildCanonicalUrl(cleanOrigin, currentPath);
@@ -100,8 +101,8 @@ export function computeSeoHeadData(params: {
     logo: {
       '@type': 'ImageObject',
       url: ogImageUrl,
-      width: 1376,
-      height: 768,
+      width: 1200,
+      height: 630,
     },
     email: businessConfig.emailAddress[locale],
     contactPoint: {
@@ -332,11 +333,11 @@ export function computeSeoHeadData(params: {
       publisher: { '@id': orgId },
       mainEntity: {
         '@type': 'ItemList',
-        itemListElement: GUIDE_ARTICLES.map((item, idx) => ({
+        itemListElement: GUIDE_ROUTES.map((item, idx) => ({
           '@type': 'ListItem',
           position: idx + 1,
-          url: buildCanonicalUrl(cleanOrigin, getGuidePath(item, locale)),
-          name: item.locales[locale].title,
+          url: buildCanonicalUrl(cleanOrigin, getGuideRoutePath(item, locale)),
+          name: item.titles[locale],
         })),
       },
     });

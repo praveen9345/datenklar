@@ -6,7 +6,7 @@ TabKlar's browser-local e-invoice validator (`E-Rechnung prüfen` / `Check an e-
 
 - **Zero AI & Zero Server Uploads**: No file bytes, parsed fields, identifiers, IBANs, or findings leave the device. No LLM inference or external validation endpoints are called.
 - **Zero Persistent Browser Storage**: Nothing is written to `localStorage`, `sessionStorage`, `IndexedDB`, cookies, or `Cache Storage`. Validation results and previews live solely in volatile React state and Web Worker RAM.
-- **Fail-Closed Execution**: Missing or checksum-mismatched rule bundles, parser anomalies, unsafe XML constructs (`DOCTYPE`, external entities, `XInclude`), unsupported formats (e.g. ZUGFeRD/Factur-X PDF), or engine failures never fall back to approximate heuristics.
+- **Fail-Closed Execution**: Missing or checksum-mismatched rule bundles, parser anomalies, unsafe XML constructs (`DOCTYPE`, external entities, `XInclude`), unsupported formats (e.g. plain PDFs without embedded invoice XML), or engine failures never fall back to approximate heuristics.
 
 ## Runtime Components
 

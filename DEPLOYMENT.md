@@ -13,7 +13,7 @@ Never place secret keys in `VITE_*` variables — everything in `dist/` is stati
 | `VITE_PRODUCTION_DOMAIN` | Build | Yes for live | `https://tabklar.example` | Canonical HTTPS URL (no trailing slash) baked into `sitemap.xml`, `robots.txt`, `llms.txt`, pre-rendered HTML, and readiness checks |
 | `LEGAL_REVIEW_CONFIRMED` | Build/CLI | Yes for live | `false` -> `true` | Operator confirmation that Impressum, Privacy Notice, and Terms placeholders were reviewed |
 | `VITE_ENABLE_LOCAL_PROCESSING` | Build | No | `true` | Enables `/de/werkzeug` & `/en/workspace` browser tools |
-| `VITE_ENABLE_ANALYTICS` | Build | No | `false` | Optional analytics flag (off by default) |
+| `VITE_ENABLE_ANALYTICS` | Build | No | `true` | Anonymous usage counter (tool/action/locale/scale bucket only); set `false` to disable |
 | `VITE_ENABLE_MARKETING_COOKIES` | Build | No | `false` | Marketing cookies disabled by default |
 | `LICENSE_SIGNING_SECRET` | **Functions only (secret)** | Yes for paid licenses | — | HMAC secret for license keys. Set in Netlify env vars, scope **Functions** (never `VITE_*`, never in code/git) |
 
@@ -108,3 +108,12 @@ While the free launch promo is active, everyone keeps Pro limits regardless.
 - Functions: `functions/api/verify-license.js` (env `LICENSE_SIGNING_SECRET`, fail-closed 503 without it), `functions/api/assessment.js` (forwards to Google Apps Script; returns 501 + client mailto fallback until the updated `scripts/google-apps-script/Code.gs` with the `assessment` handler is pasted + redeployed in Apps Script).
 - `_redirects`/`_headers` in `public/` are Pages-compatible (no Netlify `!` force syntax). Pages serves directory indexes (`/de/`) and extensionless leaf pages (`/de/preise`) natively; SPA fallback `/* /index.html 200` only catches unmatched paths.
 - DNS switch (Spaceship, only after test-URL verification): copy ALL records incl. Google Search Console TXT verification, point apex + www to the Pages project, keep Netlify 3-7 days as rollback, resubmit sitemap in Search Console + Bing, IndexNow ping.
+
+## IndexNow
+
+- Key file: `public/e28b9ead635aaee5d684d63c6685fbcd.txt` (key is public
+  by design; served at https://tabklar.com/e28b9ead635aaee5d684d63c6685fbcd.txt).
+- After every production deploy run `npm run submit:indexnow`
+  (reads key from the public key file, submits all sitemap URLs to
+  api.indexnow.org for Bing/Yandex/etc.). Only submit after the key file
+  is live, otherwise IndexNow rejects with 403.

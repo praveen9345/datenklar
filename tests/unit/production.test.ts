@@ -26,8 +26,8 @@ describe('Netlify Static Production: Domain, Sitemap & Hreflang', () => {
 
     expect(validation.valid).toBe(true);
     expect(validation.errors).toEqual([]);
-    expect(validation.routePairCount).toBe(46);
-    expect(validation.urlCount).toBe(92);
+    expect(validation.routePairCount).toBe(56);
+    expect(validation.urlCount).toBe(112);
     expect(xml).toContain('<loc>https://tabklar.de/de/pdf-in-excel</loc>');
     expect(xml).toContain('<loc>https://tabklar.de/de/werkzeug/e-rechnung-pruefen</loc>');
     expect(xml).toContain('<loc>https://tabklar.de/en/tool/e-invoice-validator</loc>');
@@ -94,7 +94,7 @@ describe('Netlify Static Production: Readiness, Netlify Drop Files & Mollie Conf
 
     const flags = getFeatureFlags();
     expect(flags.ENABLE_LOCAL_PROCESSING).toBe(true);
-    expect(flags.ENABLE_ANALYTICS).toBe(false);
+    expect(flags.ENABLE_ANALYTICS).toBe(true); // anonymous usage counter on by default
     expect(flags.ENABLE_MARKETING_COOKIES).toBe(false);
 
     expect(hasAnyMolliePaymentLink()).toBe(false);

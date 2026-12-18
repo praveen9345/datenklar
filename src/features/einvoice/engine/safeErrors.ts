@@ -28,11 +28,11 @@ const FALLBACK_COPY: Record<
   INVALID_EXTENSION: {
     'de-DE': {
       title: 'Ungültige Dateiendung',
-      message: 'Bitte wählen Sie eine XML-Rechnungsdatei (.xml) aus.',
+      message: 'Bitte wählen Sie eine XML-Rechnungsdatei (.xml) oder ein ZUGFeRD-/Factur-X-PDF (.pdf) aus.',
     },
     'en-GB': {
       title: 'Invalid file extension',
-      message: 'Please select an XML invoice file (.xml).',
+      message: 'Please select an XML invoice file (.xml) or a ZUGFeRD/Factur-X PDF (.pdf).',
     },
   },
   INVALID_MIME: {
@@ -48,21 +48,21 @@ const FALLBACK_COPY: Record<
   EMPTY_FILE: {
     'de-DE': {
       title: 'Leere Datei',
-      message: 'Die ausgewählte XML-Datei enthält keinen Inhalt.',
+      message: 'Die ausgewählte Datei enthält keinen Inhalt.',
     },
     'en-GB': {
       title: 'Empty file',
-      message: 'The selected XML file contains no content.',
+      message: 'The selected file contains no content.',
     },
   },
   FILE_TOO_LARGE: {
     'de-DE': {
       title: 'Datei überschreitet 5 MB',
-      message: 'XML-E-Rechnungen sind lokal auf maximal 5 MB begrenzt.',
+      message: 'E-Rechnungen (XML oder ZUGFeRD-/Factur-X-PDF) sind lokal auf maximal 5 MB begrenzt.',
     },
     'en-GB': {
       title: 'File exceeds 5 MB limit',
-      message: 'XML e-invoice files are limited to 5 MB for safe browser processing.',
+      message: 'E-invoices (XML or ZUGFeRD/Factur-X PDF) are limited to 5 MB for safe browser processing.',
     },
   },
   DISALLOWED_ARCHIVE: {
@@ -77,14 +77,38 @@ const FALLBACK_COPY: Record<
   },
   UNSUPPORTED_PDF_V1: {
     'de-DE': {
-      title: 'PDF / ZUGFeRD/Factur-X wird hier nicht geprüft',
+      title: 'PDF-Inhalt in einer .xml-Datei erkannt',
       message:
-        'PDF-Dateien (inklusive ZUGFeRD/Factur-X Hybrid-PDFs) werden in dieser Version nicht unterstützt. Bitte wählen Sie das eingebettete Rechnungs-XML (.xml).',
+        'Diese Datei ist ein PDF (z. B. ZUGFeRD/Factur-X), trägt aber die Endung .xml. Bitte wählen Sie sie als .pdf aus — TabKlar extrahiert dann lokal das eingebettete Rechnungs-XML und prüft es.',
     },
     'en-GB': {
-      title: 'PDF / ZUGFeRD/Factur-X is not supported',
+      title: 'PDF content detected in an .xml file',
       message:
-        'PDF documents (including ZUGFeRD/Factur-X PDFs) are not supported in this validator. Please select an extracted XML invoice (.xml).',
+        'This file is a PDF (e.g. ZUGFeRD/Factur-X) but carries an .xml extension. Please select it as .pdf — TabKlar then extracts the embedded invoice XML locally and validates it.',
+    },
+  },
+  PDF_NO_EMBEDDED_XML: {
+    'de-DE': {
+      title: 'Kein eingebettetes Rechnungs-XML im PDF gefunden',
+      message:
+        'Dieses PDF enthält kein eingebettetes E-Rechnungs-XML (factur-x.xml, zugferd-invoice.xml oder xrechnung.xml) und ist daher keine prüfbare ZUGFeRD-/Factur-X-Rechnung. Bitte fordern Sie beim Absender eine E-Rechnung als XML oder ZUGFeRD-/Factur-X-PDF an.',
+    },
+    'en-GB': {
+      title: 'No embedded invoice XML found in this PDF',
+      message:
+        'This PDF contains no embedded e-invoice XML (factur-x.xml, zugferd-invoice.xml or xrechnung.xml), so it is not a validatable ZUGFeRD/Factur-X invoice. Please ask the sender for an e-invoice as XML or a ZUGFeRD/Factur-X PDF.',
+    },
+  },
+  PDF_EXTRACTION_FAILED: {
+    'de-DE': {
+      title: 'PDF konnte nicht gelesen werden',
+      message:
+        'Dieses PDF ist beschädigt, passwortgeschützt oder kein gültiges PDF, sodass kein eingebettetes Rechnungs-XML extrahiert werden konnte. Bitte wählen Sie die Originaldatei als .pdf oder das Rechnungs-XML (.xml).',
+    },
+    'en-GB': {
+      title: 'PDF could not be read',
+      message:
+        'This PDF is damaged, password-protected or not a valid PDF, so no embedded invoice XML could be extracted. Please select the original file as .pdf or the invoice XML (.xml).',
     },
   },
   DISALLOWED_EXECUTABLE: {

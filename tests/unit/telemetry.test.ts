@@ -75,6 +75,8 @@ describe('Google Apps Script Telemetry & Feedback Configuration', () => {
     expect(gsCode).toContain('sendTestSampleData');
     expect(gsCode).toContain('getTargetSpreadsheet_');
     expect(gsCode).toContain('gratis.webseite26@gmail.com');
+    expect(gsCode).toContain("'cleanup', 'pdf', 'report', 'einvoice'");
+    expect(gsCode).toContain("'export_xlsx', 'export_csv', 'export_recipe', 'validate'");
   });
 
   it('validates Google Apps Script Web App URLs strictly', () => {
@@ -132,6 +134,16 @@ describe('Google Apps Script Telemetry & Feedback Configuration', () => {
     expect(payload.scaleBucket).toBe('101-1000-rows');
     expect(payload.isSample).toBe(false);
     expect(payload.website).toBe('');
+
+    const einvoicePayload = buildUsageTrackingPayload({
+      tool: 'einvoice',
+      action: 'validate',
+      locale: 'de-DE',
+      isSample: true,
+      scaleBucket: getRowsScaleBucket(12),
+    });
+    expect(einvoicePayload.tool).toBe('einvoice');
+    expect(einvoicePayload.action).toBe('validate');
   });
 
   it('sends CORS-simple text/plain POST to Google Apps Script when configured and no-ops when unset', async () => {
@@ -152,7 +164,8 @@ describe('Google Apps Script Telemetry & Feedback Configuration', () => {
     const testUrl = 'https://script.google.com/macros/s/AKfycbxTestDeploy999/exec';
     setTelemetryEndpointForTests(testUrl);
 
-    // ENABLE_ANALYTICS defaults to off: usage telemetry must not send.
+    // ENABLE_ANALYTICS defaults to ON: anonymous usage counter sends.
+    process.env.ENABLE_ANALYTICS = 'false';
     const gatedResult = await trackSuccessfulUse({
       tool: 'report',
       action: 'export_xlsx',
@@ -163,7 +176,7 @@ describe('Google Apps Script Telemetry & Feedback Configuration', () => {
     expect(gatedResult.delivered).toBe(false);
     expect(fetchSpy).not.toHaveBeenCalled();
 
-    process.env.ENABLE_ANALYTICS = 'true';
+    delete process.env.ENABLE_ANALYTICS;
 
     const sentResult = await trackSuccessfulUse({
       tool: 'report',

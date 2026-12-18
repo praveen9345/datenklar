@@ -1,5 +1,6 @@
 import type {
   EInvoiceLocale,
+  ExtractedFromPdfInfo,
   SafeValidationError,
   ValidationProgressStage,
   ValidationResult,
@@ -10,7 +11,8 @@ import type {
   WorkerValidationResponse,
 } from '../types';
 import { SAFETY_LIMITS } from './safetyGate';
-import { createSafeError } from './safeErrors';
+import { createSafeError, SafeValidationException } from './safeErrors';
+import { extractEmbeddedInvoiceXml, isPdfInvoiceFile } from './pdfEmbeddedXml';
 
 export interface EInvoiceRunCallbacks {
   onProgress?: (msg: WorkerProgressMessage) => void;
@@ -31,6 +33,8 @@ export interface EInvoiceValidationController {
     status: 'completed' | 'rejected' | 'failed' | 'cancelled';
     result?: ValidationResult;
     error?: SafeValidationError;
+    /** Set when the validated XML was extracted from a ZUGFeRD/Factur-X PDF. */
+    extractedFromPdf?: ExtractedFromPdfInfo;
   }>;
   cancelActive: () => void;
   terminate: () => void;
@@ -48,6 +52,7 @@ export function createEInvoiceWorkerClient(
         status: 'completed' | 'rejected' | 'failed' | 'cancelled';
         result?: ValidationResult;
         error?: SafeValidationError;
+        extractedFromPdf?: ExtractedFromPdfInfo;
       }) => void)
     | null = null;
   let activeLocale: EInvoiceLocale = 'de-DE';
@@ -147,13 +152,60 @@ export function createEInvoiceWorkerClient(
     activeRequestId = requestId;
     activeLocale = params.locale;
 
-    const buffer = await params.file.arrayBuffer();
+    let buffer = await params.file.arrayBuffer();
     // Guard against cancellation during async file read
     if (activeRequestId !== requestId) {
       return {
         status: 'cancelled',
         error: createSafeError('VALIDATION_CANCELLED', 'file_gate', params.locale),
       };
+    }
+
+    // Hybrid ZUGFeRD/Factur-X PDF: extract the embedded invoice XML locally
+    // (pdf.js, in-memory bytes only) and feed it into the same worker
+    // pipeline as a standalone .xml file. A PDF without embedded invoice
+    // XML fails closed here with a friendly error.
+    let effectiveFilename = params.file.name;
+    let effectiveMimeType = params.file.type || '';
+    let extractedFromPdf: ExtractedFromPdfInfo | undefined;
+    if (isPdfInvoiceFile(params.file.name, params.file.type || '')) {
+      try {
+        const extracted = await extractEmbeddedInvoiceXml(
+          new Uint8Array(buffer),
+          params.locale
+        );
+        if (activeRequestId !== requestId) {
+          return {
+            status: 'cancelled',
+            error: createSafeError('VALIDATION_CANCELLED', 'file_gate', params.locale),
+          };
+        }
+        buffer = extracted.xmlBytes.buffer.slice(
+          extracted.xmlBytes.byteOffset,
+          extracted.xmlBytes.byteOffset + extracted.xmlBytes.byteLength
+        ) as ArrayBuffer;
+        effectiveFilename = extracted.attachmentFilename;
+        effectiveMimeType = 'application/xml';
+        extractedFromPdf = {
+          pdfFilename: params.file.name,
+          pdfSizeBytes: extracted.pdfSizeBytes,
+          attachmentFilename: extracted.attachmentFilename,
+        };
+      } catch (err) {
+        if (activeRequestId !== requestId) {
+          return {
+            status: 'cancelled',
+            error: createSafeError('VALIDATION_CANCELLED', 'file_gate', params.locale),
+          };
+        }
+        return {
+          status: 'rejected',
+          error:
+            err instanceof SafeValidationException
+              ? err.safeError
+              : createSafeError('PDF_EXTRACTION_FAILED', 'file_gate', params.locale),
+        };
+      }
     }
 
     const { worker, ready } = ensureWorker();
@@ -222,6 +274,7 @@ export function createEInvoiceWorkerClient(
             status: msg.status,
             result: msg.result,
             error: msg.error,
+            extractedFromPdf,
           });
         }
       };
@@ -239,8 +292,8 @@ export function createEInvoiceWorkerClient(
       const reqPayload: WorkerValidationRequest = {
         requestId,
         fileBytes: buffer,
-        originalFilename: params.file.name,
-        mimeType: params.file.type || '',
+        originalFilename: effectiveFilename,
+        mimeType: effectiveMimeType,
         selectedProfile: params.selectedProfile,
         locale: params.locale,
         options: {

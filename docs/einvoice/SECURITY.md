@@ -20,7 +20,7 @@ Exceeding `15,000 ms` causes the main-thread `workerClient` to terminate the wor
 
 - **Extension & MIME Check**: Only `.xml` filenames with empty MIME, `application/xml`, `text/xml`, or `application/octet-stream` pass (`INVALID_EXTENSION`, `INVALID_MIME`).
 - **Archive & Container Signatures**: Rejects `PK` ZIP/OOXML/ODF/JAR containers, gzip (`1F 8B`), 7z, and RAR archives (`DISALLOWED_ARCHIVE`).
-- **PDF / ZUGFeRD Rejection**: Detects `%PDF-` magic bytes (even after leading whitespace or `.xml` renaming) and refuses processing with `UNSUPPORTED_PDF_V1`.
+- **PDF / ZUGFeRD Handling**: A `.pdf` file (or `application/pdf`) is parsed locally with pdf.js in `pdfEmbeddedXml.ts` — in-memory bytes only, worker fetch/Wasm/XFA/font loading disabled, 5 MB cap on the PDF and on the extracted XML, 15 s extraction timeout, password-protected PDFs refused. Only the well-known embedded names `factur-x.xml`, `zugferd-invoice.xml`, `xrechnung.xml` are extracted (only that one attachment's content is fetched) and then run through the full XML safety gate below. No embedded invoice XML fails closed with `PDF_NO_EMBEDDED_XML`, an unreadable PDF with `PDF_EXTRACTION_FAILED`, and `%PDF-` magic bytes inside an `.xml` file with `UNSUPPORTED_PDF_V1`.
 - **Executable / Binary Rejection**: Blocks `MZ` (PE), `ELF`, Mach-O, WASM (`\0asm`), and OLE2 (`D0 CF 11 E0`) headers, NUL bytes (`0x00`), and disallowed ASCII control characters (`DISALLOWED_EXECUTABLE`, `DISALLOWED_BINARY_OR_NULL`).
 - **Encoding Lock**: Rejects UTF-16/UTF-32 BOMs and non-UTF-8 `<?xml ... encoding="..." ?>` declarations (`UNSUPPORTED_ENCODING`); decodes strictly via `new TextDecoder('utf-8', { fatal: true })` (`MALFORMED_UTF8`).
 
