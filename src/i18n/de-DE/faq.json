@@ -11,11 +11,11 @@
     },
     {
       "q": "Unterstützt TabKlar auch ZUGFeRD- oder Factur-X-PDFs?",
-      "a": "Ja. TabKlar nimmt ZUGFeRD-/Factur-X-PDFs an, liest die darin eingebettete E-Rechnung auf Ihrem PC aus und prüft sie wie eine XML-Datei. Reine PDFs ohne eingebettete E-Rechnung werden mit einem klaren Hinweis abgelehnt."
+      "a": "Ja. Wählen Sie die ZUGFeRD-/Factur-X-PDF aus – TabKlar liest die E-Rechnung darin auf Ihrem PC und prüft sie wie eine XML-Datei. Ein reines PDF ohne E-Rechnung darin wird mit einem klaren Hinweis abgelehnt."
     },
     {
       "q": "Funktioniert jede PDF-Datei?",
-      "a": "Nein. PDFs mit klarer Tabellenstruktur werden sehr genau ausgelesen. Bei eingescannten Belegen hilft die Texterkennung (OCR) auf Ihrem PC; handschriftliche oder stark verschachtelte Layouts müssen im Einzelfall geprüft werden."
+      "a": "Nein, nicht jede. Klare Tabellen in PDFs werden sehr genau übernommen. Bei Scans hilft die Texterkennung (OCR) auf Ihrem PC. Handschrift oder stark verschachtelte Tabellen müssen Sie bitte kurz selbst kontrollieren."
     },
     {
       "q": "Was passiert mit meinen Dateien?",
@@ -23,39 +23,39 @@
     },
     {
       "q": "Was ist dauerhaft kostenlos und wofür gibt es den Pro-Pass?",
-      "a": "In der Startphase sind alle Pro-Funktionen für 0 € ohne Konto freigeschaltet: bis 100.000 Zeilen, 250 PDF-Seiten, Monatsberichte aus beliebig vielen Dateien sowie E-Rechnungen bis 10.000 Positionen und 50 Dateien auf einmal, inkl. Nachweisberichten & Korrektur-Leitfäden. Später gilt: Free bleibt kostenlos (1.000 Zeilen, 5 PDF-Seiten, Monatsbericht bis 5 Dateien, E-Rechnung 1 Datei bis 100 Positionen), Pro 5 €/Monat, Team 29 €/Monat (inkl. 5 Plätzen & Einrichtung) – monatlich kündbar."
+      "a": "Heute: alles für 0 €, ohne Konto. In der Startphase sind alle Pro-Funktionen freigeschaltet (bis 100.000 Zeilen, 250 PDF-Seiten, Monatsberichte aus beliebig vielen Dateien, E-Rechnungen bis 10.000 Positionen und 50 Dateien auf einmal, inkl. Nachweisberichten und Korrektur-Leitfäden). Später gilt: Kostenlos-Tarif bleibt 0 € (1.000 Zeilen, 5 PDF-Seiten, Monatsbericht bis 5 Dateien, E-Rechnung 1 Datei bis 100 Positionen), Pro 5 €/Monat, Team 29 €/Monat (inkl. 5 Plätzen und Einrichtung) – monatlich kündbar."
     },
     {
       "q": "Können gescannte PDFs verarbeitet werden?",
-      "a": "Gescannte PDFs werden direkt auf Ihrem PC per Texterkennung (OCR) ausgelesen. Unsichere Werte werden markiert, damit Sie sie kurz prüfen können."
+      "a": "Ja. Gescannte PDFs liest TabKlar direkt auf Ihrem PC per Texterkennung (OCR). Unsichere Werte werden markiert, damit Sie sie kurz prüfen können."
     },
     {
       "q": "Muss ich Microsoft 365 besitzen?",
-      "a": "Für die erzeugten .xlsx- und .csv-Dateien reicht jede aktuelle Tabellenkalkulation (Excel, LibreOffice Calc, Google Sheets). Für aktualisierbare Power-Query-Teamvorlagen wird Microsoft Excel (Microsoft 365 oder Excel 2019/2021) empfohlen."
+      "a": "Nein. Die fertigen .xlsx- und .csv-Dateien öffnen Sie mit Excel, LibreOffice Calc oder Google Sheets. Nur besondere Team-Vorlagen mit Power Query brauchen Microsoft Excel (Microsoft 365 oder Excel 2019/2021)."
     },
     {
       "q": "Was geschieht, wenn sich eine Spalte in meiner Quelldatei ändert?",
-      "a": "In den Werkzeugen können Sie erkannte Spalten jederzeit neu zuordnen und Ihre geänderte gespeicherte Vorlage mit einem Klick neu speichern."
+      "a": "Kein Problem: Ordnen Sie die Spalte im Werkzeug einfach neu zu und speichern Sie Ihre Vorlage mit einem Klick neu. Ab dem nächsten Monat passt es wieder."
     },
     {
       "q": "Kann ein bestehender Excel-Bericht übernommen werden?",
-      "a": "Ja, im Team-&-Vorlage-Paket prüfen wir anhand einer anonymisierten Mustervorlage, wie sich Ihre bestehenden Summen und Spalten sauber als wiederverwendbare Vorlage abbilden lassen."
+      "a": "Ja. Im Team-Paket schauen wir uns eine anonymisierte Beispielvorlage von Ihnen an und machen daraus eine Vorlage, die Sie jeden Monat wiederverwenden können – mit Ihren Summen und Spalten."
     },
     {
       "q": "Sind Buchhaltung oder Steuerberatung enthalten?",
-      "a": "Nein. TabKlar bietet ausschließlich technische Datenaufbereitung und Strukturprüfung. Eine steuerliche, rechtliche oder buchhalterische Beratung findet nicht statt."
+      "a": "Nein. TabKlar bereitet Daten technisch auf und prüft Dateien. Steuer-, Rechts- oder Buchhaltungsberatung ist nicht enthalten."
     },
     {
       "q": "Wie schnell erfolgt eine Rückmeldung bei Team-Anfragen?",
-      "a": "Nach Absenden einer Team- oder Individualanfrage erhalten Sie in der Regel innerhalb von zwei Werktagen eine Rückmeldung."
+      "a": "In der Regel innerhalb von zwei Werktagen nach dem Absenden Ihrer Team-Anfrage."
     },
     {
       "q": "Erhalte ich die Original- und Ergebnisdateien?",
-      "a": "Ja. Ihre Originaldatei wird niemals überschrieben; Sie laden immer eine neue saubere Excel-Datei (.xlsx) oder formelsichere CSV-Datei inklusive Prüfliste (Zeilen zum Prüfen) herunter."
+      "a": "Ja. Ihre Originaldatei bleibt unverändert. Sie laden immer eine neue, saubere Excel-Datei (.xlsx) oder sichere CSV-Datei herunter – inklusive Prüfliste mit den Zeilen zum Prüfen."
     },
     {
       "q": "Gibt es Mindestlaufzeiten oder versteckte Zusatzkosten?",
-      "a": "Nein. Free bleibt dauerhaft kostenlos, und in der Startphase nutzen Sie alle Pro-Funktionen für 0 €. Später kosten Pro 5 €/Monat und Team 29 €/Monat, jederzeit monatlich kündbar (-20 % bei jährlicher Zahlung)."
+      "a": "Nein. Der Kostenlos-Tarif bleibt dauerhaft 0 €, und in der Startphase nutzen Sie alle Pro-Funktionen für 0 €. Später kosten Pro 5 €/Monat und Team 29 €/Monat, jederzeit monatlich kündbar (ca. -20 % bei jährlicher Zahlung)."
     },
     {
       "q": "Was ist eine Kontrollsumme?",
@@ -71,7 +71,7 @@
     },
     {
       "q": "Welche Werte gelten als mehrdeutig?",
-      "a": "Beispiele sind Datumsangaben wie 01/02/2026 (1. Februar vs. 2. Januar), zweistellige Jahreszahlen wie 10.11.12 oder Zahlen ohne eindeutiges Dezimaltrennzeichen wie 1.250 oder 1,250."
+      "a": "Unklar sind zum Beispiel Daten wie 01/02/2026 (1. Februar oder 2. Januar?), kurze Daten wie 10.11.12 oder Zahlen wie 1.250 oder 1,250, bei denen das Dezimaltrennzeichen nicht eindeutig ist. Solche Werte landen in der Prüfliste statt geraten zu werden."
     }
   ]
 }

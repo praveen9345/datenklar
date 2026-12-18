@@ -3,18 +3,18 @@
   "subtitle": "Tabellen aus PDFs in Excel übernehmen – auch aus Scans per Texterkennung (OCR). Unsichere Werte werden markiert, Summen nachgerechnet.",
   "startingPriceLabel": "In der Startphase kostenlos",
   "startingPriceValue": "bis 250 Seiten inkl. OCR für 0 € (später Free bis 5 Seiten, Pro 5 €/Monat)",
-  "problemHeading": "Warum Blindkonvertierung bei PDFs oft scheitert",
+  "problemHeading": "Warum einfaches Kopieren aus PDFs oft schiefgeht",
   "problems": [
     "Zahlen werden als Text gespeichert und lassen sich nicht summieren",
     "Mehrseitige Tabellen verrutschen beim Kopieren zwischen den Spalten",
     "Deutsche und englische Dezimaltrennzeichen werden falsch interpretiert",
     "Gescannte Belege enthalten Erkennungsfehler ohne Hinweis"
   ],
-  "categoriesHeading": "Drei PDF-Kategorien und ihr Prüfbedarf",
+  "categoriesHeading": "Drei Arten von PDFs – und was zu prüfen ist",
   "categories": [
     {
       "name": "1. Textbasiertes PDF",
-      "description": "Direkt aus Software erzeugte PDFs mit auswählbarem Text. Gut geeignet für strukturierte Extraktion und Summenprüfung."
+      "description": "PDFs direkt aus einem Programm, mit markierbarem Text. Tabellen lassen sich gut übernehmen und Summen prüfen."
     },
     {
       "name": "2. Gescanntes PDF mit Texterkennung (OCR)",
@@ -22,37 +22,37 @@
     },
     {
       "name": "3. Komplexes oder wechselndes Layout",
-      "description": "Verschachtelte Tabellen, Handschrift oder mehrere Layout-Varianten erfordern immer eine individuelle Prüfung anhand einer Beispieldatei."
+      "description": "Verschachtelte Tabellen, Handschrift oder viele verschiedene Aufbauten: Bitte kontrollieren Sie das Ergebnis besonders sorgfältig oder fragen Sie eine Team-Einrichtung an."
     }
   ],
-  "comparisonHeading": "Leistungsstufen im Vergleich",
+  "comparisonHeading": "Einfaches Kopieren oder geprüft übernehmen?",
   "comparisonHeaders": {
     "aspect": "Merkmal",
     "simple": "Einfache Konvertierung",
-    "verified": "Geprüfte Übertragung",
-    "repeatable": "Wiederholbarer Ablauf"
+    "verified": "Mit TabKlar geprüft",
+    "repeatable": "Jeden Monat gleich"
   },
   "comparisonRows": [
     {
       "aspect": "Echte Zahlen- & Datumsformate",
       "simple": "Oft Textfelder",
       "verified": "Ja, nach Zahlen- und Datumsformat geprüft",
-      "repeatable": "Ja, standardisiert"
+      "repeatable": "Ja, immer gleich"
     },
     {
-      "aspect": "Unsicherheits-Markierung",
+      "aspect": "Unsichere Werte markiert",
       "simple": "Nein",
       "verified": "Ja, in der Prüfliste markiert",
       "repeatable": "Ja, mit festen Regeln"
     },
     {
-      "aspect": "Quellseiten-Referenz",
+      "aspect": "Angabe der Quellseite",
       "simple": "Nein",
       "verified": "Ja, sofern sinnvoll",
       "repeatable": "Ja, pro Datensatz"
     },
     {
-      "aspect": "Summen-Abgleich (Kontrollsumme)",
+      "aspect": "Summen vergleichen (Kontrollsumme)",
       "simple": "Nein",
       "verified": "Ja, bei vorhandenen Summen",
       "repeatable": "Ja, fester Prüfschritt"
@@ -64,47 +64,47 @@
       "repeatable": "Ja, bei jeder Abweichung"
     }
   ],
-  "suitableHeading": "Geeignete Einsatzfälle",
+  "suitableHeading": "Wann dieses Werkzeug hilft",
   "suitableCases": [
     "Lieferantenlisten, Preislisten, Abrechnungsanhänge oder Auftragsübersichten als PDF",
     "Wiederkehrende PDF-Berichte mit gleichbleibendem Layout",
-    "Dokumente, bei denen Prüfsummen und Nachvollziehbarkeit wichtig sind"
+    "Dokumente, bei denen die Summen stimmen müssen"
   ],
-  "unsuitableHeading": "Nicht geeignet ohne Einzelfallprüfung",
+  "unsuitableHeading": "Wann ein anderer Weg besser ist",
   "unsuitableCases": [
-    "Handschriftliche Dokumente ohne vorherige Einschätzung",
-    "Passwortgeschützte PDFs ohne ungesperrte Kopie",
-    "Erwartung einer blinden 100-%-Automatik für beliebige Layouts"
+    "Handschriftliche Dokumente",
+    "Passwortgeschützte PDFs ohne entsperrte Kopie",
+    "Die Erwartung, dass jede beliebige Tabelle zu 100 % automatisch stimmt"
   ],
   "deliverablesHeading": "Das erhalten Sie",
   "deliverables": [
-    "Tabellenerkennung aus digitalen PDFs",
+    "Tabellen aus digitalen PDFs übernehmen",
     "Optionale Texterkennung (OCR) für gescannte Seiten, direkt auf Ihrem PC (Deutsch & Englisch)",
-    "Automatische Prüfung von Formaten und Summen",
-    "Markierung unsicherer Werte inkl. Quellseiten-Referenz",
-    "Export als strukturierte Excel-Datei (.xlsx) mit 3 Blättern"
+    "Formate und Summen werden automatisch geprüft",
+    "Markierung unsicherer Werte inkl. Angabe der Quellseite",
+    "Fertige Excel-Datei (.xlsx) mit 3 Blättern herunterladen"
   ],
   "exclusionsHeading": "Klare Grenzen",
   "exclusions": [
     "Keine Buchhaltungs- oder Steuerberatung",
-    "Keine Zusage, dass sich jedes beliebige PDF-Layout umsetzen lässt",
-    "Scans und komplexe Layouts nur nach Vorprüfung einer anonymisierten Beispieldatei"
+    "Nicht jede beliebige PDF-Tabelle lässt sich fehlerfrei übernehmen",
+    "Bei Scans und schwierigen Tabellen: unsichere Werte bitte in der Prüfliste kontrollieren"
   ],
   "processHeading": "So geht's",
   "processSteps": [
     "PDF-Datei auf Ihrem PC auswählen (oder Beispiel-PDF testen)",
     "Bei gescannten Seiten optional Texterkennung (OCR) aktivieren",
-    "Extrahierte Tabelle sowie markierte Prüfzellen kontrollieren",
-    "Strukturierte Excel-Datei (.xlsx) herunterladen"
+    "Übernommene Tabelle und markierte Zellen kontrollieren",
+    "Fertige Excel-Datei (.xlsx) herunterladen"
   ],
-  "quoteRequirementsHeading": "Für eine Team-Einrichtung hilfreich",
+  "quoteRequirementsHeading": "Nur für eine Team-Einrichtung: Das hilft uns",
   "quoteRequirements": [
-    "Textbasiert oder gescannt, ungefähre Seitenzahl",
+    "Ist das PDF digital oder gescannt? Ungefähr wie viele Seiten?",
     "Wie viele verschiedene Dateiaufbauten gibt es?",
-    "Ob Seitenumbrüche innerhalb von Tabellen vorkommen",
-    "Ob Gesamtsummen auf dem Dokument ausgewiesen sind"
+    "Laufen Tabellen über mehrere Seiten?",
+    "Stehen Gesamtsummen auf dem Dokument?"
   ],
-  "privacyNote": "Die Machbarkeit wird anhand einer anonymisierten Beispieldatei geprüft. Unsichere Werte werden zur Kontrolle markiert.",
+  "privacyNote": "Nur falls Sie uns eine Beispieldatei schicken: Bitte machen Sie persönliche Angaben vorher unkenntlich. Unsichere Werte werden immer markiert.",
   "ctaButton": "Team-Einrichtung anfragen",
   "ctaSecondary": "Beispiel ansehen"
 }

@@ -10,8 +10,8 @@
     "Fehleranfällige Formeln, die nach neuen Zeilen brechen",
     "Keine systematische Kontrolle, ob Umsätze oder Retouren vollständig erfasst wurden"
   ],
-  "beforeAfterHeading": "Der Ablauf vor und nach der Umsetzung",
-  "beforeTitle": "Vorher: Manueller Monatsablauf",
+  "beforeAfterHeading": "Vorher und nachher",
+  "beforeTitle": "Vorher: alles von Hand",
   "beforeSteps": [
     "Einzeldateien herunterladen",
     "Spalten kopieren",
@@ -22,49 +22,49 @@
     "PDF erzeugen",
     "Bericht per E-Mail versenden"
   ],
-  "afterTitle": "Nachher: Strukturierter Ablauf",
+  "afterTitle": "Nachher: mit TabKlar",
   "afterSteps": [
-    "Neue Dateien im definierten Ordner ablegen",
-    "Abfrage in Excel aktualisieren",
-    "Prüfliste kontrollieren",
-    "Fertigen Bericht versenden"
+    "Neue Dateien auswählen",
+    "Gespeicherte Vorlage laden",
+    "Unklare Zeilen und Summen prüfen",
+    "Fertigen Bericht herunterladen"
   ],
   "toolsHeading": "Nur für Team-Einrichtungen: mögliche Zusatzwerkzeuge",
   "toolsSubtitle": "Für den Monatsbericht oben brauchen Sie nichts davon – er läuft direkt auf Ihrem PC. Diese Werkzeuge kommen nur bei einer Team-Einrichtung ins Spiel.",
   "tools": [
-    { "name": "Excel Power Query", "note": "Standard für wiederholbare Importe und Zusammenführungen direkt in Excel." },
-    { "name": "Strukturierte Excel-Formeln", "note": "Nachvollziehbare Kennzahlenlogik ohne versteckte Makros." },
-    { "name": "Pivot-Tabellen", "note": "Übersichtliche Auswertungen nach Monaten, Produkten oder Kanälen." },
-    { "name": "Kontrollierte Datenverarbeitung (Python)", "note": "Bei größeren Datenmengen oder komplexen Vorprüfungen nach Vereinbarung." },
-    { "name": "Microsoft Power Automate", "note": "Sofern passende Lizenzen und klare Abläufe vorhanden sind." },
-    { "name": "Power BI", "note": "Nur bei gesonderter Vereinbarung außerhalb der Standard-Pakete." }
+    { "name": "Excel Power Query", "note": "Nur wenn Ihr Team den Bericht lieber direkt in Excel aktualisieren möchte." },
+    { "name": "Strukturierte Excel-Formeln", "note": "Summen, die man nachvollziehen kann – ohne versteckte Makros." },
+    { "name": "Pivot-Tabellen", "note": "Auswertungen nach Monat, Produkt oder Kanal." },
+    { "name": "Verarbeitung größerer Datenmengen (Python)", "note": "Nur nach Absprache, bei sehr großen Datenmengen." },
+    { "name": "Microsoft Power Automate", "note": "Nur wenn Ihr Team es schon nutzt und die Lizenzen hat." },
+    { "name": "Power BI", "note": "Nur nach Absprache – für den Monatsbericht oben nicht nötig." }
   ],
-  "suitableHeading": "Geeignet für",
+  "suitableHeading": "Wann dieses Werkzeug hilft",
   "suitableCases": [
     "Monatliche Shop-, Marktplatz-, Logistik- oder Agenturberichte aus wiederkehrenden Exporten",
-    "Unternehmen mit 5–50 Mitarbeitenden ohne eigenes Daten- oder IT-Team",
-    "Bestehende Excel-Berichte, die stabil aktualisierbar werden sollen"
+    "Kleine Teams mit 5–50 Personen ohne eigenes IT-Team",
+    "Bestehende Excel-Berichte, die jeden Monat zuverlässig neu erstellt werden sollen"
   ],
-  "unsuitableHeading": "Grenzen der Standard-Automatisierung",
+  "unsuitableHeading": "Wann ein anderer Weg besser ist",
   "unsuitableCases": [
-    "Direkte Live-Schnittstellen (APIs) oder Echtzeit-Berichte",
-    "Schreibzugriff auf Buchhaltungs- oder ERP-Systeme",
-    "Prognoserechnungen oder komplexe Benutzerrechte ohne gesonderte Vereinbarung"
+    "Direkte Live-Verbindungen zu anderen Programmen oder Berichte in Echtzeit",
+    "TabKlar schreibt nichts in Ihr Buchhaltungsprogramm zurück",
+    "Vorhersagen oder komplizierte Zugriffsrechte ohne Absprache"
   ],
-  "deliverablesHeading": "Im Monatsbericht-Werkzeug enthalten",
+  "deliverablesHeading": "Das erhalten Sie",
   "deliverables": [
-    "Paralleles Einlesen mehrerer CSV- und Excel-Exporte",
-    "Spaltenbasierte Berechnung von Bruttoumsatz, Retouren und Nettoerlös",
-    "Gruppierung nach Artikel-ID, Kategorie, Quelldatei oder Monat",
-    "Eingebaute Prüfungen und Kontrollsummen (Summe vorher = Summe nachher)",
+    "Mehrere CSV- und Excel-Dateien auf einmal einlesen",
+    "Bruttoumsatz, Retouren und Nettoerlös werden ausgerechnet",
+    "Gruppieren nach Artikel, Kategorie, Datei oder Monat",
+    "Prüfungen und Kontrollsumme eingebaut: Summe vorher = Summe nachher",
     "Gespeicherte Vorlage für Folgemonate (einmal einstellen, jeden Monat wiederverwenden)",
-    "Excel-Export mit Live-SUMME-Formeln im Übersichtsblatt"
+    "Excel-Datei mit echten SUMME-Formeln in der Übersicht"
   ],
   "exclusionsHeading": "Klare Grenzen",
   "exclusions": [
     "Keine Steuer-, Rechts- oder Buchhaltungsberatung",
-    "Keine direkten Live-Schnittstellen (APIs)",
-    "Keine Veröffentlichung in Power BI ohne gesonderte Vereinbarung"
+    "Keine Live-Verbindung zu anderen Programmen",
+    "Keine Anbindung an Power BI ohne Absprache"
   ],
   "processHeading": "So geht's",
   "processSteps": [
@@ -73,14 +73,14 @@
     "Summen, unklare Zeilen und Kontrollsumme sofort prüfen",
     "Fertige Excel-Datei (.xlsx) herunterladen & Vorlage speichern"
   ],
-  "quoteRequirementsHeading": "Bei gewünschter Team-Vorlage hilfreich",
+  "quoteRequirementsHeading": "Nur für eine Team-Einrichtung: Das hilft uns",
   "quoteRequirements": [
-    "Anzahl und Format der monatlichen Quelldateien",
-    "Gewünschte Summen und Gruppierungen",
-    "Vorhandene Excel-/Microsoft-365-Umgebung",
-    "Ob Summen aus den Quellen zum Abgleich vorliegen (Kontrollsummen)"
+    "Wie viele Dateien sind es jeden Monat, und in welchem Format?",
+    "Welche Summen brauchen Sie, und wie sollen sie gruppiert sein?",
+    "Nutzen Sie Excel oder Microsoft 365?",
+    "Gibt es Summen aus den Quellen zum Vergleichen (Kontrollsumme)?"
   ],
-  "privacyNote": "Bitte anonymisieren Sie personenbezogene Kundendaten in Beispieldateien vor dem Versand.",
+  "privacyNote": "Nur falls Sie uns eine Beispieldatei schicken: Bitte machen Sie persönliche Kundendaten vorher unkenntlich.",
   "ctaButton": "Team-Einrichtung anfragen",
-  "ctaSecondary": "Fiktives Beispiel ansehen"
+  "ctaSecondary": "Beispiel ansehen"
 }

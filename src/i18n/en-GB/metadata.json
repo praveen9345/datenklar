@@ -17,7 +17,7 @@
     },
     "pdfToExcel": {
       "title": "PDF Table to Excel with Validation | TabKlar",
-      "description": "Extract tables from digital or scanned PDFs into structured Excel workbooks inside your browser. Uncertain values are automatically flagged."
+      "description": "Turn tables from digital or scanned PDFs into clean Excel files in your browser. Uncertain values are marked for you to check."
     },
     "reportAutomation": {
       "title": "Monthly Excel Report Automation | TabKlar",
@@ -41,7 +41,7 @@
     },
     "pricing": {
       "title": "Pricing — Free During Launch Phase | TabKlar",
-      "description": "Free during launch phase: all four tools with Pro limits for €0. Later Free stays free, Pro €5/month, Team €29/month — cancel monthly."
+      "description": "Free during launch phase: all four tools with Pro limits for €0. Later the Free plan stays €0, Pro €5/month, Team €29/month — cancel monthly."
     },
     "example": {
       "title": "Before-and-After & E-Invoice Examples | TabKlar",

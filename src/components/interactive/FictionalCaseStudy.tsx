@@ -105,7 +105,7 @@ export function FictionalCaseStudy({ locale, compact = false }: FictionalCaseStu
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
         <div className="border border-slate-200 rounded-md p-4">
           <h3 className="text-sm font-semibold text-slate-900">{t('example:caseStudy.topProductsHeading')}</h3>
-          <p className="text-xs text-slate-500 mt-0.5">{t('example:caseStudy.chartHeading')}</p>
+          <p className="text-xs text-slate-600 mt-0.5">{t('example:caseStudy.chartHeading')}</p>
           <div className="mt-4 space-y-3" role="region" aria-label={t('example:caseStudy.chartHeading')}>
             {currentMonth.topProducts.map((prod) => {
               const widthPercent = Math.max(12, Math.round((prod.revenueCents / maxProductRevenue) * 100));
@@ -126,7 +126,7 @@ export function FictionalCaseStudy({ locale, compact = false }: FictionalCaseStu
               );
             })}
           </div>
-          <p className="text-xs text-slate-500 mt-4">{t('example:caseStudy.chartTextSummary')}</p>
+          <p className="text-xs text-slate-600 mt-4">{t('example:caseStudy.chartTextSummary')}</p>
         </div>
 
         <div className="border border-slate-200 rounded-md p-4 flex flex-col justify-between">
@@ -231,7 +231,7 @@ export function FictionalCaseStudy({ locale, compact = false }: FictionalCaseStu
         </div>
       )}
 
-      <p className="mt-5 pt-4 border-t border-slate-200 text-xs text-slate-500">
+      <p className="mt-5 pt-4 border-t border-slate-200 text-xs text-slate-600">
         {t('common:fictionalDisclaimer')}
       </p>
     </section>

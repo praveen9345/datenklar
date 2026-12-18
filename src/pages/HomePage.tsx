@@ -160,7 +160,7 @@ export default function HomePage({ locale }: HomePageProps) {
                 </Link>
               </div>
 
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-medium text-slate-500 pt-1">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-medium text-slate-600 pt-1">
                 <span className="inline-flex items-center gap-1.5 text-slate-700">
                   <Lock className="h-3.5 w-3.5 text-emerald-700" aria-hidden="true" />
                   {isDe ? 'Dateien bleiben auf Ihrem Gerät' : 'Files stay on your device'}
@@ -309,7 +309,7 @@ export default function HomePage({ locale }: HomePageProps) {
 
           {/* Direct 4-Tool Quick-Launcher Strip inside Hero */}
           <div className="mt-8 pt-7 border-t border-slate-200">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3.5">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-slate-600 mb-3.5">
               {t('homepage:servicesSection.heading')}
             </h2>
 
@@ -532,7 +532,7 @@ export default function HomePage({ locale }: HomePageProps) {
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
-                      <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                      <p className="text-xs font-bold uppercase tracking-wider text-slate-600">
                         {t(`pricing:plans.${plan.id}.name`)}
                       </p>
                       {isPromo && isRec ? (
@@ -542,7 +542,7 @@ export default function HomePage({ locale }: HomePageProps) {
                       ) : isRec ? (
                         <span className="text-xs font-bold text-blue-700">{t('pricing:recommendedBadge')}</span>
                       ) : plan.id === 'team' ? (
-                        <span className="text-xs font-semibold text-slate-500">{t('pricing:teamRegularTag')}</span>
+                        <span className="text-xs font-semibold text-slate-600">{t('pricing:teamRegularTag')}</span>
                       ) : null}
                     </div>
                     <div className="mt-2.5 flex flex-wrap items-baseline gap-2">
@@ -657,7 +657,7 @@ export default function HomePage({ locale }: HomePageProps) {
                   className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 flex flex-col justify-between shadow-xs hover:border-blue-300 transition-colors"
                 >
                   <div className="space-y-2">
-                    <div className="flex items-center gap-2 text-xs text-slate-500">
+                    <div className="flex items-center gap-2 text-xs text-slate-600">
                       <span>{article.updatedIso}</span>
                       <span aria-hidden="true">·</span>
                       <span className="tabular-nums">

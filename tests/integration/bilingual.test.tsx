@@ -130,21 +130,21 @@ describe('Bilingual Integration Tests', () => {
       })
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/Unbekanntes Sprachpräfix in der URL|Unrecognised URL language prefix/i)
+      screen.getByText(/Diese Adresse kennen wir so nicht|We do not recognise this address/i)
     ).toBeInTheDocument();
   });
 
   it('preserves user-modified wizard choice when URL carries ?service= during language switch', async () => {
     renderAtRoute('/de/dateipruefung?service=excel_cleanup');
 
-    const automationOption = (await screen.findByLabelText(/Wiederkehrenden Monatsbericht automatisieren/i)) as HTMLInputElement;
+    const automationOption = (await screen.findByLabelText(/Monatsbericht jeden Monat erstellen/i)) as HTMLInputElement;
     fireEvent.click(automationOption);
     expect(automationOption.checked).toBe(true);
 
     const switchToEn = screen.getAllByRole('link', { name: /Zu Englisch wechseln/i })[0];
     fireEvent.click(switchToEn);
 
-    const enAutomationOption = (await screen.findByLabelText(/Automate a recurring monthly report/i)) as HTMLInputElement;
+    const enAutomationOption = (await screen.findByLabelText(/Build a monthly report every month/i)) as HTMLInputElement;
     expect(enAutomationOption.checked).toBe(true);
   });
 

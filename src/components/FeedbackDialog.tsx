@@ -298,7 +298,7 @@ export function FeedbackDialog({ locale }: FeedbackDialogProps) {
                 placeholder={t('feedback.messagePlaceholder')}
                 className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400"
               />
-              <p className="text-xs text-slate-500">{t('feedback.privacyHint')}</p>
+              <p className="text-xs text-slate-600">{t('feedback.privacyHint')}</p>
             </div>
 
             {/* Optional Reply Email */}

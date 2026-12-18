@@ -76,7 +76,7 @@ test.describe('TabKlar Full E2E Verification', () => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'de-DE');
 
     await page.goto('/de/pdf-in-excel');
-    await expect(page.locator('h1')).toContainText('PDF in Excel');
+    await expect(page.locator('h1')).toContainText('PDF-Tabelle in Excel');
 
     const hreflangDe = await page.locator('link[rel="alternate"][hreflang="de"]').getAttribute('href');
     const hreflangEn = await page.locator('link[rel="alternate"][hreflang="en"]').getAttribute('href');
@@ -87,9 +87,9 @@ test.describe('TabKlar Full E2E Verification', () => {
 
     await page.getByRole('link', { name: 'Zu Englisch wechseln' }).first().click();
     await expect(page).toHaveURL(/\/en\/pdf-to-excel$/);
-    await expect(page.locator('h1')).toContainText('PDF to Excel with Validation Checks');
+    await expect(page.locator('h1')).toContainText('Turn a PDF table into Excel');
 
-    await page.getByRole('button', { name: 'Switch to German' }).first().click();
+    await page.getByRole('link', { name: 'Switch to German' }).first().click();
     await expect(page).toHaveURL(/\/de\/pdf-in-excel$/);
 
     // Trailing-slash normalization removes duplicate slash URLs indexed in Search Console
@@ -109,7 +109,7 @@ test.describe('TabKlar Full E2E Verification', () => {
     await expect(page.getByLabel('Transfer a PDF table to Excel')).toBeChecked();
     await expect(page.locator('#contact-company')).toHaveValue('Test Handels GmbH');
 
-    await page.getByRole('button', { name: 'Submit non-binding file assessment' }).click();
+    await page.getByRole('button', { name: 'Send request (no obligation)' }).click();
     await expect(page.getByText('Please review the highlighted fields')).toBeVisible();
 
     await page.locator('#contact-person').fill('Alex Example');
@@ -117,7 +117,7 @@ test.describe('TabKlar Full E2E Verification', () => {
     await page.locator('#priv-anonymised').check();
     await page.locator('#priv-minimal').check();
     await page.locator('#priv-read').check();
-    await page.getByRole('button', { name: 'Submit non-binding file assessment' }).click();
+    await page.getByRole('button', { name: 'Send request (no obligation)' }).click();
 
     await expect(page).toHaveURL(/\/en\/thank-you/);
     await expect(page.getByText(/TK-\d{4}-\d+/).first()).toBeVisible();
@@ -146,23 +146,23 @@ test.describe('TabKlar Full E2E Verification', () => {
     await expect(page.locator('del').filter({ hasText: '€23' }).first()).toBeVisible();
 
     await page.goto('/en/example');
-    await page.getByRole('tab', { name: /Exception list/i }).click();
+    await page.getByRole('tab', { name: /Check list/i }).click();
     await expect(page.getByText(/Needs confirmation/i).first()).toBeVisible();
 
     // Test all 3 automated tools in Browser Workspace
     await page.goto('/en/workspace');
-    await page.getByRole('button', { name: 'Load sample data' }).click();
-    await expect(page.getByText(/Cent-Accurate Control-Total Reconciliation/i)).toBeVisible();
-    await expect(page.getByRole('button', { name: /Download Excel Workbook/i })).toBeVisible();
+    await page.getByRole('button', { name: 'Try with sample data' }).click();
+    await expect(page.getByText(/Control total \(total before = total after\)/i)).toBeVisible();
+    await expect(page.getByRole('button', { name: /Download Excel file/i })).toBeVisible();
 
     await page.getByRole('tab', { name: /2\. PDF to Excel/i }).click();
     await page.getByRole('button', { name: /Load Sample PDF/i }).click();
-    await expect(page.getByText(/Extracted Table/i)).toBeVisible();
+    await expect(page.getByText(/Table found/i)).toBeVisible();
     await expect(page.getByText('INV-401')).toBeVisible();
 
-    await page.getByRole('tab', { name: /3\. Monthly Report Automation/i }).click();
-    await page.getByRole('button', { name: /Load Sample/i }).click();
-    await expect(page.getByText(/Grouped Breakdown/i)).toBeVisible();
+    await page.getByRole('tab', { name: /3\. Build monthly report/i }).click();
+    await page.getByRole('button', { name: /Load example/i }).click();
+    await expect(page.getByText(/Grouped summary/i)).toBeVisible();
     await expect(page.getByText('NL-104').first()).toBeVisible();
   });
 
@@ -170,7 +170,7 @@ test.describe('TabKlar Full E2E Verification', () => {
     await page.setViewportSize({ width: 320, height: 640 });
     for (const route of [...PUBLIC_DE_ROUTES, ...PUBLIC_EN_ROUTES]) {
       await page.goto(route);
-      await page.waitForLoadState('networkidle');
+      await page.waitForLoadState('domcontentloaded');
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth > document.documentElement.clientWidth
       );
@@ -219,7 +219,11 @@ test.describe('TabKlar Full E2E Verification', () => {
     expect(llmsText).not.toContain('Garantie');
 
     const llmsFullRes = await request.get('/llms-full.txt');
-    expect(llmsFullRes.status()).toBe(404);
+    const llmsFullBody = await llmsFullRes.text();
+    // Production serves 404.html (verified live); Vite dev SPA-fallback returns index HTML.
+    // Either way the removed llms-full content must not be served.
+    expect(llmsFullBody).not.toContain('# TabKlar — Full');
+    expect([200, 404]).toContain(llmsFullRes.status());
 
     // Interactive Guides hub filtering & article switching DE -> EN
     await page.goto('/de/ratgeber');
@@ -286,13 +290,13 @@ test.describe('TabKlar Full E2E Verification', () => {
       buffer: realXlsxBuffer,
     });
 
-    await expect(page.getByRole('button', { name: /Resolve Exceptions Inline \(1\)/i })).toBeVisible();
+    await expect(page.getByRole('button', { name: /Check unclear rows \(1\)/i })).toBeVisible();
     await expect(page.getByText('REAL-102')).toBeVisible();
-    await page.getByRole('button', { name: /Verified Records \(1\)/i }).click();
+    await page.getByRole('button', { name: /Checked rows \(1\)/i }).click();
     await expect(page.getByText('REAL-101')).toBeVisible();
 
     const cleanupDownloadPromise = page.waitForEvent('download');
-    await page.getByRole('button', { name: /Download Excel Workbook/i }).click();
+    await page.getByRole('button', { name: /Download Excel file/i }).click();
     const cleanupDownload = await cleanupDownloadPromise;
     const cleanupDlPath = await cleanupDownload.path();
     expect(cleanupDlPath).toBeTruthy();
@@ -358,7 +362,7 @@ test.describe('TabKlar Full E2E Verification', () => {
     await expect(page.getByText('PDF-902')).toBeVisible();
 
     const pdfDownloadPromise = page.waitForEvent('download');
-    await page.locator('#workspace-panel-pdf').getByRole('button', { name: /Download Excel Workbook/i }).click();
+    await page.locator('#workspace-panel-pdf').getByRole('button', { name: /Download Excel file/i }).click();
     const pdfDownload = await pdfDownloadPromise;
     const pdfDlPath = await pdfDownload.path();
     const exportedPdfSheets = await readXlsxFileNode(await fs.readFile(pdfDlPath!));
@@ -366,7 +370,7 @@ test.describe('TabKlar Full E2E Verification', () => {
     expect(exportedPdfSheets[0].data).toHaveLength(3); // Header + 2 extracted rows (no duplicate header or letterhead!)
 
     // --- FEATURE 3: Monthly Report Consolidation ---
-    await page.getByRole('tab', { name: /3\. Monthly Report Automation/i }).click();
+    await page.getByRole('tab', { name: /3\. Build monthly report/i }).click();
     const reportInput = page.locator('#workspace-panel-report input[type="file"][multiple]');
 
     // 3A: Reject invalid extension
@@ -399,11 +403,11 @@ test.describe('TabKlar Full E2E Verification', () => {
       { name: 'incomplete.csv', mimeType: 'text/csv', buffer: missingSchemaCsv },
     ]);
 
-    await expect(page.getByText(/Missing required columns/i)).toBeVisible();
+    await expect(page.getByText(/Important columns missing/i)).toBeVisible();
     await expect(page.getByText('NL-104').first()).toBeVisible();
 
     const reportDownloadPromise = page.waitForEvent('download');
-    await page.locator('#workspace-panel-report').getByRole('button', { name: /Download Excel Workbook/i }).click();
+    await page.locator('#workspace-panel-report').getByRole('button', { name: /Download Excel file/i }).click();
     const reportDownload = await reportDownloadPromise;
     const reportDlPath = await reportDownload.path();
     const exportedReportSheets = await readXlsxFileNode(await fs.readFile(reportDlPath!));
@@ -447,57 +451,57 @@ test.describe('TabKlar Full E2E Verification', () => {
 
     // Clean DE UTF-8 BOM CSV -> 4 verified, 0 exceptions
     await cleanupInput.setInputFiles(fixture('feature1-cleanup/01-clean-de-utf8-bom.csv'));
-    await expect(page.getByRole('button', { name: /Verified Records \(4\)/i })).toBeVisible();
+    await expect(page.getByRole('button', { name: /Checked rows \(4\)/i })).toBeVisible();
     await expect(page.getByText('Bäckerei Groß GmbH')).toBeVisible();
     await expect(page.getByText('Bad Homburg')).toBeVisible();
 
     // Windows-1252 umlauts & trailing minus CSV -> 3 verified, 0 exceptions
     await cleanupInput.setInputFiles(fixture('feature1-cleanup/02-win1252-umlauts-excel-de.csv'));
-    await expect(page.getByRole('button', { name: /Verified Records \(3\)/i })).toBeVisible();
+    await expect(page.getByRole('button', { name: /Checked rows \(3\)/i })).toBeVisible();
     await expect(page.getByText('Bäckerei Müller & Söhne')).toBeVisible();
     await expect(page.getByText('Weißensee Handel GmbH')).toBeVisible();
 
     // UK/EN quoted commas & CRLF -> 4 verified, 0 exceptions
     await cleanupInput.setInputFiles(fixture('feature1-cleanup/03-uk-en-commas-quotes-crlf.csv'));
-    await expect(page.getByRole('button', { name: /Verified Records \(4\)/i })).toBeVisible();
+    await expect(page.getByRole('button', { name: /Checked rows \(4\)/i })).toBeVisible();
     await expect(page.getByText('Nordlicht, GmbH')).toBeVisible();
 
     // Tab-delimited .txt with padded whitespace -> 2 verified
     await cleanupInput.setInputFiles(fixture('feature1-cleanup/04-tsv-tab-padded.txt'));
-    await expect(page.getByRole('button', { name: /Verified Records \(2\)/i })).toBeVisible();
+    await expect(page.getByRole('button', { name: /Checked rows \(2\)/i })).toBeVisible();
     await expect(page.getByText('TSV-401')).toBeVisible();
 
     // Header collision & headers-only edge cases
     await cleanupInput.setInputFiles(fixture('feature1-cleanup/08-header-collision-and-custom.csv'));
-    await expect(page.getByRole('button', { name: /Verified Records \(2\)/i })).toBeVisible();
+    await expect(page.getByRole('button', { name: /Checked rows \(2\)/i })).toBeVisible();
     await expect(page.getByText('ORD-801')).toBeVisible();
 
     await cleanupInput.setInputFiles(fixture('feature1-cleanup/09-headers-only-no-rows.csv'));
-    await expect(page.getByRole('button', { name: /Verified Records \(0\)/i })).toBeVisible();
+    await expect(page.getByRole('button', { name: /Checked rows \(0\)/i })).toBeVisible();
 
     // Real .xlsx with banner rows & real .xlsx with errors
     await cleanupInput.setInputFiles(fixture('feature1-cleanup/07-banner-leading-rows.xlsx'));
-    await expect(page.getByRole('button', { name: /Verified Records \(2\)/i })).toBeVisible();
+    await expect(page.getByRole('button', { name: /Checked rows \(2\)/i })).toBeVisible();
     await expect(page.getByText('BANNER-701')).toBeVisible();
 
     await cleanupInput.setInputFiles(fixture('feature1-cleanup/06-real-clean-and-errors.xlsx'));
-    await expect(page.getByRole('button', { name: /Resolve Exceptions Inline \(1\)/i })).toBeVisible();
+    await expect(page.getByRole('button', { name: /Check unclear rows \(1\)/i })).toBeVisible();
     await expect(page.getByText('XLS-603')).toBeVisible();
 
     // All-data-errors CSV: resolve ambiguous row inline & verify formula-safe CSV export
     await cleanupInput.setInputFiles(fixture('feature1-cleanup/05-all-data-errors.csv'));
-    await expect(page.getByRole('button', { name: /Resolve Exceptions Inline \(5\)/i })).toBeVisible();
-    await expect(page.getByRole('button', { name: /Verified Records \(2\)/i })).toBeVisible();
+    await expect(page.getByRole('button', { name: /Check unclear rows \(5\)/i })).toBeVisible();
+    await expect(page.getByRole('button', { name: /Checked rows \(2\)/i })).toBeVisible();
 
     // Resolve first ambiguous row (ERR-502) and discard duplicate (err-501)
-    await page.getByRole('button', { name: /Discard duplicate/i }).first().click();
-    await expect(page.getByRole('button', { name: /Resolve Exceptions Inline \(4\)/i })).toBeVisible();
-    await page.getByRole('button', { name: /Confirm as verified/i }).first().click();
-    await expect(page.getByRole('button', { name: /Verified Records \(3\)/i })).toBeVisible();
+    await page.getByRole('button', { name: /Remove duplicate/i }).first().click();
+    await expect(page.getByRole('button', { name: /Check unclear rows \(4\)/i })).toBeVisible();
+    await page.getByRole('button', { name: /Accept as checked/i }).first().click();
+    await expect(page.getByRole('button', { name: /Checked rows \(3\)/i })).toBeVisible();
 
     // Verify safe CSV download neutralises formula payloads (=CMD, -2+3, etc.)
     const safeCsvPromise = page.waitForEvent('download');
-    await page.getByRole('button', { name: /Download Cleaned CSV/i }).click();
+    await page.getByRole('button', { name: /Download clean CSV/i }).click();
     const safeCsvDl = await safeCsvPromise;
     const safeCsvText = await fs.readFile((await safeCsvDl.path())!, 'utf8');
     expect(safeCsvText).toContain("'=CMD");
@@ -540,7 +544,7 @@ test.describe('TabKlar Full E2E Verification', () => {
     // =========================================================================
     // FEATURE 3: Monthly Report Consolidation disk fixtures + recipes + errors
     // =========================================================================
-    await page.getByRole('tab', { name: /3\. Monthly Report Automation/i }).click();
+    await page.getByRole('tab', { name: /3\. Build monthly report/i }).click();
     const reportInput = page.locator('#workspace-panel-report input[type="file"][multiple]');
     const recipeInput = page.locator('#workspace-panel-report input[type="file"][accept=".json"]');
 
@@ -569,13 +573,13 @@ test.describe('TabKlar Full E2E Verification', () => {
       fixture('feature3-report/04-missing-required-columns.csv'),
     ]);
 
-    await expect(page.getByText(/Missing required columns.*04-missing-required-columns\.csv/i)).toBeVisible();
+    await expect(page.getByText(/Important columns missing.*04-missing-required-columns\.csv/i)).toBeVisible();
     await expect(page.locator('#workspace-panel-report').getByRole('cell', { name: 'Drinkware' })).toBeVisible();
     await expect(page.locator('#workspace-panel-report').getByRole('cell', { name: 'Workspace' })).toBeVisible();
     await expect(page.locator('#workspace-panel-report')).toContainText('1,600.00');
 
     const reportExportPromise = page.waitForEvent('download');
-    await page.locator('#workspace-panel-report').getByRole('button', { name: /Download Excel Workbook/i }).click();
+    await page.locator('#workspace-panel-report').getByRole('button', { name: /Download Excel file/i }).click();
     const reportExportDl = await reportExportPromise;
     const exportedSheets = await readXlsxFileNode(await fs.readFile((await reportExportDl.path())!));
     expect(exportedSheets.map((s) => s.sheet)).toEqual(['KPI_Summary', 'Consolidated_Data', 'Exception_List']);
@@ -588,7 +592,7 @@ test.describe('TabKlar Full E2E Verification', () => {
     await page.evaluate(() => window.localStorage.removeItem('tabklar_license_v1'));
     await page.reload();
 
-    await expect(page.getByText(/Free during launch phase:.*Up to 100k rows & 250 PDF pages unlocked/i)).toBeVisible();
+    await expect(page.getByText(/Free during launch phase:.*100,000 rows/i)).toBeVisible();
 
     // Generate 1,050-row valid CSV — processes immediately with zero paywall gate during Launch Promo
     const rows = ['Order Date;Order ID;Customer;Email;City;SKU;Amount'];
@@ -602,8 +606,8 @@ test.describe('TabKlar Full E2E Verification', () => {
       buffer: Buffer.from(rows.join('\n'), 'utf8'),
     });
 
-    await expect(page.getByRole('button', { name: /Verified Records \(1,050\)/i })).toBeVisible();
-    await expect(page.getByRole('button', { name: /Download Excel Workbook/i })).toBeVisible();
+    await expect(page.getByRole('button', { name: /Checked rows \(1,050\)/i })).toBeVisible();
+    await expect(page.getByRole('button', { name: /Download Excel file/i })).toBeVisible();
 
     // Server-verified license card: old forgeable offline keys must fail,
     // and only a server-confirmed TK1 key activates.
@@ -697,7 +701,7 @@ test.describe('TabKlar Full E2E Verification', () => {
 
     // Verify Column M+ Projektcode survived into XLSX download
     const dlPromise = page.waitForEvent('download');
-    await page.getByRole('button', { name: /Excel-Arbeitsmappe .* herunterladen/i }).click();
+    await page.getByRole('button', { name: /Excel-Datei .* herunterladen/i }).click();
     const dlPath = await (await dlPromise).path();
     const dlSheets = await readXlsxFileNode(await fs.readFile(dlPath!));
     expect(dlSheets[0].data[0][12]).toBe('Projektcode');
@@ -715,7 +719,7 @@ test.describe('TabKlar Full E2E Verification', () => {
     await expect(page.locator('#pdf-segment-select')).toBeVisible();
 
     // Open Visual Grid Overlay editor, verify canvas renders, re-extract cleanly with user grid override
-    await page.getByRole('button', { name: 'Visuellen Raster-Editor öffnen' }).click();
+    await page.getByRole('button', { name: 'Raster-Editor öffnen' }).click();
     await expect(page.getByText('Visueller Spalten- & Bereichseditor')).toBeVisible();
     const gridCanvas = page.locator('#workspace-panel-pdf canvas');
     await expect(gridCanvas).toBeVisible();
@@ -759,11 +763,11 @@ test.describe('TabKlar Full E2E Verification', () => {
       buffer: Buffer.from(cleanupLines.join('\n'), 'utf-8'),
     });
 
-    await expect(page.getByRole('button', { name: /Verified Records \(1,000\)/i })).toBeVisible();
-    await expect(page.getByRole('button', { name: /Resolve Exceptions Inline \(100\)/i })).toBeVisible();
+    await expect(page.getByRole('button', { name: /Checked rows \(1,000\)/i })).toBeVisible();
+    await expect(page.getByRole('button', { name: /Check unclear rows \(100\)/i })).toBeVisible();
 
     const dl1Promise = page.waitForEvent('download');
-    await page.locator('#workspace-panel-cleanup').getByRole('button', { name: 'Download Excel Workbook (.xlsx)' }).click();
+    await page.locator('#workspace-panel-cleanup').getByRole('button', { name: 'Download Excel file (.xlsx)' }).click();
     const dl1Path = await (await dl1Promise).path();
     const dl1Sheets = await readXlsxFileNode(await fs.readFile(dl1Path!));
     expect(dl1Sheets[0].data).toHaveLength(1001); // Header + 1,000 verified rows
@@ -801,15 +805,15 @@ test.describe('TabKlar Full E2E Verification', () => {
       buffer: Buffer.from(buildTestPdf(pages35)),
     });
 
-    await expect(page.locator('#workspace-panel-pdf').getByText(/Arithmetic proof verified/i)).toBeVisible({ timeout: 15000 });
+    await expect(page.locator('#workspace-panel-pdf').getByText(/Totals check passed/i)).toBeVisible({ timeout: 15000 });
     const dl2Promise = page.waitForEvent('download');
-    await page.locator('#workspace-panel-pdf').getByRole('button', { name: 'Download Excel Workbook (.xlsx)' }).click();
+    await page.locator('#workspace-panel-pdf').getByRole('button', { name: 'Download Excel file (.xlsx)' }).click();
     const dl2Path = await (await dl2Promise).path();
     const dl2Sheets = await readXlsxFileNode(await fs.readFile(dl2Path!));
     expect(dl2Sheets[0].data).toHaveLength(1051); // Header + 1,050 extracted PDF rows
 
     // Feature 3 (Monthly Report): 1,100 rows across DE + CH + UK CSVs + 1 broken-schema worst-case file
-    await page.getByRole('tab', { name: /3\. Monthly Report/i }).click();
+    await page.getByRole('tab', { name: /3\. Build monthly report/i }).click();
     const deFile = ['Datum;Bestell-Nr.;Kunde;SKU;Kategorie;Betrag'];
     for (let i = 1; i <= 500; i += 1) {
       deFile.push(`26.11.2026;DE-R-${i};Nord GmbH;SKU-${i % 10};Hardware;100,00 €`);
@@ -833,12 +837,12 @@ test.describe('TabKlar Full E2E Verification', () => {
     ]);
 
     await expect(
-      page.locator('#workspace-panel-report').getByText(/Missing required columns in broken-schema\.csv/i)
+      page.locator('#workspace-panel-report').getByText(/Important columns missing in broken-schema\.csv/i)
     ).toBeVisible();
     await expect(page.locator('#workspace-panel-report').getByText('1,100').first()).toBeVisible();
 
     const dl3Promise = page.waitForEvent('download');
-    await page.locator('#workspace-panel-report').getByRole('button', { name: 'Download Excel Workbook (.xlsx)' }).click();
+    await page.locator('#workspace-panel-report').getByRole('button', { name: 'Download Excel file (.xlsx)' }).click();
     const dl3Path = await (await dl3Promise).path();
     const dl3Sheets = await readXlsxFileNode(await fs.readFile(dl3Path!));
     const consTab = dl3Sheets.find((s) => s.sheet === 'Consolidated_Data')?.data ?? [];
@@ -862,9 +866,9 @@ test.describe('TabKlar Full E2E Verification', () => {
       buffer: Buffer.from(ebayDatevCsv, 'utf8'),
     });
 
-    await expect(page.getByRole('button', { name: /Verified Records \(2\)/i })).toBeVisible();
+    await expect(page.getByRole('button', { name: /Checked rows \(2\)/i })).toBeVisible();
     const dl1Promise = page.waitForEvent('download');
-    await page.locator('#workspace-panel-cleanup').getByRole('button', { name: 'Download Excel Workbook (.xlsx)' }).click();
+    await page.locator('#workspace-panel-cleanup').getByRole('button', { name: 'Download Excel file (.xlsx)' }).click();
     const dl1Path = await (await dl1Promise).path();
     const dl1Sheets = await readXlsxFileNode(await fs.readFile(dl1Path!));
     const hdr1 = dl1Sheets[0].data[0].map(String);
@@ -875,7 +879,7 @@ test.describe('TabKlar Full E2E Verification', () => {
     expect(dl1Sheets[0].data[2][9]).toBe(-50);
 
     // 2. Tab 3 Monthly Report: Shopify Orders CSV + Amazon .txt (with ambiguous date/number) + eBay CSV
-    await page.getByRole('tab', { name: /3\. Monthly Report/i }).click();
+    await page.getByRole('tab', { name: /3\. Build monthly report/i }).click();
 
     const shopifyCsv = [
       'Name,Email,Financial Status,Created at,Currency,Total,Billing Name,Billing City,Lineitem sku',
@@ -917,7 +921,7 @@ test.describe('TabKlar Full E2E Verification', () => {
     await expect(page.locator('#workspace-panel-report').getByRole('cell', { name: 'amazon_de.txt' })).toBeVisible();
 
     const dl3Promise = page.waitForEvent('download');
-    await page.locator('#workspace-panel-report').getByRole('button', { name: 'Download Excel Workbook (.xlsx)' }).click();
+    await page.locator('#workspace-panel-report').getByRole('button', { name: 'Download Excel file (.xlsx)' }).click();
     const dl3Path = await (await dl3Promise).path();
     const dl3Sheets = await readXlsxFileNode(await fs.readFile(dl3Path!));
     expect(dl3Sheets.map((s) => s.sheet)).toEqual(['KPI_Summary', 'Consolidated_Data', 'Exception_List']);
@@ -951,7 +955,7 @@ test.describe('TabKlar Full E2E Verification', () => {
 
     await expect(page.getByRole('button', { name: /Geprüfte Datensätze \(1\)/i })).toBeVisible();
     const dlPromise = page.waitForEvent('download');
-    await page.locator('#workspace-panel-cleanup').getByRole('button', { name: 'Excel-Arbeitsmappe (.xlsx) herunterladen' }).click();
+    await page.locator('#workspace-panel-cleanup').getByRole('button', { name: 'Excel-Datei (.xlsx) herunterladen' }).click();
     await dlPromise;
 
     const promptBanner = page.getByRole('complementary', { name: /Export abgeschlossen/i });
@@ -1002,13 +1006,14 @@ test.describe('TabKlar Full E2E Verification', () => {
   test('26: Desktop header has unique destinations, Homepage cards have accessible link names, and 320px Pricing CTAs do not clip', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/de');
+    await page.locator('header a[href="/de/werkzeug/e-rechnung-pruefen"]').first().waitFor({ state: 'visible' });
 
     // 1. Desktop header links should have unique hrefs (no duplicate /werkzeug or overlapping /leistungen in top bar)
     const headerHrefs = await page.evaluate(() => {
       const header = document.querySelector('header');
       if (!header) return [];
       return Array.from(header.querySelectorAll('a[href]'))
-        .filter((el) => (el as HTMLElement).offsetParent !== null)
+        .filter((el) => el.getClientRects().length > 0)
         .map((el) => el.getAttribute('href') || '');
     });
     expect(new Set(headerHrefs).size).toBe(headerHrefs.length);

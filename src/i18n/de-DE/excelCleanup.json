@@ -3,7 +3,7 @@
   "subtitle": "Doppelte Zeilen, gemischte Datums- und Zahlenformate, kaputte Umlaute: TabKlar sortiert Ihre Datei und zeigt jede unklare Zeile, statt sie zu raten.",
   "startingPriceLabel": "In der Startphase kostenlos",
   "startingPriceValue": "bis 100.000 Zeilen für 0 € (später Free bis 1.000 Zeilen, Pro 5 €/Monat)",
-  "problemHeading": "Typische Ausgangsprobleme",
+  "problemHeading": "Typische Probleme mit Ihren Dateien",
   "problems": [
     "Doppelte Produkt- oder Kundendatensätze",
     "Gemischte Datumsformate (z. B. 26.11.2026, 2026-11-26, 01/02/2026)",
@@ -20,44 +20,44 @@
   "suitableHeading": "Wann dieses Werkzeug hilft",
   "suitableCases": [
     "CSV- oder Excel-Exporte aus Shopsystemen, Warenwirtschaft oder Marktplätzen",
-    "Einmalige Bereinigung historischer Stammdaten oder Artikellisten",
-    "Vorbereitung von Importdateien mit klaren Formatvorgaben"
+    "Alte Kunden- oder Artikellisten einmalig aufräumen",
+    "Dateien für den Import in ein anderes Programm vorbereiten"
   ],
   "unsuitableHeading": "Wann ein anderer Weg besser ist",
   "unsuitableCases": [
-    "Zeilenweise Ermessenskorrekturen ohne klare Regel",
-    "Steuerliche oder buchhalterische Kontierungsentscheidungen",
-    "Passwortgeschützte Arbeitsmappen oder nicht dokumentierte Alt-Makros ohne Vorabprüfung"
+    "Jede Zeile einzeln nach Gefühl korrigieren – ohne klare Regel",
+    "Entscheidungen zu Steuern oder Buchhaltung (dafür ist Ihr Steuerbüro zuständig)",
+    "Passwortgeschützte Excel-Dateien oder alte Makros, die niemand mehr kennt"
   ],
   "deliverablesHeading": "Das erhalten Sie",
   "deliverables": [
     "Automatische Trennzeichen- und Spaltenerkennung (.xlsx, .csv, .txt)",
     "Datums- und Betragsformate vereinheitlicht (ISO & Cent-genau)",
-    "Separates Tabellenblatt „Exceptions“ (Prüfliste) für unklare Werte & doppelte Zeilen",
-    "Tabellenblatt „Control_Totals“ für den Kontrollsummen-Abgleich (Summe vorher = Summe nachher)",
-    "Formelsicherer Export ohne Überschreiben Ihrer Originaldatei"
+    "Eigenes Tabellenblatt mit der Prüfliste für unklare Werte und doppelte Zeilen",
+    "Tabellenblatt mit der Kontrollsumme: Summe vorher = Summe nachher",
+    "Sichere Datei zum Herunterladen – Ihre Originaldatei bleibt unverändert"
   ],
   "exclusionsHeading": "Klare Grenzen",
   "exclusions": [
     "Keine Steuer-, Rechts- oder Buchhaltungsberatung",
-    "Keine endlosen Korrekturrunden bei Team-Einrichtungen",
+    "Passwortgeschützte Dateien bitte vorher entsperren",
     "Keine stillschweigende Schätzung mehrdeutiger Beträge oder Datumsangaben"
   ],
   "processHeading": "So geht's",
   "processSteps": [
     "Datei auf Ihrem PC auswählen (oder Beispieldaten laden)",
-    "Erkannte Spaltenzuordnung und Duplikat-Schlüssel prüfen",
+    "Prüfen, ob die Spalten richtig erkannt sind und was als doppelt gilt",
     "Unklare Zeilen direkt in der Prüfliste klären",
     "Saubere Excel-Datei (.xlsx) oder sichere CSV herunterladen"
   ],
-  "quoteRequirementsHeading": "Für eine Team-Einrichtung hilfreich",
+  "quoteRequirementsHeading": "Nur für eine Team-Einrichtung: Das hilft uns",
   "quoteRequirements": [
     "Dateiformat (.xlsx, .xls, .csv) und ungefähre Zeilenzahl",
-    "Pflichtspalten und Kriterien für Duplikate",
+    "Welche Spalten sind wichtig, und wann gilt eine Zeile als doppelt?",
     "Gewünschtes Datums- und Zahlenformat",
-    "Ob Summen aus der Quelle zum Abgleich vorliegen (Kontrollsummen)"
+    "Gibt es Summen aus der Quelle zum Vergleichen (Kontrollsumme)?"
   ],
-  "privacyNote": "Bitte entfernen oder anonymisieren Sie unnötige personenbezogene Angaben vor dem Versand einer Beispieldatei.",
+  "privacyNote": "Nur falls Sie uns eine Beispieldatei schicken: Bitte entfernen Sie vorher unnötige persönliche Angaben oder machen Sie sie unkenntlich.",
   "ctaButton": "Team-Einrichtung anfragen",
   "ctaSecondary": "Preise & Pro-Pass ansehen"
 }

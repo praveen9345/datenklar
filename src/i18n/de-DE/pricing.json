@@ -4,7 +4,7 @@
   "promoEyebrow": "In der Startphase kostenlos",
   "promoTitle": "Klare, faire Preise – in der Startphase kostenlos",
   "promoSubtitle": "Heute zahlen Sie 0 € für alles: In der Startphase sind alle Pro-Funktionen freigeschaltet. Später gilt: Free bleibt kostenlos, Pro 5 €/Monat, Team 29 €/Monat – monatlich kündbar, keine Mindestlaufzeit.",
-  "bindingNotice": "Ihre Dateien bleiben auf Ihrem PC · Jederzeit monatlich kündbar · 20 % Rabatt bei jährlicher Abrechnung.",
+  "bindingNotice": "Ihre Dateien bleiben auf Ihrem PC · Jederzeit monatlich kündbar · ca. 20 % Rabatt bei jährlicher Abrechnung.",
   "promoBindingNotice": "Bis 100.000 Zeilen, 250 PDF-Seiten, 10.000 E-Rechnungs-Positionen und 50 E-Rechnungen auf einmal · Dateien bleiben auf Ihrem PC · Keine Anmeldung",
   "billingToggle": {
     "label": "Abrechnungsintervall wählen",
@@ -13,7 +13,7 @@
   },
   "perMonthSuffix": "/ Monat",
   "promoPlanTag": "In der Startphase kostenlos",
-  "teamRegularTag": "B2B-Team",
+  "teamRegularTag": "Team für Firmen",
   "regularPriceAria": "Regulärer Preis {{price}}",
   "vatFooterNote": "In der Startphase sind die Pro-Grenzen (100.000 Zeilen, 250 PDF-Seiten, 10.000 E-Rechnungs-Positionen, 50 E-Rechnungen auf einmal) kostenlos aktiv · Reguläre Preise später zzgl. gesetzl. USt.",
   "workspaceBanner": {
@@ -26,7 +26,7 @@
   "recommendedBadge": "Für große Dateien",
   "licenseBox": {
     "heading": "Pro- oder Team-Schlüssel aktivieren",
-    "description": "Sie haben bereits einen Aktivierungsschlüssel nach Ihrer Buchung erhalten? Geben Sie ihn hier ein, um alle Browser-Limits auf diesem Gerät sofort freizuschalten.",
+    "description": "Sie haben nach Ihrer Buchung einen Schlüssel erhalten? Geben Sie ihn hier ein, um auf diesem Gerät sofort alles freizuschalten.",
     "promoDescription": "Alle Pro-Funktionen (100.000 Zeilen, 250 PDF-Seiten, Monatsberichte aus beliebig vielen Dateien, E-Rechnungen bis 10.000 Positionen und 50 Dateien auf einmal, Nachweisberichte & Korrektur-Leitfäden) sind in der Startphase automatisch für 0 € aktiv.",
     "activeTitle": "{{tier}} auf diesem Gerät aktiv",
     "activeDetail": "Schlüssel {{key}} · Bis 100.000 Zeilen, 250 PDF-Seiten, 10.000 E-Rechnungs-Positionen & 50 Dateien auf einmal freigeschaltet.",
@@ -41,7 +41,7 @@
       "name": "KOSTENLOS",
       "price": "0 €",
       "cycle": "Dauerhaft kostenlos · Ohne Konto",
-      "promoCycle": "Dauerhaft kostenlos · Basis-Tarif",
+      "promoCycle": "Kostenlos-Tarif · Ohne Konto",
       "audience": "Ideal für tägliche Prüfungen und kleine bis mittlere Exporte",
       "features": [
         "E-Rechnung prüfen (XRechnung 3.0.2 & EN 16931): 1 Datei, bis 100 Positionen, inkl. Regel-IDs & Rechenprüfung",
@@ -64,7 +64,7 @@
       "price": "5 €",
       "annualPrice": "4 €",
       "cycle": "Monatlich kündbar · Keine Mindestlaufzeit",
-      "annualCycle": "48 € jährlich (-20 % gegenüber monatlicher Zahlung)",
+      "annualCycle": "48 € jährlich (ca. -20 % gegenüber monatlicher Zahlung)",
       "promoCycle": "Regulär 5 € / Monat · Sofort freigeschaltet",
       "promoAnnualCycle": "Regulär 4 € / Monat (48 € / Jahr) · Sofort aktiv",
       "audience": "Für Buchhaltung, E-Commerce & KMU mit großen Monatsabschlüssen und E-Rechnungen",
@@ -83,21 +83,21 @@
       "name": "TEAM & VORLAGE",
       "price": "29 €",
       "annualPrice": "23 €",
-      "cycle": "Monatlich kündbar · 5 Arbeitsplätze, Onboarding & Rechnungskauf",
-      "annualCycle": "276 € jährlich (-20 %) · 5 Arbeitsplätze & Onboarding",
-      "promoCycle": "Regulär 29 € / Monat · 5 Arbeitsplätze & B2B-Onboarding",
-      "promoAnnualCycle": "Regulär 23 € / Monat (276 € / Jahr) · 5 Plätze",
-      "audience": "Für Teams in DACH & EU mit gemeinsamen Vorlagen, B2B-XRechnung-Einrichtung & Kauf auf Rechnung",
+      "cycle": "Monatlich kündbar · 5 Arbeitsplätze, Einrichtung & Kauf auf Rechnung",
+      "annualCycle": "276 € jährlich (ca. -20 %) · 5 Arbeitsplätze & Einrichtung",
+      "promoCycle": "Regulär 29 € / Monat · 5 Arbeitsplätze & Einrichtung für Firmen",
+      "promoAnnualCycle": "Regulär 23 € / Monat (276 € / Jahr, ca. -20 %) · 5 Plätze",
+      "audience": "Für Teams in DACH & EU mit gemeinsamen Vorlagen, E-Rechnungs-Einrichtung & Kauf auf Rechnung",
       "features": [
         "5 Pro-Arbeitsplätze für E-Rechnung, Excel, PDF & Monatsberichte",
-        "B2B-XRechnung- & ERP-Export-Onboarding inkl. Fehleranalyse",
+        "E-Rechnungs- und Export-Einrichtung für Firmen, inkl. Fehleranalyse",
         "Individuelle Vorlagen & Power-Query-Vorlagen eingerichtet",
         "Laufende Anpassung bei geänderten Lieferanten- oder ERP-Spalten",
-        "Kauf auf Rechnung mit ausgewiesener USt. & AVV-Unterlagen"
+        "Kauf auf Rechnung mit ausgewiesener USt. & Datenschutz-Vertrag (AVV)"
       ],
       "cta": "Team & Vorlage auf Rechnung anfragen",
       "promoCta": "Kostenlose Team-Einrichtung anfragen (0 €)",
-      "mollieCta": "Team-Tarif direkt online buchen"
+      "mollieCta": "Team direkt online buchen"
     }
   },
   "assurance": {

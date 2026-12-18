@@ -4,7 +4,7 @@
   "promoEyebrow": "Free during launch phase · €0",
   "promoTitle": "Transparent pricing — free during launch phase",
   "promoSubtitle": "Free during launch phase: all four tools with full Pro limits for €0 — up to 100,000 rows, 250 PDF pages, 10,000 e-invoice lines and 50 e-invoices at once. No account, no card.",
-  "bindingNotice": "Your files stay on your PC · Cancel monthly anytime · Save 20% with annual billing.",
+  "bindingNotice": "Your files stay on your PC · Cancel monthly anytime · Save about 20% with annual billing.",
   "promoBindingNotice": "Your files stay on your PC · No account · Full Pro limits unlocked automatically.",
   "billingToggle": {
     "label": "Choose billing interval",
@@ -13,12 +13,12 @@
   },
   "perMonthSuffix": "/ month",
   "promoPlanTag": "Free during launch phase",
-  "teamRegularTag": "B2B Team",
+  "teamRegularTag": "Team for businesses",
   "regularPriceAria": "Regular price {{price}}",
   "vatFooterNote": "Free during launch phase: Pro limits (100,000 rows, 250 PDF pages, 10,000 e-invoice lines, 50 e-invoices at once) are unlocked at €0. Regular prices later excl. VAT — Free stays free, Pro €5/month, Team €29/month, cancel anytime.",
   "workspaceBanner": {
     "title": "Start immediately in your browser — €0",
-    "description": "Regular Free: clean up to 1,000 Excel/CSV rows, convert up to 5 PDF pages, combine monthly files, and check 1 e-invoice at a time up to 100 lines — on your PC, free.",
+    "description": "Free plan: clean up to 1,000 Excel/CSV rows, convert up to 5 PDF pages, combine monthly files, and check 1 e-invoice at a time up to 100 lines — on your PC, free.",
     "promoTitle": "Start now with full Pro limits — free during launch phase",
     "promoDescription": "Free during launch phase for everyone: clean up to 100,000 rows, extract up to 250 PDF pages with text recognition (OCR), combine several monthly files, and check up to 50 e-invoices at once (10,000 lines) with check reports you can save.",
     "cta": "Start free — choose a file"
@@ -26,7 +26,7 @@
   "recommendedBadge": "Best for large files",
   "licenseBox": {
     "heading": "Activate a Pro or Team key",
-    "description": "Already received an activation key after subscribing? Paste it below to unlock expanded browser limits immediately on this device.",
+    "description": "Already received a key after booking? Paste it here to unlock everything on this device straight away.",
     "promoDescription": "Free during launch phase: all Pro limits (100,000 rows, 250 PDF pages, 10,000 e-invoice lines, 50 e-invoices at once, check reports you can save and fix-it guides) are already unlocked for €0.",
     "activeTitle": "{{tier}} active on this device",
     "activeDetail": "Key {{key}} · Up to 100,000 rows, 250 PDF pages, 10,000 e-invoice lines and 50 e-invoices at once unlocked.",
@@ -41,7 +41,7 @@
       "name": "FREE",
       "price": "€0",
       "cycle": "Free forever · No account",
-      "promoCycle": "Free forever · Regular baseline",
+      "promoCycle": "Free plan · No account",
       "audience": "Built for everyday file cleanups and quick checks",
       "features": [
         "E-invoice check (XRechnung 3.0.2 & EN 16931): 1 e-invoice at a time, up to 100 lines, with rule IDs and totals checks",
@@ -64,7 +64,7 @@
       "price": "€5",
       "annualPrice": "€4",
       "cycle": "Monthly rolling · Cancel anytime",
-      "annualCycle": "€48 billed annually (-20%)",
+      "annualCycle": "€48 billed annually (about 20% less than paying monthly)",
       "promoCycle": "Regularly €5 / month · Unlocked automatically",
       "promoAnnualCycle": "Regularly €4 / month (€48 / year) · Unlocked now",
       "audience": "For finance teams, e-commerce sellers and small businesses handling month-end closes and e-invoicing",
@@ -77,27 +77,27 @@
       ],
       "cta": "Get Pro Pass (€5 / month)",
       "fallbackCta": "Request Pro Pass (€5 / month)",
-      "promoCta": "Try Pro Limits Free (€0)"
+      "promoCta": "Use Pro features free (€0)"
     },
     "team": {
       "name": "TEAM & CUSTOM",
       "price": "€29",
       "annualPrice": "€23",
-      "cycle": "Monthly rolling · 5 seats, onboarding & invoicing",
-      "annualCycle": "€276 billed annually (-20%) · 5 seats & onboarding",
-      "promoCycle": "Regularly €29 / month · 5 seats & B2B onboarding",
-      "promoAnnualCycle": "Regularly €23 / month (€276 / year) · 5 seats",
-      "audience": "For German and European teams needing shared saved setups, e-invoice onboarding and invoicing",
+      "cycle": "Cancel monthly · 5 seats, setup & pay by invoice",
+      "annualCycle": "€276 billed annually (about 20% less) · 5 seats & setup",
+      "promoCycle": "Regularly €29 / month · 5 seats & setup for businesses",
+      "promoAnnualCycle": "Regularly €23 / month (€276 / year, about 20% less) · 5 seats",
+      "audience": "For German and European teams needing shared saved setups, e-invoice setup and pay by invoice",
       "features": [
-        "5 Pro seats covering e-invoice validation, Excel, PDF & monthly reports",
-        "B2B XRechnung & ERP export onboarding with rule troubleshooting",
+        "5 Pro seats for e-invoice checking, Excel, PDF & monthly reports",
+        "E-invoice and export setup for businesses, including help with errors",
         "Custom saved setups and Power Query setup built from your exports",
         "Ongoing maintenance when supplier or ERP columns change",
-        "B2B invoice billing with proper VAT details & DPA docs"
+        "Pay by invoice with VAT shown & data-processing agreement (DPA)"
       ],
       "cta": "Request Team & Custom setup",
-      "promoCta": "Request Custom Team Setup (€0)",
-      "mollieCta": "Subscribe Team via Mollie"
+      "promoCta": "Request a team setup free (€0)",
+      "mollieCta": "Book Team online"
     }
   },
   "assurance": {

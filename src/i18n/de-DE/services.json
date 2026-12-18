@@ -8,21 +8,21 @@
       "title": "Excel & CSV sauber aufräumen",
       "summary": "Spalten ordnen, Datums- und Zahlenfehler beheben und doppelte Zeilen abfangen. Unklare Werte sehen Sie auf einen Blick.",
       "tag": ".xlsx · .csv · .txt",
-      "linkText": "Details zu Excel-Bereinigung"
+      "linkText": "Excel-Bereinigung ansehen"
     },
     "pdfToExcel": {
       "label": "Werkzeug 02 · Digitale PDFs & OCR",
       "title": "PDF-Tabellen in Excel umwandeln",
       "summary": "Tabellen aus digitalen oder gescannten PDFs holen. Summen automatisch prüfen und unsichere Zellen sofort erkennen.",
-      "tag": ".pdf · Lokal-OCR",
-      "linkText": "Details zu PDF in Excel"
+      "tag": ".pdf · OCR auf Ihrem PC",
+      "linkText": "PDF in Excel ansehen"
     },
     "reportAutomation": {
-      "label": "Werkzeug 03 · Kernlösung",
+      "label": "Werkzeug 03 · Monatsbericht",
       "title": "Monatsberichte einfach erstellen",
-      "summary": "Mehrere Exporte nach einer Vorlage bündeln. Umsatz, Retouren und echte SUMME-Formeln sofort herunterladen.",
-      "tag": "Mehrdatei · Vorlagen",
-      "linkText": "Details zur Monatsbericht-Automatisierung"
+      "summary": "Mehrere Exporte mit einer gespeicherten Vorlage zusammenführen. Umsatz, Retouren und echte SUMME-Formeln sofort herunterladen.",
+      "tag": "Mehrere Dateien · Vorlagen",
+      "linkText": "Monatsbericht ansehen"
     },
     "einvoiceValidator": {
       "label": "Werkzeug 04 · E-Rechnung",

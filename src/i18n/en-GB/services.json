@@ -1,28 +1,28 @@
 {
-  "title": "Tools & Solutions Overview",
+  "title": "Tools at a glance",
   "subtitle": "All four tools run in your browser. No uploads and no sign-up.",
-  "comparisonHeading": "Which tool solves your task?",
+  "comparisonHeading": "Which tool fits your task?",
   "cards": {
     "excelCleanup": {
       "label": "Tool 01 · Instant in browser",
       "title": "Clean Excel & CSV files",
       "summary": "Fix messy columns, mixed dates and EU/UK number formats. Catch duplicates and review unclear rows in one place.",
       "tag": ".xlsx · .csv · .txt",
-      "linkText": "View Excel cleanup details"
+      "linkText": "See how Excel cleanup works"
     },
     "pdfToExcel": {
       "label": "Tool 02 · Digital PDFs & OCR",
       "title": "Turn PDF tables into Excel",
       "summary": "Pull clean tables from digital or scanned PDFs. Check totals automatically and spot uncertain cells fast.",
-      "tag": ".pdf · Local OCR",
-      "linkText": "View PDF to Excel details"
+      "tag": ".pdf · OCR on your PC",
+      "linkText": "See how PDF to Excel works"
     },
     "reportAutomation": {
-      "label": "Tool 03 · Core solution",
-      "title": "Build recurring monthly reports",
+      "label": "Tool 03 · Monthly report",
+      "title": "Build monthly reports",
       "summary": "Merge monthly Excel or CSV exports using a saved setup. Export sales totals, refunds and live SUM formulas.",
       "tag": "Several files · Saved setups",
-      "linkText": "View report automation details"
+      "linkText": "See how monthly reports work"
     },
     "einvoiceValidator": {
       "label": "Tool 04 · XRechnung & EN 16931",
@@ -32,7 +32,7 @@
       "linkText": "View e-invoice guide"
     }
   },
-  "segmentsHeading": "Typical business users",
+  "segmentsHeading": "Who uses TabKlar day to day?",
   "segments": [
     "Shopify and WooCommerce shops",
     "eBay and marketplace sellers",
@@ -43,7 +43,7 @@
     "Small logistics firms",
     "Agencies sending client reports"
   ],
-  "ctaHeading": "Try locally now or ask for a team setup?",
-  "ctaText": "Open the free tools right away, or request a custom team setup.",
+  "ctaHeading": "Try it now, or ask for a team setup?",
+  "ctaText": "Start free in your browser, or ask for a setup that fits your team.",
   "ctaButton": "Request team setup"
 }

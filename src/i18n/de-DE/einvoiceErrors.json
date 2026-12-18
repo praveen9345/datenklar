@@ -73,51 +73,51 @@
   },
   "UNSUPPORTED_ROOT_DOCUMENT": {
     "title": "Kein unterstütztes E-Rechnungs-Wurzelelement",
-    "message": "Unterstützt werden ausschließlich UBL Invoice, UBL CreditNote und UN/CEFACT CrossIndustryInvoice (CII)."
+    "message": "Diese Datei ist keine unterstützte E-Rechnung (unterstützt: UBL Invoice, UBL CreditNote und UN/CEFACT CII). Bitte fordern Sie beim Absender eine E-Rechnung als XML oder ZUGFeRD-/Factur-X-PDF an."
   },
   "UNSUPPORTED_PROFILE": {
     "title": "Nicht unterstütztes Rechnungsprofil",
-    "message": "Das deklarierte Profil (BT-24) wird vom gebündelten KoSIT-Regelsatz nicht unterstützt."
+    "message": "Dieses Rechnungsprofil (BT-24) kann TabKlar nicht prüfen. Bitte fordern Sie beim Absender eine XRechnung oder EN-16931-Rechnung an."
   },
   "EXCESSIVE_DEPTH": {
     "title": "Maximale XML-Verschachtelungstiefe überschritten",
-    "message": "Die Verschachtelungstiefe überschreitet das Sicherheitslimit von 100 Ebenen."
+    "message": "Diese Datei ist zu tief verschachtelt (über 100 Ebenen) und wird aus Sicherheitsgründen nicht geprüft. Bitte fordern Sie beim Absender eine neue E-Rechnung an."
   },
   "EXCESSIVE_ELEMENTS": {
     "title": "Maximale Elementanzahl überschritten",
-    "message": "Das Dokument überschreitet das Limit von 200.000 XML-Elementen."
+    "message": "Diese Datei ist zu groß zum Prüfen (über 200.000 Elemente). Bitte fordern Sie beim Absender eine neue, kleinere E-Rechnung an."
   },
   "EXCESSIVE_TEXT_PER_FIELD": {
     "title": "Feldlänge überschritten",
-    "message": "Ein einzelner Text- oder Attributwert überschreitet das Limit von 20.000 Zeichen."
+    "message": "Ein Feld in dieser Datei ist zu lang (über 20.000 Zeichen). Bitte fordern Sie beim Absender eine neue E-Rechnung an."
   },
   "EXCESSIVE_TOTAL_TEXT": {
     "title": "Maximale Textgröße überschritten",
-    "message": "Der gesamte dekodierte Textinhalt überschreitet 10 MB."
+    "message": "Diese Datei ist zu groß zum Prüfen (über 10 MB Text). Bitte fordern Sie beim Absender eine neue, kleinere E-Rechnung an."
   },
   "EXCESSIVE_INVOICE_LINES": {
     "title": "Maximale Rechnungspositions-Anzahl überschritten",
-    "message": "Das Dokument überschreitet das technische Limit von 10.000 Positionen."
+    "message": "Diese Rechnung hat mehr als 10.000 Positionen und kann hier nicht geprüft werden. Bitte teilen Sie sie oder fordern Sie beim Absender mehrere kleinere Rechnungen an."
   },
   "QUOTA_EXCEEDED": {
-    "title": "Tariflimit für Rechnungspositionen erreicht",
-    "message": "Diese Rechnung hat {{actual}} Positionen, enthalten sind {{limit}}. Mit Pro (5 €/Monat) prüfen Sie bis zu 10.000 Positionen auf Ihrem PC."
+    "title": "Kostenlos-Tarif: Limit für Positionen erreicht",
+    "message": "Diese Rechnung hat {{actual}} Positionen, im Kostenlos-Tarif sind {{limit}} enthalten. In der Startphase und mit Pro (5 €/Monat) prüfen Sie bis zu 10.000 Positionen und 50 Dateien auf einmal."
   },
   "BUNDLE_INTEGRITY_FAILED": {
     "title": "Integritätsprüfung des Regelpakets fehlgeschlagen",
-    "message": "Die SHA-256-Prüfsumme der gebündelten Prüfdateien stimmt nicht überein (Fail-Closed)."
+    "message": "TabKlar konnte seine Prüfregeln nicht sicher laden und prüft deshalb lieber gar nicht. Bitte laden Sie die Seite neu und versuchen Sie es erneut."
   },
   "BUNDLE_INACTIVE": {
     "title": "Regelpaket deaktiviert",
-    "message": "Das gebündelte Regelpaket ist als inaktiv markiert und darf nicht verwendet werden."
+    "message": "Die Prüfregeln sind gerade nicht verfügbar. Bitte laden Sie die Seite neu und versuchen Sie es später erneut."
   },
   "VALIDATION_TIMEOUT": {
     "title": "Zeitlimit überschritten",
-    "message": "Die lokale Prüfung hat das 15-Sekunden-Zeitlimit überschritten und wurde abgebrochen."
+    "message": "Die Prüfung hat zu lange gedauert und wurde abgebrochen. Bitte versuchen Sie es erneut – am besten mit einer kleineren Datei oder weniger Dateien auf einmal."
   },
   "VALIDATION_CANCELLED": {
     "title": "Prüfung abgebrochen",
-    "message": "Die lokale Prüfung wurde auf Ihren Wunsch hin abgebrochen."
+    "message": "Sie haben die Prüfung abgebrochen. Sie können sie jederzeit neu starten."
   },
   "ENGINE_FAILURE": {
     "title": "Interner Prüffehler",

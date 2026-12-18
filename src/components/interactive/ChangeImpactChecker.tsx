@@ -68,12 +68,12 @@ export function ChangeImpactChecker() {
         </div>
 
         <div className="rounded-md border border-slate-200 p-4">
-          <p className="text-xs font-semibold text-slate-500">{t('changeImpact.labels.reason')}</p>
+          <p className="text-xs font-semibold text-slate-600">{t('changeImpact.labels.reason')}</p>
           <p className="text-sm text-slate-700 mt-1">{tDyn(t, `changeImpact.reasons.${result.reasonKey}`)}</p>
         </div>
 
         <div className="rounded-md border border-slate-200 p-4">
-          <p className="text-xs font-semibold text-slate-500">{t('changeImpact.labels.action')}</p>
+          <p className="text-xs font-semibold text-slate-600">{t('changeImpact.labels.action')}</p>
           <p className="text-sm text-slate-700 mt-1">{tDyn(t, `changeImpact.actions.${result.actionKey}`)}</p>
         </div>
       </div>

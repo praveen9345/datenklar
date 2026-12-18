@@ -121,7 +121,7 @@ export default function PricingPage({ locale }: PricingPageProps) {
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
-                      <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                      <p className="text-xs font-bold uppercase tracking-wider text-slate-600">
                         {t(`plans.${plan.id}.name`)}
                       </p>
                       {isPromo && isRec ? (
@@ -131,7 +131,7 @@ export default function PricingPage({ locale }: PricingPageProps) {
                       ) : isRec ? (
                         <span className="text-xs font-bold text-blue-700">{t('recommendedBadge')}</span>
                       ) : plan.id === 'team' ? (
-                        <span className="text-xs font-semibold text-slate-500">{t('teamRegularTag')}</span>
+                        <span className="text-xs font-semibold text-slate-600">{t('teamRegularTag')}</span>
                       ) : null}
                     </div>
 

@@ -25,7 +25,7 @@
     "outputTotal": "Ausgabesumme (geprüft)",
     "excludedTotal": "Zurückgestellt (Prüfliste)",
     "difference": "Abweichung",
-    "downloadXlsx": "Excel-Arbeitsmappe (.xlsx) herunterladen",
+    "downloadXlsx": "Excel-Datei (.xlsx) herunterladen",
     "downloadCsv": "Bereinigte CSV herunterladen",
     "statusVerified": "Geprüft",
     "statusNeedsConfirmation": "Bestätigung erforderlich",
@@ -42,7 +42,7 @@
       "order_date_amount": "Bestell-Nr. + Datum + Betrag",
       "order_id_only": "Nur Bestell-Nr."
     },
-    "mappingHeading": "Erkannte Spaltenzuordnung (anpassbar)",
+    "mappingHeading": "Erkannte Spalten (anpassbar)",
     "unmapped": "— Nicht zugeordnet —",
     "fields": {
       "date": "Datum",
@@ -58,14 +58,14 @@
       "refundAmount": "Erstattung / Gutschrift"
     },
     "sheetLabel": "Tabellenblatt",
-    "datevDetected": "DATEV-Metadatenzeile (EXTF/DTVF) automatisch übersprungen",
-    "extraColumnsNotice": "{{count}} zusätzliche Originalspalte(n) werden beim Export ab Spalte M beibehalten",
+    "datevDetected": "DATEV-Kopfzeile (EXTF/DTVF) automatisch übersprungen",
+    "extraColumnsNotice": "{{count}} zusätzliche Originalspalte(n) bleiben in der heruntergeladenen Datei ab Spalte M erhalten",
     "batchDialectTitle": "Alle unklaren Daten/Beträge auf einmal klären",
     "batchApplyDdMm": "TT/MM/JJJJ auf offene Daten anwenden",
     "batchApplyMmDd": "MM/TT/JJJJ auf offene Daten anwenden",
     "batchApplyDeNum": "Deutsches Zahlenformat (1.250,50) auf offene Beträge",
     "batchApplyEnNum": "ENG/US Zahlenformat (1,250.50) auf offene Beträge",
-    "mixedCurrencyNotice": "Mehrere Währungen erkannt – Aufschlüsselung nach Währung erfolgt in der Arbeitsmappe",
+    "mixedCurrencyNotice": "Mehrere Währungen erkannt – die heruntergeladene Datei schlüsselt die Summen nach Währung auf",
     "cleanTab": "Geprüfte Datensätze",
     "exceptionsTab": "Unklare Zeilen klären",
     "noExceptions": "Keine unklaren Zeilen. Alle Datensätze haben alle Prüfregeln bestanden.",
@@ -80,7 +80,7 @@
       "invalid_email": "Ungültige E-Mail",
       "missing_order_id": "Fehlende Bestell-Nr.",
       "missing_sku": "Fehlende Artikel-ID",
-      "low_ocr_confidence": "Geringe OCR-Erkennungssicherheit"
+      "low_ocr_confidence": "Texterkennung unsicher (OCR)"
     }
   },
   "pdf": {
@@ -101,8 +101,8 @@
     "tableSegmentOption": "Tabelle {{index}} (Seite {{page}}, {{rows}} Zeilen)",
     "arithmeticMatch": "Rechenprobe bestätigt: Zeilensumme stimmt mit Dokumentsumme überein",
     "arithmeticMismatch": "Rechenprobe Abweichung: Zeilensumme weicht von Dokumentsumme ({{footer}}) ab",
-    "toggleGridEditor": "Visuellen Raster-Editor öffnen",
-    "hideGridEditor": "Visuellen Raster-Editor schließen",
+    "toggleGridEditor": "Raster-Editor öffnen",
+    "hideGridEditor": "Raster-Editor schließen",
     "modeLattice": "Linien-Erkennung",
     "modeStream": "Koordinaten-Spalten",
     "modeUserGrid": "Benutzer-Raster"
@@ -123,16 +123,16 @@
     "importRecipe": "Vorlage (.json) laden",
     "exportRecipe": "Vorlage (.json) speichern",
     "filesLoaded": "Geladene Quelldateien",
-    "schemaOk": "Alle Pflichtspalten erkannt",
-    "schemaIssue": "Fehlende Pflichtspalten in {{file}}: {{fields}}",
-    "editFileMappings": "Dateizuordnung & Blätter anpassen",
+    "schemaOk": "Alle wichtigen Spalten erkannt",
+    "schemaIssue": "Wichtige Spalten fehlen in {{file}}: {{fields}}",
+    "editFileMappings": "Dateien und Blätter anpassen",
     "kpis": {
       "grossRevenue": "Bruttoumsatz",
       "refunds": "Retouren / Gutschriften",
       "netRevenue": "Nettoerlös",
       "orders": "Geprüfte Bestellungen"
     },
-    "groupTableHeading": "Gruppierte Auswertung",
+    "groupTableHeading": "Gruppierte Übersicht",
     "groupColumn": "Gruppe",
     "rowsColumn": "Zeilen"
   },
@@ -142,13 +142,13 @@
     "proBadge": "Pro-Pass aktiv · bis 100.000 Zeilen",
     "teamBadge": "Team-Pass aktiv · bis 100.000 Zeilen",
     "activatePrompt": "Pro-Schlüssel eingeben",
-    "limitTitle": "Kostenlos-Limit erreicht – mit dem Pro-Pass (5 € / Monat) sofort freischalten",
-    "limitRowsMsg": "Ihre Datei enthält {{actual}} Zeilen. Im kostenlosen Tarif sind bis zu {{limit}} Zeilen enthalten.",
-    "limitPagesMsg": "Dieses PDF hat {{actual}} Seiten. Im kostenlosen Tarif sind bis zu {{limit}} Seiten enthalten.",
-    "limitFilesMsg": "Sie haben {{actual}} Dateien gewählt. Im kostenlosen Tarif sind bis zu {{limit}} Quelldateien enthalten.",
+    "limitTitle": "Kostenlos-Tarif: Limit erreicht – mit dem Pro-Pass (5 € / Monat) sofort freischalten",
+    "limitRowsMsg": "Ihre Datei enthält {{actual}} Zeilen. Im Kostenlos-Tarif sind bis zu {{limit}} Zeilen enthalten.",
+    "limitPagesMsg": "Dieses PDF hat {{actual}} Seiten. Im Kostenlos-Tarif sind bis zu {{limit}} Seiten enthalten.",
+    "limitFilesMsg": "Sie haben {{actual}} Dateien gewählt. Im Kostenlos-Tarif sind bis zu {{limit}} Dateien enthalten.",
     "unlockCta": "Pro-Pass ansehen (5 € / Monat)",
     "keyPlaceholder": "TK1.pro.…",
-    "activateBtn": "Freischalten",
-    "invalidKey": "Ungültiger Schlüssel. Bitte prüfen Sie das Format (z. B. TK1.pro.…)."
+    "activateBtn": "Mit Schlüssel freischalten",
+    "invalidKey": "Dieser Schlüssel sieht nicht richtig aus. Bitte prüfen Sie den vollständigen Schlüssel (z. B. TK1.pro.…)."
   }
 }

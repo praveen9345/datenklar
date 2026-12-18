@@ -2,8 +2,8 @@
   "title": "Clean up Excel and CSV files",
   "subtitle": "Duplicate rows, mixed date and number formats, broken characters: TabKlar tidies your file and shows you every unclear row instead of guessing.",
   "startingPriceLabel": "Free during launch phase (€0)",
-  "startingPriceValue": "up to 100,000 rows free now (regular Free: 1,000 rows)",
-  "problemHeading": "Common source data problems",
+  "startingPriceValue": "up to 100,000 rows for €0 (later: Free plan up to 1,000 rows, Pro €5/month)",
+  "problemHeading": "Typical problems with your files",
   "problems": [
     "Duplicate product or customer records",
     "Inconsistent date formats (e.g. 26.11.2026, 2026-11-26, 01/02/2026)",
@@ -17,47 +17,47 @@
     "Character encoding issues"
   ],
   "exceptionRuleNotice": "Cleaning never deletes unclear values automatically. Those rows go into a separate check list for you to confirm.",
-  "suitableHeading": "Suitable use cases",
+  "suitableHeading": "When this tool helps",
   "suitableCases": [
     "CSV or Excel exports from online shops, ERP systems or marketplaces",
-    "One-off cleanup of historical product catalogues or contact lists",
-    "Preparing structured import files against clear column specifications"
+    "Tidying up old customer or product lists once",
+    "Preparing files to import into another program"
   ],
-  "unsuitableHeading": "Unsuitable use cases",
+  "unsuitableHeading": "When another way is better",
   "unsuitableCases": [
-    "Judgement-based edits row by row with no clear rule",
-    "Accounting classification, bookkeeping or tax decisions",
-    "Password-protected workbooks or undocumented legacy macros without prior review"
+    "Fixing every row by gut feeling, with no clear rule",
+    "Tax or bookkeeping decisions (those are for your accountant)",
+    "Password-protected Excel files or old macros nobody understands any more"
   ],
-  "deliverablesHeading": "Included in every cleanup run",
+  "deliverablesHeading": "What you get",
   "deliverables": [
     "Automatic delimiter and column header detection (.xlsx, .csv, .txt)",
-    "EU/UK date & currency normalisation into ISO dates and exact cents",
+    "Dates and amounts put into one clear format, exact to the cent",
     "Separate check-list worksheet for unclear rows and duplicates",
-    "Control_Totals worksheet for cent-accurate reconciliation",
-    "Formula-safe export — your original file is never changed"
+    "A sheet with the control total: total before = total after",
+    "A safe file to download — your original file stays unchanged"
   ],
-  "exclusionsHeading": "Clear exclusions",
+  "exclusionsHeading": "Clear limits",
   "exclusions": [
     "No tax, legal or accounting advice",
-    "No unlimited revision rounds",
-    "No silent guessing of ambiguous dates or monetary amounts"
+    "Please unlock password-protected files first",
+    "No silent guessing of unclear dates or amounts"
   ],
   "processHeading": "How it works",
   "processSteps": [
-    "Choose your export in the tools (or load sample data)",
-    "Verify auto-detected column mapping and duplicate matching key",
+    "Choose your file on your PC (or load the sample data)",
+    "Check the columns were recognised correctly and what counts as a duplicate",
     "Fix flagged rows in the check list",
-    "Download your cleaned .xlsx workbook or formula-safe CSV"
+    "Download your clean Excel file (.xlsx) or safe CSV"
   ],
-  "quoteRequirementsHeading": "Helpful if requesting a team setup",
+  "quoteRequirementsHeading": "Only for a team setup: helpful to tell us",
   "quoteRequirements": [
     "File type (.xlsx, .xls, .csv) and approximate row count",
-    "Mandatory columns and criteria for matching duplicates",
+    "Which columns matter, and when does a row count as a duplicate?",
     "Desired date and number formats",
-    "Whether you have a control total (total before = total after) to check against"
+    "Do you have totals from the source to compare against (control total)?"
   ],
-  "privacyNote": "Please remove or anonymise unnecessary personal data before providing a sample file.",
-  "ctaButton": "Request Team setup",
+  "privacyNote": "Only if you send us a sample file: please remove unnecessary personal details first, or make them unrecognisable.",
+  "ctaButton": "Request a team setup",
   "ctaSecondary": "View Pricing & Pro Pass"
 }

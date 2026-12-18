@@ -5,19 +5,19 @@
   },
   "INVALID_MIME": {
     "title": "Unsupported file MIME type",
-    "message": "The supplied MIME type is not accepted for XML e-invoice validation."
+    "message": "This file type does not work here. Please choose an e-invoice as an XML file (.xml) or a ZUGFeRD/Factur-X PDF (.pdf)."
   },
   "EMPTY_FILE": {
     "title": "Empty file",
-    "message": "The selected file contains no content."
+    "message": "The file you chose is empty. Please choose the original file, or ask the sender for a new e-invoice."
   },
   "FILE_TOO_LARGE": {
     "title": "File exceeds 5 MB limit",
-    "message": "E-invoices (XML or ZUGFeRD/Factur-X PDF) are limited to 5 MB for safe browser processing."
+    "message": "E-invoices here can be at most 5 MB. Please ask the sender for a smaller original file."
   },
   "DISALLOWED_ARCHIVE": {
     "title": "Archive or ZIP container rejected",
-    "message": "Archive containers (ZIP, GZIP, OOXML) are rejected for security reasons. Blocked for security. Only the sender can fix this — please ask them for a new e-invoice."
+    "message": "Blocked for security. Only the sender can fix this — please ask them for a new e-invoice (not inside a ZIP file)."
   },
   "UNSUPPORTED_PDF_V1": {
     "title": "PDF content detected in an .xml file",
@@ -25,43 +25,43 @@
   },
   "DISALLOWED_EXECUTABLE": {
     "title": "Executable or binary file rejected",
-    "message": "This file matches an executable or legacy binary header and was blocked. Blocked for security. Only the sender can fix this — please ask them for a new e-invoice."
+    "message": "Blocked for security. Only the sender can fix this — please ask them for a new e-invoice."
   },
   "DISALLOWED_BINARY_OR_NULL": {
     "title": "Disallowed binary or NUL bytes detected",
-    "message": "The file contains NUL bytes or disallowed binary control characters. Blocked for security. Only the sender can fix this — please ask them for a new e-invoice."
+    "message": "Blocked for security. Only the sender can fix this — please ask them for a new e-invoice."
   },
   "MALFORMED_UTF8": {
     "title": "Malformed UTF-8 encoding",
-    "message": "The XML file contains invalid UTF-8 byte sequences."
+    "message": "This file could not be read (character encoding). Please export it again as UTF-8, or ask the sender for a new e-invoice."
   },
   "UNSUPPORTED_ENCODING": {
     "title": "Unsupported character encoding",
-    "message": "Only UTF-8 encoded XML invoices are supported."
+    "message": "Only UTF-8 is supported. Please export the e-invoice again as UTF-8, or ask the sender for a new one."
   },
   "DISALLOWED_DOCTYPE": {
     "title": "Unsafe XML construct (DOCTYPE) blocked",
-    "message": "XML Document Type Declarations (DOCTYPE) are blocked to prevent XXE attacks. Blocked for security. Only the sender can fix this — please ask them for a new e-invoice."
+    "message": "Blocked for security. Only the sender can fix this — please ask them for a new e-invoice."
   },
   "DISALLOWED_ENTITY": {
     "title": "XML ENTITY declaration blocked",
-    "message": "Custom XML ENTITY declarations are not permitted. Blocked for security. Only the sender can fix this — please ask them for a new e-invoice."
+    "message": "Blocked for security. Only the sender can fix this — please ask them for a new e-invoice."
   },
   "DISALLOWED_EXTERNAL_ENTITY_REF": {
     "title": "Disallowed entity reference blocked",
-    "message": "Custom XML entity references outside standard predefined entities are blocked. Blocked for security. Only the sender can fix this — please ask them for a new e-invoice."
+    "message": "Blocked for security. Only the sender can fix this — please ask them for a new e-invoice."
   },
   "DISALLOWED_XINCLUDE": {
     "title": "XInclude directive blocked",
-    "message": "XInclude directives are blocked for security reasons. Blocked for security. Only the sender can fix this — please ask them for a new e-invoice."
+    "message": "Blocked for security. Only the sender can fix this — please ask them for a new e-invoice."
   },
   "DISALLOWED_EXTERNAL_SCHEMA_LOCATION": {
     "title": "External schemaLocation reference blocked",
-    "message": "Non-canonical external schemaLocation URLs are blocked for security. Blocked for security. Only the sender can fix this — please ask them for a new e-invoice."
+    "message": "Blocked for security. Only the sender can fix this — please ask them for a new e-invoice."
   },
   "UNSAFE_PROCESSING_INSTRUCTION": {
     "title": "Unsafe processing instruction blocked",
-    "message": "Extra XML processing instructions (such as xml-stylesheet) are blocked. Blocked for security. Only the sender can fix this — please ask them for a new e-invoice."
+    "message": "Blocked for security. Only the sender can fix this — please ask them for a new e-invoice."
   },
   "MALFORMED_XML": {
     "title": "This file is not valid XML",
@@ -69,55 +69,55 @@
   },
   "MULTIPLE_ROOTS": {
     "title": "Multiple XML root elements",
-    "message": "An XML invoice must contain exactly one root element."
+    "message": "This file is not a valid e-invoice. Please ask the sender for a new e-invoice."
   },
   "UNSUPPORTED_ROOT_DOCUMENT": {
     "title": "Unsupported XML root document",
-    "message": "Only UBL Invoice, UBL CreditNote, and UN/CEFACT CrossIndustryInvoice (CII) roots are supported."
+    "message": "This file is not a supported e-invoice (supported: UBL Invoice, UBL CreditNote and UN/CEFACT CII). Please ask the sender for an e-invoice as XML or a ZUGFeRD/Factur-X PDF."
   },
   "UNSUPPORTED_PROFILE": {
     "title": "Unsupported invoice profile",
-    "message": "The declared profile (BT-24) is not supported by the bundled rule set."
+    "message": "TabKlar cannot check this invoice profile (BT-24). Please ask the sender for an XRechnung or EN 16931 invoice."
   },
   "EXCESSIVE_DEPTH": {
     "title": "Maximum XML depth exceeded",
-    "message": "XML element nesting exceeds the 100-level security limit."
+    "message": "This file is nested too deeply (over 100 levels) and is not checked, for security. Please ask the sender for a new e-invoice."
   },
   "EXCESSIVE_ELEMENTS": {
     "title": "Maximum element count exceeded",
-    "message": "The document exceeds the 200,000 XML element limit."
+    "message": "This file is too large to check (over 200,000 elements). Please ask the sender for a new, smaller e-invoice."
   },
   "EXCESSIVE_TEXT_PER_FIELD": {
     "title": "Field length limit exceeded",
-    "message": "A text node or attribute exceeds the 20,000 character limit."
+    "message": "One field in this file is too long (over 20,000 characters). Please ask the sender for a new e-invoice."
   },
   "EXCESSIVE_TOTAL_TEXT": {
     "title": "Maximum decoded text limit exceeded",
-    "message": "Total decoded text content exceeds 10 MB."
+    "message": "This file is too large to check (over 10 MB of text). Please ask the sender for a new, smaller e-invoice."
   },
   "EXCESSIVE_INVOICE_LINES": {
     "title": "Maximum invoice line limit exceeded",
-    "message": "The invoice exceeds the technical limit of 10,000 lines."
+    "message": "This invoice has more than 10,000 lines and cannot be checked here. Please split it, or ask the sender for several smaller invoices."
   },
   "QUOTA_EXCEEDED": {
-    "title": "Free tier invoice line limit reached",
-    "message": "This invoice contains {{actual}} line items, above the regular Free limit of {{limit}} lines (1 e-invoice at a time). Free during launch phase and with Pro (€5/month) you can check up to 10,000 lines and 50 e-invoices at once."
+    "title": "Free plan: line limit reached",
+    "message": "This invoice has {{actual}} lines; the Free plan includes {{limit}}. During the launch phase and with Pro (€5/month) you can check up to 10,000 lines and 50 e-invoices at once."
   },
   "BUNDLE_INTEGRITY_FAILED": {
     "title": "Rule-bundle integrity check failed",
-    "message": "The SHA-256 checksum verification of the local validator bundle failed."
+    "message": "TabKlar could not load its checking rules safely, so it would rather not check at all. Please reload the page and try again."
   },
   "BUNDLE_INACTIVE": {
     "title": "Rule bundle is inactive",
-    "message": "The bundled validator manifest is marked inactive."
+    "message": "The checking rules are not available right now. Please reload the page and try again later."
   },
   "VALIDATION_TIMEOUT": {
     "title": "Validation timed out",
-    "message": "Local validation exceeded the 15-second limit and was terminated."
+    "message": "The check took too long and was stopped. Please try again — best with a smaller file or fewer files at once."
   },
   "VALIDATION_CANCELLED": {
     "title": "Validation cancelled",
-    "message": "Local validation was cancelled at your request."
+    "message": "You cancelled the check. You can start it again at any time."
   },
   "ENGINE_FAILURE": {
     "title": "The check could not be completed",

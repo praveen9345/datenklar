@@ -69,7 +69,7 @@ export default function ThankYouPage({ locale }: ThankYouPageProps) {
                 </div>
               )}
             </dl>
-            <p className="mt-4 text-xs text-slate-500">{t('common:uploadDisabledNotice')}</p>
+            <p className="mt-4 text-xs text-slate-600">{t('common:uploadDisabledNotice')}</p>
           </div>
 
           <div className="mt-8 flex flex-wrap gap-3">

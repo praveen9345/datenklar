@@ -37,7 +37,8 @@ import {
 } from '../../src/domain/moneyAndDates';
 import { extractTableFromPositionedItems, generateSampleInvoicePdfBytes } from '../../src/domain/pdfTableEngine';
 import { buildMonthlyReportWithArquero, buildSampleMonthlySourceFiles, DEFAULT_REPORT_RECIPE } from '../../src/domain/reportEngine';
-import { deResources, enResources } from '../../src/i18n/index';
+import { deResources } from '../../src/i18n/resources-de';
+import { enResources } from '../../src/i18n/resources-en';
 import { detectLocaleFromBrowser } from '../../src/i18n/localeConfig';
 import { checkTranslationParity } from '../../src/i18n/parityCheck';
 import { translateRoutePath } from '../../src/i18n/routeMap';

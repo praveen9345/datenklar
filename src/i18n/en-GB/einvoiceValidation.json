@@ -147,7 +147,7 @@
   },
   "privacyTab": {
     "heading": "Verifiable Local Execution Without Data Leakage",
-    "lead": "TabKlar runs all XML safety scans, XSD schema checks, and Schematron transformations inside an isolated your browser on your machine.",
+    "lead": "TabKlar checks your e-invoice with fixed rules right on your device — your files stay on your PC. (Technical details: XSD and Schematron rule sets.)",
     "checks": [
       "No XML data, filenames or invoice values are sent to any server",
       "No invoice values are written to browser storage or cookies",
@@ -162,23 +162,23 @@
     "syntax_detection": "3/10 Detecting syntax & profile…",
     "schema_validation": "4/10 Running XSD schema check…",
     "en16931_validation": "5/10 Running EN 16931 Schematron…",
-    "profile_validation": "6/10 Running XRechnung 3.0 Schematron…",
-    "arithmetic_validation": "7/10 Reconciling decimal math & code lists…",
+    "profile_validation": "6/10 Checking the XRechnung 3.0 rules…",
+    "arithmetic_validation": "7/10 Checking totals and code lists…",
     "plausibility_validation": "8/10 Running extra TabKlar checks…",
     "correction_guide": "9/10 Attaching fix-it guides…",
     "report_generation": "10/10 Finalising check report…"
   },
   "progressAnnouncement": "Step {{current}} of {{total}}: {{stageLabel}}",
   "licensing": {
-    "limitTitle": "Pro Pass capability (regularly €5 / month)",
-    "limitLinesMsg": "This invoice contains {{actual}} line items. The Free tier validates single XMLs up to {{limit}} lines.",
-    "limitBatchFilesMsg": "You selected {{actual}} files. Sequential local batch validation (up to 50 XMLs) requires Pro Pass (Free: {{limit}} file).",
+    "limitTitle": "Pro Pass feature (regularly €5 / month)",
+    "limitLinesMsg": "This invoice has {{actual}} lines. The Free plan includes up to {{limit}} lines.",
+    "limitBatchFilesMsg": "You chose {{actual}} files. Checking up to 50 e-invoices at once is part of Pro (Free plan: {{limit}} file).",
     "limitEvidenceReportsMsg": "Check reports you can save (JSON/HTML) and printing are included with Pro (€5/month) and Team (€29/month) — free during launch phase.",
-    "limitCorrectionGuidesMsg": "Step-by-step DE/EN correction instructions for rule findings unlock with Pro Pass or Team & Custom.",
-    "unlockCta": "Get Pro Pass (€5 / month)",
+    "limitCorrectionGuidesMsg": "The step-by-step fix-it guides in German and English for each rule are part of the Pro Pass.",
+    "unlockCta": "See the Pro Pass (€5 / month)",
     "keyPlaceholder": "TK1.pro.…",
     "activatePrompt": "Enter Pro or Team key",
-    "activateBtn": "Unlock",
-    "invalidKey": "Invalid license key format. Please check the full key (e.g. TK1.pro.…)."
+    "activateBtn": "Unlock with key",
+    "invalidKey": "That key does not look right. Please check the full key (e.g. TK1.pro.…)."
   }
 }

@@ -1,4 +1,5 @@
-import { deResources, enResources } from '../src/i18n/index';
+import { deResources } from '../src/i18n/resources-de';
+import { enResources } from '../src/i18n/resources-en';
 import { checkTranslationParity } from '../src/i18n/parityCheck';
 
 const report = checkTranslationParity(deResources, enResources);

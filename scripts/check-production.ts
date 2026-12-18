@@ -3,7 +3,8 @@ dotenv.config();
 
 import { normalizeOrigin } from '../src/config/domain';
 import { evaluateProductionReadiness } from '../src/domain/productionReadiness';
-import { deResources, enResources } from '../src/i18n/index';
+import { deResources } from '../src/i18n/resources-de';
+import { enResources } from '../src/i18n/resources-en';
 import { checkTranslationParity } from '../src/i18n/parityCheck';
 import { validateHreflangAndCanonical } from '../src/i18n/sitemapAndHreflang';
 

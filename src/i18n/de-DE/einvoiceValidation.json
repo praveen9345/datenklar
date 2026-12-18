@@ -163,22 +163,22 @@
     "schema_validation": "4/10 XML-Schema-Prüfung (XSD)…",
     "en16931_validation": "5/10 EN-16931-Regelwerk (Schematron)…",
     "profile_validation": "6/10 XRechnung-3.0-Regelwerk…",
-    "arithmetic_validation": "7/10 Dezimale Summen- & Codelistenprüfung…",
-    "plausibility_validation": "8/10 TabKlar-Plausibilitätsregeln…",
-    "correction_guide": "9/10 Kuratierte Korrektur-Leitfäden zuordnen…",
+    "arithmetic_validation": "7/10 Summen und Codelisten prüfen…",
+    "plausibility_validation": "8/10 Zusätzliche TabKlar-Hinweise…",
+    "correction_guide": "9/10 Korrektur-Leitfäden zuordnen…",
     "report_generation": "10/10 Prüfergebnis aufbereiten…"
   },
   "progressAnnouncement": "Schritt {{current}} von {{total}}: {{stageLabel}}",
   "licensing": {
     "limitTitle": "Pro-Pass-Funktion (regulär 5 € / Monat)",
-    "limitLinesMsg": "Diese Rechnung enthält {{actual}} Positionen. Im kostenlosen Tarif sind bis zu {{limit}} Positionen enthalten.",
-    "limitBatchFilesMsg": "Sie haben {{actual}} Dateien gewählt. Bis zu 50 Dateien auf einmal gehören zu Pro (Free: {{limit}} Datei).",
-    "limitEvidenceReportsMsg": "Der Export von JSON-/HTML-Prüfnachweisen und die Druckansicht stehen mit dem Pro-Pass (oder einem Team-Schlüssel) bereit.",
-    "limitCorrectionGuidesMsg": "Die schrittweisen deutsch-/englischsprachigen Korrektur-Leitfäden zu jeder Regel-ID gehören zum Pro-Pass.",
+    "limitLinesMsg": "Diese Rechnung enthält {{actual}} Positionen. Im Kostenlos-Tarif sind bis zu {{limit}} Positionen enthalten.",
+    "limitBatchFilesMsg": "Sie haben {{actual}} Dateien gewählt. Bis zu 50 Dateien auf einmal gehören zu Pro (Kostenlos-Tarif: {{limit}} Datei).",
+    "limitEvidenceReportsMsg": "Prüfnachweise zum Speichern (JSON/HTML) und Drucken gehören zu Pro (5 €/Monat) und Team (29 €/Monat) – in der Startphase kostenlos.",
+    "limitCorrectionGuidesMsg": "Die Korrektur-Leitfäden auf Deutsch und Englisch zu jeder Regel gehören zum Pro-Pass.",
     "unlockCta": "Pro-Pass ansehen (5 € / Monat)",
     "keyPlaceholder": "TK1.pro.…",
     "activatePrompt": "Pro- oder Team-Schlüssel eingeben",
-    "activateBtn": "Freischalten",
-    "invalidKey": "Ungültiger Schlüssel. Bitte prüfen Sie das Format (z. B. TK1.pro.…)."
+    "activateBtn": "Mit Schlüssel freischalten",
+    "invalidKey": "Dieser Schlüssel sieht nicht richtig aus. Bitte prüfen Sie den vollständigen Schlüssel (z. B. TK1.pro.…)."
   }
 }

@@ -2,16 +2,16 @@
   "title": "Build your monthly report from several files",
   "subtitle": "Pick your shop, marketplace and accounting exports — TabKlar builds one finished monthly report with checked totals.",
   "startingPriceLabel": "Free during launch phase (€0)",
-  "startingPriceValue": "monthly reports from several files with a saved setup, free now",
-  "problemHeading": "What consumes time every month",
+  "startingPriceValue": "monthly reports from as many files as you like, with saved setups, for €0 (later: Free plan up to 5 files, Pro €5/month)",
+  "problemHeading": "What costs you time every month",
   "problems": [
-    "Multiple exports from shops, marketplaces, billing systems or time tracking",
-    "Manual copying, formatting and rebuilding PivotTables from scratch",
-    "Fragile formulas that break whenever row counts change",
-    "No systematic check confirming that orders and refunds reconcile"
+    "Several exports from your shop, marketplace, accounting or time tracking",
+    "Copying, formatting and rebuilding pivot tables by hand",
+    "Formulas that break as soon as new rows arrive",
+    "No proper check that sales and refunds are all included"
   ],
-  "beforeAfterHeading": "Process before and after implementation",
-  "beforeTitle": "Before: Manual monthly routine",
+  "beforeAfterHeading": "Before and after",
+  "beforeTitle": "Before: everything by hand",
   "beforeSteps": [
     "Download individual files",
     "Copy columns",
@@ -22,83 +22,83 @@
     "Export a PDF",
     "Email the report"
   ],
-  "afterTitle": "After: Controlled refresh workflow",
+  "afterTitle": "After: with TabKlar",
   "afterSteps": [
-    "Save new files in the defined folder",
-    "Refresh the report in Excel",
-    "Check the check list",
-    "Send the finished report"
+    "Choose the new files",
+    "Load your saved setup",
+    "Check unclear rows and totals",
+    "Download the finished report"
   ],
-  "toolsHeading": "Possible implementation tools",
-  "toolsSubtitle": "Not every project requires all tools. We choose the simplest maintainable approach suited to your team.",
+  "toolsHeading": "Only for team setups: possible extra tools",
+  "toolsSubtitle": "You need none of this for the monthly report above — it runs right on your PC. These tools only come up in a team setup.",
   "tools": [
     {
       "name": "Excel Power Query",
-      "note": "Standard choice for repeatable imports and merges directly inside Excel."
+      "note": "Only if your team would rather update the report inside Excel itself."
     },
     {
       "name": "Structured Excel formulas",
-      "note": "Transparent totals without opaque legacy macros."
+      "note": "Totals you can follow — no hidden macros."
     },
     {
       "name": "PivotTables",
-      "note": "Clear summaries by month, product SKU or sales channel."
+      "note": "Summaries by month, product or channel."
     },
     {
-      "name": "Controlled Python processing",
-      "note": "Used by agreement for larger files or pre-validation steps."
+      "name": "Processing larger amounts of data (Python)",
+      "note": "Only by agreement, for very large amounts of data."
     },
     {
       "name": "Microsoft Power Automate",
-      "note": "Where suitable licensing and clear triggers exist."
+      "note": "Only if your team already uses it and has the licences."
     },
     {
       "name": "Power BI",
-      "note": "Only where separately agreed outside starter packages."
+      "note": "Only by agreement — not needed for the monthly report above."
     }
   ],
-  "suitableHeading": "Suitable for",
+  "suitableHeading": "When this tool helps",
   "suitableCases": [
-    "Monthly e-commerce, marketplace, logistics or agency reports built from recurring exports",
-    "Businesses with 5–50 employees without an internal data or IT team",
-    "Existing Excel reports that need reliable refresh mechanics and error checks"
+    "Monthly shop, marketplace, logistics or agency reports from exports you get every month",
+    "Small teams of 5–50 people with no IT team of their own",
+    "Existing Excel reports that should be rebuilt reliably every month"
   ],
-  "unsuitableHeading": "Outside standard browser automation",
+  "unsuitableHeading": "When another way is better",
   "unsuitableCases": [
-    "Direct live API connections or live real-time reporting",
-    "Write access to accounting or ERP systems",
-    "Financial forecasting or complex user permissions without separate agreement"
+    "Direct live connections to other programs, or reports in real time",
+    "TabKlar does not write anything back into your accounting program",
+    "Forecasts or complicated access rights without an agreement first"
   ],
-  "deliverablesHeading": "Included in Monthly Report Automation",
+  "deliverablesHeading": "What you get",
   "deliverables": [
-    "Multi-file consolidation across CSV and Excel exports",
+    "Several CSV and Excel files read in at once",
     "Gross revenue, refunds and net revenue totals",
-    "Grouping by SKU, Category, Source File or Month",
-    "Built-in data-quality checks and control totals",
-    "Saved setup you can reuse for repeatable monthly closes",
-    "Excel workbook export with live SUM formulas"
+    "Group by product, category, file or month",
+    "Checks and control total built in: total before = total after",
+    "Saved setup for the months after (set up once, reuse every month)",
+    "Excel file with real SUM formulas in the summary"
   ],
-  "exclusionsHeading": "Clear exclusions",
+  "exclusionsHeading": "Clear limits",
   "exclusions": [
     "No tax, legal or accounting advice",
-    "No direct live API connections",
-    "No Power BI publishing unless separately agreed"
+    "No live connection to other programs",
+    "No Power BI connection without an agreement first"
   ],
-  "processHeading": "How it works in the tools",
+  "processHeading": "How it works",
   "processSteps": [
-    "Drop multiple monthly CSV/XLSX files together in the browser",
-    "Choose how to group the figures, or load a saved setup",
-    "Review revenue totals, rows to check and control totals straight away",
-    "Download the checked Excel file and save your setup"
+    "Choose your monthly CSV/XLSX files on your PC",
+    "Choose how to group the figures, or load your saved setup",
+    "Check totals, unclear rows and the control total straight away",
+    "Download the finished Excel file (.xlsx) and save your setup"
   ],
-  "quoteRequirementsHeading": "Helpful if requesting a Team setup",
+  "quoteRequirementsHeading": "Only for a team setup: helpful to tell us",
   "quoteRequirements": [
-    "Number and format of monthly source files",
-    "Which totals you need and how to group them",
-    "Existing Excel / Microsoft 365 setup",
-    "Whether suitable source control totals exist"
+    "How many files each month, and in what format?",
+    "Which totals do you need, and how should they be grouped?",
+    "Do you use Excel or Microsoft 365?",
+    "Do you have totals from the sources to compare against (control total)?"
   ],
-  "privacyNote": "Please anonymise personal customer data in sample files prior to sharing.",
-  "ctaButton": "Assess a monthly process",
-  "ctaSecondary": "View fictional case study"
+  "privacyNote": "Only if you send us a sample file: please make personal customer details unrecognisable first.",
+  "ctaButton": "Request a team setup",
+  "ctaSecondary": "View example"
 }

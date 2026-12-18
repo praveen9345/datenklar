@@ -2,109 +2,109 @@
   "title": "Turn a PDF table into Excel",
   "subtitle": "Tables from text-based or scanned PDFs become a clean Excel file — uncertain values are clearly flagged for you to check.",
   "startingPriceLabel": "Free during launch phase (€0)",
-  "startingPriceValue": "up to 250 pages incl. text recognition (OCR) free now (regular Free: 5 pages)",
-  "problemHeading": "Why blind PDF conversion fails in practice",
+  "startingPriceValue": "up to 250 pages incl. text recognition (OCR) for €0 (later: Free plan up to 5 pages, Pro €5/month)",
+  "problemHeading": "Why simply copying from PDFs often goes wrong",
   "problems": [
     "Monetary values paste as text and cannot be summed reliably",
     "Multi-page tables shift columns across page breaks",
     "European and UK decimal separators are misread without warning",
     "Scanned documents introduce text-recognition errors without any warning"
   ],
-  "categoriesHeading": "Three PDF categories and their review requirements",
+  "categoriesHeading": "Three kinds of PDF — and what to check",
   "categories": [
     {
       "name": "1. Text-based PDF",
-      "description": "Digitally generated PDFs with selectable text. Well suited for structured extraction and checking totals."
+      "description": "PDFs made by a program, with text you can select. Tables copy across well and totals can be checked."
     },
     {
       "name": "2. Scanned PDF with text recognition (OCR)",
-      "description": "Scanned pages use local text recognition (OCR) with confidence thresholds. Low-confidence or ambiguous values are automatically flagged."
+      "description": "Scanned pages are read with text recognition (OCR) on your PC. Values the tool is unsure about are marked for you."
     },
     {
       "name": "3. Complex or changing layout",
-      "description": "Nested tables, handwriting or multiple layouts always require an individual sample assessment."
+      "description": "Nested tables, handwriting or many different layouts: please check the result especially carefully, or ask for a team setup."
     }
   ],
-  "comparisonHeading": "Workflow levels compared",
+  "comparisonHeading": "Simple copying, or checked conversion?",
   "comparisonHeaders": {
     "aspect": "Feature",
-    "simple": "Simple conversion",
-    "verified": "Verified conversion",
-    "repeatable": "Repeatable workflow"
+    "simple": "Simple copying",
+    "verified": "Checked with TabKlar",
+    "repeatable": "Same every month"
   },
   "comparisonRows": [
     {
-      "aspect": "Usable number & date types",
-      "simple": "Often text strings",
-      "verified": "Yes, checked for number and date format",
-      "repeatable": "Yes, standardised"
+      "aspect": "Real numbers and dates",
+      "simple": "Often just text",
+      "verified": "Yes, checked",
+      "repeatable": "Yes, always the same"
     },
     {
-      "aspect": "Uncertainty flags",
+      "aspect": "Unsure values marked",
       "simple": "No",
-      "verified": "Yes, flagged for review",
-      "repeatable": "Yes, with automated validation rules"
+      "verified": "Yes, marked in the check list",
+      "repeatable": "Yes, with fixed rules"
     },
     {
-      "aspect": "Source-page references",
+      "aspect": "Page number shown",
       "simple": "No",
       "verified": "Yes, where practical",
       "repeatable": "Yes, per record"
     },
     {
-      "aspect": "Totals validation",
+      "aspect": "Totals compared (control total)",
       "simple": "No",
       "verified": "Yes, where totals exist",
-      "repeatable": "Yes, built-in check step"
+      "repeatable": "Yes, every time"
     },
     {
-      "aspect": "Check-list & confidence checks",
+      "aspect": "Unclear values marked",
       "simple": "No",
-      "verified": "Yes, automated rule & confidence flags",
-      "repeatable": "Yes, on rows to check"
+      "verified": "Yes, unsure values are marked",
+      "repeatable": "Yes, on every row to check"
     }
   ],
-  "suitableHeading": "Suitable use cases",
+  "suitableHeading": "When this tool helps",
   "suitableCases": [
     "Supplier catalogues, price lists, statements or order schedules in PDF form",
     "Recurring monthly PDF reports with a consistent layout",
-    "Documents where source-to-output control totals matter"
+    "Documents where the totals have to be right"
   ],
-  "unsuitableHeading": "Not suitable without individual review",
+  "unsuitableHeading": "When another way is better",
   "unsuitableCases": [
-    "Handwritten documents without prior assessment",
-    "Password-protected PDFs without an unlocked copy",
-    "Expectation of blind 100% automation across any layout"
+    "Handwritten documents",
+    "Password-protected PDFs with no unlocked copy",
+    "Expecting every possible table to come out 100% right automatically"
   ],
-  "deliverablesHeading": "Included in every PDF extraction",
+  "deliverablesHeading": "What you get",
   "deliverables": [
-    "Digital tables read by their layout on the page",
-    "Optional local browser OCR for scanned pages (English & German)",
-    "Automatic format and confidence checks, plus extra TabKlar checks",
-    "Uncertain values flagged with source-page references",
-    "Structured 3-sheet .xlsx workbook export"
+    "Tables taken from digital PDFs",
+    "Text recognition (OCR) for scanned pages if you want it, on your PC (English & German)",
+    "Formats and totals checked automatically",
+    "Unsure values marked, with the page number",
+    "Finished Excel file (.xlsx) with 3 sheets to download"
   ],
-  "exclusionsHeading": "Clear exclusions",
+  "exclusionsHeading": "Clear limits",
   "exclusions": [
     "No accounting, bookkeeping or tax advice",
-    "No guarantee that every PDF layout can be converted",
-    "Scans and complex layouts require sample assessment first"
+    "Not every PDF table can be copied across without errors",
+    "With scans and difficult tables: please check the unsure values in the check list"
   ],
-  "processHeading": "Process",
+  "processHeading": "How it works",
   "processSteps": [
-    "Choose your PDF in the tools (or load the sample PDF)",
-    "Enable local OCR if scanned pages without selectable text are detected",
-    "Inspect extracted rows and any flagged cells needing confirmation",
-    "Download the finished Excel workbook (.xlsx)"
+    "Choose your PDF on your PC (or try the sample PDF)",
+    "For scanned pages, switch on text recognition (OCR) if you want it",
+    "Check the copied table and the marked cells",
+    "Download the finished Excel file (.xlsx)"
   ],
-  "quoteRequirementsHeading": "Helpful if requesting a team setup",
+  "quoteRequirementsHeading": "Only for a team setup: helpful to tell us",
   "quoteRequirements": [
-    "Whether PDFs are text-based or scanned, and approximate page count",
-    "Number of distinct document layouts",
-    "Whether tables span multiple pages",
-    "Whether source control totals appear in the document"
+    "Is the PDF digital or scanned? Roughly how many pages?",
+    "How many different layouts are there?",
+    "Do tables run across several pages?",
+    "Are there grand totals on the document?"
   ],
-  "privacyNote": "Feasibility is assessed using an anonymised sample file. Uncertain values are marked for review.",
-  "ctaButton": "Assess a PDF",
+  "privacyNote": "Only if you send us a sample file: please make personal details unrecognisable first. Unsure values are always marked.",
+  "ctaButton": "Request a team setup",
   "ctaSecondary": "View example"
 }

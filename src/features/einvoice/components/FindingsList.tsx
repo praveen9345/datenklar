@@ -277,7 +277,7 @@ export function FindingsList({
                               </div>
                             )}
 
-                            <p className="text-xs text-slate-500">
+                            <p className="text-xs text-slate-600">
                               {t('findings.guideReviewedLabel')}: {guide.reviewedDate}
                             </p>
                           </div>

@@ -6,7 +6,7 @@ const FIXTURE = (rel: string) => path.join(process.cwd(), 'test-fixtures', 'einv
 
 async function waitBundleReady(page: import('@playwright/test').Page) {
   const startBtn = page.getByRole('button', {
-    name: /Technische Prüfung starten|Start technical validation/,
+    name: /E-Rechnung jetzt prüfen|Check e-invoice now/,
   });
   await expect(startBtn).toBeVisible({ timeout: 15000 });
   return startBtn;
@@ -194,7 +194,7 @@ test.describe('E-Invoice Validator Full E2E Suite (Chromium)', () => {
     await expect(page).toHaveURL(/profile=XRECHNUNG/);
 
     // Switch DE -> EN preserves profile param cleanly without any invoice data
-    await page.getByRole('button', { name: 'Zu Englisch wechseln' }).first().click();
+    await page.getByRole('link', { name: 'Zu Englisch wechseln' }).first().click();
     await expect(page).toHaveURL(/\/en\/tool\/e-invoice-validator\?profile=XRECHNUNG$/);
     await expect(
       page.locator('input[name="einvoice-target-profile"][value="XRECHNUNG"]')
@@ -237,7 +237,7 @@ test.describe('E-Invoice Validator Full E2E Suite (Chromium)', () => {
     await expect(page.getByText('RE-2026-1001')).toBeHidden();
 
     // 14: Switch back EN -> DE preserves profile cleanly
-    await page.getByRole('button', { name: 'Switch to German' }).first().click();
+    await page.getByRole('link', { name: 'Switch to German' }).first().click();
     await expect(page).toHaveURL(/\/de\/werkzeug\/e-rechnung-pruefen\?profile=XRECHNUNG$/);
   });
 
@@ -263,7 +263,7 @@ test.describe('E-Invoice Validator Full E2E Suite (Chromium)', () => {
     await page
       .locator('#einvoice-file-input')
       .setInputFiles(FIXTURE('xrechnung/xr-valid-ubl-invoice.xml'));
-    await page.getByRole('button', { name: 'Start technical validation' }).click();
+    await page.getByRole('button', { name: 'Check e-invoice now' }).click();
     await expect(page.getByText('Technically valid', { exact: true }).first()).toBeVisible({
       timeout: 30000,
     });
@@ -330,7 +330,7 @@ test.describe('E-Invoice Validator Full E2E Suite (Chromium)', () => {
     await page
       .locator('#einvoice-file-input')
       .setInputFiles(FIXTURE('xrechnung/xr-valid-cii-invoice.xml'));
-    await page.getByRole('button', { name: 'Start technical validation' }).click();
+    await page.getByRole('button', { name: 'Check e-invoice now' }).click();
     await expect(page.getByText('Technically valid', { exact: true }).first()).toBeVisible({
       timeout: 30000,
     });
@@ -341,7 +341,7 @@ test.describe('E-Invoice Validator Full E2E Suite (Chromium)', () => {
     page,
   }) => {
     await page.goto('/de');
-    await page.getByRole('link', { name: 'Prüfer öffnen' }).first().click();
+    await page.locator('main a[href="/de/werkzeug/e-rechnung-pruefen"]').first().click();
     await expect(page).toHaveURL(/\/de\/werkzeug\/e-rechnung-pruefen$/);
     await expect(page.getByText('Vollständigen Prüfumfang & Grenzen lesen')).toBeHidden();
 
@@ -395,20 +395,20 @@ test.describe('E-Invoice Validator Full E2E Suite (Chromium)', () => {
       FIXTURE('xrechnung/xr-invalid-missing-buyer-ref.xml'),
     ]);
 
-    const runBatchBtn = page.getByRole('button', { name: /Run batch validation \(3 files\)/ });
+    const runBatchBtn = page.getByRole('button', { name: /Check all \(3 files\)/ });
     await expect(runBatchBtn).toBeVisible();
     await runBatchBtn.click();
 
-    await expect(page.getByText('Local batch validation results')).toBeVisible({ timeout: 45000 });
-    await expect(page.getByRole('button', { name: 'Open full result' })).toHaveCount(3, {
+    await expect(page.getByText('Results for these e-invoices')).toBeVisible({ timeout: 45000 });
+    await expect(page.getByRole('button', { name: 'Open the check result' })).toHaveCount(3, {
       timeout: 45000,
     });
 
     // Inspect third batch result detail and return to batch summary
-    await page.getByRole('button', { name: 'Open full result' }).nth(2).click();
+    await page.getByRole('button', { name: 'Open the check result' }).nth(2).click();
     await expect(page.getByText('BR-DE-15').first()).toBeVisible();
-    await page.getByRole('button', { name: 'Back to batch summary' }).click();
-    await expect(page.getByText('Local batch validation results')).toBeVisible();
+    await page.getByRole('button', { name: 'Back to the overview' }).click();
+    await expect(page.getByText('Results for these e-invoices')).toBeVisible();
 
     // Clear volatile session removes batch summary rows from DOM cleanly
     await page.getByRole('button', { name: 'Delete session data' }).first().click();
@@ -479,14 +479,14 @@ test.describe('E-Invoice Validator Full E2E Suite (Chromium)', () => {
 
     // 3. 1-click Valid & Faulty sample XML buttons inside Web Worker
     await page.locator('#einvoice-load-sample-valid').click();
-    await page.getByRole('button', { name: 'Start technical validation' }).click();
+    await page.getByRole('button', { name: 'Check e-invoice now' }).click();
     await expect(page.getByText('Technically valid', { exact: true }).first()).toBeVisible({
       timeout: 30000,
     });
 
     await page.getByRole('button', { name: 'Validate another file' }).click();
     await page.locator('#einvoice-load-sample-faulty').click();
-    await page.getByRole('button', { name: 'Start technical validation' }).click();
+    await page.getByRole('button', { name: 'Check e-invoice now' }).click();
     await expect(page.getByText('Technically invalid', { exact: true }).first()).toBeVisible({
       timeout: 30000,
     });
@@ -494,7 +494,7 @@ test.describe('E-Invoice Validator Full E2E Suite (Chromium)', () => {
 
     // Clear session & return via 4-tab companion switcher to Workspace Tab 1 and back via Tab 4
     await page.getByRole('button', { name: 'Delete session data' }).first().click();
-    await page.getByRole('link', { name: /1\. Excel & CSV Cleanup/ }).click();
+    await page.getByRole('link', { name: /1\. Clean up Excel & CSV/ }).click();
     await expect(page).toHaveURL(/\/en\/workspace\?tab=cleanup$/);
     await page.locator('#workspace-tab-einvoice').click();
     await expect(page).toHaveURL(/\/en\/tool\/e-invoice-validator$/);
@@ -540,7 +540,7 @@ test.describe('E-Invoice Validator Full E2E Suite (Chromium)', () => {
     await page.getByRole('link', { name: /BR-DE-15 & BT-10 beheben/i }).click();
     await expect(page).toHaveURL(/\/de\/ratgeber\/xrechnung-br-de-15-leitweg-id-bt10-beheben$/);
     await expect(page.locator('figure pre code')).toContainText('cbc:BuyerReference');
-    await expect(page.getByRole('link', { name: 'Im E-Rechnungs-Prüfer starten' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'E-Rechnung prüfen' }).first()).toBeVisible();
 
     // Verify Browse all e-invoice guides pre-filters to E-Invoice category
     await page.goto('/en/tool/e-invoice-validator');

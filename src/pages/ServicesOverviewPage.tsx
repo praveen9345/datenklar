@@ -100,7 +100,7 @@ export default function ServicesOverviewPage({ locale }: ServicesOverviewPagePro
                       <span>{isDe ? 'Im Browser öffnen' : 'Open in Workspace'}</span>
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </Link>
-                    <Link to={card.to} className="text-xs font-medium text-slate-500 hover:text-slate-900 hover:underline">
+                    <Link to={card.to} className="text-xs font-medium text-slate-600 hover:text-slate-900 hover:underline">
                       {t(`services:cards.${card.id}.linkText`)}
                     </Link>
                   </div>

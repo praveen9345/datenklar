@@ -788,7 +788,7 @@ export default function WorkspacePage({ locale }: WorkspacePageProps) {
                           ? cleanupFileName
                           : t('workspace:common.dropHeading')}
                       </p>
-                      <p className="text-xs text-slate-500 mt-0.5">
+                      <p className="text-xs text-slate-600 mt-0.5">
                         {isDe
                           ? 'Datei hierher ziehen oder auswählen (.xlsx, .csv, .tsv, .txt · max. 10 MB · lokal im Browser)'
                           : 'Drag & drop or click to browse (.xlsx, .csv, .tsv, .txt · max 10 MB · local in browser)'}
@@ -846,7 +846,7 @@ export default function WorkspacePage({ locale }: WorkspacePageProps) {
                   </div>
 
                   {!cleanupResult && !cleanupLoading && (
-                    <p className="text-xs text-slate-500">{t('workspace:common.emptyPrompt')}</p>
+                    <p className="text-xs text-slate-600">{t('workspace:common.emptyPrompt')}</p>
                   )}
                 </div>
 
@@ -1370,7 +1370,7 @@ export default function WorkspacePage({ locale }: WorkspacePageProps) {
                       <p className="text-sm font-semibold text-slate-900">
                         {pdfFileName ? pdfFileName : t('workspace:pdf.selectPdfHeading')}
                       </p>
-                      <p className="text-xs text-slate-500 mt-0.5">
+                      <p className="text-xs text-slate-600 mt-0.5">
                         {isDe
                           ? 'PDF-Datei hierher ziehen oder auswählen (.pdf · max. 10 MB · lokal im Browser)'
                           : 'Drag & drop or click to browse (.pdf · max 10 MB · local in browser)'}
@@ -1413,7 +1413,7 @@ export default function WorkspacePage({ locale }: WorkspacePageProps) {
                 )}
 
                 {!pdfResult && !pdfLoading && !pdfQuotaBlock && (
-                  <p className="text-xs text-slate-500">{t('workspace:common.emptyPrompt')}</p>
+                  <p className="text-xs text-slate-600">{t('workspace:common.emptyPrompt')}</p>
                 )}
 
                 {pdfQuotaBlock && (
@@ -1435,19 +1435,19 @@ export default function WorkspacePage({ locale }: WorkspacePageProps) {
                   <div className="rounded-xl border border-slate-200 bg-white shadow-xs overflow-hidden">
                     <div className="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 tabular-nums">
                       <div className="p-4">
-                        <p className="text-xs font-semibold text-slate-500">{t('workspace:pdf.pagesCount')}</p>
+                        <p className="text-xs font-semibold text-slate-600">{t('workspace:pdf.pagesCount')}</p>
                         <p className="text-2xl font-extrabold text-slate-950 mt-1">{pdfResult.totalPages}</p>
                       </div>
                       <div className="p-4">
-                        <p className="text-xs font-semibold text-slate-500">{t('workspace:pdf.scannedDetected')}</p>
+                        <p className="text-xs font-semibold text-slate-600">{t('workspace:pdf.scannedDetected')}</p>
                         <p className="text-2xl font-extrabold text-slate-950 mt-1">{pdfResult.scannedPagesDetected.length}</p>
                       </div>
                       <div className="p-4">
-                        <p className="text-xs font-semibold text-slate-500">{t('workspace:pdf.flaggedCount')}</p>
+                        <p className="text-xs font-semibold text-slate-600">{t('workspace:pdf.flaggedCount')}</p>
                         <p className="text-2xl font-extrabold text-amber-700 mt-1">{pdfResult.flaggedCellCount}</p>
                       </div>
                       <div className="p-4">
-                        <p className="text-xs font-semibold text-slate-500">{t('workspace:pdf.detectedSum')}</p>
+                        <p className="text-xs font-semibold text-slate-600">{t('workspace:pdf.detectedSum')}</p>
                         <p className="text-2xl font-extrabold font-mono text-emerald-700 mt-1">
                           {formatCurrencyCents(
                             pdfResult.detectedAmountSumCents,
@@ -1717,7 +1717,7 @@ export default function WorkspacePage({ locale }: WorkspacePageProps) {
                           ? `${t('workspace:report.filesLoaded')} (${reportSheets.length})`
                           : t('workspace:report.selectMultipleHeading')}
                       </p>
-                      <p className="text-xs text-slate-500 mt-0.5">
+                      <p className="text-xs text-slate-600 mt-0.5">
                         {isDe
                           ? 'Mehrere CSV- oder Excel-Dateien gemeinsam ablegen oder auswählen'
                           : 'Drag & drop or select multiple CSV / Excel exports together'}
@@ -1798,7 +1798,7 @@ export default function WorkspacePage({ locale }: WorkspacePageProps) {
                 )}
 
                 {!reportResult && !reportLoading && !reportQuotaBlock && (
-                  <p className="text-xs text-slate-500">{t('workspace:common.emptyPrompt')}</p>
+                  <p className="text-xs text-slate-600">{t('workspace:common.emptyPrompt')}</p>
                 )}
 
                 {reportQuotaBlock && (
@@ -1985,25 +1985,25 @@ export default function WorkspacePage({ locale }: WorkspacePageProps) {
                   <div className="rounded-xl border border-slate-200 bg-white shadow-xs overflow-hidden">
                     <div className="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 tabular-nums">
                       <div className="p-4">
-                        <p className="text-xs font-semibold text-slate-500">{t('workspace:report.kpis.grossRevenue')}</p>
+                        <p className="text-xs font-semibold text-slate-600">{t('workspace:report.kpis.grossRevenue')}</p>
                         <p className="text-xl font-extrabold font-mono text-slate-950 mt-1">
                           {formatCurrencyCents(reportResult.grossRevenueCents, locale, reportResult.dominantCurrency)}
                         </p>
                       </div>
                       <div className="p-4">
-                        <p className="text-xs font-semibold text-slate-500">{t('workspace:report.kpis.refunds')}</p>
+                        <p className="text-xs font-semibold text-slate-600">{t('workspace:report.kpis.refunds')}</p>
                         <p className="text-xl font-extrabold font-mono text-amber-700 mt-1">
                           {formatCurrencyCents(reportResult.refundsCents, locale, reportResult.dominantCurrency)}
                         </p>
                       </div>
                       <div className="p-4">
-                        <p className="text-xs font-semibold text-slate-500">{t('workspace:report.kpis.netRevenue')}</p>
+                        <p className="text-xs font-semibold text-slate-600">{t('workspace:report.kpis.netRevenue')}</p>
                         <p className="text-xl font-extrabold font-mono text-emerald-700 mt-1">
                           {formatCurrencyCents(reportResult.netRevenueCents, locale, reportResult.dominantCurrency)}
                         </p>
                       </div>
                       <div className="p-4">
-                        <p className="text-xs font-semibold text-slate-500">{t('workspace:report.kpis.orders')}</p>
+                        <p className="text-xs font-semibold text-slate-600">{t('workspace:report.kpis.orders')}</p>
                         <p className="text-xl font-extrabold font-mono text-slate-950 mt-1">
                           {formatInteger(reportResult.ordersCount, locale)} ({formatInteger(reportResult.exceptionRows.length, locale)} {isDe ? 'Ausnahmen' : 'exceptions'})
                         </p>
@@ -2137,7 +2137,7 @@ export default function WorkspacePage({ locale }: WorkspacePageProps) {
                   type="button"
                   onClick={() => dismissPostExportPrompt(true)}
                   aria-label={t('common:feedback.dismissNever')}
-                  className="inline-flex items-center gap-1 rounded-lg px-2.5 py-2 text-xs font-medium text-slate-500 hover:text-slate-800 whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-lg px-2.5 py-2 text-xs font-medium text-slate-600 hover:text-slate-800 whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <X className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span>{t('common:feedback.dismissNever')}</span>

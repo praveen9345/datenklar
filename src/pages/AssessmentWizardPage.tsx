@@ -258,7 +258,7 @@ export default function AssessmentWizardPage({ locale }: AssessmentWizardPagePro
               {t('assessment:title')}
             </h1>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">{t('assessment:subtitle')}</p>
-            <p className="text-xs text-slate-500">{t('assessment:localProgressSaved')}</p>
+            <p className="text-xs text-slate-600">{t('assessment:localProgressSaved')}</p>
           </div>
 
           {/* Direct Workspace Shortcut Banner */}
@@ -548,7 +548,7 @@ export default function AssessmentWizardPage({ locale }: AssessmentWizardPagePro
                   <label htmlFor="contact-company" className="block text-xs font-semibold text-slate-700">
                     {t('forms:companyName.label')} *
                   </label>
-                  <p className="text-xs text-slate-500 mb-1">{t('forms:companyName.hint')}</p>
+                  <p className="text-xs text-slate-600 mb-1">{t('forms:companyName.hint')}</p>
                   <input
                     id="contact-company"
                     type="text"
@@ -571,7 +571,7 @@ export default function AssessmentWizardPage({ locale }: AssessmentWizardPagePro
                   <label htmlFor="contact-person" className="block text-xs font-semibold text-slate-700">
                     {t('forms:contactPerson.label')} *
                   </label>
-                  <p className="text-xs text-slate-500 mb-1">{t('forms:contactPerson.hint')}</p>
+                  <p className="text-xs text-slate-600 mb-1">{t('forms:contactPerson.hint')}</p>
                   <input
                     id="contact-person"
                     type="text"
@@ -594,7 +594,7 @@ export default function AssessmentWizardPage({ locale }: AssessmentWizardPagePro
                   <label htmlFor="contact-email" className="block text-xs font-semibold text-slate-700">
                     {t('forms:businessEmail.label')} *
                   </label>
-                  <p className="text-xs text-slate-500 mb-1">{t('forms:businessEmail.hint')}</p>
+                  <p className="text-xs text-slate-600 mb-1">{t('forms:businessEmail.hint')}</p>
                   <input
                     id="contact-email"
                     type="email"
@@ -617,7 +617,7 @@ export default function AssessmentWizardPage({ locale }: AssessmentWizardPagePro
                   <label htmlFor="contact-phone" className="block text-xs font-semibold text-slate-700">
                     {t('forms:telephone.label')}
                   </label>
-                  <p className="text-xs text-slate-500 mb-1">{t('forms:telephone.hint')}</p>
+                  <p className="text-xs text-slate-600 mb-1">{t('forms:telephone.hint')}</p>
                   <input
                     id="contact-phone"
                     type="tel"
@@ -665,7 +665,7 @@ export default function AssessmentWizardPage({ locale }: AssessmentWizardPagePro
                   <label htmlFor="contact-note" className="block text-xs font-semibold text-slate-700">
                     {t('forms:projectNote.label')}
                   </label>
-                  <p className="text-xs text-slate-500 mb-1">{t('forms:projectNote.hint')}</p>
+                  <p className="text-xs text-slate-600 mb-1">{t('forms:projectNote.hint')}</p>
                   <textarea
                     id="contact-note"
                     rows={3}
@@ -772,7 +772,7 @@ export default function AssessmentWizardPage({ locale }: AssessmentWizardPagePro
               </div>
 
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-                <p className="text-xs text-slate-500">{t('assessment:step6.disabledBanner')}</p>
+                <p className="text-xs text-slate-600">{t('assessment:step6.disabledBanner')}</p>
                 <button
                   type="submit"
                   disabled={isSubmitting}

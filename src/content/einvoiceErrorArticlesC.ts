@@ -621,7 +621,7 @@ export const EINVOICE_ERROR_ARTICLES_C: readonly GuideArticle[] = [
     locales: {
       'de-DE': {
         title: 'XRechnung-Fehler BR-DE-22 beheben: Dateinamen eingebetteter Anhänge müssen eindeutig sein',
-        seoTitle: 'BR-DE-22 Anhang-Dateiname eindeutig EmbeddedDocument | TabKlar',
+        seoTitle: 'BR-DE-22 Anhang-Dateiname eindeutig | TabKlar',
         metaDescription:
           'BR-DE-22 bedeutet: Zwei eingebettete Anhänge tragen denselben filename. So benennen Sie Leistungsnachweise und Stundenzettel in UBL und CII eindeutig und.',
         keywords: ['BR-DE-22 XRechnung Fehler', 'EmbeddedDocumentBinaryObject filename eindeutig', 'XRechnung Anhang Leistungsnachweis', 'AdditionalDocumentReference Anhang', 'AttachmentBinaryObject filename CII'],
@@ -1051,7 +1051,7 @@ export const EINVOICE_ERROR_ARTICLES_C: readonly GuideArticle[] = [
     locales: {
       'de-DE': {
         title: 'XRechnung-Fehler BR-DE-26 beheben: Korrekturrechnung 384 braucht Bezug zur Vorgängerrechnung BG-3',
-        seoTitle: 'BR-DE-26 Korrekturrechnung 384 Vorgängerbezug BT-25 | TabKlar',
+        seoTitle: 'BR-DE-26 Korrekturrechnung 384 Bezug BT-25 | TabKlar',
         metaDescription:
           'BR-DE-26 warnt: Eine Korrekturrechnung mit Typcode 384 sollte die Vorgängerrechnung in BG-3 mit BT-25 referenzieren.',
         keywords: ['BR-DE-26 XRechnung Warnung', 'Korrekturrechnung 384 Bezug Vorgängerrechnung', 'BT-25 Preceding invoice reference', 'BG-3 BillingReference UBL', 'InvoiceReferencedDocument CII'],

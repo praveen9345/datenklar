@@ -1027,7 +1027,7 @@ export default function EInvoiceValidatorPage({ locale }: EInvoiceValidatorPageP
                                       {t('einvoice:workspace.batchViewResult')}
                                     </button>
                                   ) : (
-                                    <span className="text-xs text-slate-500">
+                                    <span className="text-xs text-slate-600">
                                       {item.error?.fallbackTitle ?? '—'}
                                     </span>
                                   )}
@@ -1091,7 +1091,7 @@ export default function EInvoiceValidatorPage({ locale }: EInvoiceValidatorPageP
                   <h3 className="text-xs font-bold uppercase tracking-wide text-slate-700">
                     {t('einvoice:workspace.guidesHeading')}
                   </h3>
-                  <p className="text-xs text-slate-500 leading-relaxed">
+                  <p className="text-xs text-slate-600 leading-relaxed">
                     {t('einvoice:workspace.guidesIntro')}
                   </p>
                   <ul className="space-y-1.5 text-xs">

@@ -220,7 +220,7 @@ export function Layout({ locale, children }: LayoutProps) {
                 <BrandLogo />
               </Link>
               <p className="text-sm text-slate-600 max-w-sm leading-relaxed">{t('common:serviceArea')}</p>
-              <p className="text-xs font-medium text-slate-500">{t('common:disclaimerNoAdvice')}</p>
+              <p className="text-xs font-medium text-slate-600">{t('common:disclaimerNoAdvice')}</p>
               <div className="pt-1">
                 <LanguageSwitcher locale={locale} variant="footer" />
               </div>
@@ -320,7 +320,7 @@ export function Layout({ locale, children }: LayoutProps) {
             </div>
           </div>
 
-          <div className="mt-12 pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-slate-500">
+          <div className="mt-12 pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-slate-600">
             <p>{t('common:copyright', { year: currentYear })}</p>
             <p>{t('common:analyticsDisabledNotice')}</p>
           </div>

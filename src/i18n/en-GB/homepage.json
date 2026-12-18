@@ -49,7 +49,7 @@
     "cards": {
       "excelCleanup": {
         "title": "Excel and CSV Cleanup",
-        "text": "Auto-detects delimiters, normalises EU/UK dates and currency values into ISO/cents, isolates duplicates and flags ambiguous rows.",
+        "text": "Spots separators, tidies EU/UK dates and amounts, finds duplicate rows and flags unclear rows.",
         "tag": "XLSX · CSV · TXT",
         "cta": "Start cleaning"
       },
@@ -90,7 +90,7 @@
       {
         "step": "04",
         "title": "Download clean Excel",
-        "description": "Save a clean Excel workbook (.xlsx) or safe CSV with full summary sheets."
+        "description": "Download a clean Excel file (.xlsx) or safe CSV with summary sheets."
       },
       {
         "step": "05",
@@ -125,7 +125,7 @@
       },
       {
         "title": "Formula-safe Excel & CSV exports",
-        "text": "Neutralises CSV formula-injection payloads and writes multi-tab .xlsx workbooks with live SUM formulas."
+        "text": "Makes CSV files safe against hidden formulas and writes Excel files with several sheets and real SUM formulas."
       }
     ]
   },

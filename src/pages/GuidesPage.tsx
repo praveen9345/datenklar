@@ -174,7 +174,7 @@ export default function GuidesPage({ locale }: GuidesPageProps) {
                     className="rounded-2xl border border-slate-200 bg-white p-6 flex flex-col justify-between shadow-xs hover:border-blue-300 transition-colors"
                   >
                     <div className="space-y-3">
-                      <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600">
                         <span className="font-semibold text-blue-700">{t(`categoryLabels.${article.category}`)}</span>
                         <span aria-hidden="true">·</span>
                         <span>{article.updatedIso}</span>
