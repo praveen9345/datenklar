@@ -170,6 +170,7 @@ export function computeSeoHeadData(params: {
     'pdfToExcel',
     'reportAutomation',
     'einvoiceValidator',
+    'einvoiceViewer',
     'workspace',
     'pricing',
     'example',

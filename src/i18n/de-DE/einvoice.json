@@ -73,5 +73,58 @@
     "extractedFromPdfTitle": "Aus PDF extrahiert (ZUGFeRD/Factur-X)",
     "extractedFromPdf": "Geprüft wurde das eingebettete Rechnungs-XML „{{attachment}}“, das lokal aus dem PDF „{{pdf}}“ extrahiert wurde. Das sichtbare PDF-Bild (Sichtbeleg) wurde nicht geprüft.",
     "extractedFromPdfShort": "XML aus PDF extrahiert: {{attachment}}"
+  },
+  "viewer": {
+    "heading": "XRechnung & ZUGFeRD öffnen, anzeigen & drucken",
+    "supporting": "XML- oder ZUGFeRD-PDF hier öffnen und als lesbare Rechnung sehen – Verkäufer, Käufer, Positionen, Summen und Zahlung. Alles auf Ihrem PC, ohne Upload und ohne Konto.",
+    "localIndicator": "100 % lokal im Browser",
+    "fileLabel": "E-Rechnung auswählen (XML oder ZUGFeRD-PDF, max. 5 MB)",
+    "dropzoneTitle": "Datei hierher ziehen",
+    "dropzoneHint": "XRechnung/EN 16931 (UBL/CII) oder ZUGFeRD/Factur-X-PDF. Die Datei bleibt auf Ihrem PC.",
+    "sample": "Beispiel-Rechnung öffnen",
+    "honestNote": "Anzeige ist keine Prüfung: Ob die Rechnung alle EN-16931-/BR-DE-Regeln erfüllt, zeigt nur der Validator. Bei ZUGFeRD wird die eingebettete XML angezeigt, nicht das sichtbare PDF-Bild.",
+    "checkLink": "Rechnung auch prüfen",
+    "seller": "Verkäufer",
+    "buyer": "Käufer",
+    "invoice": "Rechnung",
+    "creditNote": "Gutschrift",
+    "issueDate": "Rechnungsdatum",
+    "dueDate": "Fällig am",
+    "buyerReference": "Käuferreferenz / Leitweg-ID",
+    "line": "Pos.",
+    "description": "Beschreibung",
+    "quantity": "Menge",
+    "unitPrice": "Einzelpreis",
+    "vat": "MwSt.",
+    "netAmount": "Nettobetrag",
+    "netTotal": "Nettosumme",
+    "vatTotal": "MwSt. gesamt",
+    "grossTotal": "Bruttosumme",
+    "payable": "Zu zahlen",
+    "payment": "Zahlung",
+    "iban": "IBAN",
+    "bic": "BIC",
+    "vatId": "USt-IdNr.",
+    "print": "Drucken / als PDF speichern",
+    "downloadXml": "XML herunterladen",
+    "downloadCsv": "CSV herunterladen",
+    "downloadExcel": "Excel herunterladen",
+    "extractedFromPdf": "XML aus PDF entnommen: {{name}}",
+    "errorTitle": "Datei konnte nicht angezeigt werden",
+    "faqTitle": "Häufige Fragen",
+    "faq": [
+      {
+        "q": "Wie öffne ich eine XRechnung ohne Spezialprogramm?",
+        "a": "XML-Datei oben auswählen. TabKlar zeigt Verkäufer, Käufer, Positionen, Summen und Zahlungsdaten lesbar an und kann sie drucken – direkt im Browser, ohne Upload."
+      },
+      {
+        "q": "Geht auch eine ZUGFeRD-PDF?",
+        "a": "Ja. Die eingebettete XML (factur-x.xml) wird auf Ihrem PC entnommen und angezeigt. Das sichtbare PDF-Bild wird nicht geprüft; maßgeblich ist die XML."
+      },
+      {
+        "q": "Ist die Anzeige eine gültige Prüfung?",
+        "a": "Nein. Die Anzeige macht die Daten nur lesbar. Für EN-16931- und BR-DE-Regeln nutzen Sie den kostenlosen Validator."
+      }
+    ]
   }
 }

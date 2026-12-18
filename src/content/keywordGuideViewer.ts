@@ -25,7 +25,7 @@ export const KEYWORD_GUIDE_VIEWER_ARTICLES: readonly GuideArticle[] = [
         excerpt: 'Eine XRechnung ist keine PDF-Seite, sondern strukturierte XML. Welche Wege sie lesbar machen – und was die lokale TabKlar-Vorschau kann und nicht kann.',
         directAnswerHeading: 'Kurzantwort',
         directAnswer:
-          'Eine XRechnung ist kein PDF: Die XML enthält Daten als Elemente, aber kein Layout. Lesbar wird sie über den offiziellen ELSTER-Viewer, roh im Browser oder als Kernfeld-Vorschau im Ergebnis der lokalen TabKlar-Prüfung. TabKlar ist kein eigenständiger Viewer und kein Druckprogramm: Nach der Prüfung ohne Upload zeigt das Ergebnis die wichtigsten Felder, ersetzt aber keine vollständige Visualisierung oder einen Ausdruck.',
+          'Eine XRechnung ist kein PDF: Die XML enthält Daten als Elemente, aber kein Layout. Lesbar wird sie über den offiziellen ELSTER-Viewer, roh im Browser oder als Kernfeld-Vorschau im Ergebnis der lokalen TabKlar-Prüfung. TabKlar hat jetzt einen eigenen Viewer: XML oder ZUGFeRD-PDF lokal öffnen, lesbar anzeigen, drucken und als CSV/Excel speichern – ohne Upload. Die Anzeige ist keine Prüfung; dafür gibt es den Validator.',
         sections: [
           {
             heading: 'Warum die XML-Datei für Menschen kaum lesbar ist',
@@ -50,7 +50,7 @@ export const KEYWORD_GUIDE_VIEWER_ARTICLES: readonly GuideArticle[] = [
             paragraphs: [
               'Der offizielle ELSTER-Viewer der Finanzverwaltung visualisiert die E-Rechnung als lesbares Dokument — geeignet für vollständige Darstellung oder Ausdruck. Prüfen Sie vorher, wie die Datei dort verarbeitet wird und ob das für vertrauliche Daten zulässig ist: Ein Viewer, der die Datei entgegennimmt, ist keine rein lokale Anzeige.',
               'Im Browser oder Texteditor öffnen Sie die XML lokal ohne Konto, sehen die Elementstruktur und suchen gezielt nach Rechnungsnummer oder Zahlbetrag. Für einen schnellen Blick reicht das, geprüft ist es nicht: Feldzuordnung müssen Sie selbst erkennen, Summen werden nicht nachgerechnet. Nur vertrauenswürdige Dateien öffnen, keine Makros oder externen Inhalte aktivieren.',
-              'Dritter Weg: die Vorschau im TabKlar-Prüfer. Prüfung lokal im Browser ohne Upload, im Ergebnis erscheinen Kernfelder wie Parteien, Rechnungsnummer, Datum und Beträge lesbar neben den Prüfergebnissen. Ehrlich: eine Ergebnisvorschau nach Validierung, kein eigenständiger Viewer — keine seitengetreue Darstellung, kein Druck-/PDF-Export, keine Bearbeitung. Für Belegausdrucke ELSTER oder das eigene ERP nutzen.',
+              'Dritter Weg: der TabKlar-Viewer. XML oder ZUGFeRD-PDF lokal im Browser öffnen – Verkäufer, Käufer, Positionen, Summen und Zahlung lesbar, mit Druck und CSV-/Excel-Export, ohne Upload. Ehrlich: Anzeige ist keine Validierung und keine seitengetreue PDF-Darstellung; die XML entscheidet.',
             ],
           },
           {
@@ -67,7 +67,7 @@ export const KEYWORD_GUIDE_VIEWER_ARTICLES: readonly GuideArticle[] = [
           rows: [
             ['ELSTER-Viewer', 'Vollständige lesbare Darstellung, Ausdruck möglich', 'Datei wird dem Dienst übergeben — Verarbeitung vorher prüfen'],
             ['Browser / Texteditor', 'Rohe XML-Elemente, per Suche durchsuchbar', 'Lokal, aber keine Interpretation und keine Summenprüfung'],
-            ['TabKlar-Prüfergebnis', 'Vorschau der Kernfelder neben den Prüfergebnissen', 'Lokal ohne Upload — kein eigenständiger Viewer, kein Druck'],
+            ['TabKlar-Viewer', 'Lesbare Anzeige mit Druck und CSV/Excel-Export', 'Lokal ohne Upload — Anzeige ist keine Prüfung'],
             ['ERP / Buchhaltung', 'Rechnung im gewohnten Programm mit Buchungslogik', 'Nur, wenn die Software E-Rechnungen einlesen kann'],
           ],
         },
@@ -100,7 +100,7 @@ export const KEYWORD_GUIDE_VIEWER_ARTICLES: readonly GuideArticle[] = [
         excerpt: 'An XRechnung is structured XML, not a PDF page: ways to read it, and TabKlar preview limits.',
         directAnswerHeading: 'Direct Answer',
         directAnswer:
-          'An XRechnung is not a PDF: the XML holds data as elements, with no layout. It becomes readable via the official ELSTER viewer, raw in a browser, or as a key-field preview in the local TabKlar check result. TabKlar is no standalone viewer and no printing tool: after the no-upload check it shows the key fields, but replaces neither a full visualisation nor a printed record copy.',
+          'An XRechnung is not a PDF: the XML holds data as elements, with no layout. It becomes readable via the official ELSTER viewer, raw in a browser, or as a key-field preview in the local TabKlar check result. TabKlar now has its own viewer: open XML or ZUGFeRD PDF locally, view readably, print and save as CSV/Excel — no upload. Viewing is not validation; use the validator for that.',
         sections: [
           {
             heading: 'Why the XML File Is Barely Readable for Humans',
@@ -125,7 +125,7 @@ export const KEYWORD_GUIDE_VIEWER_ARTICLES: readonly GuideArticle[] = [
             paragraphs: [
               'The official ELSTER viewer of the German tax administration renders the e-invoice readably — right for a complete view or printout. Check first how the file is processed there and whether that suits confidential data: a viewer receiving the file is not a purely local display.',
               'In a browser or text editor you open the XML locally, no account needed, and search for invoice number or amount due. Fine for a quick look, but unchecked: you must map values to fields yourself, totals are not recalculated. Open only trusted files; enable no macros or external content.',
-              'Third route: the TabKlar validator preview. The check runs locally with no upload; the result shows key fields — parties, number, date, amounts — next to the findings. Honestly, a post-validation preview, not a standalone viewer: no page-true rendering, no print/PDF export, no editing. For record copies use ELSTER or your ERP.',
+              'Third route: the TabKlar viewer. Open XML or ZUGFeRD PDF locally in your browser — seller, buyer, lines, totals and payment readably, with print and CSV/Excel export, no upload. Honestly: viewing is not validation and not a page-true PDF rendering; the XML decides.',
             ],
           },
           {

@@ -58,6 +58,10 @@
     "thankYou": {
       "title": "Anfrage gespeichert – Vielen Dank | TabKlar",
       "description": "Ihre Vorgangsnummer wurde lokal erfasst. Sie erhalten zu Ihrer Team- oder Vorlagenanfrage in der Regel innerhalb von zwei Werktagen Rückmeldung."
+    },
+    "einvoiceViewer": {
+      "title": "XRechnung öffnen & anzeigen – Viewer | TabKlar",
+      "description": "XRechnung-XML und ZUGFeRD-PDF lesbar öffnen, drucken und als CSV/Excel speichern – kostenlos, ohne Upload, direkt auf Ihrem PC."
     }
   }
 }

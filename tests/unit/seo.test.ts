@@ -26,15 +26,15 @@ describe('SEO, llms.txt, Guides & Schema.org (anti-spam trimmed)', () => {
     }
   });
 
-  it('sitemap: 120 URLs, de/en/x-default hreflang only, no changefreq/priority, honest lastmod', () => {
+  it('sitemap: 122 URLs, de/en/x-default hreflang only, no changefreq/priority, honest lastmod', () => {
     const origin = 'https://tabklar.example';
     const xml = buildLocalizedSitemapXml(origin);
     const report = validateHreflangAndCanonical(origin, xml);
 
     expect(report.valid).toBe(true);
     expect(report.errors).toEqual([]);
-    expect(report.routePairCount).toBe(60);
-    expect(report.urlCount).toBe(120);
+    expect(report.routePairCount).toBe(61);
+    expect(report.urlCount).toBe(122);
     expect(xml).toContain('/de/ratgeber');
     expect(xml).toContain('/en/guides');
     expect(xml).toContain('/de/ratgeber/datev-csv-excel-bereinigen-ohne-cloud');

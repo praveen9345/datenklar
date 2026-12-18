@@ -59,12 +59,18 @@ export interface CanonicalInvoiceModel {
   invoicePeriodStart?: string;
   invoicePeriodEnd?: string;
   sellerName?: string;
+  sellerAddressLines?: string[];
+  sellerCity?: string;
+  sellerPostcode?: string;
   sellerCountryCode?: string;
   sellerVatId?: string;
   sellerTaxRegistrationId?: string;
   sellerEndpointId?: string;
   sellerEndpointScheme?: string;
   buyerName?: string;
+  buyerAddressLines?: string[];
+  buyerCity?: string;
+  buyerPostcode?: string;
   buyerCountryCode?: string;
   buyerVatId?: string;
   buyerEndpointId?: string;
@@ -159,6 +165,9 @@ function extractUblModel(domDoc: XmlDocument, format: DetectedInvoiceFormat): Ca
     firstTextNS(supplierLegal, UBL_CBC_NS, 'RegistrationName') ??
     firstTextNS(supplierPartyName, UBL_CBC_NS, 'Name');
   const supplierPostal = firstChildNS(supplierParty, UBL_CAC_NS, 'PostalAddress');
+  const sellerAddressLines = [firstTextNS(supplierPostal, UBL_CBC_NS, 'StreetName'), firstTextNS(supplierPostal, UBL_CBC_NS, 'AdditionalStreetName')].filter(Boolean) as string[];
+  const sellerCity = firstTextNS(supplierPostal, UBL_CBC_NS, 'CityName');
+  const sellerPostcode = firstTextNS(supplierPostal, UBL_CBC_NS, 'PostalZone');
   const supplierCountry = firstChildNS(supplierPostal, UBL_CAC_NS, 'Country');
   const sellerCountryCode = firstTextNS(supplierCountry, UBL_CBC_NS, 'IdentificationCode');
 
@@ -187,6 +196,9 @@ function extractUblModel(domDoc: XmlDocument, format: DetectedInvoiceFormat): Ca
     firstTextNS(customerLegal, UBL_CBC_NS, 'RegistrationName') ??
     firstTextNS(customerPartyName, UBL_CBC_NS, 'Name');
   const customerPostal = firstChildNS(customerParty, UBL_CAC_NS, 'PostalAddress');
+  const buyerAddressLines = [firstTextNS(customerPostal, UBL_CBC_NS, 'StreetName'), firstTextNS(customerPostal, UBL_CBC_NS, 'AdditionalStreetName')].filter(Boolean) as string[];
+  const buyerCity = firstTextNS(customerPostal, UBL_CBC_NS, 'CityName');
+  const buyerPostcode = firstTextNS(customerPostal, UBL_CBC_NS, 'PostalZone');
   const customerCountry = firstChildNS(customerPostal, UBL_CAC_NS, 'Country');
   const buyerCountryCode = firstTextNS(customerCountry, UBL_CBC_NS, 'IdentificationCode');
   const buyerTaxScheme = customerParty ? firstChildNS(customerParty, UBL_CAC_NS, 'PartyTaxScheme') : null;
@@ -351,12 +363,18 @@ function extractUblModel(domDoc: XmlDocument, format: DetectedInvoiceFormat): Ca
     invoicePeriodStart,
     invoicePeriodEnd,
     sellerName,
+    sellerAddressLines,
+    sellerCity,
+    sellerPostcode,
     sellerCountryCode,
     sellerVatId,
     sellerTaxRegistrationId,
     sellerEndpointId,
     sellerEndpointScheme,
     buyerName,
+    buyerAddressLines,
+    buyerCity,
+    buyerPostcode,
     buyerCountryCode,
     buyerVatId,
     buyerEndpointId,
@@ -410,6 +428,9 @@ function extractCiiModel(domDoc: XmlDocument): CanonicalInvoiceModel {
   const sellerParty = firstChildNS(agreement, CII_RAM_NS, 'SellerTradeParty');
   const sellerName = firstTextNS(sellerParty, CII_RAM_NS, 'Name');
   const sellerPostal = firstChildNS(sellerParty, CII_RAM_NS, 'PostalTradeAddress');
+  const sellerAddressLines = [firstTextNS(sellerPostal, CII_RAM_NS, 'LineOne'), firstTextNS(sellerPostal, CII_RAM_NS, 'LineTwo')].filter(Boolean) as string[];
+  const sellerCity = firstTextNS(sellerPostal, CII_RAM_NS, 'CityName');
+  const sellerPostcode = firstTextNS(sellerPostal, CII_RAM_NS, 'PostcodeCode');
   const sellerCountryCode = firstTextNS(sellerPostal, CII_RAM_NS, 'CountryID');
   const sellerUri = firstChildNS(sellerParty, CII_RAM_NS, 'URIUniversalCommunication');
   const sellerEndpointEl = firstChildNS(sellerUri, CII_RAM_NS, 'URIID');
@@ -430,6 +451,9 @@ function extractCiiModel(domDoc: XmlDocument): CanonicalInvoiceModel {
   const buyerParty = firstChildNS(agreement, CII_RAM_NS, 'BuyerTradeParty');
   const buyerName = firstTextNS(buyerParty, CII_RAM_NS, 'Name');
   const buyerPostal = firstChildNS(buyerParty, CII_RAM_NS, 'PostalTradeAddress');
+  const buyerAddressLines = [firstTextNS(buyerPostal, CII_RAM_NS, 'LineOne'), firstTextNS(buyerPostal, CII_RAM_NS, 'LineTwo')].filter(Boolean) as string[];
+  const buyerCity = firstTextNS(buyerPostal, CII_RAM_NS, 'CityName');
+  const buyerPostcode = firstTextNS(buyerPostal, CII_RAM_NS, 'PostcodeCode');
   const buyerCountryCode = firstTextNS(buyerPostal, CII_RAM_NS, 'CountryID');
   const buyerUri = firstChildNS(buyerParty, CII_RAM_NS, 'URIUniversalCommunication');
   const buyerEndpointEl = firstChildNS(buyerUri, CII_RAM_NS, 'URIID');
@@ -614,12 +638,18 @@ function extractCiiModel(domDoc: XmlDocument): CanonicalInvoiceModel {
     invoicePeriodStart,
     invoicePeriodEnd,
     sellerName,
+    sellerAddressLines,
+    sellerCity,
+    sellerPostcode,
     sellerCountryCode,
     sellerVatId,
     sellerTaxRegistrationId,
     sellerEndpointId,
     sellerEndpointScheme,
     buyerName,
+    buyerAddressLines,
+    buyerCity,
+    buyerPostcode,
     buyerCountryCode,
     buyerVatId,
     buyerEndpointId,

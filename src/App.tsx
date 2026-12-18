@@ -40,6 +40,7 @@ const WorkspacePage = lazyWithRetry(() => import('./pages/WorkspacePage'));
 const GuidesPage = lazyWithRetry(() => import('./pages/GuidesPage'));
 const ArticlePage = lazyWithRetry(() => import('./pages/ArticlePage'));
 const EInvoiceValidatorPage = lazyWithRetry(() => import('./pages/EInvoiceValidatorPage'));
+const EInvoiceViewerPage = lazyWithRetry(() => import('./pages/EInvoiceViewerPage'));
 
 function LocaleSync({ locale, children }: { locale: SupportedLocale; children: React.ReactNode }) {
   useEffect(() => {
@@ -196,6 +197,14 @@ export function AppRoutes() {
           }
         />
         <Route
+          path="/de/werkzeug/e-rechnung-anzeigen"
+          element={
+            <LocaleSync locale="de-DE">
+              <EInvoiceViewerPage locale="de-DE" />
+            </LocaleSync>
+          }
+        />
+        <Route
           path="/de/ratgeber"
           element={
             <LocaleSync locale="de-DE">
@@ -314,6 +323,14 @@ export function AppRoutes() {
           element={
             <LocaleSync locale="en-GB">
               <EInvoiceValidatorPage locale="en-GB" />
+            </LocaleSync>
+          }
+        />
+        <Route
+          path="/en/tool/e-invoice-viewer"
+          element={
+            <LocaleSync locale="en-GB">
+              <EInvoiceViewerPage locale="en-GB" />
             </LocaleSync>
           }
         />

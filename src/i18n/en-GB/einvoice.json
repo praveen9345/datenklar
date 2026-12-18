@@ -73,5 +73,58 @@
     "extractedFromPdfTitle": "Extracted from PDF (ZUGFeRD/Factur-X)",
     "extractedFromPdf": "The validated document is the embedded invoice XML “{{attachment}}”, extracted locally from the PDF “{{pdf}}”. The visible PDF rendering was not validated.",
     "extractedFromPdfShort": "XML extracted from PDF: {{attachment}}"
+  },
+  "viewer": {
+    "heading": "Open, view & print XRechnung & ZUGFeRD",
+    "supporting": "Open an XML or ZUGFeRD PDF and see it as a readable invoice — seller, buyer, lines, totals and payment. All on your PC, no upload, no account.",
+    "localIndicator": "100% local in your browser",
+    "fileLabel": "Choose e-invoice (XML or ZUGFeRD PDF, max. 5 MB)",
+    "dropzoneTitle": "Drop file here",
+    "dropzoneHint": "XRechnung/EN 16931 (UBL/CII) or ZUGFeRD/Factur-X PDF. The file stays on your PC.",
+    "sample": "Open sample invoice",
+    "honestNote": "Viewing is not validation: only the validator shows whether the invoice meets all EN 16931 / BR-DE rules. For ZUGFeRD the embedded XML is shown, not the visible PDF image.",
+    "checkLink": "Also validate this invoice",
+    "seller": "Seller",
+    "buyer": "Buyer",
+    "invoice": "Invoice",
+    "creditNote": "Credit note",
+    "issueDate": "Issue date",
+    "dueDate": "Due date",
+    "buyerReference": "Buyer reference / Leitweg-ID",
+    "line": "Line",
+    "description": "Description",
+    "quantity": "Qty",
+    "unitPrice": "Unit price",
+    "vat": "VAT",
+    "netAmount": "Net amount",
+    "netTotal": "Net total",
+    "vatTotal": "VAT total",
+    "grossTotal": "Gross total",
+    "payable": "Amount payable",
+    "payment": "Payment",
+    "iban": "IBAN",
+    "bic": "BIC",
+    "vatId": "VAT ID",
+    "print": "Print / save as PDF",
+    "downloadXml": "Download XML",
+    "downloadCsv": "Download CSV",
+    "downloadExcel": "Download Excel",
+    "extractedFromPdf": "XML extracted from PDF: {{name}}",
+    "errorTitle": "File could not be displayed",
+    "faqTitle": "Common questions",
+    "faq": [
+      {
+        "q": "How do I open an XRechnung without special software?",
+        "a": "Choose the XML file above. TabKlar shows seller, buyer, lines, totals and payment readably and can print it — in your browser, with no upload."
+      },
+      {
+        "q": "Does a ZUGFeRD PDF work too?",
+        "a": "Yes. The embedded XML (factur-x.xml) is extracted on your PC and displayed. The visible PDF image is not checked; the XML is what counts."
+      },
+      {
+        "q": "Is viewing the same as validation?",
+        "a": "No. Viewing only makes the data readable. Use the free validator for EN 16931 and BR-DE rules."
+      }
+    ]
   }
 }

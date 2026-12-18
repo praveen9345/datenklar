@@ -58,6 +58,10 @@
     "thankYou": {
       "title": "Request Saved – Thank You | TabKlar",
       "description": "Your reference ID has been recorded locally. We normally reply to Team & Custom requests or invoice enquiries within two working days."
+    },
+    "einvoiceViewer": {
+      "title": "Open & View XRechnung – Free Viewer | TabKlar",
+      "description": "Open XRechnung XML and ZUGFeRD PDFs readably, print them and save as CSV/Excel — free, no upload, right on your PC."
     }
   }
 }

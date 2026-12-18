@@ -201,3 +201,9 @@
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
+
+@media print {
+  header, footer, .print\:hidden { display: none !important; }
+  body { background: #fff !important; }
+  #invoice-view { border: none !important; box-shadow: none !important; padding: 0 !important; }
+}

@@ -8,6 +8,7 @@ export type PublicRouteKey =
   | 'pdfToExcel'
   | 'reportAutomation'
   | 'einvoiceValidator'
+  | 'einvoiceViewer'
   | 'workspace'
   | 'guides'
   | 'assessment'
@@ -41,6 +42,10 @@ export const ROUTE_MAP: Record<PublicRouteKey, Record<SupportedLocale, string>> 
   einvoiceValidator: {
     'de-DE': '/de/werkzeug/e-rechnung-pruefen',
     'en-GB': '/en/tool/e-invoice-validator',
+  },
+  einvoiceViewer: {
+    'de-DE': '/de/werkzeug/e-rechnung-anzeigen',
+    'en-GB': '/en/tool/e-invoice-viewer',
   },
   workspace: {
     'de-DE': '/de/werkzeug',

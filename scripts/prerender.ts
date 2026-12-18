@@ -34,6 +34,7 @@ import WorkspacePage from '../src/pages/WorkspacePage';
 import GuidesPage from '../src/pages/GuidesPage';
 import ArticlePage from '../src/pages/ArticlePage';
 import EInvoiceValidatorPage from '../src/pages/EInvoiceValidatorPage';
+import EInvoiceViewerPage from '../src/pages/EInvoiceViewerPage';
 
 function escapeHtmlAttr(val: string): string {
   return val
@@ -76,6 +77,7 @@ function SsrRouterTree() {
     routeEl('/de/monatsreport-automatisierung', 'de-DE', React.createElement(ServiceDetailPage, { locale: 'de-DE', serviceType: 'reportAutomation' })),
     routeEl('/de/werkzeug', 'de-DE', React.createElement(WorkspacePage, { locale: 'de-DE' })),
     routeEl('/de/werkzeug/e-rechnung-pruefen', 'de-DE', React.createElement(EInvoiceValidatorPage, { locale: 'de-DE' })),
+    routeEl('/de/werkzeug/e-rechnung-anzeigen', 'de-DE', React.createElement(EInvoiceViewerPage, { locale: 'de-DE' })),
     routeEl('/de/ratgeber', 'de-DE', React.createElement(GuidesPage, { locale: 'de-DE' })),
     routeEl('/de/ratgeber/:slug', 'de-DE', React.createElement(ArticlePage, { locale: 'de-DE' })),
     routeEl('/de/dateipruefung', 'de-DE', React.createElement(AssessmentWizardPage, { locale: 'de-DE' })),
@@ -92,6 +94,7 @@ function SsrRouterTree() {
     routeEl('/en/monthly-report-automation', 'en-GB', React.createElement(ServiceDetailPage, { locale: 'en-GB', serviceType: 'reportAutomation' })),
     routeEl('/en/workspace', 'en-GB', React.createElement(WorkspacePage, { locale: 'en-GB' })),
     routeEl('/en/tool/e-invoice-validator', 'en-GB', React.createElement(EInvoiceValidatorPage, { locale: 'en-GB' })),
+    routeEl('/en/tool/e-invoice-viewer', 'en-GB', React.createElement(EInvoiceViewerPage, { locale: 'en-GB' })),
     routeEl('/en/guides', 'en-GB', React.createElement(GuidesPage, { locale: 'en-GB' })),
     routeEl('/en/guides/:slug', 'en-GB', React.createElement(ArticlePage, { locale: 'en-GB' })),
     routeEl('/en/file-assessment', 'en-GB', React.createElement(AssessmentWizardPage, { locale: 'en-GB' })),
