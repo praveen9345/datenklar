@@ -24,7 +24,7 @@
       "description": "Combine recurring CSV and Excel exports with a saved setup, verify control totals, and build monthly reports without manual work."
     },
     "einvoiceValidator": {
-      "title": "Check XRechnung & EN 16931 E-Invoices on Your PC | TabKlar",
+      "title": "Check XRechnung & ZUGFeRD PDF on Your PC | TabKlar",
       "description": "Check XRechnung 3.0 and EN 16931 e-invoices (XML or ZUGFeRD/Factur-X PDF) on your PC against the official rules — every error explained, no upload."
     },
     "workspace": {

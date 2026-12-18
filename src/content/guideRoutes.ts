@@ -744,6 +744,57 @@ export const GUIDE_ROUTES: readonly GuideRouteEntry[] = [
       "de-DE": "Praxisbeispiel: Die Exportvorlage schreibt jede optionale Zeile ins XML, auch ohne Inhalt — die Rechnung ist formal vollständig, scheitert aber an R008.",
       "en-GB": "Real-world case: the export template writes every optional line into the XML, even without content — the invoice is formally complete but fails R008."
     }
+  },
+  {
+    "id": "e-rechnung-pflicht-fristen",
+    "slugs": {
+      "de-DE": "e-rechnung-pflicht-fristen-2025-2027-2028",
+      "en-GB": "germany-e-invoice-mandate-deadlines"
+    },
+    "updatedIso": "2026-12-18",
+    "readingMinutes": 5,
+    "titles": {
+      "de-DE": "E-Rechnungspflicht in Deutschland: Fristen 2025, 2027 und 2028 einfach erklärt",
+      "en-GB": "Germany E-Invoice Mandate: The 2025, 2027 and 2028 Deadlines Explained"
+    },
+    "excerpts": {
+      "de-DE": "Seit dem 1. Januar 2025 muss jedes Unternehmen in Deutschland E-Rechnungen empfangen können. Für den Versand gelten zwei weitere Stichtage: 2027 für größere Unternehmen, 2028 für alle.",
+      "en-GB": "Since 1 January 2025 every business in Germany must be able to receive e-invoices. Two more deadlines follow for issuing them: 2027 for larger businesses, 2028 for everyone."
+    }
+  },
+  {
+    "id": "xrechnung-oeffnen-anzeigen",
+    "slugs": {
+      "de-DE": "xrechnung-oeffnen-und-anzeigen-xml-lesbar-machen",
+      "en-GB": "open-and-view-xrechnung-xml-readable"
+    },
+    "updatedIso": "2026-12-18",
+    "readingMinutes": 4,
+    "titles": {
+      "de-DE": "XRechnung öffnen und anzeigen: So machen Sie die XML-Datei lesbar",
+      "en-GB": "Open and View an XRechnung: How to Make the XML File Readable"
+    },
+    "excerpts": {
+      "de-DE": "Eine XRechnung ist keine PDF-Seite, sondern strukturierte XML. Welche Wege sie lesbar machen – und was die lokale TabKlar-Vorschau kann und nicht kann.",
+      "en-GB": "An XRechnung is structured XML, not a PDF page: ways to read it, and TabKlar preview limits."
+    }
+  },
+  {
+    "id": "zugferd-pdf-pruefen",
+    "slugs": {
+      "de-DE": "zugferd-pdf-pruefen-eingebettete-xml-validieren",
+      "en-GB": "validate-zugferd-factur-x-pdf-embedded-xml"
+    },
+    "updatedIso": "2026-12-18",
+    "readingMinutes": 5,
+    "titles": {
+      "de-DE": "ZUGFeRD-PDF prüfen: Eingebettete factur-x.xml extrahieren und validieren",
+      "en-GB": "Validate a ZUGFeRD / Factur-X PDF: Extract and Check the Embedded factur-x.xml"
+    },
+    "excerpts": {
+      "de-DE": "So prüfen Sie Profil, Regeln und Abweichungen zum sichtbaren Beleg — lokal im Browser, auch im Stapel.",
+      "en-GB": "Check the profile, rules and any mismatch with the visible page — locally, in batches too."
+    }
   }
 ];
 

@@ -12,7 +12,7 @@
       "description": "Vier Werkzeuge für KMU direkt auf Ihrem PC: CSV/DATEV-Dateien aufräumen, PDF-Tabellen in Excel übernehmen, Monatsberichte erstellen und E-Rechnungen prüfen."
     },
     "excelCleanup": {
-      "title": "Excel & CSV bereinigen mit Prüfprotokoll | TabKlar",
+      "title": "DATEV-CSV & Excel bereinigen mit Prüfprotokoll | TabKlar",
       "description": "DATEV-, Shop- und Bank-CSVs im Browser aufräumen: Zahlen- und Datumsformate vereinheitlichen, doppelte Zeilen finden und Summen auf den Cent abgleichen."
     },
     "pdfToExcel": {
@@ -20,12 +20,12 @@
       "description": "Textbasierte und gescannte PDFs auf Ihrem PC in strukturierte Excel-Tabellen übernehmen. Unsichere Werte werden markiert und Summen nachgerechnet."
     },
     "reportAutomation": {
-      "title": "Excel-Monatsbericht automatisieren | TabKlar",
+      "title": "Monatsreport & Excel-Monatsbericht automatisieren | TabKlar",
       "description": "Wiederkehrende CSV- und Excel-Exporte mit einer gespeicherten Vorlage verbinden, Summen prüfen und Monatsberichte ohne Kopieren erstellen."
     },
     "einvoiceValidator": {
-      "title": "XRechnung & EN 16931 lokal im Browser prüfen | TabKlar",
-      "description": "XRechnung und EN 16931 auf Ihrem PC prüfen – jeder Fehler verständlich erklärt, ohne Upload und ohne Konto."
+      "title": "XRechnung & ZUGFeRD-PDF lokal prüfen | TabKlar",
+      "description": "XRechnung (UBL/CII) und ZUGFeRD-PDF auf Ihrem PC prüfen – EN 16931 & BR-DE-Fehler verständlich erklärt, ohne Upload und ohne Konto."
     },
     "workspace": {
       "title": "Browser-Werkzeug: Excel, CSV, PDF & E-Rechnung | TabKlar",
