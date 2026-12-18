@@ -130,7 +130,7 @@ export function Layout({ locale, children }: LayoutProps) {
 
           {/* Zone 3: Language switcher + single Primary CTA */}
           <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
-            <div className="hidden sm:block">
+            <div>
               <LanguageSwitcher locale={locale} variant="header" />
             </div>
             <Link

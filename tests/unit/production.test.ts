@@ -21,7 +21,7 @@ describe('Netlify Static Production: Domain, Sitemap & Hreflang', () => {
 
   it('builds localized sitemap XML with symmetric de-DE/en-GB hreflang links including workspace and excluding thankYou', () => {
     const origin = 'https://tabklar.de';
-    const xml = buildLocalizedSitemapXml(origin, '2026-11-27');
+    const xml = buildLocalizedSitemapXml(origin);
     const validation = validateHreflangAndCanonical(origin, xml);
 
     expect(validation.valid).toBe(true);
@@ -33,7 +33,7 @@ describe('Netlify Static Production: Domain, Sitemap & Hreflang', () => {
     expect(xml).toContain('<loc>https://tabklar.de/en/tool/e-invoice-validator</loc>');
     expect(xml).toContain('<loc>https://tabklar.de/en/workspace</loc>');
     expect(xml).toContain('<loc>https://tabklar.de/de/werkzeug/</loc>');
-    expect(xml).toContain('hreflang="en-GB" href="https://tabklar.de/en/pdf-to-excel"');
+    expect(xml).toContain('hreflang="en" href="https://tabklar.de/en/pdf-to-excel"');
     expect(xml).toContain('hreflang="x-default" href="https://tabklar.de/de/pdf-in-excel"');
     expect(xml).not.toContain('/admin');
     expect(xml).not.toContain('/danke');
@@ -82,7 +82,9 @@ describe('Netlify Static Production: Readiness, Netlify Drop Files & Mollie Conf
     expect(redirects).not.toContain('301!'); // Netlify force syntax is not valid on Cloudflare Pages
     expect(redirects).not.toContain('/de /de.html');
     expect(redirects).not.toContain(':splat');
-    expect(redirects).toContain('/* /index.html 200');
+    expect(redirects).not.toContain('/* /index.html 200'); // no soft-404 catch-all
+    expect(redirects).toContain('/ /de/ 301');
+    expect(fs.existsSync(path.join(root, 'public/404.html'))).toBe(true);
     const headers = fs.readFileSync(path.join(root, 'public/_headers'), 'utf-8');
     expect(headers).toContain('Strict-Transport-Security');
     expect(headers).toContain('X-Content-Type-Options: nosniff');

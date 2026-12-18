@@ -1,19 +1,19 @@
 {
   "siteName": "TabKlar",
   "serviceName": "TabKlar – Structured Excel, CSV, PDF and E-Invoice Browser Tools",
-  "serviceDescription": "Local browser tools for SMEs: automated Excel & CSV cleanup, PDF-to-Excel with arithmetic proof, monthly report automation and deterministic XRechnung / EN 16931 XML validation.",
+  "serviceDescription": "Browser tools for small businesses: Excel & CSV cleanup, PDF to Excel with totals checks, monthly reports and XRechnung / EN 16931 e-invoice checking with fixed rules — no upload.",
   "pages": {
     "home": {
-      "title": "TabKlar – Clean Excel, PDF & E-Invoices Locally",
-      "description": "Clean Excel & CSV (100k rows), extract 250 PDF pages, merge reports & check XRechnung/EN 16931 XML free (€0) in browser — 100% local GDPR execution."
+      "title": "TabKlar – Clean Excel, PDF & E-Invoices on Your PC",
+      "description": "Clean messy Excel, turn PDFs into tables and check e-invoices — free in your browser, no upload, no account. Your files stay on your PC."
     },
     "services": {
       "title": "Solutions: Excel, PDF, Reports & E-Invoices | TabKlar",
-      "description": "Explore four client-side SME tools: deterministic CSV/DATEV cleanup, PDF-to-Excel extraction, automated monthly reporting and XRechnung XML validation."
+      "description": "Four browser tools for small businesses: CSV/DATEV cleanup, PDF to Excel, monthly reports and XRechnung e-invoice checking — no upload."
     },
     "excelCleanup": {
       "title": "Excel & CSV Cleanup with Change Log | TabKlar",
-      "description": "Standardise EU/UK dates and decimals, isolate duplicates, prevent formula injection, and verify cent-accurate control totals directly in your browser."
+      "description": "Clean Excel and CSV files in your browser: standardise EU/UK dates and decimals, find duplicate rows, and verify control totals to the cent."
     },
     "pdfToExcel": {
       "title": "PDF Table to Excel with Validation | TabKlar",
@@ -21,15 +21,15 @@
     },
     "reportAutomation": {
       "title": "Monthly Excel Report Automation | TabKlar",
-      "description": "Combine recurring CSV and Excel exports with portable JSON recipes, verify control totals, and build refreshable monthly reports without manual work."
+      "description": "Combine recurring CSV and Excel exports with a saved setup, verify control totals, and build monthly reports without manual work."
     },
     "einvoiceValidator": {
-      "title": "Validate XRechnung & EN 16931 XML Locally | TabKlar",
-      "description": "Validate XRechnung 3.0 & EN 16931 XML (UBL 2.1 & CII D16B) deterministically against XSD, Schematron and decimal math locally in browser — zero uploads."
+      "title": "Check XRechnung & EN 16931 E-Invoices on Your PC | TabKlar",
+      "description": "Check XRechnung 3.0 and EN 16931 e-invoices (XML or ZUGFeRD/Factur-X PDF) on your PC against the official rules — every error explained, no upload."
     },
     "workspace": {
-      "title": "Free Browser Workspace: Excel, PDF & E-Invoices | TabKlar",
-      "description": "Run Excel cleanup (100k rows), PDF-to-Excel OCR (250 pages), monthly consolidation & XRechnung XML validation free (€0) right inside your browser."
+      "title": "Free Browser Tools: Excel, PDF & E-Invoices | TabKlar",
+      "description": "Excel cleanup (100,000 rows), PDF to Excel (250 pages), monthly reports and XRechnung checking — free during launch phase, in your browser."
     },
     "guides": {
       "title": "Guides: EU CSVs, PDF, XRechnung & GDPR | TabKlar",
@@ -37,11 +37,11 @@
     },
     "assessment": {
       "title": "Free Team Setup & Custom Request | TabKlar",
-      "description": "Request a Team & Custom setup (€0 Launch Promo vs reg. €29/mo incl. 5 seats & XRechnung onboarding) or request a tailored workbook by email."
+      "description": "Request a team setup (free during launch phase; regularly Team €29/month incl. 5 seats and e-invoice onboarding) or a tailored Excel report by email."
     },
     "pricing": {
-      "title": "Pricing & €0 Free Launch Offer | TabKlar",
-      "description": "Temporary €0 Launch Promo: unlock all four Pro tools (100k rows, 250 PDF pages, 50-XML e-invoice batch) free — regular Pro €5/mo & Team €29/mo plans noted."
+      "title": "Pricing — Free During Launch Phase | TabKlar",
+      "description": "Free during launch phase: all four tools with Pro limits for €0. Later Free stays free, Pro €5/month, Team €29/month — cancel monthly."
     },
     "example": {
       "title": "Before-and-After & E-Invoice Examples | TabKlar",
@@ -49,7 +49,7 @@
     },
     "privacy": {
       "title": "Privacy Policy & Deletion Schedule | TabKlar",
-      "description": "Details on zero-upload local browser execution, sample anonymisation, 14-day retention schedules, and GDPR privacy-by-design across TabKlar."
+      "description": "How TabKlar protects your files: no-upload processing in your browser, sample anonymisation, 14-day deletion schedule and an anonymous usage counter."
     },
     "terms": {
       "title": "Terms Notice & Scope Boundaries | TabKlar",

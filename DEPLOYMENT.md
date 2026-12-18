@@ -28,7 +28,6 @@ Never place secret keys in `VITE_*` variables — everything in `dist/` is stati
    VITE_PRODUCTION_DOMAIN=https://your-domain.de LEGAL_REVIEW_CONFIRMED=true npm run build
    ```
 3. Drag and drop the generated `dist/` folder into [Netlify Drop](https://app.netlify.com/drop).
-4. Verify `dist/` includes `index.html`, `_redirects`, `_headers`, `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`, pre-rendered `de/` & `en/` route directories, and `assets/`.
 
 ### Option B — Git-Connected Netlify Site
 1. Connect your repository to Netlify; `netlify.toml` configures `command = "npm run build"` and `publish = "dist"`.
@@ -56,7 +55,7 @@ Never place secret keys in `VITE_*` variables — everything in `dist/` is stati
 
 - **DNS & HTTPS**: Point apex/subdomain DNS records to Netlify and enable Netlify's managed TLS certificate (`Force HTTPS`).
 - **Headers (`public/_headers`)**: Applies `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, and `X-Permitted-Cross-Domain-Policies: none`.
-- **SPA Routing (`public/_redirects` + `netlify.toml`)**: Routes unknown paths cleanly to `/index.html` (`200`) while serving `sitemap.xml`, `robots.txt`, `llms.txt`, and `llms-full.txt` directly.
+- **SPA Routing (`public/_redirects` + `netlify.toml`)**: Unknown paths return a real 404 (`public/404.html`, noindex); every real route is prerendered. `/` 301-redirects to `/de/`. `sitemap.xml`, `robots.txt` and `llms.txt` are served directly.
 - **Pre-deploy Checks**:
   ```bash
   npm run check:i18n
@@ -106,14 +105,16 @@ While the free launch promo is active, everyone keeps Pro limits regardless.
 - Build: `VITE_PRODUCTION_DOMAIN=https://tabklar.com bun run build` -> `dist/` (188 files, ~49 MB, largest file ~10 MB; within Pages free limits).
 - Deploy WITHOUT GitHub connection (saves build credits): dashboard Pages > Create > Upload assets, or `npx wrangler pages deploy dist --project-name tabklar`. `wrangler.toml` carries project name + output dir; `functions/` deploys automatically with wrangler (dashboard drag-drop of dist alone does NOT include functions — use wrangler or `wrangler pages deploy` from repo root).
 - Functions: `functions/api/verify-license.js` (env `LICENSE_SIGNING_SECRET`, fail-closed 503 without it), `functions/api/assessment.js` (forwards to Google Apps Script; returns 501 + client mailto fallback until the updated `scripts/google-apps-script/Code.gs` with the `assessment` handler is pasted + redeployed in Apps Script).
-- `_redirects`/`_headers` in `public/` are Pages-compatible (no Netlify `!` force syntax). Pages serves directory indexes (`/de/`) and extensionless leaf pages (`/de/preise`) natively; SPA fallback `/* /index.html 200` only catches unmatched paths.
+- `_redirects`/`_headers` in `public/` are Pages-compatible (no Netlify `!` force syntax). Pages serves directory indexes (`/de/`) and extensionless leaf pages (`/de/preise`) natively; No SPA catch-all (soft-404 removed 2026-12-18); unmatched paths serve `404.html` with HTTP 404.
 - DNS switch (Spaceship, only after test-URL verification): copy ALL records incl. Google Search Console TXT verification, point apex + www to the Pages project, keep Netlify 3-7 days as rollback, resubmit sitemap in Search Console + Bing, IndexNow ping.
 
 ## IndexNow
 
 - Key file: `public/e28b9ead635aaee5d684d63c6685fbcd.txt` (key is public
   by design; served at https://tabklar.com/e28b9ead635aaee5d684d63c6685fbcd.txt).
-- After every production deploy run `npm run submit:indexnow`
-  (reads key from the public key file, submits all sitemap URLs to
-  api.indexnow.org for Bing/Yandex/etc.). Only submit after the key file
-  is live, otherwise IndexNow rejects with 403.
+- After a production deploy, submit ONLY new/changed/deleted URLs:
+  `npm run submit:indexnow -- /de/ratgeber/<slug> /en/guides/<slug>`
+  (or `--file urls.txt`). Never resubmit the full sitemap — the script
+  refuses a full-list submission unless `--allow-full` is passed after a
+  migration/redesign. Only submit after the key file is live, otherwise
+  IndexNow rejects with 403.

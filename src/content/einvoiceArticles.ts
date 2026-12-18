@@ -1665,7 +1665,7 @@ export const EINVOICE_GUIDE_ARTICLES: readonly GuideArticle[] = [
         faqs: [
           {
             q: 'Kostet die 50-XML-Stapelprüfung oder der HTML-/JSON-Bericht aktuell Geld?',
-            a: 'Während der aktuellen 0-€-Start-Aktion sind auch große Dateien bis 10.000 Positionen, Stapel bis 50 XMLs und die Einzel-Prüfnachweise kostenlos direkt im Browser freigeschaltet.',
+            a: 'Während der aktuellen Startphase (kostenlos) sind auch große Dateien bis 10.000 Positionen, Stapel bis 50 XMLs und die Einzel-Prüfnachweise kostenlos direkt im Browser freigeschaltet.',
           },
           {
             q: 'Ersetzt das Prüfprotokoll die GoBD-Archivierung der Original-XML?',
@@ -1786,7 +1786,7 @@ export const EINVOICE_GUIDE_ARTICLES: readonly GuideArticle[] = [
           },
           {
             q: 'Are 50-file batches unlocked during the current launch promo?',
-            a: 'Yes. The temporary €0 Launch Offer unlocks up to 50 XMLs per batch queue, 10,000 lines per invoice and JSON/HTML evidence downloads free without sign-up.',
+            a: 'Yes. The temporary Free during launch phase unlocks up to 50 XMLs per batch queue, 10,000 lines per invoice and JSON/HTML evidence downloads free without sign-up.',
           },
         ],
         referencesHeading: 'Regulatory & Technical Sources',

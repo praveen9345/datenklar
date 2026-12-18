@@ -1,10 +1,10 @@
 {
-  "title": "Custom Setup & Team Request",
-  "subtitle": "Need a Pro or Team key by invoice, a tailored recurring workbook, or a custom Power Query handover? Outline your workflow on one compact page.",
+  "title": "Request a team setup — no obligation",
+  "subtitle": "8 short steps, about 3 minutes. No file needed — the tools themselves work without this form. Reply within 2 working days.",
   "workspaceShortcut": {
     "title": "Want to clean or convert a file right now?",
-    "description": "You don't need to submit a request to use TabKlar — all three automated tools run instantly in your browser.",
-    "cta": "Open Browser Workspace"
+    "description": "You do not need this form to use the tools — all four tools run right on your PC.",
+    "cta": "Start free — choose a file"
   },
   "localProgressSaved": "Your progress is saved locally in this browser. Switching language keeps your answers intact.",
   "stepProgress": "Step {{current}} of {{total}}",
@@ -65,7 +65,7 @@
     "fileCountLabel": "Number of files per cycle",
     "pageCountLabel": "Approximate page count (for PDFs)",
     "rowCountLabel": "Approximate total row count",
-    "layoutCountLabel": "Number of distinct layouts or templates",
+    "layoutCountLabel": "How many different file layouts are there?",
     "flags": {
       "repeatingStructure": "The file structure repeats consistently across cycles",
       "repeatingColumns": "Column headers remain consistent",
@@ -75,13 +75,13 @@
       "isPasswordProtected": "File is password-protected",
       "multiPageTables": "Tables continue across multiple pages",
       "irregularLayout": "Irregular or nested layout",
-      "sourceTotalsAvailable": "Suitable source control totals are available",
+      "sourceTotalsAvailable": "I have a control total (total before = total after) to check against",
       "containsPersonalData": "Personal data is included in the source files",
       "canAnonymiseSample": "I can anonymise the sample before sharing",
       "hasLegacyMacros": "Existing workbook contains legacy macros (VBA)",
       "hasExternalDbLinks": "External database links exist",
       "crossFileMatching": "Cross-file matching is required",
-      "unclearDuplicateRules": "Duplicate rules are not yet clearly defined",
+      "unclearDuplicateRules": "It is not yet clear when a row counts as a duplicate",
       "reconstructFormulas": "Existing formulas need to be reconstructed",
       "unpredictableFormatChanges": "Source format changes unpredictably",
       "subjectiveInterpretation": "Essential fields require subjective interpretation"
@@ -97,9 +97,9 @@
       "power_query_workbook": "Refreshable Excel workbook (Power Query)"
     },
     "requiredColumnsLabel": "Required output columns (comma-separated, optional)",
-    "kpiNamesLabel": "Up to five required KPIs",
-    "kpiPlaceholder": "KPI {{index}}",
-    "addKpi": "Add another KPI",
+    "kpiNamesLabel": "Which totals do you need? (up to five)",
+    "kpiPlaceholder": "Total {{index}}",
+    "addKpi": "Add another total",
     "desiredChartsLabel": "Desired charts (optional)",
     "sourceSystemsCountLabel": "Number of source systems involved",
     "toolsHeading": "Existing tools & requirements",
@@ -108,7 +108,7 @@
     "existingPowerBi": "Existing use of Power BI",
     "otherToolsLabel": "Other existing tools or systems (optional)",
     "advancedFlags": {
-      "clearOutputRequirements": "Output requirements and KPIs can be specified clearly",
+      "clearOutputRequirements": "The result and totals I need can be described clearly",
       "repeatableBusinessRules": "Cleanup and mapping rules are repeatable",
       "sourceFieldsChangeMonthly": "Source fields change monthly",
       "manualCorrectionsRequired": "Current output relies on manual adjustments",
@@ -145,19 +145,19 @@
     "heading": "Optional sample upload",
     "optionalNotice": "This step is optional. You can submit your assessment request without uploading a file.",
     "disabledBanner": "If required, you will receive a secure transfer method after submitting your request.",
-    "disabledDetails": "Files are not uploaded to any server through this enquiry form. You can process sample files locally in our browser Workspace or share an anonymised sample via a secure link if requested later.",
+    "disabledDetails": "Files are not uploaded through this form. You can try sample files in the tools on your PC, or share an anonymised sample via a secure link if we ask later.",
     "allowedInfo": "Allowed formats when uploads are enabled: .xlsx, .xls, .csv, .pdf (max 10 MB; macro-enabled files such as .xlsm, archives and password-protected files are rejected).",
     "selectFileLabel": "Select sample file (optional)",
     "retentionPreview": "Proposed deletion date if a file is provided: {{date}}"
   },
   "step7": {
     "heading": "Contact details",
-    "submitButton": "Submit non-binding file assessment",
+    "submitButton": "Send request (no obligation)",
     "submitting": "Validating and saving your request…"
   },
   "step8": {
-    "heading": "Preliminary technical assessment",
-    "disclaimer": "This is a non-binding preliminary technical assessment, not a binding quotation.",
+    "heading": "Your result",
+    "disclaimer": "This is a first, non-binding assessment — not a binding quote.",
     "labels": {
       "selectedService": "Selected service",
       "frequency": "Process frequency",
@@ -195,7 +195,7 @@
       "low_exceptional_layouts": "Low number of layout variations",
       "handwriting_detected": "Handwriting present",
       "frequent_layout_changes": "Frequent or unpredictable layout changes",
-      "undefined_kpis_or_output": "Undefined KPIs or target output",
+      "undefined_kpis_or_output": "Totals or target result not yet defined",
       "many_data_sources": "Many distinct source files or systems",
       "row_by_row_judgement": "Row-by-row human judgement required",
       "unclear_source_ownership": "Unclear ownership of source data",
@@ -226,7 +226,7 @@
       "personal_data_anonymisation_unclear": "Personal data with unclear anonymisation",
       "subjective_field_interpretation": "Essential fields require subjective interpretation",
       "multiple_sources": "Multiple source systems involved",
-      "over_5_kpis": "More than five KPIs requested",
+      "over_5_kpis": "More than five totals requested",
       "monthly_changing_fields": "Source fields change monthly",
       "manual_corrections_dependency": "Output depends on manual corrections",
       "live_api_required": "Direct live API access requested (outside starter scope)",
@@ -242,17 +242,17 @@
       "describe_target_output": "Clarify desired target report structure",
       "clarify_control_totals": "Confirm which source control totals exist",
       "clarify_primary_goal": "Clarify primary goal (cleanup, PDF or monthly report)",
-      "list_required_kpis": "List the required KPIs",
+      "list_required_kpis": "List the totals you need",
       "provide_anonymised_sample_file": "Provide an anonymised sample file for binding confirmation"
     },
     "nextSteps": {
-      "schedule_scope_review_with_anonymised_sample": "Individual feasibility review using an anonymised sample file and clear exception boundaries.",
+      "schedule_scope_review_with_anonymised_sample": "Individual feasibility review using an anonymised sample file and clear check-list boundaries.",
       "send_anonymised_sample_for_fixed_quote": "Submit your request and provide an anonymised sample when requested to receive a fixed-price quotation."
     }
   },
   "thankYou": {
     "heading": "Request sent",
-    "confirmation": "Thank you. Your request has been sent under reference {{projectId}} to gratis.webseite26@gmail.com. You will normally receive a response within two working days regarding feasibility and any additional information required.",
+    "confirmation": "Thank you. Your request has been sent under reference {{projectId}}. Reply from: gratis.webseite26@gmail.com (please do not mark it as spam). You will normally receive a response within two working days.",
     "detailsHeading": "Summary of your enquiry",
     "referenceLabel": "Reference ID",
     "languageLabel": "Communication language",

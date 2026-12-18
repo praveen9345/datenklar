@@ -4,7 +4,7 @@ import fs from 'fs';
 import path from 'path';
 import { defineConfig, loadEnv } from 'vite';
 import { normalizeOrigin } from './src/config/domain';
-import { buildLlmsFullTxt, buildLlmsTxt } from './src/i18n/llmsTxt';
+import { buildLlmsTxt } from './src/i18n/llmsTxt';
 import { buildLocalizedSitemapXml } from './src/i18n/sitemapAndHreflang';
 
 function escapeAttr(val: string): string {
@@ -134,8 +134,6 @@ function buildRobotsTxt(origin: string): string {
     'Disallow: /en/thank-you',
     '',
     `Sitemap: ${origin}/sitemap.xml`,
-    `# AI Context (DACH Primary / EU Secondary): ${origin}/llms.txt`,
-    `# Full AI Context: ${origin}/llms-full.txt`,
     '',
   ].join('\n');
 }
@@ -173,7 +171,7 @@ export default defineConfig(({ mode }) => {
       },
       react(),
       tailwindcss(),
-      // Serves localized sitemap.xml, robots.txt, llms.txt & llms-full.txt in dev and emits them into dist/
+      // Serves localized sitemap.xml, robots.txt, llms.txt in dev and emits them into dist/
       {
         name: 'netlify-static-export-assets',
         transformIndexHtml(html: string): string {
@@ -203,7 +201,6 @@ export default defineConfig(({ mode }) => {
               pathOnly === '/sitemap.xml' ||
               pathOnly === '/robots.txt' ||
               pathOnly === '/llms.txt' ||
-              pathOnly === '/llms-full.txt' ||
               (indexNowKey && /^[A-Za-z0-9-]{8,128}$/.test(indexNowKey) && pathOnly === `/${indexNowKey}.txt`)
             ) {
               const host = typeof req.headers?.host === 'string' ? req.headers.host : '127.0.0.1:3000';
@@ -229,12 +226,6 @@ export default defineConfig(({ mode }) => {
                 res.end(buildLlmsTxt(origin));
                 return;
               }
-              if (pathOnly === '/llms-full.txt') {
-                res.statusCode = 200;
-                res.setHeader('Content-Type', 'text/plain; charset=utf-8');
-                res.end(buildLlmsFullTxt(origin));
-                return;
-              }
               if (indexNowKey && pathOnly === `/${indexNowKey}.txt`) {
                 res.statusCode = 200;
                 res.setHeader('Content-Type', 'text/plain; charset=utf-8');
@@ -254,7 +245,6 @@ export default defineConfig(({ mode }) => {
             fs.writeFileSync(path.join(distDir, 'sitemap.xml'), buildLocalizedSitemapXml(buildOrigin), 'utf-8');
             fs.writeFileSync(path.join(distDir, 'robots.txt'), buildRobotsTxt(buildOrigin), 'utf-8');
             fs.writeFileSync(path.join(distDir, 'llms.txt'), buildLlmsTxt(buildOrigin), 'utf-8');
-            fs.writeFileSync(path.join(distDir, 'llms-full.txt'), buildLlmsFullTxt(buildOrigin), 'utf-8');
             if (indexNowKey && /^[A-Za-z0-9-]{8,128}$/.test(indexNowKey)) {
               fs.writeFileSync(path.join(distDir, `${indexNowKey}.txt`), indexNowKey, 'utf-8');
             }

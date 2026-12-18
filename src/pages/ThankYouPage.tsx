@@ -77,7 +77,7 @@ export default function ThankYouPage({ locale }: ThankYouPageProps) {
               to={ROUTE_MAP.workspace[locale]}
               className="inline-flex items-center gap-2 rounded-xl bg-blue-700 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-800 shadow-xs"
             >
-              <span>{locale === 'de-DE' ? 'Datenwerkzeug öffnen' : 'Open browser workspace'}</span>
+              <span>{locale === 'de-DE' ? 'Werkzeuge öffnen' : 'Start free — choose a file'}</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link

@@ -130,7 +130,7 @@
     }
   },
   "arithmetic": {
-    "heading": "Exakte dezimale Summen- & Rechenprüfung (decimal.js)",
+    "heading": "Summen- & Rechenprüfung (auf den Cent genau)",
     "intro": "Alle Beträge werden exakt im Dezimalsystem (ohne Gleitkomma-Ungenauigkeit) gegen EN-16931-Toleranzen abgeglichen.",
     "noChecks": "Keine Rechenprüfungen für dieses Dokument ermittelt.",
     "caption": "Ergebnisse der exakten dezimalen Rechenprüfung",
@@ -147,14 +147,14 @@
   },
   "privacyTab": {
     "heading": "Nachweisbare lokale Verarbeitung ohne Datenabfluss",
-    "lead": "TabKlar führt jede XML-Sicherheitsprüfung, XSD-Validierung und Schematron-Transformation isoliert in einem Web Worker auf Ihrem Gerät aus.",
+    "lead": "TabKlar prüft Ihre E-Rechnung mit festen Regeln direkt auf Ihrem Gerät – Ihre Dateien bleiben auf Ihrem PC. (Technische Details: XSD- und Schematron-Regelwerke.)",
     "checks": [
       "Keine Übertragung von XML-Bytes, Dateinamen oder Rechnungsinhalten an einen Server",
       "Kein Schreiben von Rechnungsdaten in localStorage, sessionStorage, Cookies, IndexedDB oder Service-Worker-Caches",
       "Kein Schreiben vertraulicher Rechnungsfelder in Browser-Konsole oder Telemetrie",
-      "Nach Abschluss wird der ArrayBuffer im Worker genullt; über 'Sitzungsdaten löschen' wird die gesamte Sitzung aus dem RAM entfernt"
+      "Nach Abschluss werden die Daten aus dem Arbeitsspeicher entfernt; über 'Sitzungsdaten löschen' leeren Sie die Sitzung sofort"
     ],
-    "deleteNotice": "Mit 'Sitzungsdaten löschen' beenden Sie den Web Worker, verwerfen alle Objekt-URLs und leeren den Speicher dieser Sitzung sofort."
+    "deleteNotice": "Mit 'Sitzungsdaten löschen' leeren Sie den Speicher dieser Sitzung sofort."
   },
   "stages": {
     "file_gate": "1/10 Sicherheits- & Dateiprüfung…",
@@ -172,7 +172,7 @@
   "licensing": {
     "limitTitle": "Pro-Pass-Funktion (regulär 5 € / Monat)",
     "limitLinesMsg": "Diese Rechnung enthält {{actual}} Positionen. Im kostenlosen Tarif sind bis zu {{limit}} Positionen enthalten.",
-    "limitBatchFilesMsg": "Sie haben {{actual}} Dateien gewählt. Die lokale Stapelprüfung bis 50 XML-Dateien gehört zum Pro-Pass (Kostenlos: {{limit}} Datei).",
+    "limitBatchFilesMsg": "Sie haben {{actual}} Dateien gewählt. Bis zu 50 Dateien auf einmal gehören zu Pro (Free: {{limit}} Datei).",
     "limitEvidenceReportsMsg": "Der Export von JSON-/HTML-Prüfnachweisen und die Druckansicht stehen mit dem Pro-Pass (oder einem Team-Schlüssel) bereit.",
     "limitCorrectionGuidesMsg": "Die schrittweisen deutsch-/englischsprachigen Korrektur-Leitfäden zu jeder Regel-ID gehören zum Pro-Pass.",
     "unlockCta": "Pro-Pass ansehen (5 € / Monat)",

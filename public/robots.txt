@@ -119,5 +119,3 @@ Disallow: /de/danke
 Disallow: /en/thank-you
 
 Sitemap: https://tabklar.com/sitemap.xml
-# AI Context: https://tabklar.com/llms.txt
-# Full AI Context: https://tabklar.com/llms-full.txt

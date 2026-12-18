@@ -250,7 +250,7 @@ export default function AssessmentWizardPage({ locale }: AssessmentWizardPagePro
               <p className="text-xs font-bold text-blue-800">
                 {t(`pricing:plans.${requestedPlanId}.name`)} ·{' '}
                 {FREE_LAUNCH_PROMO_ACTIVE
-                  ? `${t('pricing:plans.free.price')} (${locale === 'de-DE' ? 'Start-Aktion, regulär ' : 'Launch Promo, reg. '}${t(`pricing:plans.${requestedPlanId}.price`)})`
+                  ? `${t('pricing:plans.free.price')} (${locale === 'de-DE' ? 'Startphase, regulär ' : 'launch phase, reg. '}${t(`pricing:plans.${requestedPlanId}.price`)})`
                   : t(`pricing:plans.${requestedPlanId}.price`)}
               </p>
             )}

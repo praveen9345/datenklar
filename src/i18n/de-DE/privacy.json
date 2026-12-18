@@ -1,15 +1,15 @@
 {
   "title": "Datenschutzhinweise & Löschkonzept",
-  "editorWarning": "Rechtstexte, Übersetzungen und Betreiberangaben müssen vor Veröffentlichung fachlich geprüft werden.",
+  "editorWarning": "Rechtstexte und Betreiberangaben werden laufend geprüft und ergänzt.",
   "lead": "Vertrauliche Bearbeitung nach klaren Regeln: sparsame Datenabfrage, eingeschränkter Zugriff und festes Löschdatum.",
   "sections": [
     {
-      "heading": "1. Verantwortliche Stelle (Entwurfsplatzhalter)",
-      "body": "Verantwortlich für die Datenverarbeitung im Sinne der Datenschutzgrundsätze ist der benannte Betreiber der Plattform. Die vollständigen Betreiber- und Kontaktangaben werden vor dem Produktivstart hinterlegt."
+      "heading": "1. Verantwortliche Stelle",
+      "body": "Verantwortlich für die Datenverarbeitung ist der Betreiber dieser Website. Die vollständigen Betreiber- und Kontaktangaben werden hier ergänzt."
     },
     {
-      "heading": "2. Lokale Verarbeitung im Browser (Kein Datei-Upload)",
-      "body": "Die Werkzeuge zur Excel-/CSV-Bereinigung, PDF-Extraktion und Monatskonsolidierung laufen vollständig lokal in Ihrem Browser. Ihre Dateien verlassen zu keinem Zeitpunkt Ihr Endgerät und werden weder an eigene Server noch an Dritte übertragen."
+      "heading": "2. Verarbeitung in Ihrem Browser (kein Datei-Upload)",
+      "body": "Alle vier Werkzeuge – Excel-/CSV-Bereinigung, PDF in Excel, Monatsberichte und E-Rechnungsprüfung – laufen vollständig in Ihrem Browser. Ihre Dateien bleiben auf Ihrem PC und werden weder an unsere Server noch an Dritte übertragen."
     },
     {
       "heading": "3. Zweckbindung und Ausschluss von KI-Training",

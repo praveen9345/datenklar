@@ -1,19 +1,19 @@
 {
   "hero": {
-    "headline": "Excel-Berichte bereinigen, PDFs auslesen & XRechnungen lokal prüfen",
-    "supporting": "Bringen Sie Excel- und CSV-Dateien in Ordnung, lesen Sie PDF-Tabellen aus, bündeln Sie Monatsberichte und prüfen Sie XRechnung-/EN-16931-XML. Alles läuft lokal im Browser.",
-    "primaryCta": "Datenwerkzeug jetzt öffnen",
+    "headline": "Excel aufräumen, PDF-Tabellen übernehmen, E-Rechnungen prüfen – direkt auf Ihrem PC",
+    "supporting": "Für Shops, Buchhaltung und kleine Teams: Datei auswählen, Ergebnis herunterladen. Ihre Dateien verlassen Ihren Computer nicht. Kostenlos, ohne Konto.",
+    "primaryCta": "Kostenlos starten – Datei auswählen",
     "secondaryCta": "Live-Beispiel ansehen",
     "customCta": "Team-Vorlage anfragen",
-    "promoTag": "0 € Start-Aktion",
-    "promoDetail": "Volle Pro-Limits gratis (100k Zeilen, 250 PDF-Seiten & 50-XML-Stapel) · Ohne Upload",
-    "trustLine": "100 % lokal im Browser · Keine Server-Uploads · Alle Pro-Funktionen aktuell 0 €",
+    "promoTag": "In der Startphase kostenlos",
+    "promoDetail": "In der Startphase kostenlos: alle Pro-Funktionen für 0 € – ohne Konto, ohne Karte (bis 100.000 Zeilen, 250 PDF-Seiten, 10.000 E-Rechnungs-Positionen, 50 E-Rechnungen auf einmal)",
+    "trustLine": "Dateien bleiben auf Ihrem PC · Kein Upload · Keine Anmeldung",
     "flowLabel": "Vorher → Nachher direkt im Browser",
     "flowSteps": [
-      "Excel / CSV / PDF / XML lokal ablegen",
-      "Regelbasiert prüfen & bereinigen",
-      "Ausnahmen, Fehler-IDs & Summen ansehen",
-      "Saubere Mappe oder Nachweis laden"
+      "Datei auswählen (Excel, CSV, PDF oder E-Rechnung)",
+      "TabKlar prüft und sortiert automatisch",
+      "Unklare Zeilen und Summen prüfen",
+      "Saubere Excel-Datei herunterladen"
     ],
     "quickTools": {
       "cleanup": {
@@ -41,35 +41,35 @@
       "Vermischte Datums- und Kommaformate von Hand korrigieren",
       "Pivot-Tabellen und Summen jeden Monat neu prüfen"
     ],
-    "result": "Mit TabKlar: Quelldateien lokal in den Browser ziehen, Kontrollsummen prüfen und fertige Excel-Mappe herunterladen."
+    "result": "Mit TabKlar: Dateien auf Ihrem PC auswählen, Kontrollsummen prüfen (Summe vorher = Summe nachher, auf den Cent) und die fertige Excel-Datei herunterladen."
   },
   "servicesSection": {
     "heading": "Vier automatisierte Werkzeuge – sofort im Browser nutzbar",
-    "subtitle": "Alle vier Kernfunktionen laufen direkt lokal auf Ihrem Gerät – ohne Datei-Upload, ohne Konto und ohne Wartezeit.",
+    "subtitle": "Alle vier Werkzeuge laufen direkt auf Ihrem PC – ohne Datei-Upload, ohne Konto und ohne Wartezeit.",
     "cards": {
       "excelCleanup": {
         "title": "Excel- und CSV-Bereinigung",
-        "text": "Erkennt Trennzeichen automatisch, normiert Datumsformate (DE/EN/ISO) sowie Beträge auf den Cent genau, isoliert Duplikate und erzeugt eine saubere Prüfliste.",
+        "text": "Erkennt Trennzeichen automatisch, vereinheitlicht Datumsformate (DE/EN/ISO) und Beträge auf den Cent genau, findet doppelte Zeilen und erstellt eine Prüfliste mit Zeilen, die Sie kurz prüfen sollten.",
         "tag": "XLSX · CSV · TXT",
-        "cta": "Im Werkzeug starten"
+        "cta": "Excel bereinigen starten"
       },
       "pdfToExcel": {
         "title": "PDF in Excel",
-        "text": "Überträgt Tabellen aus digitalen PDFs per präziser Koordinaten-Erkennung oder optional per lokaler Texterkennung (OCR) direkt in Ihrem Browser.",
-        "tag": "Digital-PDF · Lokal-OCR",
-        "cta": "Im Werkzeug starten"
+        "text": "Überträgt Tabellen aus digitalen PDFs in Excel – auf Wunsch auch aus Scans per Texterkennung (OCR) direkt auf Ihrem PC.",
+        "tag": "Digital-PDF · OCR auf Ihrem PC",
+        "cta": "PDF-Umwandlung starten"
       },
       "reportAutomation": {
         "badge": "Kernfunktion",
-        "title": "Monatsbericht-Automatisierung",
-        "text": "Führt mehrere monatliche CSV- und Excel-Exporte per Berichtsrezept zusammen und berechnet Brutto-, Retouren- und Nettoumsätze samt SUMME-Formeln.",
-        "tag": "Mehrdatei · Rezepte",
-        "cta": "Im Werkzeug starten"
+        "title": "Monatsberichte erstellen",
+        "text": "Führt mehrere monatliche CSV- und Excel-Exporte mit einer gespeicherten Vorlage zusammen (einmal einstellen, jeden Monat wiederverwenden) und berechnet Brutto-, Retouren- und Nettoumsätze samt SUMME-Formeln.",
+        "tag": "Mehrere Dateien · Vorlagen",
+        "cta": "Monatsbericht starten"
       }
     }
   },
   "howItWorks": {
-    "heading": "So funktioniert es in vier einfachen Schritten",
+    "heading": "So funktioniert es in fünf einfachen Schritten",
     "anonymiseNote": "Ihre Dateien bleiben auf Ihrem Rechner. Starten Sie sofort mit einem Klick.",
     "steps": [
       {
@@ -85,17 +85,17 @@
       {
         "step": "03",
         "title": "Unklare Zeilen & Summen prüfen",
-        "description": "Unklare Werte landen sichtbar in einer Prüfliste. Jede Summe wird auf den Cent genau geprüft."
+        "description": "Unklare Werte landen sichtbar in einer Prüfliste – Zeilen, die Sie kurz prüfen sollten. Jede Summe wird auf den Cent genau geprüft."
       },
       {
         "step": "04",
         "title": "Saubere Excel-Datei laden",
-        "description": "Laden Sie eine fertige Excel-Mappe (.xlsx) oder sichere CSV mit allen Prüfergebnissen herunter."
+        "description": "Laden Sie eine fertige Excel-Datei (.xlsx) oder sichere CSV mit allen Prüfergebnissen herunter."
       },
       {
         "step": "05",
         "title": "Vorlage speichern & nutzen",
-        "description": "Speichern Sie Ihre Spalten-Regeln als Datei (.json), damit jeder Monatsabschluss gleich läuft."
+        "description": "Speichern Sie Ihre Spalten-Regeln als Vorlage, damit jeder Monatsabschluss gleich läuft."
       }
     ]
   },
@@ -109,23 +109,23 @@
       },
       {
         "title": "Cent-genaue Kontrollsummen",
-        "text": "Quellsumme, geprüfte Ausgabesumme und zurückgestellte Ausnahmen werden automatisch auf den Cent genau abgeglichen."
+        "text": "Kontrollsumme heißt: Summe vorher = Summe nachher, auf den Cent. Quellsumme, geprüfte Ausgabesumme und zurückgestellte Zeilen werden automatisch abgeglichen."
       },
       {
         "title": "Separate Prüfliste statt Datenverlust",
-        "text": "Fehlende IDs, ungültige E-Mails oder Formatkonflikte landen in einer eigenen Prüfliste und lassen sich direkt auflösen."
+        "text": "Fehlende IDs, ungültige E-Mails oder Formatkonflikte landen in einer eigenen Prüfliste – Zeilen, die Sie kurz prüfen sollten – und lassen sich direkt klären."
       },
       {
-        "title": "100 % lokale Verarbeitung im Browser",
-        "text": "Alle Berechnungen laufen lokal in Ihrem Browser direkt auf Ihrem Gerät – ohne Server-Uploads, Tracking-Cookies oder KI-Training."
+        "title": "Ihre Dateien bleiben auf Ihrem PC",
+        "text": "Alle Berechnungen laufen in Ihrem Browser direkt auf Ihrem Gerät – ohne Server-Uploads, Tracking-Cookies oder KI-Training. Nur ein anonymer Zähler ohne Dateiinhalte wird gesendet (siehe Datenschutz)."
       },
       {
-        "title": "Wiederverwendbare Berichtsrezepte",
-        "text": "Speichern Sie Ihre Gruppierungs- und Zuordnungsregeln als JSON-Rezept für identische Monatsabschlüsse."
+        "title": "Gespeicherte Vorlagen für jeden Monat",
+        "text": "Speichern Sie Ihre Gruppierungs- und Zuordnungsregeln als gespeicherte Vorlage – einmal einstellen, jeden Monat wiederverwenden."
       },
       {
         "title": "Formelsicherer Excel- & CSV-Export",
-        "text": "Schützt vor CSV-Formel-Injection und erzeugt strukturierte Excel-Mappen mit Live-SUMME-Formeln."
+        "text": "Schützt vor CSV-Formel-Injection und erzeugt strukturierte Excel-Dateien mit Live-SUMME-Formeln."
       }
     ]
   },
@@ -133,16 +133,16 @@
     "heading": "Sicher im Browser – Ihre Dateien bleiben auf Ihrem PC",
     "lead": "Ihre Firmen-, Rechnungs- und Kundendaten bleiben auf Ihrem Rechner und gehen an keinen fremden Server.",
     "points": [
-      "Excel-, CSV-, PDF- und XRechnung-XML-Prüfung läuft zu 100 % lokal auf Ihrem Gerät",
+      "Excel-, CSV-, PDF- und E-Rechnungsprüfung läuft vollständig auf Ihrem Gerät",
       "Kein Upload auf fremde Server, keine Tracking-Cookies und kein KI-Training",
-      "Gespeicherte Vorlagen (.json) und Prüfergebnisse bleiben unter Ihrer Kontrolle"
+      "Gespeicherte Vorlagen und Prüfergebnisse bleiben unter Ihrer Kontrolle"
     ],
     "linkText": "Mehr zum Datenschutz lesen"
   },
   "finalCta": {
     "heading": "Testen Sie Ihre eigenen Dateien direkt kostenlos im Browser.",
-    "text": "Bereinigen Sie bis zu 100.000 Zeilen, lesen Sie 250 PDF-Seiten aus, bündeln Sie Monatsberichte und prüfen Sie XRechnung-XML direkt am PC. Kostenlos und ohne Anmeldung.",
-    "button": "Datenwerkzeug öffnen",
+    "text": "In der Startphase kostenlos: bis zu 100.000 Zeilen bereinigen, 250 PDF-Seiten auslesen, Monatsberichte aus beliebig vielen Dateien erstellen und E-Rechnungen bis 10.000 Positionen (50 auf einmal) prüfen – direkt am PC, ohne Anmeldung.",
+    "button": "Kostenlos starten – Datei auswählen",
     "secondaryButton": "Tarife vergleichen"
   }
 }

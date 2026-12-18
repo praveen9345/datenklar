@@ -19,7 +19,7 @@
   "fictionalDisclaimer": "The figures are for demonstration purposes only. Actual results depend on the individual process.",
   "needsConfirmation": "Needs confirmation",
   "verifiedState": "Verified",
-  "exceptionState": "Exception list",
+  "exceptionState": "Check list",
   "warningState": "Review note",
   "serviceArea": "Online service across Germany and the EU by agreement",
   "disclaimerNoAdvice": "No tax, legal or accounting advice.",
@@ -47,7 +47,7 @@
       "4": "Good",
       "5": "Very helpful"
     },
-    "toolLabel": "Workspace tool",
+    "toolLabel": "Tool",
     "tools": {
       "cleanup": "Excel & CSV Cleanup",
       "pdf": "PDF to Excel",

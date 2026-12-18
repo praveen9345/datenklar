@@ -1,12 +1,12 @@
 {
-  "title": "TabKlar Werkzeug – Automatisierte Datenaufbereitung im Browser",
-  "subtitle": "Bereinigen Sie Tabellen, lesen Sie PDF-Tabellen aus, bündeln Sie Monatsberichte und prüfen Sie XRechnung-XML direkt am PC. Nichts verlässt Ihr Gerät.",
-  "privacyNotice": "100 % lokal im Browser: Kein Datei-Upload und keine KI.",
+  "title": "TabKlar Werkzeuge – Excel, PDF, Monatsberichte & E-Rechnungen",
+  "subtitle": "Tabellen aufräumen, PDF-Tabellen übernehmen, Monatsberichte erstellen und E-Rechnungen prüfen – direkt am PC. Ihre Dateien verlassen Ihr Gerät nicht.",
+  "privacyNotice": "Ihre Dateien bleiben auf Ihrem PC: kein Datei-Upload, keine KI. Nur ein anonymer Zähler ohne Dateiinhalte wird gesendet (siehe Datenschutz).",
   "tabs": {
     "cleanup": "1. Excel & CSV bereinigen",
     "pdf": "2. PDF in Excel",
-    "report": "3. Monatsbericht automatisieren",
-    "einvoice": "4. E-Rechnung prüfen (XML)"
+    "report": "3. Monatsbericht erstellen",
+    "einvoice": "4. E-Rechnung prüfen"
   },
   "common": {
     "loadSample": "Mit Beispieldaten testen",
@@ -16,11 +16,11 @@
     "processing": "Daten werden im Browser verarbeitet…",
     "rowsLabel": "Zeilen",
     "verifiedLabel": "Geprüfte Zeilen",
-    "exceptionsLabel": "Prüfliste (Ausnahmen)",
+    "exceptionsLabel": "Prüfliste (Zeilen zum Prüfen)",
     "datesNormalisedLabel": "Daten vereinheitlicht",
     "amountsNormalisedLabel": "Beträge vereinheitlicht",
-    "duplicatesLabel": "Duplikate isoliert",
-    "controlTotalTitle": "Kontrollsummen-Abgleich (Cent-genau)",
+    "duplicatesLabel": "Doppelte Zeilen gefunden",
+    "controlTotalTitle": "Kontrollsummen-Abgleich (Summe vorher = Summe nachher)",
     "sourceTotal": "Quellsumme (eindeutig)",
     "outputTotal": "Ausgabesumme (geprüft)",
     "excludedTotal": "Zurückgestellt (Prüfliste)",
@@ -30,14 +30,14 @@
     "statusVerified": "Geprüft",
     "statusNeedsConfirmation": "Bestätigung erforderlich",
     "emptyPrompt": "Wählen Sie eine Datei am PC aus oder testen Sie mit Beispieldaten.",
-    "fileTooLarge": "Die Datei überschreitet das Browser-Limit für eine zügige Verarbeitung ({{maxMb}} MB).",
+    "fileTooLarge": "Die Datei ist zu groß für die Verarbeitung im Browser (Limit {{maxMb}} MB). Bitte teilen Sie die Datei oder entfernen Sie nicht benötigte Blätter.",
     "unsupportedFormat": "Nicht unterstütztes Dateiformat. Bitte wählen Sie eine .xlsx- oder .csv-Datei (bei PDFs nur .pdf).",
     "truncatedWarning": "Hinweis: Für flüssiges Arbeiten im Browser wurden maximal 100.000 Zeilen eingelesen."
   },
   "cleanup": {
-    "heading": "Automatisierte Excel- & CSV-Bereinigung",
+    "heading": "Excel- und CSV-Dateien aufräumen",
     "description": "Erkennt Trennzeichen (; , Tab), Datums- und Betragsformate automatisch. Fängt Duplikate ab und prüft jede Summe.",
-    "dedupeLabel": "Duplikat-Schlüssel",
+    "dedupeLabel": "Wann gilt eine Zeile als doppelt?",
     "dedupeModes": {
       "order_date_amount": "Bestell-Nr. + Datum + Betrag",
       "order_id_only": "Nur Bestell-Nr."
@@ -60,15 +60,15 @@
     "sheetLabel": "Tabellenblatt",
     "datevDetected": "DATEV-Metadatenzeile (EXTF/DTVF) automatisch übersprungen",
     "extraColumnsNotice": "{{count}} zusätzliche Originalspalte(n) werden beim Export ab Spalte M beibehalten",
-    "batchDialectTitle": "Sammelauflösung nach erkanntem Spaltenformat",
+    "batchDialectTitle": "Alle unklaren Daten/Beträge auf einmal klären",
     "batchApplyDdMm": "TT/MM/JJJJ auf offene Daten anwenden",
     "batchApplyMmDd": "MM/TT/JJJJ auf offene Daten anwenden",
     "batchApplyDeNum": "Deutsches Zahlenformat (1.250,50) auf offene Beträge",
     "batchApplyEnNum": "ENG/US Zahlenformat (1,250.50) auf offene Beträge",
     "mixedCurrencyNotice": "Mehrere Währungen erkannt – Aufschlüsselung nach Währung erfolgt in der Arbeitsmappe",
     "cleanTab": "Geprüfte Datensätze",
-    "exceptionsTab": "Ausnahmen direkt auflösen",
-    "noExceptions": "Keine offenen Ausnahmen. Alle Datensätze haben alle Prüfregeln bestanden.",
+    "exceptionsTab": "Unklare Zeilen klären",
+    "noExceptions": "Keine unklaren Zeilen. Alle Datensätze haben alle Prüfregeln bestanden.",
     "resolveDatePrompt": "Datum wählen:",
     "resolveAmountPrompt": "Betrag wählen:",
     "confirmRow": "Als geprüft übernehmen",
@@ -84,7 +84,7 @@
     }
   },
   "pdf": {
-    "heading": "Automatisierte PDF-zu-Excel-Extraktion",
+    "heading": "PDF-Tabelle in Excel übernehmen",
     "description": "Holt Tabellen aus digitalen PDFs sauber heraus. Liest auf Wunsch auch gescannte Seiten (Deutsch & Englisch) lokal im Browser.",
     "selectPdfHeading": "PDF-Kontoauszug oder Rechnung hier ablegen",
     "selectPdf": "PDF-Datei auswählen (.pdf)",
@@ -108,20 +108,20 @@
     "modeUserGrid": "Benutzer-Raster"
   },
   "report": {
-    "heading": "Automatisierte Monatsbericht-Konsolidierung",
+    "heading": "Monatsbericht aus mehreren Dateien erstellen",
     "description": "Führt mehrere Monats-Exporte (.csv / .xlsx) nach einer Vorlage zusammen. Erzeugt Umsatz-Summen und echte SUMME-Formeln.",
     "selectMultipleHeading": "Mehrere Monats-Exporte (.csv / .xlsx) hier ablegen",
     "selectMultiple": "Mehrere CSV/XLSX-Dateien auswählen",
     "loadNordlichtSample": "Beispiel laden (Nordlicht 3 Exporte)",
-    "groupByLabel": "Gruppierung für KPI-Übersicht",
+    "groupByLabel": "Gruppierung für die Übersicht",
     "groupByOptions": {
       "sku": "Nach Artikel-ID (SKU)",
       "category": "Nach Kategorie",
       "sourceFile": "Nach Quelldatei",
       "month": "Nach Monat (JJJJ-MM)"
     },
-    "importRecipe": "Berichtsrezept (.json) laden",
-    "exportRecipe": "Berichtsrezept (.json) speichern",
+    "importRecipe": "Vorlage (.json) laden",
+    "exportRecipe": "Vorlage (.json) speichern",
     "filesLoaded": "Geladene Quelldateien",
     "schemaOk": "Alle Pflichtspalten erkannt",
     "schemaIssue": "Fehlende Pflichtspalten in {{file}}: {{fields}}",
@@ -138,9 +138,9 @@
   },
   "licensing": {
     "freeBadge": "Kostenlos · bis 1.000 Zeilen / 5 PDF-Seiten",
-    "promoBadge": "Bis 100.000 Zeilen & 250 PDF-Seiten frei",
-    "proBadge": "Pro-Pass aktiv · Unbegrenzt",
-    "teamBadge": "Team-Pass aktiv · Unbegrenzt",
+    "promoBadge": "In der Startphase kostenlos · bis 100.000 Zeilen & 250 PDF-Seiten",
+    "proBadge": "Pro-Pass aktiv · bis 100.000 Zeilen",
+    "teamBadge": "Team-Pass aktiv · bis 100.000 Zeilen",
     "activatePrompt": "Pro-Schlüssel eingeben",
     "limitTitle": "Kostenlos-Limit erreicht – mit dem Pro-Pass (5 € / Monat) sofort freischalten",
     "limitRowsMsg": "Ihre Datei enthält {{actual}} Zeilen. Im kostenlosen Tarif sind bis zu {{limit}} Zeilen enthalten.",

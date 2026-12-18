@@ -651,7 +651,7 @@ export default function WorkspacePage({ locale }: WorkspacePageProps) {
               ) : isProActive ? (
                 <p className="text-xs font-semibold text-slate-700">
                   <strong className="font-extrabold text-red-700 mr-1.5">
-                    {isDe ? '0 € Start-Aktion:' : '€0 Launch Offer:'}
+                    {isDe ? 'In der Startphase kostenlos:' : 'Free during launch phase:'}
                   </strong>
                   <span>{t('workspace:licensing.promoBadge')}</span>
                 </p>
@@ -678,7 +678,7 @@ export default function WorkspacePage({ locale }: WorkspacePageProps) {
           </div>
 
           {/* Segmented Workbench Tool Switcher (3 Worker Tabs + Direct 4th E-Invoice Engine Link) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 rounded-xl border border-slate-200 bg-white p-1.5 shadow-xs">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2 rounded-xl border border-slate-200 bg-white p-1.5 shadow-xs">
             <div role="tablist" aria-label={t('workspace:title')} className="contents">
               {tabItems.map((tab) => {
                 const selected = activeTab === tab.id;

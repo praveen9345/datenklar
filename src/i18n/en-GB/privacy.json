@@ -4,28 +4,28 @@
   "lead": "Confidential handling under clear rules: minimal data collection, restricted access and an agreed deletion date.",
   "sections": [
     {
-      "heading": "1. Data controller (draft placeholder)",
-      "body": "The entity responsible for processing is the designated operator of this platform. Complete statutory contact and operator details must be populated and reviewed before live operation. Note: this English page is provided for bilingual parity and is not an independent legal translation until professionally reviewed."
+      "heading": "1. Data controller",
+      "body": "The operator of this website is responsible for data processing. The full operator and contact details will be shown in the legal notice."
     },
     {
-      "heading": "2. Data minimisation and sample anonymisation",
-      "body": "Please remove or anonymise unnecessary personal data (such as names, email addresses, bank account numbers or personnel IDs) before sharing any sample file. Submit only the minimum extract required for feasibility assessment."
+      "heading": "2. Local processing in your browser (no file upload)",
+      "body": "All four tools — Excel/CSV cleanup, PDF to Excel, monthly reports and e-invoice checking — run entirely in your browser. Your files never leave your device and are not sent to our servers or to third parties."
     },
     {
-      "heading": "3. Purpose limitation and AI training exclusion",
-      "body": "Enquiry details and sample files are used exclusively to assess feasibility and deliver the agreed data-preparation service. Customer files are never used to train public AI models and are never reused across unrelated engagements."
+      "heading": "3. Purpose limitation and no AI training",
+      "body": "Your files are never used to train AI models and are never sent to language models. If you voluntarily send a team or invoice enquiry, please anonymise any sample extracts first and send only the columns that are needed."
     },
     {
       "heading": "4. Retention period and deletion schedule",
-      "body": "Files are processed according to the agreed deletion schedule. A default retention deadline of 14 days is calculated upon submission. Early deletion can be requested at any time, and deletion events are recorded in an audit log without retaining deleted file contents."
+      "body": "Voluntary project enquiries are kept under our deletion schedule, normally for 14 days. You can ask for earlier deletion at any time. Deletions are logged without keeping the deleted file contents."
     },
     {
-      "heading": "5. Restricted access and subprocessors",
-      "body": "Project access is restricted strictly to authorised personnel. Processing locations, hosting providers and any subprocessors are disclosed transparently prior to production use."
+      "heading": "5. Restricted access and processors",
+      "body": "When you use the tools in your browser, your files are not processed on outside servers. For optional team enquiries or custom setup projects, storage locations and any processors are disclosed transparently before you commission anything."
     },
     {
       "heading": "6. Cookies, anonymised usage counter & voluntary feedback",
-      "body": "This application uses no advertising pixels, no behavioural profiling, and no marketing cookies. Your language preference and optional feedback prompt cooldown stay strictly in your browser. After a successful export or a completed e-invoice validation, a strictly anonymised usage counter is transmitted to Google Apps Script (Google) as processor. It contains only the tool type, the action (e.g. export format or validation), the language, a coarse size bucket (row/page range), a flag indicating whether a sample file was used, the timestamp and the website origin — never filenames, file contents, cell values or personal data; no cookies are set and no user profiles are created. Feedback you explicitly submit is likewise transmitted via Google Apps Script (Google). Project enquiries submitted through the assessment form are transmitted via Cloudflare (hosting provider of this website) to Google Apps Script (Google) as processor and stored in the operator's Google Sheet; they are not sent to any other external form service."
+      "body": "No advertising pixels, no behaviour tracking and no marketing cookies. Your language choice and the feedback reminder stay in your browser. After a successful export or a completed e-invoice validation, a strictly anonymised usage counter is transmitted to Google Apps Script (Google) as processor. It contains only the tool type, the action (e.g. export format or validation), the language, a coarse size bucket (row/page range), a flag indicating whether a sample file was used, the timestamp and the website origin — never filenames, file contents, cell values or personal data; no cookies are set and no user profiles are created. Feedback you explicitly submit is likewise transmitted via Google Apps Script (Google). Project enquiries submitted through the assessment form are transmitted via Cloudflare (hosting provider of this website) to Google Apps Script (Google) as processor and stored in the operator's Google Sheet; they are not sent to any other external form service."
     }
   ]
 }

@@ -39,7 +39,7 @@ describe('Bilingual Integration Tests', () => {
     const companyInput = screen.getByLabelText(/Unternehmen \/ Organisation/i) as HTMLInputElement;
     fireEvent.change(companyInput, { target: { value: 'Bauer Logistik GmbH' } });
 
-    const switchToEn = screen.getAllByRole('button', { name: /Zu Englisch wechseln/i })[0];
+    const switchToEn = screen.getAllByRole('link', { name: /Zu Englisch wechseln/i })[0];
     fireEvent.click(switchToEn);
 
     const enPdfOption = (await screen.findByLabelText(/Transfer a PDF table to Excel/i)) as HTMLInputElement;
@@ -50,7 +50,7 @@ describe('Bilingual Integration Tests', () => {
 
   it('shows localized validation errors in English when privacy checkboxes are missing', async () => {
     renderAtRoute('/en/file-assessment');
-    const submitBtn = await screen.findByRole('button', { name: /Submit non-binding file assessment/i });
+    const submitBtn = await screen.findByRole('button', { name: /Send request \(no obligation\)/i });
     fireEvent.click(submitBtn);
 
     expect(await screen.findByText(/Please review the highlighted fields/i)).toBeInTheDocument();
@@ -68,22 +68,18 @@ describe('Bilingual Integration Tests', () => {
 
   it('sets localized metadata, canonical, hreflang, and JSON-LD structured data', async () => {
     renderAtRoute('/en/pdf-to-excel');
-    await screen.findByRole('heading', { level: 1, name: /PDF to Excel with Validation Checks/i });
+    await screen.findByRole('heading', { level: 1, name: /Turn a PDF table into Excel/i });
 
     await waitFor(() => {
       expect(document.documentElement.lang).toBe('en-GB');
       expect(document.title).toContain('PDF Table to Excel');
-      const deAlt = document.head.querySelector('link[hreflang="de-DE"]') as HTMLLinkElement | null;
-      const atAlt = document.head.querySelector('link[hreflang="de-AT"]') as HTMLLinkElement | null;
-      const chAlt = document.head.querySelector('link[hreflang="de-CH"]') as HTMLLinkElement | null;
+      const deAlt = document.head.querySelector('link[hreflang="de"]') as HTMLLinkElement | null;
       const enGenericAlt = document.head.querySelector('link[hreflang="en"]') as HTMLLinkElement | null;
-      const enAlt = document.head.querySelector('link[hreflang="en-GB"]') as HTMLLinkElement | null;
+      const enAlt = document.head.querySelector('link[hreflang="x-default"]') as HTMLLinkElement | null;
       const canonical = document.head.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
       expect(deAlt?.href).toContain('/de/pdf-in-excel');
-      expect(atAlt?.href).toContain('/de/pdf-in-excel');
-      expect(chAlt?.href).toContain('/de/pdf-in-excel');
       expect(enGenericAlt?.href).toContain('/en/pdf-to-excel');
-      expect(enAlt?.href).toContain('/en/pdf-to-excel');
+      expect(enAlt?.href).toContain('/de/pdf-in-excel');
       expect(canonical?.href).toContain('/en/pdf-to-excel');
       const ldScripts = document.head.querySelectorAll('script[data-tabklar-ld="true"]');
       expect(ldScripts.length).toBeGreaterThanOrEqual(2);
@@ -92,7 +88,7 @@ describe('Bilingual Integration Tests', () => {
 
   it('renders temporary 0 EUR launch promo with strikethrough regular prices, switches monthly/annual, and activates server-verified Pro license cleanly across DE/EN', async () => {
     const { container } = renderAtRoute('/de/preise');
-    expect(await screen.findByRole('heading', { level: 1, name: /Klare, faire Preise|Start-Aktion/i })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: /Klare, faire Preise|Startphase/i })).toBeInTheDocument();
     expect(document.body.textContent).toContain('0 €');
     expect(document.body.textContent).toContain('5 €');
     expect(document.body.textContent).toContain('29 €');
@@ -116,9 +112,9 @@ describe('Bilingual Integration Tests', () => {
 
     expect(await screen.findByText(/Pro-Pass auf diesem Gerät aktiv/i)).toBeInTheDocument();
 
-    const switchToEn = screen.getAllByRole('button', { name: /Zu Englisch wechseln/i })[0];
+    const switchToEn = screen.getAllByRole('link', { name: /Zu Englisch wechseln/i })[0];
     fireEvent.click(switchToEn);
-    expect(await screen.findByRole('heading', { level: 1, name: /Transparent, Fair Pricing|Launch Offer/i })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: /Transparent, Fair Pricing|launch phase/i })).toBeInTheDocument();
     expect(document.body.textContent).toContain('€0');
     expect(document.body.textContent).toContain('€5');
     expect(document.body.textContent).toContain('€29');
@@ -130,7 +126,7 @@ describe('Bilingual Integration Tests', () => {
     expect(
       await screen.findByRole('heading', {
         level: 1,
-        name: /Excel-Berichte bereinigen|Clean spreadsheets/i,
+        name: /Excel aufräumen|Clean messy Excel/i,
       })
     ).toBeInTheDocument();
     expect(
@@ -145,7 +141,7 @@ describe('Bilingual Integration Tests', () => {
     fireEvent.click(automationOption);
     expect(automationOption.checked).toBe(true);
 
-    const switchToEn = screen.getAllByRole('button', { name: /Zu Englisch wechseln/i })[0];
+    const switchToEn = screen.getAllByRole('link', { name: /Zu Englisch wechseln/i })[0];
     fireEvent.click(switchToEn);
 
     const enAutomationOption = (await screen.findByLabelText(/Automate a recurring monthly report/i)) as HTMLInputElement;
@@ -155,7 +151,7 @@ describe('Bilingual Integration Tests', () => {
   it('renders English privacy page cleanly without German strings and redirects removed /en/legal-notice route', async () => {
     const privacyView = renderAtRoute('/en/privacy');
     expect(await screen.findByRole('heading', { level: 1, name: /Privacy Policy/i })).toBeInTheDocument();
-    expect(document.body.textContent).toContain('Publication blocked');
+    expect(document.body.textContent).toContain('Legal notice and operator details');
     expect(document.body.textContent).not.toContain('PLATZHALTER');
     privacyView.unmount();
 
@@ -163,7 +159,7 @@ describe('Bilingual Integration Tests', () => {
     expect(
       await screen.findByRole('heading', {
         level: 1,
-        name: /Clean spreadsheets|Excel-Berichte bereinigen/i,
+        name: /Clean messy Excel|Excel aufräumen/i,
       })
     ).toBeInTheDocument();
   });
@@ -177,7 +173,7 @@ describe('Bilingual Integration Tests', () => {
     );
 
     expect(document.body.textContent).toContain('€85,180.20');
-    expect(screen.getByText(/Amount reconciles; three records are in the exception list/i)).toBeInTheDocument();
+    expect(screen.getByText(/Amount reconciles; three records are in the check list/i)).toBeInTheDocument();
 
     const excludedInput = screen.getByLabelText(/Legitimately excluded amount/i);
     fireEvent.change(excludedInput, { target: { value: '249.98' } });
@@ -185,7 +181,7 @@ describe('Bilingual Integration Tests', () => {
 
     const toleranceInput = screen.getByLabelText(/Acceptable rounding tolerance/i);
     fireEvent.change(toleranceInput, { target: { value: '0.05' } });
-    expect(screen.getByText(/Amount reconciles; three records are in the exception list/i)).toBeInTheDocument();
+    expect(screen.getByText(/Amount reconciles; three records are in the check list/i)).toBeInTheDocument();
   });
 
   it('renders locale-appropriate affectedRows and currency formats in DataQualityPreview', async () => {
@@ -232,11 +228,11 @@ describe('Bilingual Integration Tests', () => {
         (n) => n.textContent || ''
       );
       expect(ldTexts.some((t) => t.includes('"TechArticle"'))).toBe(true);
-      expect(ldTexts.some((t) => t.includes('"HowTo"'))).toBe(true);
-      expect(ldTexts.some((t) => t.includes('"FAQPage"'))).toBe(true);
+      expect(ldTexts.some((t) => t.includes('"HowTo"'))).toBe(false);
+      expect(ldTexts.some((t) => t.includes('"FAQPage"'))).toBe(false);
     });
 
-    const switchToEn = screen.getAllByRole('button', { name: /Zu Englisch wechseln/i })[0];
+    const switchToEn = screen.getAllByRole('link', { name: /Zu Englisch wechseln/i })[0];
     fireEvent.click(switchToEn);
     expect(
       await screen.findByRole('heading', { level: 1, name: /How to Clean EU, UK & DATEV CSV Exports/i })
@@ -266,7 +262,7 @@ describe('Bilingual Integration Tests', () => {
     expect(screen.getAllByText(/1,190\.00/).length).toBeGreaterThanOrEqual(1);
 
     // Switch to redacted evidence JSON tab
-    fireEvent.click(screen.getByRole('tab', { name: /Evidence report/i }));
+    fireEvent.click(screen.getByRole('tab', { name: /Check report/i }));
     expect(screen.getAllByText(/"extractedValuesIncluded": false/).length).toBeGreaterThanOrEqual(1);
   });
 });

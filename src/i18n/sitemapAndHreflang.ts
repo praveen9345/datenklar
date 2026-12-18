@@ -12,28 +12,6 @@ export interface SitemapUrlEntry {
   en: string;
   xDefault: string;
   lastMod?: string;
-  changeFreq: 'weekly' | 'monthly';
-  priority: string;
-}
-
-function getRouteSeoHints(
-  key: PublicRouteKey,
-  locale: 'de-DE' | 'en-GB'
-): { changeFreq: 'weekly' | 'monthly'; priority: string } {
-  const isDe = locale === 'de-DE';
-  if (key === 'home' || key === 'workspace') {
-    return { changeFreq: 'weekly', priority: isDe ? '1.0' : '0.85' };
-  }
-  if (key === 'einvoiceValidator' || key === 'guides' || key === 'pricing' || key === 'services') {
-    return { changeFreq: 'weekly', priority: isDe ? '0.95' : key === 'einvoiceValidator' ? '0.85' : '0.80' };
-  }
-  if (key === 'excelCleanup' || key === 'pdfToExcel' || key === 'reportAutomation' || key === 'example') {
-    return { changeFreq: 'monthly', priority: isDe ? '0.90' : '0.75' };
-  }
-  if (key === 'privacy' || key === 'terms') {
-    return { changeFreq: 'monthly', priority: isDe ? '0.40' : '0.35' };
-  }
-  return { changeFreq: 'monthly', priority: isDe ? '0.75' : '0.65' };
 }
 
 export function getIndexableSitemapEntries(origin: string): SitemapUrlEntry[] {
@@ -52,7 +30,6 @@ export function getIndexableSitemapEntries(origin: string): SitemapUrlEntry[] {
       de,
       en,
       xDefault: de,
-      ...getRouteSeoHints(key, 'de-DE'),
     });
     enEntries.push({
       routeKey: key,
@@ -61,7 +38,6 @@ export function getIndexableSitemapEntries(origin: string): SitemapUrlEntry[] {
       de,
       en,
       xDefault: de,
-      ...getRouteSeoHints(key, 'en-GB'),
     });
   }
 
@@ -76,8 +52,6 @@ export function getIndexableSitemapEntries(origin: string): SitemapUrlEntry[] {
       en,
       xDefault: de,
       lastMod: articlePair.updatedIso,
-      changeFreq: 'monthly',
-      priority: '0.90',
     });
     enEntries.push({
       routeKey: `guide:${articlePair.id}`,
@@ -87,8 +61,6 @@ export function getIndexableSitemapEntries(origin: string): SitemapUrlEntry[] {
       en,
       xDefault: de,
       lastMod: articlePair.updatedIso,
-      changeFreq: 'monthly',
-      priority: '0.75',
     });
   }
 
@@ -96,23 +68,16 @@ export function getIndexableSitemapEntries(origin: string): SitemapUrlEntry[] {
   return [...deEntries, ...enEntries];
 }
 
-export function buildLocalizedSitemapXml(origin: string, lastModIso = new Date().toISOString().slice(0, 10)): string {
+export function buildLocalizedSitemapXml(origin: string): string {
   const entries = getIndexableSitemapEntries(origin);
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${entries
   .map(
     (entry) => `  <url>
-    <loc>${entry.loc}</loc>
-    <lastmod>${entry.lastMod ?? lastModIso}</lastmod>
-    <changefreq>${entry.changeFreq}</changefreq>
-    <priority>${entry.priority}</priority>
+    <loc>${entry.loc}</loc>${entry.lastMod ? `\n    <lastmod>${entry.lastMod}</lastmod>` : ''}
     <xhtml:link rel="alternate" hreflang="de" href="${entry.de}" />
-    <xhtml:link rel="alternate" hreflang="de-DE" href="${entry.de}" />
-    <xhtml:link rel="alternate" hreflang="de-AT" href="${entry.de}" />
-    <xhtml:link rel="alternate" hreflang="de-CH" href="${entry.de}" />
     <xhtml:link rel="alternate" hreflang="en" href="${entry.en}" />
-    <xhtml:link rel="alternate" hreflang="en-GB" href="${entry.en}" />
     <xhtml:link rel="alternate" hreflang="x-default" href="${entry.xDefault}" />
   </url>`
   )

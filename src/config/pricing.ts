@@ -12,7 +12,7 @@ export interface PlanDefinition {
 }
 
 /**
- * Temporary Launch Promotion: unlocks Pro limits (100,000 rows, 250 PDF pages, unlimited report files & .json recipes)
+ * Temporary launch phasetion: unlocks Pro limits (100,000 rows, 250 PDF pages, unlimited report files & .json recipes)
  * for every user at €0 while keeping regular Free/Pro/Team pricing definitions intact and reversible.
  */
 export const FREE_LAUNCH_PROMO_ACTIVE = true;

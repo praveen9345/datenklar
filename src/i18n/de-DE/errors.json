@@ -1,10 +1,10 @@
 {
   "unsupportedFileType": "Dieser Dateityp wird nicht unterstützt oder wurde aus Sicherheitsgründen abgelehnt.",
-  "fileTooLarge": "Die ausgewählte Datei überschreitet das zulässige Limit von {{maxMb}} MB.",
+  "fileTooLarge": "Die Datei ist zu groß (Limit {{maxMb}} MB). Bitte teilen Sie die Datei oder entfernen Sie nicht benötigte Blätter.",
   "uploadsDisabled": "Direkte Datei-Uploads sind derzeit deaktiviert. Nach Ihrer Anfrage erhalten Sie bei Bedarf einen sicheren Übertragungsweg.",
-  "serverUnavailable": "Der Server ist vorübergehend nicht erreichbar. Bitte versuchen Sie es in Kürze erneut.",
+  "serverUnavailable": "Der Server ist gerade nicht erreichbar. Bitte versuchen Sie es in Kürze erneut.",
   "rateLimitReached": "Zu viele Anfragen in kurzer Zeit. Bitte warten Sie einen Moment und versuchen Sie es erneut.",
-  "formValidationFailed": "Einige Angaben konnten nicht validiert werden. Bitte prüfen Sie die markierten Felder.",
+  "formValidationFailed": "Einige Angaben fehlen oder stimmen nicht. Bitte prüfen Sie die markierten Felder.",
   "authFailed": "Anmeldung fehlgeschlagen. Bitte prüfen Sie Ihre Zugangsdaten.",
   "sessionExpired": "Ihre Sitzung ist abgelaufen. Bitte melden Sie sich erneut an.",
   "requestNotFound": "Der angeforderte Vorgang wurde nicht gefunden.",

@@ -3,75 +3,75 @@
   "items": [
     {
       "q": "Which files can be processed in the browser?",
-      "a": "TabKlar processes Excel workbooks (.xlsx), CSV/text exports (.csv, .tsv, .txt), PDF documents (.pdf) and standalone e-invoice XML files (.xml: UBL 2.1 Invoice/CreditNote & UN/CEFACT CII D16B) locally in your browser. Macro-enabled files (.xlsm), executables and unsafe XML entities (DTD/XXE) are blocked."
+      "a": "Excel (.xlsx), CSV/text (.csv, .tsv, .txt), PDFs, and e-invoices as XML or ZUGFeRD/Factur-X PDF. Macro files and unsafe XML are blocked for security."
     },
     {
-      "q": "What does local XRechnung and EN 16931 e-invoice validation check?",
-      "a": "The validator checks standalone XML invoices deterministically inside a browser Web Worker against bundled XSD schemas (UBL 2.1 / CII D16B), CEN EN 16931 & XRechnung 3.0.2 Schematron rules, and exact decimal arithmetic via decimal.js. It provides technical pre-validation only—with zero legal, tax or acceptance guarantees."
+      "q": "What does the e-invoice check (XRechnung and EN 16931) actually check?",
+      "a": "TabKlar checks your e-invoice against the official XRechnung and EN 16931 rules and recalculates every total. This is a technical pre-check — not a guarantee the recipient will accept it."
     },
     {
       "q": "Are ZUGFeRD or Factur-X hybrid PDFs supported?",
-      "a": "Yes. The e-invoice validator accepts ZUGFeRD/Factur-X PDFs (.pdf) and extracts the embedded invoice XML (factur-x.xml, zugferd-invoice.xml or xrechnung.xml) locally in your browser, then validates it like an XML file. Plain PDFs without embedded XML are rejected with a clear notice."
+      "a": "Yes. Choose a ZUGFeRD/Factur-X PDF and TabKlar reads the e-invoice data inside it on your PC, then checks it like an XML file. Plain PDFs without e-invoice data are rejected with a clear notice."
     },
     {
       "q": "Does every PDF work?",
-      "a": "No. Digital text-based PDFs with clear tables extract with high precision via coordinate clustering. Scanned documents can use optional local browser OCR; handwriting or irregular nested layouts may require custom handling."
+      "a": "No — clear digital PDFs work best. Scanned documents can use text recognition (OCR) in your browser; handwriting or very irregular layouts may need a team setup."
     },
     {
       "q": "What happens to my files?",
-      "a": "All cleanup, PDF extraction, monthly consolidation and e-invoice checks run 100% locally inside your browser. Zero files leave your PC, and no invoice data is written to cookies, localStorage or logs."
+      "a": "Your files stay on your PC. All four tools — Excel/CSV cleanup, PDF to Excel, monthly reports and e-invoice checking — run in your browser, and no invoice data is written to cookies or logs. Only an anonymous counter with no file contents is sent (see Privacy)."
     },
     {
-      "q": "What is free forever and what does the Pro Pass unlock?",
-      "a": "During our €0 Launch Promotion, all Pro capabilities are unlocked automatically: up to 100,000 Excel rows, 250 PDF pages, unlimited reports, plus up to 10,000 e-invoice lines, 50-XML batch checks, JSON/HTML evidence reports & DE/EN correction guides. Regularly, Free covers 1,000 rows / 5 PDF pages / single XML up to 100 lines, Pro Pass is €5 / month and Team & Custom is €29 / month (with 5 seats & B2B onboarding)."
+      "q": "What is free during the launch phase, and what are the regular plans?",
+      "a": "Free during launch phase: every Pro feature is unlocked for €0 — up to 100,000 rows, 250 PDF pages, 10,000 e-invoice lines and 50 e-invoices at once, plus check reports you can save and fix-it guides. Regularly, Free covers 1,000 rows, 5 PDF pages and 1 e-invoice at a time up to 100 lines; Pro is €5/month and Team is €29/month (5 seats and onboarding)."
     },
     {
       "q": "Can scanned PDFs be processed?",
-      "a": "Scanned PDFs are processed directly in the browser using local text recognition (OCR) with automated confidence checks. Any values below threshold are automatically flagged for confirmation."
+      "a": "Yes. Scanned PDFs are read in your browser using text recognition (OCR). Values the tool is unsure about are flagged in the check list for you to confirm."
     },
     {
       "q": "Do I need Microsoft 365?",
-      "a": "Cleaned .xlsx and .csv exports open in any modern spreadsheet tool (Excel, LibreOffice Calc, Google Sheets). For tailored Power Query team templates, desktop Microsoft Excel (Microsoft 365 or Excel 2019/2021) is recommended."
+      "a": "No. Cleaned Excel and CSV files open in Excel, LibreOffice Calc or Google Sheets. Only tailored Power Query team templates need desktop Microsoft Excel."
     },
     {
       "q": "What happens if a column header changes in my export?",
-      "a": "Inside the Workspace, you can remap any detected column immediately and export your updated .json report recipe in one click."
+      "a": "In the tools, you can change any detected column straight away and save your updated setup for next month in one click."
     },
     {
       "q": "Can an existing Excel report template be adapted?",
-      "a": "Yes. Under Team & Custom, we review an anonymised template sample to map your existing KPIs and worksheets into a clean, repeatable setup."
+      "a": "Yes. With Team, we review an anonymised sample of your template and turn your totals and worksheets into a clean, repeatable setup."
     },
     {
       "q": "Does the service include accounting or tax advice?",
-      "a": "No. We provide technical data preparation and structural validation only. Tax, legal and accounting advice are excluded."
+      "a": "No. TabKlar prepares data and checks files technically. Tax, legal and accounting advice are not included."
     },
     {
       "q": "How quickly do you respond to team setup requests?",
-      "a": "After submitting a team or custom setup request, you will normally receive a response within two working days."
+      "a": "You will normally hear back within two working days of sending a team or custom setup request."
     },
     {
       "q": "Will my original files remain intact?",
-      "a": "Yes. Your original input is never modified, and you download a brand-new .xlsx workbook or formula-safe CSV complete with exceptions and control totals."
+      "a": "Yes. Your original file is never changed — you download a new Excel or CSV file with a check list and control totals."
     },
     {
       "q": "Are there minimum contract terms or hidden fees?",
-      "a": "No. The Free tier stays €0 forever, and during the temporary Launch Promotion every Pro and Team feature is unlocked at €0. Regular paid plans (Pro Pass €5 / month, Team & Custom €29 / month) remain monthly rolling with zero minimum term and a 20% annual discount."
+      "a": "No. Free stays €0, and during the launch phase every Pro and Team feature is unlocked at €0. Regularly, Pro is €5/month and Team is €29/month, both monthly rolling with no minimum term (20% less with annual billing)."
     },
     {
       "q": "What is a control total?",
-      "a": "A control total reconciles your source dataset sum (e.g. gross revenue or row count) against verified output and held exceptions down to the exact cent."
+      "a": "It is a simple check: total before = total after, to the cent. TabKlar compares your source total with the cleaned output plus any rows held in the check list."
     },
     {
       "q": "Are customer files used to train AI models?",
-      "a": "No. Zero files are uploaded and no AI models are trained. All processing runs deterministically inside your own browser."
+      "a": "No. No files are uploaded and no AI models are trained. Everything runs with fixed rules in your own browser."
     },
     {
-      "q": "What does automated exception flagging mean?",
-      "a": "Ambiguous formats, unclear separators and low-confidence OCR cells are never guessed silently; they are isolated automatically in the exception list with a clear \"Needs confirmation\" marker."
+      "q": "What is the check list?",
+      "a": "Unclear values are never guessed. Ambiguous formats, unclear separators and uncertain scanned cells go into the check list marked “Needs confirmation” for you to decide."
     },
     {
       "q": "Which values are considered ambiguous?",
-      "a": "Examples include slash dates like 01/02/2026 (1 February vs 2 January), short dates like 10.11.12, or numbers without decimal context such as 1.250 or 1,250."
+      "a": "For example slash dates like 01/02/2026 (1 February or 2 January?), short dates like 10.11.12, or numbers like 1.250 or 1,250 where the decimal separator is unclear."
     }
   ]
 }

@@ -48,7 +48,7 @@ for (const [key, paths] of Object.entries(ROUTE_MAP)) {
 // Verify pre-rendered dist/ artifacts when dist/ exists
 const distDir = path.resolve(process.cwd(), 'dist');
 if (fs.existsSync(distDir)) {
-  for (const requiredFile of ['sitemap.xml', 'robots.txt', 'llms.txt', 'llms-full.txt', 'site.webmanifest', 'og-image.jpg']) {
+  for (const requiredFile of ['sitemap.xml', 'robots.txt', 'llms.txt', '404.html', 'site.webmanifest', 'og-image.jpg']) {
     if (!fs.existsSync(path.join(distDir, requiredFile))) {
       report.errors.push(`Missing built SEO/GEO artifact in dist/: ${requiredFile}`);
     }
@@ -78,8 +78,8 @@ if (fs.existsSync(distDir)) {
       if (!html.includes('rel="canonical"')) {
         report.errors.push(`Pre-rendered HTML missing rel="canonical": /${pathname}`);
       }
-      if (!html.includes('hreflang="de-AT"') || !html.includes('hreflang="de-CH"') || !html.includes('hreflang="en"')) {
-        report.errors.push(`Pre-rendered HTML missing DACH/EU hreflang alternates: /${pathname}`);
+      if (!html.includes('hreflang="de"') || !html.includes('hreflang="en"') || !html.includes('hreflang="x-default"') || html.includes('hreflang="de-AT"') || html.includes('name="keywords"')) {
+        report.errors.push(`Pre-rendered HTML hreflang/keywords not trimmed (de/en/x-default, no meta keywords): /${pathname}`);
       }
       if (!html.includes('application/ld+json')) {
         report.errors.push(`Pre-rendered HTML missing JSON-LD structured data: /${pathname}`);

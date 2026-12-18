@@ -68,7 +68,6 @@ export function SeoHead({ routeKey, locale, visibleFaqItems, article, noindex = 
     };
 
     upsertMeta('name', 'description', seo.description);
-    upsertMeta('name', 'keywords', seo.keywords.join(', '));
     upsertMeta('name', 'author', businessConfig.brandName);
     upsertMeta('name', 'robots', seo.robots);
     upsertMeta('name', 'content-language', seo.lang);
@@ -81,8 +80,8 @@ export function SeoHead({ routeKey, locale, visibleFaqItems, article, noindex = 
     upsertMeta('property', 'og:url', seo.canonicalUrl);
     upsertMeta('property', 'og:image', seo.ogImageUrl);
     upsertMeta('property', 'og:image:type', 'image/jpeg');
-    upsertMeta('property', 'og:image:width', '1376');
-    upsertMeta('property', 'og:image:height', '768');
+    upsertMeta('property', 'og:image:width', '1200');
+    upsertMeta('property', 'og:image:height', '630');
     upsertMeta('property', 'og:image:alt', seo.title);
     upsertMeta('name', 'twitter:card', 'summary_large_image');
     upsertMeta('name', 'twitter:title', seo.title);
@@ -104,14 +103,9 @@ export function SeoHead({ routeKey, locale, visibleFaqItems, article, noindex = 
 
     upsertLink('canonical', seo.canonicalUrl);
     upsertLink('alternate', seo.deUrl, { hreflang: 'de' });
-    upsertLink('alternate', seo.deUrl, { hreflang: 'de-DE' });
-    upsertLink('alternate', seo.deUrl, { hreflang: 'de-AT' });
-    upsertLink('alternate', seo.deUrl, { hreflang: 'de-CH' });
     upsertLink('alternate', seo.enUrl, { hreflang: 'en' });
-    upsertLink('alternate', seo.enUrl, { hreflang: 'en-GB' });
     upsertLink('alternate', seo.xDefaultUrl, { hreflang: 'x-default' });
     upsertLink('sitemap', `${origin}/sitemap.xml`, { type: 'application/xml', title: 'Sitemap' });
-    upsertLink('alternate', `${origin}/llms.txt`, { type: 'text/plain', title: 'LLM Context Index' });
 
     document.head.querySelectorAll('script[data-tabklar-ld="true"]').forEach((node) => node.remove());
     for (const schemaObj of seo.jsonLdScripts) {

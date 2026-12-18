@@ -1,35 +1,35 @@
 {
   "title": "Klare, faire Preise — monatlich kündbar",
-  "subtitle": "Starten Sie kostenlos direkt im Browser. Für große Exporte bis 100.000 Zeilen, mehrseitige PDFs, 50-XML-E-Rechnungsstapel oder Team-Vorlagen wählen Sie flexibel Pro-Pass oder Team & Vorlage.",
-  "promoEyebrow": "0 € Start-Aktion · Befristet",
-  "promoTitle": "Klare, faire Preise — 0 € Start-Aktion",
-  "promoSubtitle": "Alle vier Werkzeuge sind aktuell kostenlos. Bis zu 100.000 Zeilen, 250 PDF-Seiten & 10.000 E-Rechnungs-Positionen für 0 € testen.",
-  "bindingNotice": "100 % lokal im Browser (DSGVO-freundlich) · Jederzeit monatlich kündbar · 20 % Rabatt bei jährlicher Abrechnung.",
-  "promoBindingNotice": "100 % lokal im Browser · Keine Registrierung · Pro-Limits automatisch freigeschaltet.",
+  "subtitle": "Free bleibt kostenlos (bis 1.000 Zeilen, 5 PDF-Seiten, 100 E-Rechnungs-Positionen, 1 Datei auf einmal). Pro kostet 5 €/Monat, Team 29 €/Monat – monatlich kündbar, keine Mindestlaufzeit.",
+  "promoEyebrow": "In der Startphase kostenlos",
+  "promoTitle": "Klare, faire Preise – in der Startphase kostenlos",
+  "promoSubtitle": "Heute zahlen Sie 0 € für alles: In der Startphase sind alle Pro-Funktionen freigeschaltet. Später gilt: Free bleibt kostenlos, Pro 5 €/Monat, Team 29 €/Monat – monatlich kündbar, keine Mindestlaufzeit.",
+  "bindingNotice": "Ihre Dateien bleiben auf Ihrem PC · Jederzeit monatlich kündbar · 20 % Rabatt bei jährlicher Abrechnung.",
+  "promoBindingNotice": "Bis 100.000 Zeilen, 250 PDF-Seiten, 10.000 E-Rechnungs-Positionen und 50 E-Rechnungen auf einmal · Dateien bleiben auf Ihrem PC · Keine Anmeldung",
   "billingToggle": {
     "label": "Abrechnungsintervall wählen",
     "monthly": "Monatlich",
     "annual": "Jährlich (-20 %)"
   },
   "perMonthSuffix": "/ Monat",
-  "promoPlanTag": "0 € Start-Aktion",
+  "promoPlanTag": "In der Startphase kostenlos",
   "teamRegularTag": "B2B-Team",
   "regularPriceAria": "Regulärer Preis {{price}}",
-  "vatFooterNote": "Während der Start-Aktion sind Pro-Limits (100.000 Zeilen, 250 PDF-Seiten & 10.000 E-Rechnungs-Positionen) automatisch kostenlos aktiv · Reguläre Preise später zzgl. gesetzl. USt.",
+  "vatFooterNote": "In der Startphase sind die Pro-Grenzen (100.000 Zeilen, 250 PDF-Seiten, 10.000 E-Rechnungs-Positionen, 50 E-Rechnungen auf einmal) kostenlos aktiv · Reguläre Preise später zzgl. gesetzl. USt.",
   "workspaceBanner": {
     "title": "Sofort kostenlos im Browser starten (0 €)",
-    "description": "Excel-/CSV-Bereinigung bis 1.000 Zeilen, PDF-Tabellen bis 5 Seiten, Monatsberichte bis 5 Dateien und einzelne XML-E-Rechnungen bis 100 Positionen laufen lokal ohne Anmeldung.",
-    "promoTitle": "Sofort kostenlos mit vollen Pro-Limits starten (0 €)",
-    "promoDescription": "Vorübergehend für alle freigeschaltet: bis 100.000 Zeilen, 250 PDF-Seiten (inkl. OCR), unbegrenzte Berichte sowie XRechnung-Stapelprüfung & Nachweisberichte ohne Anmeldung.",
-    "cta": "Datenwerkzeug öffnen"
+    "description": "Excel-/CSV-Bereinigung bis 1.000 Zeilen, PDF-Tabellen bis 5 Seiten, Monatsberichte bis 5 Dateien und E-Rechnungen einzeln (1 Datei) bis 100 Positionen laufen auf Ihrem PC ohne Anmeldung.",
+    "promoTitle": "In der Startphase kostenlos mit allen Pro-Funktionen starten",
+    "promoDescription": "In der Startphase für alle freigeschaltet: bis 100.000 Zeilen, 250 PDF-Seiten (inkl. OCR), Monatsberichte aus beliebig vielen Dateien sowie E-Rechnungsprüfung bis 10.000 Positionen und 50 Dateien auf einmal – ohne Anmeldung.",
+    "cta": "Kostenlos starten – Datei auswählen"
   },
-  "recommendedBadge": "Am beliebtesten",
+  "recommendedBadge": "Für große Dateien",
   "licenseBox": {
     "heading": "Pro- oder Team-Schlüssel aktivieren",
     "description": "Sie haben bereits einen Aktivierungsschlüssel nach Ihrer Buchung erhalten? Geben Sie ihn hier ein, um alle Browser-Limits auf diesem Gerät sofort freizuschalten.",
-    "promoDescription": "Alle Pro-Limits (100.000 Zeilen, 250 PDF-Seiten, unbegrenzte Berichte sowie XRechnung-Nachweise, Korrektur-Leitfäden & Stapelprüfung bis 50 XMLs) sind während der Start-Aktion automatisch für 0 € aktiv.",
+    "promoDescription": "Alle Pro-Funktionen (100.000 Zeilen, 250 PDF-Seiten, Monatsberichte aus beliebig vielen Dateien, E-Rechnungen bis 10.000 Positionen und 50 Dateien auf einmal, Nachweisberichte & Korrektur-Leitfäden) sind in der Startphase automatisch für 0 € aktiv.",
     "activeTitle": "{{tier}} auf diesem Gerät aktiv",
-    "activeDetail": "Schlüssel {{key}} · Bis 100.000 Zeilen, 250 PDF-Seiten, 10.000 E-Rechnungs-Positionen & Stapelprüfung freigeschaltet.",
+    "activeDetail": "Schlüssel {{key}} · Bis 100.000 Zeilen, 250 PDF-Seiten, 10.000 E-Rechnungs-Positionen & 50 Dateien auf einmal freigeschaltet.",
     "placeholder": "TK1.pro.…",
     "activateButton": "Schlüssel aktivieren",
     "deactivateButton": "Schlüssel entfernen",
@@ -44,18 +44,18 @@
       "promoCycle": "Dauerhaft kostenlos · Basis-Tarif",
       "audience": "Ideal für tägliche Prüfungen und kleine bis mittlere Exporte",
       "features": [
-        "E-Rechnung prüfen (XRechnung 3.0.2 & EN 16931): Einzel-XML bis 100 Positionen inkl. Regel-IDs & Rechenprüfung",
+        "E-Rechnung prüfen (XRechnung 3.0.2 & EN 16931): 1 Datei, bis 100 Positionen, inkl. Regel-IDs & Rechenprüfung",
         "Excel- & CSV-Bereinigung bis 1.000 Zeilen pro Datei",
         "PDF-zu-Excel bis 5 Seiten pro Dokument",
-        "Monatsbericht-Konsolidierung bis 5 Quelldateien",
-        "100 % lokale Verarbeitung im Browser"
+        "Monatsbericht bis 5 Quelldateien und 1.000 Zeilen gesamt",
+        "Dateien bleiben auf Ihrem PC"
       ],
       "promoFeatures": [
-        "E-Rechnung prüfen: bis 10.000 Positionen, 50-XML-Stapel, Nachweisberichte & DE/EN-Leitfäden",
+        "E-Rechnung prüfen: bis 10.000 Positionen, 50 Dateien auf einmal, Nachweisberichte & DE/EN-Leitfäden",
         "Excel- & CSV-Bereinigung bis 100.000 Zeilen pro Datei",
         "PDF-zu-Excel bis 250 Seiten inkl. lokalem OCR",
-        "Unbegrenzte Quelldateien & JSON-Berichtsrezepte",
-        "100 % lokale Verarbeitung im Browser ohne Konto"
+        "Beliebig viele Quelldateien & gespeicherte Vorlagen",
+        "Dateien bleiben auf Ihrem PC, ohne Konto"
       ],
       "cta": "Kostenlos im Browser starten"
     },
@@ -64,16 +64,16 @@
       "price": "5 €",
       "annualPrice": "4 €",
       "cycle": "Monatlich kündbar · Keine Mindestlaufzeit",
-      "annualCycle": "48 € jährlich (-20 %) · 2 Monate geschenkt",
+      "annualCycle": "48 € jährlich (-20 % gegenüber monatlicher Zahlung)",
       "promoCycle": "Regulär 5 € / Monat · Sofort freigeschaltet",
       "promoAnnualCycle": "Regulär 4 € / Monat (48 € / Jahr) · Sofort aktiv",
       "audience": "Für Buchhaltung, E-Commerce & KMU mit großen Monatsabschlüssen und E-Rechnungen",
       "features": [
-        "E-Rechnung Pro: JSON-/HTML-Prüfnachweise, DE/EN-Korrektur-Leitfäden, 10.000 Positionen & 50er-XML-Stapel",
-        "Bis zu 100.000 Zeilen pro Excel-/CSV-Datei lokal im Browser",
-        "Bis zu 250 PDF-Seiten inkl. lokalem Stapel-OCR (DE & EN)",
-        "Unbegrenzte Quelldateien & wiederverwendbare JSON-Berichtsrezepte",
-        "Alle laufenden Regel- & Engine-Updates inklusive"
+        "E-Rechnung Pro: JSON-/HTML-Prüfnachweise, DE/EN-Korrektur-Leitfäden, 10.000 Positionen & 50 Dateien auf einmal",
+        "Bis zu 100.000 Zeilen pro Excel-/CSV-Datei auf Ihrem PC",
+        "Bis zu 250 PDF-Seiten inkl. OCR auf Ihrem PC (DE & EN)",
+        "Beliebig viele Quelldateien & gespeicherte Vorlagen",
+        "Alle laufenden Regel-Updates und Verbesserungen inklusive"
       ],
       "cta": "Pro-Pass buchen (5 € / Monat)",
       "fallbackCta": "Pro-Pass anfragen (5 € / Monat)",
@@ -87,11 +87,11 @@
       "annualCycle": "276 € jährlich (-20 %) · 5 Arbeitsplätze & Onboarding",
       "promoCycle": "Regulär 29 € / Monat · 5 Arbeitsplätze & B2B-Onboarding",
       "promoAnnualCycle": "Regulär 23 € / Monat (276 € / Jahr) · 5 Plätze",
-      "audience": "Für Teams in DACH & EU mit gemeinsamen Berichtsrezepten, B2B-XRechnung-Onboarding & Rechnungskauf",
+      "audience": "Für Teams in DACH & EU mit gemeinsamen Vorlagen, B2B-XRechnung-Einrichtung & Kauf auf Rechnung",
       "features": [
         "5 Pro-Arbeitsplätze für E-Rechnung, Excel, PDF & Monatsberichte",
         "B2B-XRechnung- & ERP-Export-Onboarding inkl. Fehleranalyse",
-        "Individuelle Berichtsrezepte & Power-Query-Vorlagen eingerichtet",
+        "Individuelle Vorlagen & Power-Query-Vorlagen eingerichtet",
         "Laufende Anpassung bei geänderten Lieferanten- oder ERP-Spalten",
         "Kauf auf Rechnung mit ausgewiesener USt. & AVV-Unterlagen"
       ],
@@ -101,19 +101,19 @@
     }
   },
   "assurance": {
-    "heading": "Warum TabKlar während der Start-Aktion komplett kostenlos nutzbar ist",
+    "heading": "Warum TabKlar in der Startphase komplett kostenlos nutzbar ist",
     "points": [
       {
-        "title": "0 € Start-Aktion ohne Risiko testen",
+        "title": "In der Startphase kostenlos und ohne Risiko testen",
         "text": "Alle Pro- und Team-Funktionen (regulär 5 € bzw. 29 € / Monat) sind aktuell kostenlos. Ohne Karte und ohne Konto."
       },
       {
-        "title": "DSGVO-Sicherheit ohne Cloud-Upload",
-        "text": "Alle vier Werkzeuge laufen zu 100 % auf Ihrem PC. Kein fremder Server sieht Ihre Rechnungen oder Kundendaten."
+        "title": "Ihre Dateien bleiben auf Ihrem PC",
+        "text": "Alle vier Werkzeuge laufen vollständig auf Ihrem PC (Datenschutz). Kein fremder Server sieht Ihre Rechnungen oder Kundendaten."
       },
       {
         "title": "Direkte Team- & Vorlagen-Anfrage per E-Mail",
-        "text": "Senden Sie uns Ihre Anfrage über das kurze Formular. Unsere Antwort kommt direkt über gratis.webseite26@gmail.com."
+        "text": "Senden Sie uns Ihre Anfrage über das kurze Formular. Antwort von: gratis.webseite26@gmail.com (bitte nicht als Spam markieren)."
       }
     ]
   }

@@ -78,20 +78,14 @@ test.describe('TabKlar Full E2E Verification', () => {
     await page.goto('/de/pdf-in-excel');
     await expect(page.locator('h1')).toContainText('PDF in Excel');
 
-    const hreflangDe = await page.locator('link[rel="alternate"][hreflang="de-DE"]').getAttribute('href');
-    const hreflangDeAt = await page.locator('link[rel="alternate"][hreflang="de-AT"]').getAttribute('href');
-    const hreflangDeCh = await page.locator('link[rel="alternate"][hreflang="de-CH"]').getAttribute('href');
-    const hreflangEn = await page.locator('link[rel="alternate"][hreflang="en-GB"]').getAttribute('href');
-    const hreflangEnGeneric = await page.locator('link[rel="alternate"][hreflang="en"]').getAttribute('href');
+    const hreflangDe = await page.locator('link[rel="alternate"][hreflang="de"]').getAttribute('href');
+    const hreflangEn = await page.locator('link[rel="alternate"][hreflang="en"]').getAttribute('href');
     const xDefault = await page.locator('link[rel="alternate"][hreflang="x-default"]').getAttribute('href');
     expect(hreflangDe).toContain('/de/pdf-in-excel');
-    expect(hreflangDeAt).toContain('/de/pdf-in-excel');
-    expect(hreflangDeCh).toContain('/de/pdf-in-excel');
     expect(hreflangEn).toContain('/en/pdf-to-excel');
-    expect(hreflangEnGeneric).toContain('/en/pdf-to-excel');
     expect(xDefault).toContain('/de/pdf-in-excel');
 
-    await page.getByRole('button', { name: 'Zu Englisch wechseln' }).first().click();
+    await page.getByRole('link', { name: 'Zu Englisch wechseln' }).first().click();
     await expect(page).toHaveURL(/\/en\/pdf-to-excel$/);
     await expect(page.locator('h1')).toContainText('PDF to Excel with Validation Checks');
 
@@ -110,7 +104,7 @@ test.describe('TabKlar Full E2E Verification', () => {
     await page.getByLabel('PDF-Tabelle in Excel übertragen').check();
     await page.locator('#contact-company').fill('Test Handels GmbH');
 
-    await page.getByRole('button', { name: 'Zu Englisch wechseln' }).first().click();
+    await page.getByRole('link', { name: 'Zu Englisch wechseln' }).first().click();
     await expect(page).toHaveURL(/\/en\/file-assessment$/);
     await expect(page.getByLabel('Transfer a PDF table to Excel')).toBeChecked();
     await expect(page.locator('#contact-company')).toHaveValue('Test Handels GmbH');
@@ -141,7 +135,7 @@ test.describe('TabKlar Full E2E Verification', () => {
     await expect(page.locator('del').filter({ hasText: '23 €' }).first()).toBeVisible();
     await page.getByRole('button', { name: /^Monatlich$/i }).click();
 
-    await page.getByRole('button', { name: 'Zu Englisch wechseln' }).first().click();
+    await page.getByRole('link', { name: 'Zu Englisch wechseln' }).first().click();
     await expect(page).toHaveURL(/\/en\/pricing$/);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(page.locator('del').filter({ hasText: '€5' }).first()).toBeVisible();
@@ -198,7 +192,7 @@ test.describe('TabKlar Full E2E Verification', () => {
 
   test('14-15: Production blocker banner on legal page and static SEO/AI crawler assets (robots.txt, sitemap.xml, llms.txt)', async ({ page, request }) => {
     await page.goto('/de/datenschutz');
-    await expect(page.getByRole('alert')).toContainText('Veröffentlichung noch blockiert');
+    await expect(page.getByRole('alert')).toContainText('Angaben zum Betreiber');
     await page.goto('/en/legal-notice');
     await expect(page).toHaveURL(/\/(de|en)$/);
 
@@ -221,11 +215,11 @@ test.describe('TabKlar Full E2E Verification', () => {
     expect(llmsRes.status()).toBe(200);
     const llmsText = await llmsRes.text();
     expect(llmsText).toContain('# TabKlar');
-    expect(llmsText).toContain('€5 / month');
+    expect(llmsText).toContain('anonymous usage counter');
+    expect(llmsText).not.toContain('Garantie');
 
     const llmsFullRes = await request.get('/llms-full.txt');
-    expect(llmsFullRes.status()).toBe(200);
-    expect(await llmsFullRes.text()).toContain('Direct Answer');
+    expect(llmsFullRes.status()).toBe(404);
 
     // Interactive Guides hub filtering & article switching DE -> EN
     await page.goto('/de/ratgeber');
@@ -233,7 +227,7 @@ test.describe('TabKlar Full E2E Verification', () => {
     await page.getByRole('link', { name: /PDF-Tabellen und Kontoauszüge/i }).first().click();
     await expect(page).toHaveURL(/\/de\/ratgeber\/pdf-tabelle-in-excel-umwandeln-dsgvo$/);
     await expect(page.locator('h1')).toContainText('PDF-Tabellen und Kontoauszüge');
-    await page.getByRole('button', { name: 'Zu Englisch wechseln' }).first().click();
+    await page.getByRole('link', { name: 'Zu Englisch wechseln' }).first().click();
     await expect(page).toHaveURL(/\/en\/guides\/convert-pdf-table-to-excel-gdpr$/);
     await expect(page.locator('h1')).toContainText('PDF Table to Excel Without Uploading');
   });
@@ -594,7 +588,7 @@ test.describe('TabKlar Full E2E Verification', () => {
     await page.evaluate(() => window.localStorage.removeItem('tabklar_license_v1'));
     await page.reload();
 
-    await expect(page.getByText(/€0 Launch Offer:.*Up to 100k rows & 250 PDF pages unlocked/i)).toBeVisible();
+    await expect(page.getByText(/Free during launch phase:.*Up to 100k rows & 250 PDF pages unlocked/i)).toBeVisible();
 
     // Generate 1,050-row valid CSV — processes immediately with zero paywall gate during Launch Promo
     const rows = ['Order Date;Order ID;Customer;Email;City;SKU;Amount'];

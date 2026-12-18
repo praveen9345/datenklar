@@ -1,8 +1,8 @@
 {
-  "title": "Excel and CSV Data Cleanup",
-  "subtitle": "Structured cleanup for messy exports – delivered with a change log and a separate exception sheet for unclear rows.",
-  "startingPriceLabel": "Launch Offer (€0)",
-  "startingPriceValue": "up to 100,000 rows unlocked free",
+  "title": "Clean up Excel and CSV files",
+  "subtitle": "Duplicate rows, mixed date and number formats, broken characters: TabKlar tidies your file and shows you every unclear row instead of guessing.",
+  "startingPriceLabel": "Free during launch phase (€0)",
+  "startingPriceValue": "up to 100,000 rows free now (regular Free: 1,000 rows)",
   "problemHeading": "Common source data problems",
   "problems": [
     "Duplicate product or customer records",
@@ -16,7 +16,7 @@
     "Empty mandatory fields",
     "Character encoding issues"
   ],
-  "exceptionRuleNotice": "Cleanup does not mean that unclear values are automatically deleted. Those cases are placed in a separate exception list.",
+  "exceptionRuleNotice": "Cleaning never deletes unclear values automatically. Those rows go into a separate check list for you to confirm.",
   "suitableHeading": "Suitable use cases",
   "suitableCases": [
     "CSV or Excel exports from online shops, ERP systems or marketplaces",
@@ -33,9 +33,9 @@
   "deliverables": [
     "Automatic delimiter and column header detection (.xlsx, .csv, .txt)",
     "EU/UK date & currency normalisation into ISO dates and exact cents",
-    "Dedicated Exceptions worksheet for ambiguous rows & duplicates",
+    "Separate check-list worksheet for unclear rows and duplicates",
     "Control_Totals worksheet for cent-accurate reconciliation",
-    "Formula-safe export with zero changes to your original file"
+    "Formula-safe export — your original file is never changed"
   ],
   "exclusionsHeading": "Clear exclusions",
   "exclusions": [
@@ -43,19 +43,19 @@
     "No unlimited revision rounds",
     "No silent guessing of ambiguous dates or monetary amounts"
   ],
-  "processHeading": "Implementation process",
+  "processHeading": "How it works",
   "processSteps": [
-    "Drop your export locally into the browser Workspace (or load sample data)",
+    "Choose your export in the tools (or load sample data)",
     "Verify auto-detected column mapping and duplicate matching key",
-    "Resolve flagged exceptions inline in one click",
+    "Fix flagged rows in the check list",
     "Download your cleaned .xlsx workbook or formula-safe CSV"
   ],
-  "quoteRequirementsHeading": "Information required for a quote",
+  "quoteRequirementsHeading": "Helpful if requesting a team setup",
   "quoteRequirements": [
     "File type (.xlsx, .xls, .csv) and approximate row count",
     "Mandatory columns and criteria for matching duplicates",
     "Desired date and number formats",
-    "Whether source control totals are available"
+    "Whether you have a control total (total before = total after) to check against"
   ],
   "privacyNote": "Please remove or anonymise unnecessary personal data before providing a sample file.",
   "ctaButton": "Request Team setup",

@@ -82,7 +82,7 @@
     "outputTotal": "Berichtssumme",
     "topProductsHeading": "Top-Produkte",
     "transactionsHeading": "Beispiel-Transaktionen",
-    "exceptionsHeading": "Prüfliste (Ausnahmen)",
+    "exceptionsHeading": "Prüfliste (Zeilen zum Prüfen)",
     "chartHeading": "Umsatz vs. Nettoerlös nach Produkt (fiktive Daten)",
     "chartTextSummary": "Textalternative zum Diagramm: Top-Produkte und deren Umsatzbeitrag im ausgewählten Monat werden in der nebenstehenden Tabelle exakt in Euro ausgewiesen.",
     "products": {
@@ -204,7 +204,7 @@
       "action_column_renamed": "Spaltenzuordnung aktualisieren und Beispieldatei gegenprüfen.",
       "action_optional_column_added": "Keine Änderung nötig; neue Spalte optional im Änderungsprotokoll vermerken.",
       "action_required_column_removed": "Exportkonfiguration im Quellsystem prüfen oder alternative Quellspalte festlegen.",
-      "action_date_format_changed": "Datumsregel beim Import anpassen und Ausnahmen gegenprüfen.",
+      "action_date_format_changed": "Datumsregel beim Import anpassen und unklare Zeilen gegenprüfen.",
       "action_decimal_separator_changed": "Zahlen- und Datumsformat beim Import festlegen und Kontrollsumme abgleichen.",
       "action_worksheet_name_changed": "Blattnamen in der Importabfrage aktualisieren.",
       "action_new_pdf_layout": "Anonymisiertes Beispiel des neuen PDF-Layouts zur Machbarkeitsprüfung einreichen.",
@@ -266,7 +266,7 @@
       "netLabel": "Summe Positionen / Netto",
       "taxLabel": "Umsatzsteuer gesamt (19 %)",
       "grossLabel": "Bruttosumme & Zahlbetrag",
-      "status": "Dezimalarithmetik (decimal.js) abgestimmt: Positionssumme, Steuerbetrag und Zahlbetrag ergeben exakt 0,00 € Abweichung."
+      "status": "Summen exakt abgestimmt: Positionssumme, Steuerbetrag und Zahlbetrag ergeben exakt 0,00 € Abweichung."
     },
     "evidencePanel": {
       "privacyTag": "Standardmäßig ohne Rechnungswerte",
@@ -274,7 +274,7 @@
       "description": "Im exportierten Prüfbericht werden standardmäßig nur Profil, Hash (SHA-256), Regelpaket-Version und Auslöser-IDs dokumentiert – Firmen- und Kontodaten bleiben optional.",
       "guarantee": "0 Server-Uploads · 0 Cookies · 0 Bytes in localStorage oder Logs."
     },
-    "textEquivalentValid": "Kurzfassung: Beispiel-XML DEMO-2026-01 besteht XSD-, CEN-EN-16931- und XRechnung-3.0.2-Regeln vollständig (Δ 0,00 €).",
+    "textEquivalentValid": "Kurzfassung: Die Beispiel-E-Rechnung DEMO-2026-01 besteht alle offiziellen Prüfregeln vollständig (Abweichung 0,00 €).",
     "textEquivalentFaulty": "Kurzfassung: Durch das fehlende Element <cbc:BuyerReference> meldet das offizielle Regelwerk exakt einen Fatal-Fehler (BR-DE-15) inklusive Schritt-für-Schritt-Korrekturhilfe für BT-10.",
     "openLiveCta": "Eigene XML im lokalen Prüfer testen"
   }

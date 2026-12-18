@@ -1,8 +1,8 @@
 {
   "editorWarning": "Legal texts, translations and operator information must be professionally reviewed before publication.",
   "configBlocker": {
-    "heading": "Publication blocked: mandatory configuration incomplete",
-    "body": "One or more of the following setup areas remain incomplete and must be resolved prior to live operation:",
+    "heading": "Legal notice and operator details",
+    "body": "The following details are being completed:",
     "categories": {
       "legal": "Legal notices, VAT details & sign-off",
       "operator": "Operator & contact details",
@@ -11,7 +11,7 @@
   },
   "terms": {
     "title": "Terms Notice & Scope Boundaries",
-    "subtitle": "Preliminary summary of service boundaries and exclusions requiring formal legal review prior to launch.",
+    "subtitle": "Summary of service boundaries and exclusions.",
     "sections": [
       {
         "heading": "1. Nature of the service",
@@ -19,15 +19,15 @@
       },
       {
         "heading": "2. Non-binding assessment vs. binding quotation",
-        "body": "Outputs from the online file assessment and price estimator are preliminary technical indications only. A binding fixed-price quote is issued only after reviewing an anonymised sample file."
+        "body": "Outputs from the online file assessment and price estimator are initial technical indications only. A binding fixed-price quote is issued only after reviewing an anonymised sample file."
       },
       {
         "heading": "3. Customer review and validation steps",
-        "body": "Ambiguous values are never silently guessed; they are separated into an exception list for client confirmation. Control totals are used where suitable source totals exist."
+        "body": "Ambiguous values are never silently guessed; they are separated into a check list for you to confirm. Control totals (total before = total after) are used where suitable source totals exist."
       },
       {
         "heading": "4. Maintenance and structural changes",
-        "body": "Major structural changes to source files, new source systems or additional KPIs beyond the agreed scope may require a separate quotation."
+        "body": "Major structural changes to source files, new source systems or additional totals beyond the agreed scope may require a separate quotation."
       }
     ]
   }

@@ -1,9 +1,9 @@
 {
   "kicker": "DACH & European SME Knowledge Base",
   "title": "Practical Guides for Excel, CSV, PDF & E-Invoice Workflows",
-  "subtitle": "Step-by-step engineering and accounting guides: fixing DATEV EXTF and European CSV exports, extracting PDF tables locally, validating XRechnung / EN 16931 XML and hardening security.",
-  "heroNote": "€0 Launch Promo: Run every workflow covered below up to 100,000 rows, 250 PDF pages & 10,000 e-invoice lines free in your browser — zero sign-up.",
-  "heroCta": "Launch Browser Workspace",
+  "subtitle": "Guides with examples: fix CSV errors, turn PDFs into Excel, build monthly reports and understand e-invoice errors — all without uploading.",
+  "heroNote": "Free during launch phase: use every tool below up to 100,000 rows, 250 PDF pages, 10,000 e-invoice lines and 50 e-invoices at once, free in your browser — no sign-up.",
+  "heroCta": "Start free — choose a file",
   "categories": {
     "all": "All topics",
     "excel": "Excel & CSV",
@@ -26,18 +26,18 @@
   "publishedLabel": "Published",
   "updatedLabel": "Updated",
   "backToGuides": "Back to all guides",
-  "tryWorkspaceBannerTitle": "Try this workflow locally on your own export",
-  "tryWorkspaceBannerText": "€0 Launch Promo: Process up to 100,000 rows, 250 PDF pages & 50-XML batches free inside your browser — zero server uploads and zero account.",
-  "tryWorkspaceCta": "Open in Browser Workspace",
-  "tryEinvoiceCta": "Open E-Invoice Validator",
+  "tryWorkspaceBannerTitle": "Try this on your own file, on your PC",
+  "tryWorkspaceBannerText": "Free during launch phase: process up to 100,000 rows, 250 PDF pages, 10,000 e-invoice lines and 50 e-invoices at once in your browser — no uploads and no account.",
+  "tryWorkspaceCta": "Open the tools",
+  "tryEinvoiceCta": "Check an e-invoice",
   "relatedHeading": "Related Guides",
-  "verificationNote": "Verified against the active TabKlar browser engine · Sheet names, rule bundles, limits and behaviours reflect real client-side functionality (not tax, legal or accounting advice).",
+  "verificationNote": "Every guide matches what the tools actually do. Not tax, legal or accounting advice.",
   "notFoundTitle": "Guide article not found",
   "notFoundBody": "We could not find the requested article. Browse all available spreadsheet, PDF and GDPR guides below.",
   "ctaSection": {
     "heading": "Ready to automate your recurring exports?",
-    "text": "All Pro limits are temporarily unlocked free (€0 Launch Promo vs reg. €5/mo & €29/mo) — launch straight in your browser or request a team setup.",
-    "primaryCta": "Open Browser Workspace",
+    "text": "Free during launch phase: all Pro limits are unlocked for €0 (regularly Pro €5/month, Team €29/month) — start in your browser or request a team setup.",
+    "primaryCta": "Start free — choose a file",
     "secondaryCta": "View Pricing & Plans"
   }
 }

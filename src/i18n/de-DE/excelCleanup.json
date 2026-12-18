@@ -1,8 +1,8 @@
 {
-  "title": "Excel- und CSV-Bereinigung",
-  "subtitle": "Strukturierte Bereinigung fehlerhafter Exporte – mit Änderungsprotokoll und Prüfliste für unklare Zeilen.",
-  "startingPriceLabel": "Start-Aktion (0 €)",
-  "startingPriceValue": "bis 100.000 Zeilen kostenlos freigeschaltet",
+  "title": "Excel- und CSV-Dateien aufräumen",
+  "subtitle": "Doppelte Zeilen, gemischte Datums- und Zahlenformate, kaputte Umlaute: TabKlar sortiert Ihre Datei und zeigt jede unklare Zeile, statt sie zu raten.",
+  "startingPriceLabel": "In der Startphase kostenlos",
+  "startingPriceValue": "bis 100.000 Zeilen für 0 € (später Free bis 1.000 Zeilen, Pro 5 €/Monat)",
   "problemHeading": "Typische Ausgangsprobleme",
   "problems": [
     "Doppelte Produkt- oder Kundendatensätze",
@@ -16,8 +16,8 @@
     "Fehlende Pflichtfelder",
     "Zeichensatz- und Kodierungsfehler (Umlaute)"
   ],
-  "exceptionRuleNotice": "Bereinigung bedeutet nicht automatisch, dass fachlich unklare Werte gelöscht werden. Solche Fälle kommen in eine Prüfliste.",
-  "suitableHeading": "Wann dieser Service geeignet ist",
+  "exceptionRuleNotice": "Unklare Werte werden nicht gelöscht oder geraten. Sie kommen in die Prüfliste – Zeilen, die Sie kurz prüfen sollten.",
+  "suitableHeading": "Wann dieses Werkzeug hilft",
   "suitableCases": [
     "CSV- oder Excel-Exporte aus Shopsystemen, Warenwirtschaft oder Marktplätzen",
     "Einmalige Bereinigung historischer Stammdaten oder Artikellisten",
@@ -29,33 +29,33 @@
     "Steuerliche oder buchhalterische Kontierungsentscheidungen",
     "Passwortgeschützte Arbeitsmappen oder nicht dokumentierte Alt-Makros ohne Vorabprüfung"
   ],
-  "deliverablesHeading": "Enthalten in jeder Bereinigung",
+  "deliverablesHeading": "Das erhalten Sie",
   "deliverables": [
     "Automatische Trennzeichen- und Spaltenerkennung (.xlsx, .csv, .txt)",
-    "EU-/UK-Datums- und Betragsnormierung nach ISO & Cent",
-    "Separates Tabellenblatt „Exceptions“ für unklare Werte & Duplikate",
-    "Tabellenblatt „Control_Totals“ für Cent-genauen Summenabgleich",
+    "Datums- und Betragsformate vereinheitlicht (ISO & Cent-genau)",
+    "Separates Tabellenblatt „Exceptions“ (Prüfliste) für unklare Werte & doppelte Zeilen",
+    "Tabellenblatt „Control_Totals“ für den Kontrollsummen-Abgleich (Summe vorher = Summe nachher)",
     "Formelsicherer Export ohne Überschreiben Ihrer Originaldatei"
   ],
-  "exclusionsHeading": "Klare Abgrenzung",
+  "exclusionsHeading": "Klare Grenzen",
   "exclusions": [
     "Keine Steuer-, Rechts- oder Buchhaltungsberatung",
-    "Keine unbegrenzten Korrekturschleifen",
+    "Keine endlosen Korrekturrunden bei Team-Einrichtungen",
     "Keine stillschweigende Schätzung mehrdeutiger Beträge oder Datumsangaben"
   ],
-  "processHeading": "Umsetzungsablauf",
+  "processHeading": "So geht's",
   "processSteps": [
-    "Datei lokal im Browser-Werkzeug ablegen (oder Beispieldaten laden)",
+    "Datei auf Ihrem PC auswählen (oder Beispieldaten laden)",
     "Erkannte Spaltenzuordnung und Duplikat-Schlüssel prüfen",
-    "Markierte Ausnahmen direkt in der Prüfliste auflösen",
-    "Bereinigte Excel-Mappe (.xlsx) oder sichere CSV herunterladen"
+    "Unklare Zeilen direkt in der Prüfliste klären",
+    "Saubere Excel-Datei (.xlsx) oder sichere CSV herunterladen"
   ],
-  "quoteRequirementsHeading": "Welche Angaben wir für ein Angebot benötigen",
+  "quoteRequirementsHeading": "Für eine Team-Einrichtung hilfreich",
   "quoteRequirements": [
     "Dateiformat (.xlsx, .xls, .csv) und ungefähre Zeilenzahl",
     "Pflichtspalten und Kriterien für Duplikate",
     "Gewünschtes Datums- und Zahlenformat",
-    "Ob Kontrollsummen vorliegen"
+    "Ob Summen aus der Quelle zum Abgleich vorliegen (Kontrollsummen)"
   ],
   "privacyNote": "Bitte entfernen oder anonymisieren Sie unnötige personenbezogene Angaben vor dem Versand einer Beispieldatei.",
   "ctaButton": "Team-Einrichtung anfragen",

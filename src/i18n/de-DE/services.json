@@ -25,10 +25,10 @@
       "linkText": "Details zur Monatsbericht-Automatisierung"
     },
     "einvoiceValidator": {
-      "label": "BETA · XRechnung XML",
+      "label": "Werkzeug 04 · E-Rechnung",
       "title": "E-Rechnung prüfen",
-      "summary": "XRechnung 3.0 & EN 16931 XML deterministisch gegen XSD, Schematron und exakte Arithmetik direkt lokal prüfen.",
-      "tag": ".xml · UBL · CII",
+      "summary": "XRechnung und EN 16931 auf Ihrem PC prüfen – jeder Fehler wird verständlich erklärt.",
+      "tag": "XML · ZUGFeRD-PDF",
       "linkText": "Praxisleitfaden E-Rechnung"
     }
   },

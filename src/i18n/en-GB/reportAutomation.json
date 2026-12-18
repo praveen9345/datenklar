@@ -1,8 +1,8 @@
 {
-  "title": "Recurring Monthly Report Automation",
-  "subtitle": "Our core service: connect recurring source files to a refreshable workbook without monthly copy-and-paste.",
-  "startingPriceLabel": "Launch Offer (€0)",
-  "startingPriceValue": "unlimited source files & JSON recipes free",
+  "title": "Build your monthly report from several files",
+  "subtitle": "Pick your shop, marketplace and accounting exports — TabKlar builds one finished monthly report with checked totals.",
+  "startingPriceLabel": "Free during launch phase (€0)",
+  "startingPriceValue": "monthly reports from several files with a saved setup, free now",
   "problemHeading": "What consumes time every month",
   "problems": [
     "Multiple exports from shops, marketplaces, billing systems or time tracking",
@@ -26,18 +26,36 @@
   "afterSteps": [
     "Save new files in the defined folder",
     "Refresh the report in Excel",
-    "Check the exception sheet",
+    "Check the check list",
     "Send the finished report"
   ],
   "toolsHeading": "Possible implementation tools",
   "toolsSubtitle": "Not every project requires all tools. We choose the simplest maintainable approach suited to your team.",
   "tools": [
-    { "name": "Excel Power Query", "note": "Standard choice for repeatable imports and merges directly inside Excel." },
-    { "name": "Structured Excel formulas", "note": "Transparent KPI calculations without opaque legacy macros." },
-    { "name": "PivotTables", "note": "Clear summaries by month, product SKU or sales channel." },
-    { "name": "Controlled Python processing", "note": "Used by agreement for larger files or pre-validation steps." },
-    { "name": "Microsoft Power Automate", "note": "Where suitable licensing and clear triggers exist." },
-    { "name": "Power BI", "note": "Only where separately agreed outside starter packages." }
+    {
+      "name": "Excel Power Query",
+      "note": "Standard choice for repeatable imports and merges directly inside Excel."
+    },
+    {
+      "name": "Structured Excel formulas",
+      "note": "Transparent totals without opaque legacy macros."
+    },
+    {
+      "name": "PivotTables",
+      "note": "Clear summaries by month, product SKU or sales channel."
+    },
+    {
+      "name": "Controlled Python processing",
+      "note": "Used by agreement for larger files or pre-validation steps."
+    },
+    {
+      "name": "Microsoft Power Automate",
+      "note": "Where suitable licensing and clear triggers exist."
+    },
+    {
+      "name": "Power BI",
+      "note": "Only where separately agreed outside starter packages."
+    }
   ],
   "suitableHeading": "Suitable for",
   "suitableCases": [
@@ -54,10 +72,10 @@
   "deliverablesHeading": "Included in Monthly Report Automation",
   "deliverables": [
     "Multi-file consolidation across CSV and Excel exports",
-    "Columnar gross revenue, refund and net revenue rollups",
+    "Gross revenue, refunds and net revenue totals",
     "Grouping by SKU, Category, Source File or Month",
     "Built-in data-quality checks and control totals",
-    "Portable .json report recipe export for repeatable monthly closes",
+    "Saved setup you can reuse for repeatable monthly closes",
     "Excel workbook export with live SUM formulas"
   ],
   "exclusionsHeading": "Clear exclusions",
@@ -66,17 +84,17 @@
     "No direct live API connections",
     "No Power BI publishing unless separately agreed"
   ],
-  "processHeading": "Workspace workflow",
+  "processHeading": "How it works in the tools",
   "processSteps": [
     "Drop multiple monthly CSV/XLSX files together in the browser",
-    "Choose your grouping dimension or load a saved .json recipe",
-    "Review revenue KPIs, exception rows and control totals immediately",
-    "Download the reconciled .xlsx workbook & save your recipe"
+    "Choose how to group the figures, or load a saved setup",
+    "Review revenue totals, rows to check and control totals straight away",
+    "Download the checked Excel file and save your setup"
   ],
   "quoteRequirementsHeading": "Helpful if requesting a Team setup",
   "quoteRequirements": [
     "Number and format of monthly source files",
-    "Desired KPIs and grouping dimensions",
+    "Which totals you need and how to group them",
     "Existing Excel / Microsoft 365 setup",
     "Whether suitable source control totals exist"
   ],

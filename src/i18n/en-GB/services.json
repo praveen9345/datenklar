@@ -1,6 +1,6 @@
 {
   "title": "Tools & Solutions Overview",
-  "subtitle": "All four tools run locally inside your browser. Zero uploads and zero sign-up.",
+  "subtitle": "All four tools run in your browser. No uploads and no sign-up.",
   "comparisonHeading": "Which tool solves your task?",
   "cards": {
     "excelCleanup": {
@@ -21,13 +21,13 @@
       "label": "Tool 03 · Core solution",
       "title": "Build recurring monthly reports",
       "summary": "Merge monthly Excel or CSV exports using a saved setup. Export sales totals, refunds and live SUM formulas.",
-      "tag": "Multi-file · Recipes",
+      "tag": "Several files · Saved setups",
       "linkText": "View report automation details"
     },
     "einvoiceValidator": {
-      "label": "BETA · XRechnung XML",
+      "label": "Tool 04 · XRechnung & EN 16931",
       "title": "Check an e-invoice",
-      "summary": "Validate XRechnung 3.0 & EN 16931 XML deterministically against XSD, Schematron and exact decimal math locally.",
+      "summary": "Check XRechnung and EN 16931 on your PC — every error explained in plain words.",
       "tag": ".xml · UBL · CII",
       "linkText": "View e-invoice guide"
     }
@@ -44,6 +44,6 @@
     "Agencies sending client reports"
   ],
   "ctaHeading": "Try locally now or ask for a team setup?",
-  "ctaText": "Open the free browser Workspace right away, or request a custom team setup.",
+  "ctaText": "Open the free tools right away, or request a custom team setup.",
   "ctaButton": "Request team setup"
 }

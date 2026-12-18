@@ -25,8 +25,8 @@
   "classificationMeanings": {
     "TECHNICALLY_INVALID": "At least one XSD schema, EN 16931, or XRechnung error/fatal violation was found. Fix the reported findings in your source XML.",
     "NOT_READY_FOR_AUTOMATED_ACCEPTANCE": "Technical automation readiness is blocked (for example due to schema errors or a profile target conflict).",
-    "TECHNICALLY_VALID_WITH_WARNINGS": "Zero official errors, but one or more official warnings or TabKlar plausibility advisories were raised.",
-    "TECHNICALLY_VALID": "Zero errors or warnings across the bundled versioned rule sets (XSD, EN 16931 / XRechnung 3.0) and exact decimal arithmetic checks.",
+    "TECHNICALLY_VALID_WITH_WARNINGS": "No official errors, but one or more official warnings or extra TabKlar hints were raised.",
+    "TECHNICALLY_VALID": "No errors or warnings across the bundled versioned rule sets (XSD, EN 16931 / XRechnung 3.0) and exact totals checks.",
     "RECIPIENT_REQUIREMENTS_UNKNOWN": "Base syntax conformance ran cleanly, while recipient-specific requirements could not be evaluated.",
     "UNSUPPORTED_PROFILE": "The declared specification identifier (BT-24) does not match any bundled KoSIT scenario (e.g. legacy ZUGFeRD 1.0 or unknown extension).",
     "SECURITY_REJECTED": "The file was rejected by the pre-parse security safety gate."
@@ -35,7 +35,7 @@
     "officialErrors": "Official errors",
     "officialWarnings": "Official warnings",
     "schemaErrors": "Schema errors",
-    "plausibilityNotices": "TabKlar advisories"
+    "plausibilityNotices": "Extra TabKlar hints"
   },
   "actions": {
     "downloadJson": "Download JSON validation report",
@@ -43,7 +43,7 @@
     "printReport": "Print report",
     "validateAnother": "Validate another file",
     "deleteSessionData": "Delete session data",
-    "includeExtractedToggle": "Include selected extracted invoice values (such as invoice number, parties, and totals) in downloaded JSON/HTML evidence reports"
+    "includeExtractedToggle": "Include selected extracted invoice values (such as invoice number, parties, and totals) in downloaded JSON/HTML check reports"
   },
   "tabs": {
     "ariaLabel": "Validation report sections",
@@ -53,7 +53,7 @@
     "corrections": "Correction Guide",
     "invoiceData": "Invoice Data",
     "arithmetic": "Arithmetic",
-    "evidence": "Evidence Report",
+    "evidence": "Check report",
     "privacy": "Privacy"
   },
   "overview": {
@@ -72,7 +72,7 @@
     "heading": "Detailed Rule Findings",
     "filterAll": "All",
     "filterOfficial": "Official rule sets",
-    "filterPlausibility": "TabKlar plausibility",
+    "filterPlausibility": "TabKlar extra checks",
     "empty": "No findings match this filter.",
     "showDetails": "Show details & location",
     "hideDetails": "Hide details",
@@ -86,13 +86,13 @@
     "guideCausesLabel": "Likely causes",
     "guideStepsLabel": "Step-by-step fix",
     "guideDocsLabel": "Specification references",
-    "guideReviewedLabel": "Curated & reviewed",
+    "guideReviewedLabel": "Reviewed",
     "markCorrected": "Mark as fixed in this session",
     "unmarkCorrected": "Mark as open again",
-    "noGuideAvailable": "No curated guide is mapped for this specific rule ID yet. Follow the official rule message and XPath location above."
+    "noGuideAvailable": "No fix-it guide is mapped for this specific rule ID yet. Follow the official rule message and XPath location above."
   },
   "invoiceData": {
-    "heading": "Extracted Invoice Data (Volatile RAM Only)",
+    "heading": "Extracted Invoice Data (Only while this page is open)",
     "previewHidden": "Invoice data preview was turned off before running validation.",
     "enablePreviewButton": "Show preview for this session",
     "summaryCaption": "Summary of key EN 16931 header fields",
@@ -119,7 +119,7 @@
       "tax": "Tax amount"
     },
     "linesCaption": "Invoice line preview (BG-25)",
-    "linesTruncatedNotice": "Preview shows the first 100 of {{count}} lines for UI responsiveness. All lines were reconciled deterministically.",
+    "linesTruncatedNotice": "Preview shows the first 100 of {{count}} lines for UI responsiveness. All lines were checked with fixed rules.",
     "lineCols": {
       "id": "Line",
       "name": "Item name",
@@ -130,7 +130,7 @@
     }
   },
   "arithmetic": {
-    "heading": "Exact Decimal Arithmetic Reconciliation (decimal.js)",
+    "heading": "Exact totals check",
     "intro": "Every line, VAT subtotal, and header total is reconciled with arbitrary-precision decimal arithmetic against EN 16931 tolerances.",
     "noChecks": "No arithmetic checks available for this file.",
     "caption": "Exact decimal arithmetic check results",
@@ -147,14 +147,14 @@
   },
   "privacyTab": {
     "heading": "Verifiable Local Execution Without Data Leakage",
-    "lead": "TabKlar runs all XML safety scans, XSD schema checks, and Schematron transformations inside an isolated browser Web Worker on your machine.",
+    "lead": "TabKlar runs all XML safety scans, XSD schema checks, and Schematron transformations inside an isolated your browser on your machine.",
     "checks": [
-      "Zero transmission of XML bytes, filenames, or extracted invoice values to any server",
-      "Zero invoice values written to localStorage, sessionStorage, cookies, IndexedDB, or Service Worker caches",
-      "Zero sensitive invoice strings printed to browser console or telemetry",
-      "Worker byte buffers are overwritten with zeroes immediately after completion; 'Delete session data' wipes volatile memory instantly"
+      "No XML data, filenames or invoice values are sent to any server",
+      "No invoice values are written to browser storage or cookies",
+      "No invoice values are printed to the browser console or sent as telemetry",
+      "Temporary data is cleared straight after completion; 'Delete session data' clears it immediately"
     ],
-    "deleteNotice": "Clicking 'Delete session data' terminates the Web Worker, revokes temporary download object URLs, and clears all volatile session state."
+    "deleteNotice": "Clicking 'Delete session data' stops the check, removes temporary download links, and clears all temporary session data."
   },
   "stages": {
     "file_gate": "1/10 Running file & safety gate…",
@@ -164,16 +164,16 @@
     "en16931_validation": "5/10 Running EN 16931 Schematron…",
     "profile_validation": "6/10 Running XRechnung 3.0 Schematron…",
     "arithmetic_validation": "7/10 Reconciling decimal math & code lists…",
-    "plausibility_validation": "8/10 Running TabKlar plausibility rules…",
-    "correction_guide": "9/10 Attaching curated correction guides…",
-    "report_generation": "10/10 Finalising deterministic report…"
+    "plausibility_validation": "8/10 Running extra TabKlar checks…",
+    "correction_guide": "9/10 Attaching fix-it guides…",
+    "report_generation": "10/10 Finalising check report…"
   },
   "progressAnnouncement": "Step {{current}} of {{total}}: {{stageLabel}}",
   "licensing": {
     "limitTitle": "Pro Pass capability (regularly €5 / month)",
     "limitLinesMsg": "This invoice contains {{actual}} line items. The Free tier validates single XMLs up to {{limit}} lines.",
     "limitBatchFilesMsg": "You selected {{actual}} files. Sequential local batch validation (up to 50 XMLs) requires Pro Pass (Free: {{limit}} file).",
-    "limitEvidenceReportsMsg": "Downloadable JSON/HTML validation evidence reports and printing unlock with Pro Pass or Team & Custom.",
+    "limitEvidenceReportsMsg": "Check reports you can save (JSON/HTML) and printing are included with Pro (€5/month) and Team (€29/month) — free during launch phase.",
     "limitCorrectionGuidesMsg": "Step-by-step DE/EN correction instructions for rule findings unlock with Pro Pass or Team & Custom.",
     "unlockCta": "Get Pro Pass (€5 / month)",
     "keyPlaceholder": "TK1.pro.…",

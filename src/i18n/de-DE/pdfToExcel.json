@@ -1,8 +1,8 @@
 {
-  "title": "PDF in Excel mit Regelprüfung",
-  "subtitle": "Tabellen aus textbasierten oder gescannten PDF-Dokumenten in nutzbare Excel-Strukturen übertragen – mit Markierung unsicherer Werte.",
-  "startingPriceLabel": "Start-Aktion (0 €)",
-  "startingPriceValue": "bis 250 Seiten inkl. lokalem OCR kostenlos",
+  "title": "PDF-Tabelle in Excel übernehmen",
+  "subtitle": "Tabellen aus PDFs in Excel übernehmen – auch aus Scans per Texterkennung (OCR). Unsichere Werte werden markiert, Summen nachgerechnet.",
+  "startingPriceLabel": "In der Startphase kostenlos",
+  "startingPriceValue": "bis 250 Seiten inkl. OCR für 0 € (später Free bis 5 Seiten, Pro 5 €/Monat)",
   "problemHeading": "Warum Blindkonvertierung bei PDFs oft scheitert",
   "problems": [
     "Zahlen werden als Text gespeichert und lassen sich nicht summieren",
@@ -18,7 +18,7 @@
     },
     {
       "name": "2. Gescanntes PDF mit Texterkennung (OCR)",
-      "description": "Eingescannte Dokumente nutzen lokale Texterkennung (OCR) und automatische Konfidenzschwellen. Werte mit geringer Sicherheit werden automatisch markiert."
+      "description": "Eingescannte Dokumente nutzen Texterkennung (OCR) auf Ihrem PC. Unsichere Werte werden automatisch markiert."
     },
     {
       "name": "3. Komplexes oder wechselndes Layout",
@@ -42,8 +42,8 @@
     {
       "aspect": "Unsicherheits-Markierung",
       "simple": "Nein",
-      "verified": "Ja, in Prüfliste markiert",
-      "repeatable": "Ja, mit automatischen Prüfregeln"
+      "verified": "Ja, in der Prüfliste markiert",
+      "repeatable": "Ja, mit festen Regeln"
     },
     {
       "aspect": "Quellseiten-Referenz",
@@ -52,15 +52,15 @@
       "repeatable": "Ja, pro Datensatz"
     },
     {
-      "aspect": "Kontrollsummen-Abgleich",
+      "aspect": "Summen-Abgleich (Kontrollsumme)",
       "simple": "Nein",
       "verified": "Ja, bei vorhandenen Summen",
       "repeatable": "Ja, fester Prüfschritt"
     },
     {
-      "aspect": "Ausnahmen- und Konfidenzprüfung",
+      "aspect": "Unklare Werte markieren",
       "simple": "Nein",
-      "verified": "Ja, automatische Regel- & Konfidenzprüfung",
+      "verified": "Ja, unsichere Werte werden markiert",
       "repeatable": "Ja, bei jeder Abweichung"
     }
   ],
@@ -76,31 +76,31 @@
     "Passwortgeschützte PDFs ohne ungesperrte Kopie",
     "Erwartung einer blinden 100-%-Automatik für beliebige Layouts"
   ],
-  "deliverablesHeading": "In jeder PDF-Extraktion enthalten",
+  "deliverablesHeading": "Das erhalten Sie",
   "deliverables": [
-    "Tabellenerkennung aus digitalen PDFs per präziser Koordinaten-Erkennung",
-    "Optionales lokales Browser-OCR für gescannte Seiten (Deutsch & Englisch)",
-    "Automatische Format-, Konfidenz- und Plausibilitätsprüfung",
+    "Tabellenerkennung aus digitalen PDFs",
+    "Optionale Texterkennung (OCR) für gescannte Seiten, direkt auf Ihrem PC (Deutsch & Englisch)",
+    "Automatische Prüfung von Formaten und Summen",
     "Markierung unsicherer Werte inkl. Quellseiten-Referenz",
-    "Export als strukturierte Excel-Arbeitsmappe (.xlsx) mit 3 Blättern"
+    "Export als strukturierte Excel-Datei (.xlsx) mit 3 Blättern"
   ],
-  "exclusionsHeading": "Klare Abgrenzung",
+  "exclusionsHeading": "Klare Grenzen",
   "exclusions": [
     "Keine Buchhaltungs- oder Steuerberatung",
     "Keine Zusage, dass sich jedes beliebige PDF-Layout umsetzen lässt",
     "Scans und komplexe Layouts nur nach Vorprüfung einer anonymisierten Beispieldatei"
   ],
-  "processHeading": "Ablauf",
+  "processHeading": "So geht's",
   "processSteps": [
-    "PDF-Datei lokal in das Browser-Werkzeug laden (oder Beispiel-PDF testen)",
-    "Bei gescannten Seiten optional lokales Browser-OCR aktivieren",
+    "PDF-Datei auf Ihrem PC auswählen (oder Beispiel-PDF testen)",
+    "Bei gescannten Seiten optional Texterkennung (OCR) aktivieren",
     "Extrahierte Tabelle sowie markierte Prüfzellen kontrollieren",
-    "Strukturierte Excel-Mappe (.xlsx) herunterladen"
+    "Strukturierte Excel-Datei (.xlsx) herunterladen"
   ],
-  "quoteRequirementsHeading": "Angaben für ein Angebot",
+  "quoteRequirementsHeading": "Für eine Team-Einrichtung hilfreich",
   "quoteRequirements": [
     "Textbasiert oder gescannt, ungefähre Seitenzahl",
-    "Anzahl unterschiedlicher Layouts",
+    "Wie viele verschiedene Dateiaufbauten gibt es?",
     "Ob Seitenumbrüche innerhalb von Tabellen vorkommen",
     "Ob Gesamtsummen auf dem Dokument ausgewiesen sind"
   ],

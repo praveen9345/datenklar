@@ -1,6 +1,6 @@
 {
-  "heading": "Curated Correction Guide (DE / EN)",
-  "intro": "For matched rule findings, TabKlar maps deterministic, pre-reviewed explanations and remediation steps without AI-generated guesses.",
+  "heading": "How to fix it (DE / EN)",
+  "intro": "For matched rule findings, TabKlar shows pre-reviewed explanations and remediation steps without AI-generated guesses.",
   "guideVersionLabel": "Guide revision:",
-  "emptyState": "Zero rule errors or warnings reported — no fixes required."
+  "emptyState": "No errors or warnings — nothing to fix."
 }

@@ -1,35 +1,35 @@
 {
   "siteName": "TabKlar",
   "serviceName": "TabKlar – Strukturierte Excel-, CSV-, PDF- und E-Rechnungs-Werkzeuge",
-  "serviceDescription": "Lokale Browser-Werkzeuge für Unternehmen: automatisierte Excel- und CSV-Bereinigung, PDF-zu-Excel mit Rechenprobe, Monatsberichte und deterministische XRechnung-/EN-16931-XML-Prüfung.",
+  "serviceDescription": "Werkzeuge für Unternehmen direkt im Browser: Excel- und CSV-Dateien aufräumen, PDF-Tabellen in Excel übernehmen, Monatsberichte erstellen und E-Rechnungen mit festen Regeln prüfen – ohne Upload.",
   "pages": {
     "home": {
       "title": "TabKlar – Excel, CSV, PDF & XRechnung lokal prüfen",
-      "description": "Excel & CSV bis 100k Zeilen, 250 PDF-Seiten, Monatsberichte & XRechnung/EN 16931 XML aktuell kostenlos (0 €) im Browser — 100 % lokal & DSGVO-freundlich."
+      "description": "Excel aufräumen, PDF-Tabellen übernehmen, E-Rechnungen prüfen – kostenlos im Browser, ohne Upload und ohne Konto. Ihre Dateien bleiben auf Ihrem PC."
     },
     "services": {
       "title": "Lösungen: Excel, PDF, Berichte & E-Rechnung | TabKlar",
-      "description": "Vier lokale Datenwerkzeuge für KMU: CSV/DATEV-Bereinigung, PDF-Tabellenextraktion, Monatsberichte mit Kontrollsummen und XRechnung-XML-Prüfung."
+      "description": "Vier Werkzeuge für KMU direkt auf Ihrem PC: CSV/DATEV-Dateien aufräumen, PDF-Tabellen in Excel übernehmen, Monatsberichte erstellen und E-Rechnungen prüfen."
     },
     "excelCleanup": {
       "title": "Excel & CSV bereinigen mit Prüfprotokoll | TabKlar",
-      "description": "DATEV-, Shop- und Bank-CSVs im Browser bereinigen: Zahlen- und Datumsformate normieren, Duplikate prüfen und cent-genaue Kontrollsummen abgleichen."
+      "description": "DATEV-, Shop- und Bank-CSVs im Browser aufräumen: Zahlen- und Datumsformate vereinheitlichen, doppelte Zeilen finden und Summen auf den Cent abgleichen."
     },
     "pdfToExcel": {
       "title": "PDF-Tabelle in Excel umwandeln mit Prüfung | TabKlar",
-      "description": "Textbasierte und gescannte PDFs lokal im Browser in strukturierte Excel-Tabellen übertragen. Unsichere Werte werden mit Rechenprobe markiert."
+      "description": "Textbasierte und gescannte PDFs auf Ihrem PC in strukturierte Excel-Tabellen übernehmen. Unsichere Werte werden markiert und Summen nachgerechnet."
     },
     "reportAutomation": {
       "title": "Excel-Monatsbericht automatisieren | TabKlar",
-      "description": "Wiederkehrende CSV- und Excel-Exporte per Berichtsrezept verbinden, Kontrollsummen prüfen und aktualisierbare Monatsberichte ohne Kopieren erstellen."
+      "description": "Wiederkehrende CSV- und Excel-Exporte mit einer gespeicherten Vorlage verbinden, Summen prüfen und Monatsberichte ohne Kopieren erstellen."
     },
     "einvoiceValidator": {
       "title": "XRechnung & EN 16931 lokal im Browser prüfen | TabKlar",
-      "description": "XRechnung 3.0 & EN 16931 XML (UBL 2.1 & CII D16B) gegen XSD, Schematron und Dezimalarithmetik lokal im Browser prüfen — ohne Cloud-Upload."
+      "description": "XRechnung und EN 16931 auf Ihrem PC prüfen – jeder Fehler verständlich erklärt, ohne Upload und ohne Konto."
     },
     "workspace": {
       "title": "Browser-Werkzeug: Excel, CSV, PDF & E-Rechnung | TabKlar",
-      "description": "Excel-Bereinigung (100k Zeilen), PDF-zu-Excel mit OCR (250 Seiten), Monatsberichte & XRechnung-XML-Prüfung aktuell kostenlos (0 €) lokal starten."
+      "description": "In der Startphase kostenlos: Excel bis 100.000 Zeilen aufräumen, PDF in Excel übernehmen, Monatsberichte erstellen, E-Rechnungen prüfen – auf Ihrem PC."
     },
     "guides": {
       "title": "Ratgeber: Excel, CSV, PDF, XRechnung & DSGVO | TabKlar",
@@ -37,11 +37,11 @@
     },
     "assessment": {
       "title": "Team-Anfrage & Vorlagen-Setup | TabKlar",
-      "description": "Team-Einrichtung (0 € Start-Aktion statt 29 €/Monat inkl. 5 Plätzen & XRechnung-Onboarding) oder individuelle Power-Query-Vorlagen direkt anfragen."
+      "description": "Team-Einrichtung anfragen – in der Startphase kostenlos statt regulär 29 €/Monat, inkl. 5 Plätzen. Unverbindlich, Antwort in 2 Werktagen."
     },
     "pricing": {
-      "title": "Preise & 0 € Start-Aktion | TabKlar",
-      "description": "Start-Aktion: Alle vier Werkzeuge (100k Zeilen, 250 PDF-Seiten, 50-XML-Stapel) aktuell für 0 € statt regulär 5 € / 29 € pro Monat direkt im Browser."
+      "title": "Preise – in der Startphase kostenlos | TabKlar",
+      "description": "In der Startphase kostenlos: alle Werkzeuge mit Pro-Funktionen für 0 €. Später Free kostenlos, Pro 5 €, Team 29 € pro Monat – monatlich kündbar."
     },
     "example": {
       "title": "Vorher-Nachher-Beispiel & E-Rechnung-Check | TabKlar",
@@ -49,7 +49,7 @@
     },
     "privacy": {
       "title": "Datenschutzhinweise & Löschkonzept | TabKlar",
-      "description": "Transparente Angaben zu lokaler Browser-Verarbeitung ohne Cloud-Upload, Datensparsamkeit, Anonymisierung und 14-Tage-Löschkonzept bei Anfragen."
+      "description": "Ihre Dateien bleiben auf Ihrem PC: Verarbeitung im Browser ohne Upload, anonymer Zähler ohne Dateiinhalte und 14-Tage-Löschung bei Anfragen."
     },
     "terms": {
       "title": "AGB-Hinweise & Leistungsabgrenzung | TabKlar",

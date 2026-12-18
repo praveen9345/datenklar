@@ -147,7 +147,7 @@ export const GUIDE_ARTICLES: readonly GuideArticle[] = [
         howToSteps: [
           {
             name: 'Export lokal im Browser öffnen',
-            text: 'Wählen Sie Ihre .csv-, .tsv-, .txt- oder .xlsx-Datei direkt im TabKlar Datenwerkzeug (1. Excel & CSV bereinigen). Die Datei wird ausschließlich im lokalen Arbeitsspeicher gelesen.',
+            text: 'Wählen Sie Ihre .csv-, .tsv-, .txt- oder .xlsx-Datei direkt im TabKlar Werkzeuge (1. Excel & CSV bereinigen). Die Datei wird ausschließlich im lokalen Arbeitsspeicher gelesen.',
           },
           {
             name: 'EXTF-Kopfzeile & Spaltenzuordnung prüfen',
@@ -174,7 +174,7 @@ export const GUIDE_ARTICLES: readonly GuideArticle[] = [
           },
           {
             q: 'Wie viele Zeilen lassen sich kostenlos und im Pro-Tarif verarbeiten?',
-            a: 'Während der aktuellen Start-Aktion (0 €) sind bis zu 100.000 Zeilen pro Datei komplett kostenlos und ohne Anmeldung freigeschaltet. Regulär umfasst der Free-Tarif 1.000 Zeilen kostenlos und der monatlich kündbare Pro-Pass (5 € / Monat) hebt die Grenze auf 100.000 Zeilen im Browser an.',
+            a: 'Während der aktuellen Startphase (kostenlos) sind bis zu 100.000 Zeilen pro Datei komplett kostenlos und ohne Anmeldung freigeschaltet. Regulär umfasst der Free-Tarif 1.000 Zeilen kostenlos und der monatlich kündbare Pro-Pass (5 € / Monat) hebt die Grenze auf 100.000 Zeilen im Browser an.',
           },
         ],
       },
@@ -264,7 +264,7 @@ export const GUIDE_ARTICLES: readonly GuideArticle[] = [
           },
           {
             q: 'What are the row limits on Free vs Pro Pass?',
-            a: 'During our temporary €0 Launch Promo, up to 100,000 rows per file are unlocked free for everyone with no sign-up required. Regularly, Free includes up to 1,000 rows and Pro Pass (€5/month) expands runs up to 100,000 rows locally.',
+            a: 'During our €0 during launch phase, up to 100,000 rows per file are unlocked free for everyone with no sign-up required. Regularly, Free includes up to 1,000 rows and Pro Pass (€5/month) expands runs up to 100,000 rows locally.',
           },
         ],
       },
@@ -357,7 +357,7 @@ export const GUIDE_ARTICLES: readonly GuideArticle[] = [
         faqs: [
           {
             q: 'Wie viele PDF-Seiten lassen sich im Browser pro Dokument umwandeln?',
-            a: 'Während der aktuellen 0 € Start-Aktion sind bis zu 250 PDF-Seiten pro Dokument direkt im Browser freigeschaltet. Regulär umfasst der kostenlose Tarif bis zu 5 Seiten und der Pro-Pass (5 € / Monat) schaltet mehrseitige PDFs bis zum Schutzlimit von 250 Seiten frei.',
+            a: 'Während der aktuellen In der Startphase kostenlos sind bis zu 250 PDF-Seiten pro Dokument direkt im Browser freigeschaltet. Regulär umfasst der kostenlose Tarif bis zu 5 Seiten und der Pro-Pass (5 € / Monat) schaltet mehrseitige PDFs bis zum Schutzlimit von 250 Seiten frei.',
           },
           {
             q: 'Was passiert mit Zwischensummen oder Gesamtsummen am Tabellenende?',
@@ -441,7 +441,7 @@ export const GUIDE_ARTICLES: readonly GuideArticle[] = [
         faqs: [
           {
             q: 'How many pages per PDF can TabKlar process?',
-            a: 'During our temporary €0 Launch Promo, up to 250 pages per PDF document are unlocked free inside your browser. Regularly, Free covers up to 5 pages and Pro Pass (€5/month) unlocks multi-page extraction up to a 250-page memory safeguard.',
+            a: 'During our €0 during launch phase, up to 250 pages per PDF document are unlocked free inside your browser. Regularly, Free covers up to 5 pages and Pro Pass (€5/month) unlocks multi-page extraction up to a 250-page memory safeguard.',
           },
           {
             q: 'How are subtotals and footer rows handled?',
@@ -540,7 +540,7 @@ export const GUIDE_ARTICLES: readonly GuideArticle[] = [
         faqs: [
           {
             q: 'Wie viele Quelldateien kann ich im Browser zusammenführen?',
-            a: 'Während der aktuellen 0 € Start-Aktion lassen sich beliebig viele Quelldateien bis 100.000 Zeilen pro Datei kostenlos lokal kombinieren. Regulär gilt im Free-Tarif ein Limit von 5 Quelldateien bzw. 1.000 Zeilen; der Pro-Pass (5 € / Monat) schaltet unbegrenzte Dateien frei.',
+            a: 'Während der aktuellen In der Startphase kostenlos lassen sich beliebig viele Quelldateien bis 100.000 Zeilen pro Datei kostenlos lokal kombinieren. Regulär gilt im Free-Tarif ein Limit von 5 Quelldateien bzw. 1.000 Zeilen; der Pro-Pass (5 € / Monat) schaltet unbegrenzte Dateien frei.',
           },
           {
             q: 'Was passiert, wenn mehrere Dateien unterschiedliche Währungen enthalten?',
@@ -548,7 +548,7 @@ export const GUIDE_ARTICLES: readonly GuideArticle[] = [
           },
           {
             q: 'Kann mein Team ein individuelles Setup oder Power-Query-Vorlagen erhalten?',
-            a: 'Ja. Im Rahmen der 0 € Start-Aktion (regulär Team & Vorlage für 29 € / Monat) können Sie direkt eine unverbindliche Anfrage für individuelle Berichtsrezepte und Power-Query-Vorlagen an gratis.webseite26@gmail.com senden.',
+            a: 'Ja. Im Rahmen der In der Startphase kostenlos (regulär Team & Vorlage für 29 € / Monat) können Sie direkt eine unverbindliche Anfrage für individuelle Berichtsrezepte und Power-Query-Vorlagen an gratis.webseite26@gmail.com senden.',
           },
         ],
       },
@@ -622,7 +622,7 @@ export const GUIDE_ARTICLES: readonly GuideArticle[] = [
         faqs: [
           {
             q: 'How many source files can be consolidated at once?',
-            a: 'During our temporary €0 Launch Promo, unlimited source files up to 100,000 rows per file are unlocked free for everyone. Regularly, Free allows up to 5 files / 1,000 rows and Pro Pass (€5/month) unlocks unlimited files.',
+            a: 'During our €0 during launch phase, unlimited source files up to 100,000 rows per file are unlocked free for everyone. Regularly, Free allows up to 5 files / 1,000 rows and Pro Pass (€5/month) unlocks unlimited files.',
           },
           {
             q: 'What if multiple files contain mixed currencies such as EUR, CHF and GBP?',
@@ -630,7 +630,7 @@ export const GUIDE_ARTICLES: readonly GuideArticle[] = [
           },
           {
             q: 'Can your team configure bespoke recipes or Power Query templates for us?',
-            a: 'Yes. Under the €0 Launch Promo (regular Team & Custom €29/month), submit your workflow request directly to gratis.webseite26@gmail.com for bespoke recipes and Power Query templates.',
+            a: 'Yes. Under the €0 launch phase (regular Team & Custom €29/month), submit your workflow request directly to gratis.webseite26@gmail.com for bespoke recipes and Power Query templates.',
           },
         ],
       },
@@ -864,7 +864,7 @@ export const GUIDE_ARTICLES: readonly GuideArticle[] = [
             ['Verbleib der Dateien', 'Upload auf Server des KI-Anbieters', 'Upload auf App-Backend', 'Kein Datei-Upload; bleibt lokal auf dem Gerät'],
             ['Rechenlogik', 'Probabilistisch (Rundungs-/Auslassungsrisiko)', 'Heuristisch, serverseitig', 'Deterministisch in Integer-Cent (0 Cent Abweichung)'],
             ['Mehrdeutige Werte (1.250)', 'Oft unbemerkt geraten', 'Oft still konvertiert', 'Explizite Prüfliste (Exceptions) mit Bestätigung'],
-            ['Rechenkosten & Preismodell', 'Server-/GPU-Rechenkosten pro Nutzer', 'Server-Kontingente pro Datei', 'Aktuell 0 € Start-Aktion (alle Pro-Limits) · Regulär Pro 5 € / Team 29 €'],
+            ['Rechenkosten & Preismodell', 'Server-/GPU-Rechenkosten pro Nutzer', 'Server-Kontingente pro Datei', 'Aktuell In der Startphase kostenlos (alle Pro-Limits) · Regulär Pro 5 € / Team 29 €'],
           ],
         },
         howToTitle: 'Empfohlene Routine für datensparsame Tabellenprozesse',
@@ -885,7 +885,7 @@ export const GUIDE_ARTICLES: readonly GuideArticle[] = [
         faqHeading: 'Häufige Fragen zu Datenschutz & Architektur',
         faqs: [
           {
-            q: 'Verbindet sich das Datenwerkzeug während der Dateiverarbeitung mit einem KI- oder Cloud-Server?',
+            q: 'Verbindet sich das Werkzeuge während der Dateiverarbeitung mit einem KI- oder Cloud-Server?',
             a: 'Für CSV-/XLSX-Bereinigung, digitale PDF-Tabellen und Monatsberichte finden nach dem Laden der Anwendung keinerlei Datei-Uploads oder Server-Rechenaufrufe statt. Nur bei aktivierter Scan-OCR-Option wird einmalig das lokale Tesseract-Sprachmodell geladen.',
           },
           {
@@ -894,7 +894,7 @@ export const GUIDE_ARTICLES: readonly GuideArticle[] = [
           },
           {
             q: 'Wie erreiche ich euch bei Fragen oder für eine Team-Anfrage?',
-            a: 'Nutzen Sie direkt das Anfrageformular für individuelle Workflows oder schreiben Sie bei Rückfragen an gratis.webseite26@gmail.com (aktuell 0 € Start-Aktion statt regulär 29 € / Monat für Team & Vorlage).',
+            a: 'Nutzen Sie direkt das Anfrageformular für individuelle Workflows oder schreiben Sie bei Rückfragen an gratis.webseite26@gmail.com (aktuell In der Startphase kostenlos statt regulär 29 € / Monat für Team & Vorlage).',
           },
         ],
       },
@@ -943,7 +943,7 @@ export const GUIDE_ARTICLES: readonly GuideArticle[] = [
             ['File Transfer', 'Uploaded to AI provider servers', 'Uploaded to SaaS backend', 'Zero file upload — stays on your device'],
             ['Numeric Logic', 'Probabilistic; row drops or rounding possible', 'Server-side heuristic', 'Deterministic integer cents (0 cent variance)'],
             ['Ambiguous Inputs (1.250)', 'Often guessed silently', 'Often coerced silently', 'Isolated in Exception_List for confirmation'],
-            ['Compute Economics', 'Server GPU inference fees per seat', 'Hosted server compute per file', 'Currently €0 Launch Promo (all Pro limits) · Reg. €5/mo Pro · €29/mo Team'],
+            ['Compute Economics', 'Server GPU inference fees per seat', 'Hosted server compute per file', 'Currently €0 launch phase (all Pro limits) · Reg. €5/mo Pro · €29/mo Team'],
           ],
         },
         howToTitle: 'Recommended Routine for Zero-Upload Spreadsheet Workflows',
@@ -969,11 +969,11 @@ export const GUIDE_ARTICLES: readonly GuideArticle[] = [
           },
           {
             q: 'Why can TabKlar offer €0 launch access and low €5/month regular pricing?',
-            a: 'Because parsing, validation, OCR and .xlsx creation run locally on your own hardware, TabKlar incurs zero per-file GPU or storage-server compute bills—allowing a temporary €0 Launch Promo unlocking 100k rows & 250 PDF pages free (reg. €5/mo Pro, €29/mo Team).',
+            a: 'Because parsing, validation, OCR and .xlsx creation run locally on your own hardware, TabKlar incurs zero per-file GPU or storage-server compute bills—allowing a €0 during launch phase unlocking 100k rows & 250 PDF pages free (reg. €5/mo Pro, €29/mo Team).',
           },
           {
             q: 'How can our team submit a custom workflow or recipe request?',
-            a: 'Submit the online request form directly to gratis.webseite26@gmail.com to request bespoke JSON recipes or Power Query setups (currently €0 Launch Promo vs regular €29/month Team & Custom).',
+            a: 'Submit the online request form directly to gratis.webseite26@gmail.com to request bespoke JSON recipes or Power Query setups (currently €0 launch phase vs regular €29/month Team & Custom).',
           },
         ],
       },
@@ -1242,7 +1242,7 @@ export const GUIDE_ARTICLES: readonly GuideArticle[] = [
           },
           {
             q: 'Was kostet der Monatsreport bei TabKlar?',
-            a: 'In der 0 € Start-Aktion verarbeiten Sie bis zu 100.000 Zeilen je Datei kostenlos.',
+            a: 'In der In der Startphase kostenlos verarbeiten Sie bis zu 100.000 Zeilen je Datei kostenlos.',
           },
         ],
         referencesHeading: 'Quellen, Studien & Dokumentation',
@@ -1355,7 +1355,7 @@ export const GUIDE_ARTICLES: readonly GuideArticle[] = [
           },
           {
             q: 'How many rows can I process right now?',
-            a: 'During our €0 Launch Offer, up to 100,000 rows per file are unlocked free.',
+            a: 'During our Free during launch phase, up to 100,000 rows per file are unlocked free.',
           },
         ],
         referencesHeading: 'Research Papers & Official References',
@@ -2208,7 +2208,7 @@ export const GUIDE_ARTICLES: readonly GuideArticle[] = [
           },
           {
             q: 'Wie viele Dateien lassen sich aktuell kostenlos bündeln?',
-            a: 'In der 0 € Start-Aktion bündeln Sie beliebig viele Dateien bis je 100.000 Zeilen.',
+            a: 'In der In der Startphase kostenlos bündeln Sie beliebig viele Dateien bis je 100.000 Zeilen.',
           },
         ],
         referencesHeading: 'Quellen, Studien & Grundlagen',
@@ -2320,7 +2320,7 @@ export const GUIDE_ARTICLES: readonly GuideArticle[] = [
           },
           {
             q: 'How many files can I merge right now?',
-            a: 'Under our €0 Launch Offer, unlimited source files up to 100,000 rows per file are free.',
+            a: 'Under our Free during launch phase, unlimited source files up to 100,000 rows per file are free.',
           },
         ],
         referencesHeading: 'Research Papers & Official References',

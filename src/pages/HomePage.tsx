@@ -110,7 +110,7 @@ export default function HomePage({ locale }: HomePageProps) {
         </div>
       )}
 
-      {/* BAND 1: Hero + Single Bold Red €0 Launch Offer + Direct 3-Tool Quick-Launcher */}
+      {/* BAND 1: Hero + Single Bold Red Free during launch phase + Direct 3-Tool Quick-Launcher */}
       <section className="pt-8 pb-10 sm:pt-12 sm:pb-12 bg-white border-b border-slate-200/90">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
@@ -228,8 +228,8 @@ export default function HomePage({ locale }: HomePageProps) {
                           {isDe ? 'Formatkonflikte' : 'Format conflicts'}
                         </span>
                       </div>
-                      <p className="text-amber-300 truncate">26.11.2026 ; ord-104 ; münchen ; 1.250,50 €</p>
-                      <p className="text-rose-300 truncate">01/02/2026 ; ORD-105 ; Berlin ; 1.250</p>
+                      <p className="text-amber-300 break-all">26.11.2026 ; ord-104 ; münchen ; 1.250,50 €</p>
+                      <p className="text-rose-300 break-all">01/02/2026 ; ORD-105 ; Berlin ; 1.250</p>
                     </div>
 
                     {/* Stage 2: Reconciled Output */}
@@ -242,10 +242,10 @@ export default function HomePage({ locale }: HomePageProps) {
                           {isDe ? '1 Geprüft · 1 Prüfliste' : '1 Verified · 1 Exception'}
                         </span>
                       </div>
-                      <p className="text-slate-100 truncate">
+                      <p className="text-slate-100 break-all">
                         2026-11-26 | ORD-104 | München | {isDe ? '1.250,50 €' : '€1,250.50'}
                       </p>
-                      <p className="text-amber-300 truncate">
+                      <p className="text-amber-300 break-all">
                         ORD-105 → {isDe ? 'Prüfliste: Format bestätigen' : 'Exceptions: confirm 01/02'}
                       </p>
                     </div>
@@ -271,8 +271,8 @@ export default function HomePage({ locale }: HomePageProps) {
                           XRechnung 3.0.2
                         </span>
                       </div>
-                      <p className="text-slate-200 truncate">&lt;cbc:ID&gt;DEMO-2026-01&lt;/cbc:ID&gt;</p>
-                      <p className="text-amber-300 truncate">&lt;cbc:BuyerReference&gt;04011000-99999-42&lt;/cbc:BuyerReference&gt;</p>
+                      <p className="text-slate-200 break-all">&lt;cbc:ID&gt;DEMO-2026-01&lt;/cbc:ID&gt;</p>
+                      <p className="text-amber-300 break-all">&lt;cbc:BuyerReference&gt;04011000-99999-42&lt;/cbc:BuyerReference&gt;</p>
                     </div>
 
                     {/* Stage 2: XSD + Schematron + Decimal Output */}
@@ -285,17 +285,17 @@ export default function HomePage({ locale }: HomePageProps) {
                           {isDe ? '0 Fehler' : '0 Errors'}
                         </span>
                       </div>
-                      <p className="text-slate-100 truncate">
+                      <p className="text-slate-100 break-all">
                         {isDe ? 'Netto 1.000,00 € + USt 190,00 € = 1.190,00 €' : 'Net €1,000.00 + VAT €190.00 = €1,190.00'}
                       </p>
-                      <p className="text-emerald-300 truncate">
+                      <p className="text-emerald-300 break-all">
                         BR-DE-15 · PECH-01 · {isDe ? 'JSON-/HTML-Nachweis bereit' : 'JSON/HTML evidence ready'}
                       </p>
                     </div>
 
                     <div className="pt-2 border-t border-slate-800 flex items-center justify-between text-xs">
                       <span className="text-slate-400">
-                        {isDe ? 'Web Worker · SHA-256 verifiziert' : 'Web Worker · SHA-256 verified'}
+                        {isDe ? 'Auf Ihrem PC · SHA-256 verifiziert' : 'On your PC · SHA-256 verified'}
                       </span>
                       <span className="font-mono font-bold text-emerald-400 tabular-nums">
                         {isDe ? 'Technisch gültig' : 'Technically valid'}
@@ -441,7 +441,7 @@ export default function HomePage({ locale }: HomePageProps) {
               </div>
 
               <ol className="divide-y divide-slate-200 border-t border-b border-slate-200">
-                {howSteps.slice(0, 4).map((s) => (
+                {howSteps.map((s) => (
                   <li key={s.step} className="py-3.5 flex items-start gap-4">
                     <span className="font-mono text-sm font-bold text-blue-700 pt-0.5 tabular-nums">{s.step}</span>
                     <div>

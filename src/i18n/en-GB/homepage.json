@@ -1,19 +1,19 @@
 {
   "hero": {
-    "headline": "Clean spreadsheets, extract PDFs & check e-invoices in your browser",
-    "supporting": "Fix messy Excel & CSV exports, extract PDF tables, merge monthly reports, and validate XRechnung / EN 16931 XML files. Everything runs privately in your browser.",
-    "primaryCta": "Open Browser Workspace",
+    "headline": "Clean messy Excel, turn PDFs into tables, check e-invoices — right on your PC",
+    "supporting": "For shops, bookkeepers and small teams: pick a file, download the result. Your files never leave your computer. Free, no account.",
+    "primaryCta": "Start free — choose a file",
     "secondaryCta": "View live example",
     "customCta": "Request team setup",
-    "promoTag": "€0 Launch Offer",
-    "promoDetail": "Full Pro limits free (100k rows, 250 PDF pages & 50-XML batch) · Zero uploads",
-    "trustLine": "100% local in browser · Zero file uploads · All Pro tools temporarily €0",
+    "promoTag": "Free during launch phase · €0",
+    "promoDetail": "Free during launch phase: every Pro feature for €0 — up to 100,000 rows, 250 PDF pages, 10,000 e-invoice lines and 50 e-invoices at once. No account, no card.",
+    "trustLine": "Files stay on your PC · No upload · No sign-up",
     "flowLabel": "Before → After inside your browser",
     "flowSteps": [
-      "Drop Excel / CSV / PDF / XML locally",
-      "Run deterministic cleanup or XSD checks",
-      "Inspect exceptions, rule IDs & totals",
-      "Download clean workbook or report"
+      "Choose an Excel, CSV, PDF or e-invoice file",
+      "TabKlar checks and tidies automatically",
+      "Check unclear rows and totals",
+      "Download your clean Excel file"
     ],
     "quickTools": {
       "cleanup": {
@@ -28,7 +28,7 @@
       },
       "report": {
         "title": "3. Merge Monthly Reports",
-        "io": "Monthly files → Combined KPI report",
+        "io": "Monthly files → Combined monthly report",
         "cta": "Merge reports"
       }
     }
@@ -41,35 +41,35 @@
       "Fixing mixed EU/UK decimals and ambiguous dates by hand",
       "Rebuilding PivotTables and checking totals from scratch"
     ],
-    "result": "With TabKlar: drop your exports locally in the browser, verify the control total and download a clean workbook."
+    "result": "With TabKlar: choose your exports in your browser, verify the control total (total before = total after, to the cent) and download a clean Excel file."
   },
   "servicesSection": {
     "heading": "Four automated tools — ready to run right in your browser",
-    "subtitle": "All four engines execute directly on your computer with zero file uploads, zero sign-up barriers and instant output.",
+    "subtitle": "All four tools run on your computer — no file uploads, no sign-up, instant results.",
     "cards": {
       "excelCleanup": {
         "title": "Excel and CSV Cleanup",
         "text": "Auto-detects delimiters, normalises EU/UK dates and currency values into ISO/cents, isolates duplicates and flags ambiguous rows.",
         "tag": "XLSX · CSV · TXT",
-        "cta": "Launch in Workspace"
+        "cta": "Start cleaning"
       },
       "pdfToExcel": {
         "title": "PDF to Excel",
-        "text": "Extracts structured tables from digital PDFs using coordinate clustering, with optional local browser OCR for scanned pages.",
+        "text": "Pulls clean tables out of digital PDFs, with optional text recognition (OCR) in your browser for scanned pages.",
         "tag": "Digital PDF · Local OCR",
-        "cta": "Launch in Workspace"
+        "cta": "Start PDF conversion"
       },
       "reportAutomation": {
         "badge": "Core tool",
         "title": "Monthly Report Automation",
-        "text": "Combines recurring CSV and Excel exports via a reusable recipe, computes gross, refund and net KPIs and exports live SUM formulas.",
-        "tag": "Multi-file · Recipes",
-        "cta": "Launch in Workspace"
+        "text": "Combines recurring CSV and Excel exports using a saved setup (set up once, reuse every month), works out gross, refund and net totals and exports live SUM formulas.",
+        "tag": "Several files · Saved setups",
+        "cta": "Start monthly report"
       }
     }
   },
   "howItWorks": {
-    "heading": "How it works in four clear steps",
+    "heading": "How it works in five clear steps",
     "anonymiseNote": "Your files stay on your computer. Start with one click and no account.",
     "steps": [
       {
@@ -101,27 +101,27 @@
   },
   "differentiators": {
     "heading": "Built for reliable operational and financial data",
-    "subtitle": "No opaque AI guesswork — deterministic rules paired with verifiable cent-level reconciliation.",
+    "subtitle": "No AI guessing — fixed rules, not AI guessing: same result every run, with totals you can verify to the cent.",
     "items": [
       {
         "title": "Strict number & date parsing",
         "text": "Mixed formats like €1,250.50, 1.250,50 € or ambiguous inputs like 01/02/2026 are cleanly separated instead of silently misread."
       },
       {
-        "title": "Cent-accurate control totals",
-        "text": "Source totals, verified output totals and excluded exception amounts are reconciled down to the cent automatically."
+        "title": "Cent-accurate control totals (before = after)",
+        "text": "The control total (total before = total after, to the cent) is checked automatically, including amounts held in the check list."
       },
       {
-        "title": "Inline exception resolution",
-        "text": "Duplicates, invalid emails or ambiguous rows stay visible in a dedicated exception tab so nothing goes missing."
+        "title": "Fix unclear rows in the check list",
+        "text": "Duplicates, invalid emails or unclear rows stay visible in a check list (rows to check), so nothing goes missing."
       },
       {
-        "title": "100% local browser execution",
-        "text": "All parsing and processing runs inside local browser Web Workers — zero server uploads and zero AI model training."
+        "title": "Your files stay on your PC",
+        "text": "Your files: 100% local in your browser — no server uploads and no AI model training. Only an anonymous counter with no file contents is sent (see Privacy)."
       },
       {
-        "title": "Reusable report recipes",
-        "text": "Save your grouping dimensions and rules as a portable JSON recipe for consistent month-end closes."
+        "title": "Saved setups for monthly reports",
+        "text": "Save your grouping and rules as a saved setup (set up once, reuse every month) for a consistent month-end close."
       },
       {
         "title": "Formula-safe Excel & CSV exports",
@@ -135,14 +135,14 @@
     "points": [
       "Excel, CSV, PDF and XRechnung XML checks run 100% locally inside your browser",
       "No server uploads, no tracking cookies and no AI model training",
-      "Saved report setups (.json) and evidence reports stay strictly on your own device"
+      "Saved setups and check reports you can save stay on your own device"
     ],
     "linkText": "Read full privacy details"
   },
   "finalCta": {
     "heading": "Try your own files free right in your browser.",
-    "text": "Clean up to 100,000 rows, read 250 PDF pages, merge monthly exports and validate XRechnung XML locally. Free with no sign-up.",
-    "button": "Open Workspace",
+    "text": "Free during launch phase: clean up to 100,000 rows, read 250 PDF pages, merge monthly exports and check e-invoices (10,000 lines, 50 at once) on your PC. Free, no sign-up.",
+    "button": "Start free — choose a file",
     "secondaryButton": "Compare plans"
   }
 }

@@ -43,9 +43,10 @@
   force = true
 
 [[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+  from = "/"
+  to = "/de/"
+  status = 301
+  force = true
 
 [[headers]]
   for = "/*"
@@ -62,22 +63,22 @@
 [[headers]]
   for = "/de"
   [headers.values]
-    Content-Language = "de-DE, de-AT, de-CH"
+    Content-Language = "de-DE"
 
 [[headers]]
   for = "/de/*"
   [headers.values]
-    Content-Language = "de-DE, de-AT, de-CH"
+    Content-Language = "de-DE"
 
 [[headers]]
   for = "/en"
   [headers.values]
-    Content-Language = "en-GB, en"
+    Content-Language = "en-GB"
 
 [[headers]]
   for = "/en/*"
   [headers.values]
-    Content-Language = "en-GB, en"
+    Content-Language = "en-GB"
 
 [[headers]]
   for = "/assets/*"
@@ -107,8 +108,3 @@
     Content-Type = "text/plain; charset=utf-8"
     Cache-Control = "public, max-age=3600"
 
-[[headers]]
-  for = "/llms-full.txt"
-  [headers.values]
-    Content-Type = "text/plain; charset=utf-8"
-    Cache-Control = "public, max-age=3600"

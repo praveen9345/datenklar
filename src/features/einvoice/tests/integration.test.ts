@@ -355,7 +355,7 @@ describe('E-Invoice Validator Integration Suite (Real Bundled XSD + CEN + KoSIT 
     expect(i18n.getResource('en-GB', 'einvoice', 'badge')).toBe('BETA · XRechnung XML & ZUGFeRD PDF');
   });
 
-  it('18. Enforces Free tier maxAllowedLines=100 quota while allowing 120-line invoices under Pro/Launch Promo', async () => {
+  it('18. Enforces Free tier maxAllowedLines=100 quota while allowing 120-line invoices under Pro/launch phase', async () => {
     const over100Bytes = readFixture('precision/07-over-100-lines.xml');
 
     await expect(

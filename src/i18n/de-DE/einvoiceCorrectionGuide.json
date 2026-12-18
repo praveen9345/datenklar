@@ -1,6 +1,6 @@
 {
   "heading": "Kuratierter Korrektur-Leitfaden (DE / EN)",
-  "intro": "Für erkannte Regelverstöße blendet TabKlar deterministisch geprüfte Erklärungen und konkrete Behebungsschritte ein — ohne dynamisch erfundene KI-Texte.",
+  "intro": "Für erkannte Fehler zeigt TabKlar Erklärungen und konkrete Schritte zur Behebung — mit festen Regeln erstellt, ohne erfundene KI-Texte.",
   "guideVersionLabel": "Leitfaden-Stand:",
   "emptyState": "Keine Regelverstöße oder Hinweise gemeldet — keine Korrekturmaßnahmen erforderlich."
 }

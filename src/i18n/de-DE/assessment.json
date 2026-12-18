@@ -1,10 +1,10 @@
 {
-  "title": "Team-Paket, Kauf auf Rechnung & individuelle Vorlage",
-  "subtitle": "Sie benötigen einen Pro-/Team-Schlüssel auf Rechnung, eine feste Unternehmensvorlage oder ein individuelles Power-Query-Setup? Beschreiben Sie Ihren Ablauf auf einer kompakten Seite.",
+  "title": "Team-Einrichtung anfragen – unverbindlich",
+  "subtitle": "8 kurze Schritte, ca. 3 Minuten. Keine Datei nötig – die Werkzeuge selbst nutzen Sie ohne Formular. Antwort in der Regel in 2 Werktagen.",
   "workspaceShortcut": {
     "title": "Sie möchten Ihre Datei einfach sofort bereinigen?",
-    "description": "Sie müssen dieses Formular nicht ausfüllen, um die Werkzeuge zu nutzen – alle drei Engines laufen direkt lokal in Ihrem Browser.",
-    "cta": "Direkt ins Datenwerkzeug"
+    "description": "Sie müssen dieses Formular nicht ausfüllen, um die Werkzeuge zu nutzen – alle vier Werkzeuge laufen direkt auf Ihrem PC.",
+    "cta": "Direkt zu den Werkzeugen"
   },
   "localProgressSaved": "Ihr Fortschritt wird lokal in diesem Browser zwischengespeichert. Ein Sprachwechsel behält Ihre Eingaben bei.",
   "stepProgress": "Schritt {{current}} von {{total}}",
@@ -29,7 +29,7 @@
     }
   },
   "step2": {
-    "heading": "Aktueller Prozess",
+    "heading": "Ihr Ablauf heute",
     "frequencyLabel": "Wie häufig fällt diese Auswertung an?",
     "frequencies": {
       "one_off": "einmalig",
@@ -52,7 +52,7 @@
     "recurringProblemsCountLabel": "Anzahl wiederkehrender Fehlerquellen"
   },
   "step3": {
-    "heading": "Dateimerkmale",
+    "heading": "Ihre Dateien",
     "fileTypeLabel": "Hauptdateityp",
     "fileTypes": {
       "xlsx": "Excel-Arbeitsmappe (.xlsx)",
@@ -65,7 +65,7 @@
     "fileCountLabel": "Anzahl Dateien pro Durchlauf",
     "pageCountLabel": "Ungefähre Seitenzahl (bei PDFs)",
     "rowCountLabel": "Ungefähre Zeilenzahl gesamt",
-    "layoutCountLabel": "Anzahl unterschiedlicher Layouts / Vorlagen",
+    "layoutCountLabel": "Wie viele verschiedene Dateiaufbauten gibt es?",
     "flags": {
       "repeatingStructure": "Die Struktur wiederholt sich pro Zeitraum weitgehend identisch",
       "repeatingColumns": "Spaltennamen bleiben wiederkehrend gleich",
@@ -75,13 +75,13 @@
       "isPasswordProtected": "Datei ist passwortgeschützt",
       "multiPageTables": "Tabellen laufen über mehrere Seiten",
       "irregularLayout": "Unregelmäßiges oder verschachteltes Layout",
-      "sourceTotalsAvailable": "Geeignete Quellsummen / Kontrollsummen sind vorhanden",
+      "sourceTotalsAvailable": "Summen aus der Quelle zum Abgleich sind vorhanden (Kontrollsummen)",
       "containsPersonalData": "Personenbezogene Daten sind in der Quelldatei enthalten",
       "canAnonymiseSample": "Beispieldatei kann vor Versand anonymisiert werden",
       "hasLegacyMacros": "Bestehende Arbeitsmappe enthält Makros (VBA)",
       "hasExternalDbLinks": "Externe Datenbankverknüpfungen vorhanden",
       "crossFileMatching": "Abgleich über mehrere Dateien hinweg erforderlich",
-      "unclearDuplicateRules": "Duplikatregeln sind noch nicht eindeutig definiert",
+      "unclearDuplicateRules": "Wann eine Zeile als doppelt gilt, ist noch nicht klar",
       "reconstructFormulas": "Bestehende Formeln müssen rekonstruiert werden",
       "unpredictableFormatChanges": "Quellformat ändert sich unvorhersehbar",
       "subjectiveInterpretation": "Wichtige Felder erfordern fachliche Einzelfallauslegung"
@@ -97,9 +97,9 @@
       "power_query_workbook": "Aktualisierbare Excel-Arbeitsmappe (Power Query)"
     },
     "requiredColumnsLabel": "Wichtige Zielspalten (kommagetrennt, optional)",
-    "kpiNamesLabel": "Bis zu fünf gewünschte Kennzahlen (KPIs)",
-    "kpiPlaceholder": "Kennzahl {{index}}",
-    "addKpi": "Weitere Kennzahl hinzufügen",
+    "kpiNamesLabel": "Welche Summen brauchen Sie? (bis zu fünf)",
+    "kpiPlaceholder": "Summe {{index}}",
+    "addKpi": "Weitere Summe hinzufügen",
     "desiredChartsLabel": "Gewünschte Diagramme (optional)",
     "sourceSystemsCountLabel": "Anzahl beteiligter Quellsysteme",
     "toolsHeading": "Vorhandene Umgebung & Anforderungen",
@@ -124,7 +124,7 @@
     }
   },
   "step5": {
-    "heading": "Datenschutz-Prüfung vor Weiterleitung",
+    "heading": "Datenschutz",
     "checkboxes": {
       "anonymised": "Ich habe unnötige personenbezogene Daten entfernt oder anonymisiert.",
       "minimalData": "Ich stelle nur die für die Prüfung erforderlichen Beispieldaten bereit.",
@@ -156,7 +156,7 @@
     "submitting": "Anfrage wird geprüft und gespeichert…"
   },
   "step8": {
-    "heading": "Vorläufige technische Ersteinschätzung",
+    "heading": "Erste Einschätzung",
     "disclaimer": "Dies ist eine unverbindliche technische Ersteinschätzung und kein verbindliches Angebot.",
     "labels": {
       "selectedService": "Gewählte Leistung",
@@ -190,7 +190,7 @@
       "recurring_column_names": "Gleichbleibende Spaltennamen",
       "measurable_manual_time": "Messbarer manueller Zeitaufwand",
       "clear_output_requirements": "Klar beschreibbares Zielergebnis",
-      "available_control_totals": "Vorhandene Kontrollsummen",
+      "available_control_totals": "Summen zum Abgleich vorhanden",
       "repeatable_business_rules": "Wiederholbare Verarbeitungsregeln",
       "low_exceptional_layouts": "Geringe Anzahl abweichender Layouts",
       "handwriting_detected": "Handschriftliche Einträge vorhanden",
@@ -199,14 +199,14 @@
       "many_data_sources": "Viele verschiedene Quelldateien oder Systeme",
       "row_by_row_judgement": "Zeilenweise Ermessensentscheidungen nötig",
       "unclear_source_ownership": "Unklare Zuständigkeit für Quelldaten",
-      "missing_control_totals": "Keine Kontrollsummen vorhanden",
+      "missing_control_totals": "Keine Summen zum Abgleich vorhanden",
       "inconsistent_identifiers": "Uneinheitliche Kennungen / IDs"
     },
     "risks": {
       "over_10k_rows": "Mehr als 10.000 Zeilen zu verarbeiten",
       "over_3_files": "Mehr als drei Quelldateien pro Durchlauf",
       "cross_file_matching": "Abgleich über mehrere Dateien erforderlich",
-      "unclear_duplicate_rules": "Duplikatregeln noch abzustimmen",
+      "unclear_duplicate_rules": "Klärung nötig, wann eine Zeile als doppelt gilt",
       "formula_reconstruction": "Bestehende Formeln müssen rekonstruiert werden",
       "over_100k_rows": "Sehr hohe Zeilenzahl (> 100.000 Zeilen)",
       "protected_workbook": "Passwortgeschützte Arbeitsmappe",
@@ -238,21 +238,21 @@
       "over_3_source_systems": "Mehr als drei Quellsysteme"
     },
     "missingItems": {
-      "define_duplicate_key_rule": "Eindeutiges Kriterium für Duplikate festlegen",
+      "define_duplicate_key_rule": "Festlegen, wann eine Zeile als doppelt gilt",
       "describe_target_output": "Beschreibung des gewünschten Zielberichts ergänzen",
-      "clarify_control_totals": "Prüfen, welche Kontrollsummen herangezogen werden können",
+      "clarify_control_totals": "Prüfen, welche Summen zum Abgleich herangezogen werden können",
       "clarify_primary_goal": "Primäres Ziel (Bereinigung, PDF oder Monatsbericht) konkretisieren",
-      "list_required_kpis": "Gewünschte Kennzahlen benennen",
+      "list_required_kpis": "Gewünschte Summen benennen",
       "provide_anonymised_sample_file": "Anonymisierte Beispieldatei für verbindliche Prüfung bereitstellen"
     },
     "nextSteps": {
-      "schedule_scope_review_with_anonymised_sample": "Individuelle Vorprüfung anhand einer anonymisierten Beispieldatei und klarer Abgrenzung der Ausnahmen.",
+      "schedule_scope_review_with_anonymised_sample": "Individuelle Vorprüfung anhand einer anonymisierten Beispieldatei und klarer Abgrenzung der unklaren Zeilen.",
       "send_anonymised_sample_for_fixed_quote": "Senden Sie Ihre Anfrage ab und stellen Sie bei Rückfrage eine anonymisierte Beispieldatei für ein Festpreisangebot bereit."
     }
   },
   "thankYou": {
     "heading": "Anfrage gesendet",
-    "confirmation": "Vielen Dank. Ihre Anfrage wurde unter der Referenz {{projectId}} an gratis.webseite26@gmail.com übermittelt. Sie erhalten in der Regel innerhalb von zwei Werktagen eine Rückmeldung zur Machbarkeit und zu noch benötigten Angaben.",
+    "confirmation": "Vielen Dank. Ihre Anfrage wurde unter der Referenz {{projectId}} übermittelt. Sie erhalten in der Regel innerhalb von zwei Werktagen eine Rückmeldung. Antwort von: gratis.webseite26@gmail.com (bitte nicht als Spam markieren).",
     "detailsHeading": "Zusammenfassung Ihrer Anfrage",
     "referenceLabel": "Vorgangsreferenz",
     "languageLabel": "Kommunikationssprache",

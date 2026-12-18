@@ -3,31 +3,31 @@
   "items": [
     {
       "q": "Welche Dateien können direkt im Browser verarbeitet werden?",
-      "a": "Im Browser-Werkzeug werden Excel-Dateien (.xlsx), CSV-Exporte (.csv, .tsv, .txt), PDF-Dokumente (.pdf) sowie reine XML-E-Rechnungen (.xml: UBL 2.1 Invoice/CreditNote & UN/CEFACT CII D16B) lokal ausgewertet. Makro-Dateien (.xlsm), ausführbare Dateien und schädliche XML-Konstrukte (DTD/XXE) werden aus Sicherheitsgründen blockiert."
+      "a": "Excel (.xlsx), CSV/Text (.csv, .tsv, .txt), PDF und E-Rechnungen als XML oder ZUGFeRD-PDF. Makro-Dateien und unsichere XML-Dateien werden aus Sicherheitsgründen blockiert."
     },
     {
       "q": "Was prüft die lokale E-Rechnungsprüfung für XRechnung und EN 16931?",
-      "a": "Der Prüfer kontrolliert reine XML-Rechnungen deterministisch direkt im Web Worker gegen das gebündelte XSD-Schema (UBL 2.1 / CII D16B), offizielle CEN EN 16931- und XRechnung-3.0.2-Schematron-Regeln sowie exakte Dezimalarithmetik über decimal.js. Es handelt sich um eine technische Vorprüfung ohne Rechts-, Steuer- oder Annahmegarantie."
+      "a": "TabKlar prüft Ihre E-Rechnung gegen die offiziellen XRechnung- und EN-16931-Regeln und rechnet alle Summen nach. Das ist eine technische Vorprüfung – keine Garantie, dass der Empfänger sie annimmt."
     },
     {
       "q": "Unterstützt TabKlar auch ZUGFeRD- oder Factur-X-PDFs?",
-      "a": "Ja. Der E-Rechnungsprüfer akzeptiert ZUGFeRD-/Factur-X-PDFs (.pdf) und extrahiert lokal im Browser das eingebettete Rechnungs-XML (factur-x.xml, zugferd-invoice.xml oder xrechnung.xml), das dann wie eine XML-Datei geprüft wird. Reine PDFs ohne eingebettetes XML werden mit einem klaren Hinweis abgelehnt."
+      "a": "Ja. TabKlar nimmt ZUGFeRD-/Factur-X-PDFs an, liest die darin eingebettete E-Rechnung auf Ihrem PC aus und prüft sie wie eine XML-Datei. Reine PDFs ohne eingebettete E-Rechnung werden mit einem klaren Hinweis abgelehnt."
     },
     {
       "q": "Funktioniert jede PDF-Datei?",
-      "a": "Nein. Textbasierte PDFs mit klarer Tabellenstruktur werden per präziser Koordinaten-Erkennung sehr genau ausgelesen. Bei eingescannten Belegen hilft optionales lokales Browser-OCR; handschriftliche oder stark verschachtelte Layouts müssen im Einzelfall geprüft werden."
+      "a": "Nein. PDFs mit klarer Tabellenstruktur werden sehr genau ausgelesen. Bei eingescannten Belegen hilft die Texterkennung (OCR) auf Ihrem PC; handschriftliche oder stark verschachtelte Layouts müssen im Einzelfall geprüft werden."
     },
     {
       "q": "Was passiert mit meinen Dateien?",
-      "a": "Alle Bereinigungen, PDF-Extraktionen, Monatsberichte und E-Rechnungsprüfungen laufen zu 100 % lokal auf Ihrem eigenen Gerät im Browser. Keine Datei verlässt Ihren Rechner, und es landen keine Rechnungsfelder in Cookies, localStorage oder Logs."
+      "a": "Ihre Dateien bleiben auf Ihrem PC: Alle vier Werkzeuge laufen vollständig in Ihrem Browser, keine Datei verlässt Ihren Rechner. Nur ein anonymer Zähler ohne Dateiinhalte wird gesendet (siehe Datenschutz)."
     },
     {
       "q": "Was ist dauerhaft kostenlos und wofür gibt es den Pro-Pass?",
-      "a": "Während der aktuellen 0-€-Start-Aktion sind alle Pro-Funktionen ohne Konto freigeschaltet: bis 100.000 Excel-Zeilen, 250 PDF-Seiten, unbegrenzte Berichte sowie bei E-Rechnungen bis 10.000 Positionen, 50-XML-Stapel, JSON-/HTML-Prüfnachweise & DE/EN-Korrektur-Leitfäden. Regulär umfasst Free 1.000 Zeilen / 5 PDF-Seiten / Einzel-XML bis 100 Positionen, Pro-Pass 5 € / Monat und Team & Vorlage 29 € / Monat (inkl. 5 Plätzen & Onboarding)."
+      "a": "In der Startphase sind alle Pro-Funktionen für 0 € ohne Konto freigeschaltet: bis 100.000 Zeilen, 250 PDF-Seiten, Monatsberichte aus beliebig vielen Dateien sowie E-Rechnungen bis 10.000 Positionen und 50 Dateien auf einmal, inkl. Nachweisberichten & Korrektur-Leitfäden. Später gilt: Free bleibt kostenlos (1.000 Zeilen, 5 PDF-Seiten, Monatsbericht bis 5 Dateien, E-Rechnung 1 Datei bis 100 Positionen), Pro 5 €/Monat, Team 29 €/Monat (inkl. 5 Plätzen & Einrichtung) – monatlich kündbar."
     },
     {
       "q": "Können gescannte PDFs verarbeitet werden?",
-      "a": "Gescannte PDFs werden direkt lokal im Browser per Texterkennung (OCR) und automatischer Konfidenzprüfung ausgelesen. Werte mit geringer Erkennungssicherheit werden automatisch zur Bestätigung markiert."
+      "a": "Gescannte PDFs werden direkt auf Ihrem PC per Texterkennung (OCR) ausgelesen. Unsichere Werte werden markiert, damit Sie sie kurz prüfen können."
     },
     {
       "q": "Muss ich Microsoft 365 besitzen?",
@@ -35,11 +35,11 @@
     },
     {
       "q": "Was geschieht, wenn sich eine Spalte in meiner Quelldatei ändert?",
-      "a": "Im Browser-Werkzeug können Sie erkannte Spalten jederzeit neu zuordnen und Ihr geändertes Berichtsrezept (.json) mit einem Klick neu exportieren."
+      "a": "In den Werkzeugen können Sie erkannte Spalten jederzeit neu zuordnen und Ihre geänderte gespeicherte Vorlage mit einem Klick neu speichern."
     },
     {
       "q": "Kann ein bestehender Excel-Bericht übernommen werden?",
-      "a": "Ja, im Team-&-Vorlage-Paket prüfen wir anhand einer anonymisierten Mustervorlage, wie sich Ihre bestehenden Kennzahlen und Spalten sauber als wiederverwendbares Rezept abbilden lassen."
+      "a": "Ja, im Team-&-Vorlage-Paket prüfen wir anhand einer anonymisierten Mustervorlage, wie sich Ihre bestehenden Summen und Spalten sauber als wiederverwendbare Vorlage abbilden lassen."
     },
     {
       "q": "Sind Buchhaltung oder Steuerberatung enthalten?",
@@ -51,23 +51,23 @@
     },
     {
       "q": "Erhalte ich die Original- und Ergebnisdateien?",
-      "a": "Ja. Ihre Originaldatei wird niemals überschrieben; Sie laden immer eine neue saubere Excel-Mappe (.xlsx) oder formelsichere CSV-Datei inklusive Prüfliste herunter."
+      "a": "Ja. Ihre Originaldatei wird niemals überschrieben; Sie laden immer eine neue saubere Excel-Datei (.xlsx) oder formelsichere CSV-Datei inklusive Prüfliste (Zeilen zum Prüfen) herunter."
     },
     {
       "q": "Gibt es Mindestlaufzeiten oder versteckte Zusatzkosten?",
-      "a": "Nein. Der Grundtarif bleibt dauerhaft 0 €, und während der befristeten Start-Aktion nutzen Sie sämtliche Pro- & Team-Werkzeuge für 0 €. Reguläre Bezahltarife (Pro-Pass 5 € / Monat, Team & Vorlage 29 € / Monat) bleiben später jederzeit monatlich kündbar (-20 % bei jährlicher Zahlung)."
+      "a": "Nein. Free bleibt dauerhaft kostenlos, und in der Startphase nutzen Sie alle Pro-Funktionen für 0 €. Später kosten Pro 5 €/Monat und Team 29 €/Monat, jederzeit monatlich kündbar (-20 % bei jährlicher Zahlung)."
     },
     {
       "q": "Was ist eine Kontrollsumme?",
-      "a": "Eine Kontrollsumme vergleicht eine Gesamtzahl oder einen Gesamtbetrag aus der Quelldatei mit der verarbeiteten Zieltabelle (z. B. Umsatzsumme oder Anzahl Datensätze) auf den Cent genau."
+      "a": "Kontrollsumme heißt: Summe vorher = Summe nachher, auf den Cent. TabKlar vergleicht eine Gesamtzahl oder einen Gesamtbetrag aus der Quelldatei mit der fertigen Tabelle (z. B. Umsatzsumme oder Anzahl Datensätze)."
     },
     {
       "q": "Werden Kundendaten für KI-Training verwendet?",
-      "a": "Nein. Es findet weder ein Datei-Upload noch ein Training öffentlicher KI-Modelle statt. Alle Regeln arbeiten regelbasiert und nachvollziehbar lokal in Ihrem Browser."
+      "a": "Nein. Es findet weder ein Datei-Upload noch ein Training öffentlicher KI-Modelle statt. TabKlar arbeitet mit festen Regeln statt KI-Raten – gleiches Ergebnis bei jedem Lauf, direkt auf Ihrem PC."
     },
     {
-      "q": "Was bedeutet automatische Ausnahmen-Markierung?",
-      "a": "Unklare Werte, mehrdeutige Datumsformate oder OCR-Erkennungen mit geringer Sicherheit werden nicht stillschweigend geraten, sondern automatisch in einer getrennten Prüfliste mit dem Hinweis „Bestätigung erforderlich“ ausgewiesen."
+      "q": "Was bedeutet die Prüfliste?",
+      "a": "Unklare Werte werden nicht geraten. Sie landen in der Prüfliste – Zeilen, die Sie kurz prüfen sollten – mit dem Hinweis „Bestätigung erforderlich“."
     },
     {
       "q": "Welche Werte gelten als mehrdeutig?",

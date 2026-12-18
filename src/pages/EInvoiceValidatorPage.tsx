@@ -588,7 +588,7 @@ export default function EInvoiceValidatorPage({ locale }: EInvoiceValidatorPageP
             </span>
           </nav>
 
-          {/* Plan / Launch Offer Tier Banner */}
+          {/* Plan / launch phase Tier Banner */}
           <div
             className={`rounded-xl border px-4 py-3 text-xs sm:text-sm flex items-start gap-2.5 ${
               isProActive

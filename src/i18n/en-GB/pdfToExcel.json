@@ -1,8 +1,8 @@
 {
-  "title": "PDF to Excel with Validation Checks",
-  "subtitle": "Transfer tables from text-based or scanned PDFs into structured Excel workbooks – with uncertain values clearly flagged.",
-  "startingPriceLabel": "Launch Offer (€0)",
-  "startingPriceValue": "up to 250 pages incl. local OCR free",
+  "title": "Turn a PDF table into Excel",
+  "subtitle": "Tables from text-based or scanned PDFs become a clean Excel file — uncertain values are clearly flagged for you to check.",
+  "startingPriceLabel": "Free during launch phase (€0)",
+  "startingPriceValue": "up to 250 pages incl. text recognition (OCR) free now (regular Free: 5 pages)",
   "problemHeading": "Why blind PDF conversion fails in practice",
   "problems": [
     "Monetary values paste as text and cannot be summed reliably",
@@ -58,10 +58,10 @@
       "repeatable": "Yes, built-in check step"
     },
     {
-      "aspect": "Exception & confidence checks",
+      "aspect": "Check-list & confidence checks",
       "simple": "No",
       "verified": "Yes, automated rule & confidence flags",
-      "repeatable": "Yes, on exceptions"
+      "repeatable": "Yes, on rows to check"
     }
   ],
   "suitableHeading": "Suitable use cases",
@@ -78,9 +78,9 @@
   ],
   "deliverablesHeading": "Included in every PDF extraction",
   "deliverables": [
-    "Digital table extraction using coordinate clustering",
+    "Digital tables read by their layout on the page",
     "Optional local browser OCR for scanned pages (English & German)",
-    "Automated format, confidence and plausibility checks",
+    "Automatic format and confidence checks, plus extra TabKlar checks",
     "Uncertain values flagged with source-page references",
     "Structured 3-sheet .xlsx workbook export"
   ],
@@ -92,12 +92,12 @@
   ],
   "processHeading": "Process",
   "processSteps": [
-    "Drop your PDF locally into the browser Workspace (or load the sample PDF)",
+    "Choose your PDF in the tools (or load the sample PDF)",
     "Enable local OCR if scanned pages without selectable text are detected",
     "Inspect extracted rows and any flagged cells needing confirmation",
     "Download the finished Excel workbook (.xlsx)"
   ],
-  "quoteRequirementsHeading": "Information required for a quote",
+  "quoteRequirementsHeading": "Helpful if requesting a team setup",
   "quoteRequirements": [
     "Whether PDFs are text-based or scanned, and approximate page count",
     "Number of distinct document layouts",

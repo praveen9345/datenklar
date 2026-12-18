@@ -1,17 +1,17 @@
 {
-  "editorWarning": "Rechtstexte, Übersetzungen und Betreiberangaben müssen vor Veröffentlichung fachlich geprüft werden.",
+  "editorWarning": "Rechtstexte und Betreiberangaben werden laufend geprüft und ergänzt.",
   "configBlocker": {
-    "heading": "Veröffentlichung noch blockiert: Pflichtkonfiguration unvollständig",
-    "body": "Mindestens einer der folgenden Bereiche muss vor einem Live-Betrieb vollständig gepflegt und bestätigt werden:",
+    "heading": "Angaben zum Betreiber",
+    "body": "Die folgenden Angaben werden hier ergänzt, sobald sie vorliegen:",
     "categories": {
-      "legal": "Rechts- & USt-Angaben sowie Freigabe",
+      "legal": "Rechts- & USt-Angaben",
       "operator": "Betreiber- und Kontaktdaten",
       "language": "Kanonische HTTPS-Domain & hreflang"
     }
   },
   "terms": {
     "title": "AGB-Hinweise & Leistungsabgrenzung",
-    "subtitle": "Unverbindliche Übersicht über Struktur und Abgrenzung der angebotenen Datenservices.",
+    "subtitle": "Überblick über Leistungen, Grenzen und Prüfschritte.",
     "sections": [
       {
         "heading": "1. Charakter der Leistung",
@@ -23,7 +23,7 @@
       },
       {
         "heading": "3. Mitwirkung und Prüfschritte",
-        "body": "Mehrdeutige Werte werden nicht stillschweigend geraten, sondern in einer Prüfliste zur Kontrolle durch den Auftraggeber ausgewiesen. Kontrollsummen werden verwendet, sofern geeignete Quellsummen vorliegen."
+        "body": "Mehrdeutige Werte werden nicht stillschweigend geraten, sondern in einer Prüfliste (Zeilen zum Prüfen) ausgewiesen. Kontrollsummen (Summe vorher = Summe nachher) werden verwendet, sofern geeignete Summen aus der Quelle vorliegen."
       },
       {
         "heading": "4. Abgrenzung bei Wartung und Quelländerungen",

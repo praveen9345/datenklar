@@ -177,14 +177,9 @@ async function main() {
     );
 
     const headInjection = [
-      `<meta name="keywords" content="${escapeHtmlAttr(seo.keywords.join(', '))}" />`,
       `<link rel="canonical" href="${escapeHtmlAttr(seo.canonicalUrl)}" />`,
       `<link rel="alternate" hreflang="de" href="${escapeHtmlAttr(seo.deUrl)}" />`,
-      `<link rel="alternate" hreflang="de-DE" href="${escapeHtmlAttr(seo.deUrl)}" />`,
-      `<link rel="alternate" hreflang="de-AT" href="${escapeHtmlAttr(seo.deUrl)}" />`,
-      `<link rel="alternate" hreflang="de-CH" href="${escapeHtmlAttr(seo.deUrl)}" />`,
       `<link rel="alternate" hreflang="en" href="${escapeHtmlAttr(seo.enUrl)}" />`,
-      `<link rel="alternate" hreflang="en-GB" href="${escapeHtmlAttr(seo.enUrl)}" />`,
       `<link rel="alternate" hreflang="x-default" href="${escapeHtmlAttr(seo.xDefaultUrl)}" />`,
       `<meta property="og:url" content="${escapeHtmlAttr(seo.canonicalUrl)}" />`,
       `<meta property="og:image:alt" content="${escapeHtmlAttr(seo.title)}" />`,
@@ -266,17 +261,12 @@ async function main() {
     count += 1;
   }
 
-  // Enrich root dist/index.html with German-first canonical, full DACH+EU hreflang hints, and noscript crawl links
+  // Enrich root dist/index.html with German-first canonical, de/en hreflang, and noscript crawl links
   const rootHomeSeo = computeSeoHeadData({ routeKey: 'home', locale: 'de-DE', origin });
   const rootHeadInjection = [
-    `<meta name="keywords" content="${escapeHtmlAttr(rootHomeSeo.keywords.join(', '))}" />`,
     `<link rel="canonical" href="${escapeHtmlAttr(rootHomeSeo.deUrl)}" />`,
     `<link rel="alternate" hreflang="de" href="${escapeHtmlAttr(rootHomeSeo.deUrl)}" />`,
-    `<link rel="alternate" hreflang="de-DE" href="${escapeHtmlAttr(rootHomeSeo.deUrl)}" />`,
-    `<link rel="alternate" hreflang="de-AT" href="${escapeHtmlAttr(rootHomeSeo.deUrl)}" />`,
-    `<link rel="alternate" hreflang="de-CH" href="${escapeHtmlAttr(rootHomeSeo.deUrl)}" />`,
     `<link rel="alternate" hreflang="en" href="${escapeHtmlAttr(rootHomeSeo.enUrl)}" />`,
-    `<link rel="alternate" hreflang="en-GB" href="${escapeHtmlAttr(rootHomeSeo.enUrl)}" />`,
     `<link rel="alternate" hreflang="x-default" href="${escapeHtmlAttr(rootHomeSeo.xDefaultUrl)}" />`,
     `<meta property="og:url" content="${escapeHtmlAttr(rootHomeSeo.deUrl)}" />`,
     `<meta property="og:image:alt" content="${escapeHtmlAttr(rootHomeSeo.title)}" />`,
@@ -284,7 +274,7 @@ async function main() {
       (schema) => `<script type="application/ld+json" data-tabklar-ld="true">${JSON.stringify(schema)}</script>`
     ),
   ].join('\n    ');
-  const rootNoscriptNav = `<noscript><nav aria-label="TabKlar DACH & EU Navigation"><a href="/de">TabKlar Deutschland &amp; DACH (Startseite)</a> · <a href="/de/werkzeug">Browser-Datenwerkzeug</a> · <a href="/de/ratgeber">Ratgeber</a> · <a href="/de/preise">Preise</a> · <a href="/en">English (EU)</a></nav></noscript>`;
+  const rootNoscriptNav = `<noscript><nav aria-label="TabKlar Navigation"><a href="/de">TabKlar Startseite (Deutsch)</a> · <a href="/de/werkzeug">Browser-Datenwerkzeug</a> · <a href="/de/ratgeber">Ratgeber</a> · <a href="/de/preise">Preise</a> · <a href="/en">English</a></nav></noscript>`;
   const updatedRootHtml = templateHtml
     .replace(/<meta\s+property="og:image"\s+content="[^"]*"\s*\/?>/, `<meta property="og:image" content="${escapeHtmlAttr(rootHomeSeo.ogImageUrl)}" />`)
     .replace(/<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/, `<meta name="twitter:image" content="${escapeHtmlAttr(rootHomeSeo.ogImageUrl)}" />`)

@@ -10,7 +10,7 @@ internal numbers on tabklar.com).
 |---|---|---|
 | Google Search Console (tabklar.com domain property) | clicks, impressions, CTR, avg position, queries, pages, indexed/not-indexed, sitemap status | gratis.webseite26@gmail.com |
 | Bing Webmaster Tools | Bing/DuckDuckGo/Brave/Copilot impressions, IndexNow status, AI Performance (Copilot citations) | import from Search Console |
-| IndexNow | URL submission to Bing/Yandex/etc. Key file `public/e28b9ead635aaee5d684d63c6685fbcd.txt` (public by design), submit with `npm run submit:indexnow` after each deploy | script |
+| IndexNow | URL submission to Bing/Yandex/etc. Key file `public/e28b9ead635aaee5d684d63c6685fbcd.txt` (public by design), submit only changed URLs with `npm run submit:indexnow -- <url>...` after a deploy | script |
 | Cloudflare dashboard (Pages + zone analytics) | requests, bandwidth, countries, status codes, Worker tabklar-api requests | free account gratis.webseite26@gmail.com |
 | Google Apps Script sheet "TabKlar Usage & Feedback" | Usage_Events (anonymous tool/action/locale/scale), Feedback, Assessments enquiries, Dashboard KPIs | operator sheet |
 | Search Console AI/generative report | AI Overviews visibility when available | GSC |

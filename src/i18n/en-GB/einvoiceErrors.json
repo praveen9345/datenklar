@@ -17,7 +17,7 @@
   },
   "DISALLOWED_ARCHIVE": {
     "title": "Archive or ZIP container rejected",
-    "message": "Archive containers (ZIP, GZIP, OOXML) are rejected for security reasons."
+    "message": "Archive containers (ZIP, GZIP, OOXML) are rejected for security reasons. Blocked for security. Only the sender can fix this — please ask them for a new e-invoice."
   },
   "UNSUPPORTED_PDF_V1": {
     "title": "PDF content detected in an .xml file",
@@ -25,11 +25,11 @@
   },
   "DISALLOWED_EXECUTABLE": {
     "title": "Executable or binary file rejected",
-    "message": "This file matches an executable or legacy binary header and was blocked."
+    "message": "This file matches an executable or legacy binary header and was blocked. Blocked for security. Only the sender can fix this — please ask them for a new e-invoice."
   },
   "DISALLOWED_BINARY_OR_NULL": {
     "title": "Disallowed binary or NUL bytes detected",
-    "message": "The file contains NUL bytes or disallowed binary control characters."
+    "message": "The file contains NUL bytes or disallowed binary control characters. Blocked for security. Only the sender can fix this — please ask them for a new e-invoice."
   },
   "MALFORMED_UTF8": {
     "title": "Malformed UTF-8 encoding",
@@ -41,31 +41,31 @@
   },
   "DISALLOWED_DOCTYPE": {
     "title": "Unsafe XML construct (DOCTYPE) blocked",
-    "message": "XML Document Type Declarations (DOCTYPE) are blocked to prevent XXE attacks."
+    "message": "XML Document Type Declarations (DOCTYPE) are blocked to prevent XXE attacks. Blocked for security. Only the sender can fix this — please ask them for a new e-invoice."
   },
   "DISALLOWED_ENTITY": {
     "title": "XML ENTITY declaration blocked",
-    "message": "Custom XML ENTITY declarations are not permitted."
+    "message": "Custom XML ENTITY declarations are not permitted. Blocked for security. Only the sender can fix this — please ask them for a new e-invoice."
   },
   "DISALLOWED_EXTERNAL_ENTITY_REF": {
     "title": "Disallowed entity reference blocked",
-    "message": "Custom XML entity references outside standard predefined entities are blocked."
+    "message": "Custom XML entity references outside standard predefined entities are blocked. Blocked for security. Only the sender can fix this — please ask them for a new e-invoice."
   },
   "DISALLOWED_XINCLUDE": {
     "title": "XInclude directive blocked",
-    "message": "XInclude directives are blocked for security reasons."
+    "message": "XInclude directives are blocked for security reasons. Blocked for security. Only the sender can fix this — please ask them for a new e-invoice."
   },
   "DISALLOWED_EXTERNAL_SCHEMA_LOCATION": {
     "title": "External schemaLocation reference blocked",
-    "message": "Non-canonical external schemaLocation URLs are blocked for security."
+    "message": "Non-canonical external schemaLocation URLs are blocked for security. Blocked for security. Only the sender can fix this — please ask them for a new e-invoice."
   },
   "UNSAFE_PROCESSING_INSTRUCTION": {
     "title": "Unsafe processing instruction blocked",
-    "message": "Extra XML processing instructions (such as xml-stylesheet) are blocked."
+    "message": "Extra XML processing instructions (such as xml-stylesheet) are blocked. Blocked for security. Only the sender can fix this — please ask them for a new e-invoice."
   },
   "MALFORMED_XML": {
-    "title": "Malformed XML syntax",
-    "message": "The file is not well-formed XML."
+    "title": "This file is not valid XML",
+    "message": "This file is not valid XML and cannot be checked. Ask the sender for a new e-invoice, or export it again from your software."
   },
   "MULTIPLE_ROOTS": {
     "title": "Multiple XML root elements",
@@ -101,7 +101,7 @@
   },
   "QUOTA_EXCEEDED": {
     "title": "Free tier invoice line limit reached",
-    "message": "This invoice contains {{actual}} line items, exceeding the Free limit of {{limit}} lines. Unlock Pro Pass to validate up to 10,000 lines locally."
+    "message": "This invoice contains {{actual}} line items, above the regular Free limit of {{limit}} lines (1 e-invoice at a time). Free during launch phase and with Pro (€5/month) you can check up to 10,000 lines and 50 e-invoices at once."
   },
   "BUNDLE_INTEGRITY_FAILED": {
     "title": "Rule-bundle integrity check failed",
@@ -120,12 +120,12 @@
     "message": "Local validation was cancelled at your request."
   },
   "ENGINE_FAILURE": {
-    "title": "Internal validation engine failure",
-    "message": "The local validation engine could not complete execution."
+    "title": "The check could not be completed",
+    "message": "The check could not be completed on this device. Please try again, or ask the sender for a new e-invoice if it keeps happening."
   },
   "PDF_NO_EMBEDDED_XML": {
     "title": "No embedded invoice XML found in this PDF",
-    "message": "This PDF contains no embedded e-invoice XML (factur-x.xml, zugferd-invoice.xml or xrechnung.xml), so it is not a validatable ZUGFeRD/Factur-X invoice. Please ask the sender for an e-invoice as XML or a ZUGFeRD/Factur-X PDF."
+    "message": "This PDF contains no embedded e-invoice data, so it cannot be checked as a ZUGFeRD/Factur-X invoice. Please ask the sender for an e-invoice as XML or a ZUGFeRD/Factur-X PDF."
   },
   "PDF_EXTRACTION_FAILED": {
     "title": "PDF could not be read",
