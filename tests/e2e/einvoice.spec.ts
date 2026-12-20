@@ -548,4 +548,61 @@ test.describe('E-Invoice Validator Full E2E Suite (Chromium)', () => {
     await expect(page).toHaveURL(/\/en\/guides\?category=einvoice$/);
     await expect(page.getByRole('button', { name: 'E-Invoices' })).toHaveAttribute('aria-pressed', 'true');
   });
+
+  test('25: Downloadable faulty sample pack BR-DE-18/BR-CO-15 downloads, loads and validates to exactly its rule', async ({
+    page,
+  }) => {
+    await page.goto('/de/werkzeug/e-rechnung-pruefen');
+    await waitBundleReady(page);
+
+    for (const sample of [
+      {
+        id: 'faulty-br-de-18',
+        filename: 'sample-xrechnung-faulty-br-de-18-skonto.xml',
+        rule: 'BR-DE-18',
+        marker: '#SKONTO#TAGE=14#PROZENT=2,00#',
+      },
+      {
+        id: 'faulty-br-co-15',
+        filename: 'sample-xrechnung-faulty-br-co-15-total.xml',
+        rule: 'BR-CO-15',
+        marker: '1190.01',
+      },
+    ]) {
+      // Downloadable XML with exact filename + isolated defect marker
+      const [download] = await Promise.all([
+        page.waitForEvent('download'),
+        page.locator(`#einvoice-download-sample-${sample.id}`).click(),
+      ]);
+      expect(download.suggestedFilename()).toBe(sample.filename);
+      const downloadPath = await download.path();
+      expect(downloadPath).toBeTruthy();
+      const downloadedXml = await fs.readFile(downloadPath as string, 'utf-8');
+      expect(downloadedXml).toContain(sample.marker);
+      expect(downloadedXml).toContain('<cbc:BuyerReference>04011000-99999-42</cbc:BuyerReference>');
+
+      // One-click load + real worker validation shows the named rule, invalid
+      await page.locator(`#einvoice-load-sample-${sample.id.replace('faulty-', '')}`).click();
+      await expect(page.getByText(sample.filename, { exact: true })).toBeVisible();
+      await page.getByRole('button', { name: 'E-Rechnung jetzt prüfen' }).click();
+      await expect(page.getByText('Technisch ungültig', { exact: true }).first()).toBeVisible({
+        timeout: 30000,
+      });
+      await expect(page.getByText(sample.rule).first()).toBeVisible();
+      await page.getByRole('button', { name: 'Weitere Datei prüfen' }).click();
+      await waitBundleReady(page);
+    }
+
+    // Pack visible without horizontal overflow at smallest width, DE + EN
+    for (const route of ['/de/werkzeug/e-rechnung-pruefen', '/en/tool/e-invoice-validator']) {
+      await page.setViewportSize({ width: 320, height: 640 });
+      await page.goto(route);
+      await expect(page.locator('#einvoice-download-sample-faulty-br-de-18')).toBeVisible();
+      await expect(page.locator('#einvoice-download-sample-faulty-br-co-15')).toBeVisible();
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth > document.documentElement.clientWidth
+      );
+      expect(overflow, `Overflow at 320px on ${route}`).toBe(false);
+    }
+  });
 });

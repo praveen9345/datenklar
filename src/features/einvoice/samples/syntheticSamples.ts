@@ -1,5 +1,7 @@
 export const SAMPLE_XR_VALID_FILENAME = 'sample-xrechnung-valid-ubl.xml';
 export const SAMPLE_XR_FAULTY_FILENAME = 'sample-xrechnung-faulty-bt10.xml';
+export const SAMPLE_XR_FAULTY_BR_DE_18_FILENAME = 'sample-xrechnung-faulty-br-de-18-skonto.xml';
+export const SAMPLE_XR_FAULTY_BR_CO_15_FILENAME = 'sample-xrechnung-faulty-br-co-15-total.xml';
 
 const BASE_INVOICE_HEAD = `<?xml version="1.0" encoding="UTF-8"?>
 <ubl:Invoice xmlns:ubl="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2"
@@ -134,6 +136,38 @@ export function buildSampleXRechnungFaultyBt10Xml(): string {
   return `${BASE_INVOICE_HEAD}\n${BASE_INVOICE_TAIL}\n`;
 }
 
+/**
+ * Faulty BR-DE-18 sample: identical to the valid sample except BT-20
+ * (cac:PaymentTerms/cbc:Note) carries a #SKONTO# line with a German comma
+ * decimal (2,00 instead of 2.00). XRechnung requires uppercase keys and a
+ * dot decimal with exactly two fraction digits, so this isolated defect
+ * triggers BR-DE-18 and no other official error (asserted in tests).
+ */
+export function buildSampleXRechnungFaultyBrDe18Xml(): string {
+  return buildSampleXRechnungValidXml().replace(
+    '  <cac:TaxTotal>',
+    '  <cac:PaymentTerms>\n    <cbc:Note>#SKONTO#TAGE=14#PROZENT=2,00#</cbc:Note>\n  </cac:PaymentTerms>\n  <cac:TaxTotal>'
+  );
+}
+
+/**
+ * Faulty BR-CO-15 sample: identical to the valid sample except BT-112
+ * (TaxInclusiveAmount) is 1190.01 instead of BT-109 + BT-110 = 1190.00.
+ * BT-115 (PayableAmount) follows BT-112 so BR-CO-16 still passes and the
+ * isolated defect triggers BR-CO-15 only (asserted in tests).
+ */
+export function buildSampleXRechnungFaultyBrCo15Xml(): string {
+  return buildSampleXRechnungValidXml()
+    .replace(
+      '<cbc:TaxInclusiveAmount currencyID="EUR">1190.00</cbc:TaxInclusiveAmount>',
+      '<cbc:TaxInclusiveAmount currencyID="EUR">1190.01</cbc:TaxInclusiveAmount>'
+    )
+    .replace(
+      '<cbc:PayableAmount currencyID="EUR">1190.00</cbc:PayableAmount>',
+      '<cbc:PayableAmount currencyID="EUR">1190.01</cbc:PayableAmount>'
+    );
+}
+
 export function buildSampleXRechnungValidFile(): File {
   const xml = buildSampleXRechnungValidXml();
   return new File([xml], SAMPLE_XR_VALID_FILENAME, { type: 'application/xml' });
@@ -143,6 +177,67 @@ export function buildSampleXRechnungFaultyBt10File(): File {
   const xml = buildSampleXRechnungFaultyBt10Xml();
   return new File([xml], SAMPLE_XR_FAULTY_FILENAME, { type: 'application/xml' });
 }
+
+export function buildSampleXRechnungFaultyBrDe18File(): File {
+  return new File([buildSampleXRechnungFaultyBrDe18Xml()], SAMPLE_XR_FAULTY_BR_DE_18_FILENAME, {
+    type: 'application/xml',
+  });
+}
+
+export function buildSampleXRechnungFaultyBrCo15File(): File {
+  return new File([buildSampleXRechnungFaultyBrCo15Xml()], SAMPLE_XR_FAULTY_BR_CO_15_FILENAME, {
+    type: 'application/xml',
+  });
+}
+
+export type SamplePackId = 'valid' | 'faulty-bt10' | 'faulty-br-de-18' | 'faulty-br-co-15';
+
+export interface SamplePackEntry {
+  id: SamplePackId;
+  /** Official rule the faulty sample is designed to trigger; null for the valid sample. */
+  ruleId: string | null;
+  filename: string;
+  /** Stable DOM id of the load button (legacy ids kept for valid / faulty-bt10). */
+  loadButtonId: string;
+  buildXml: () => string;
+  buildFile: () => File;
+}
+
+/** Downloadable fictional sample pack: one valid file + one isolated defect per rule. */
+export const SAMPLE_PACK: SamplePackEntry[] = [
+  {
+    id: 'valid',
+    ruleId: null,
+    filename: SAMPLE_XR_VALID_FILENAME,
+    loadButtonId: 'einvoice-load-sample-valid',
+    buildXml: buildSampleXRechnungValidXml,
+    buildFile: buildSampleXRechnungValidFile,
+  },
+  {
+    id: 'faulty-bt10',
+    ruleId: 'BR-DE-15',
+    filename: SAMPLE_XR_FAULTY_FILENAME,
+    loadButtonId: 'einvoice-load-sample-faulty',
+    buildXml: buildSampleXRechnungFaultyBt10Xml,
+    buildFile: buildSampleXRechnungFaultyBt10File,
+  },
+  {
+    id: 'faulty-br-de-18',
+    ruleId: 'BR-DE-18',
+    filename: SAMPLE_XR_FAULTY_BR_DE_18_FILENAME,
+    loadButtonId: 'einvoice-load-sample-br-de-18',
+    buildXml: buildSampleXRechnungFaultyBrDe18Xml,
+    buildFile: buildSampleXRechnungFaultyBrDe18File,
+  },
+  {
+    id: 'faulty-br-co-15',
+    ruleId: 'BR-CO-15',
+    filename: SAMPLE_XR_FAULTY_BR_CO_15_FILENAME,
+    loadButtonId: 'einvoice-load-sample-br-co-15',
+    buildXml: buildSampleXRechnungFaultyBrCo15Xml,
+    buildFile: buildSampleXRechnungFaultyBrCo15File,
+  },
+];
 
 export interface DemoXmlSnippetLine {
   lineNo: number;

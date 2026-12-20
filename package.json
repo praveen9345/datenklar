@@ -21,7 +21,8 @@
     "perf:einvoice": "vitest run src/features/einvoice/tests/performance.test.ts",
     "release:check:einvoice": "npm run lint && npm run check:i18n && npm run check:einvoice-assets && npm run test:einvoice-diff && npm test && npm run build && npm run check:seo",
     "submit:indexnow": "tsx scripts/submit-indexnow.ts",
-    "smoke-test": "tsx scripts/smoke-test.ts"
+    "smoke-test": "tsx scripts/smoke-test.ts",
+    "test:e2e:prod": "playwright test --config playwright.prod.config.ts"
   },
   "dependencies": {
     "@playwright/test": "^1.65.1",

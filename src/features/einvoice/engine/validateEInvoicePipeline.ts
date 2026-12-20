@@ -11,7 +11,11 @@ import { createSafeError, SafeValidationException } from './safeErrors';
 import { runFileSafetyGate } from './safetyGate';
 import { detectInvoiceFormatAndProfile } from './formatDetector';
 import { validateWithBundledXsd } from './xsdValidator';
-import { runEn16931Schematron, runXRechnungSchematron } from './schematronRunner';
+import {
+  ensureSaxonRuntime,
+  runEn16931Schematron,
+  runXRechnungSchematron,
+} from './schematronRunner';
 import { extractCanonicalInvoiceModel, toExtractedInvoiceData } from './invoiceExtractor';
 import { reconcileInvoiceArithmetic } from './arithmeticReconciler';
 import { runCodeListChecks } from './codeListChecker';
@@ -111,6 +115,8 @@ export async function runEInvoiceValidationPipeline(
   progress('en16931_validation');
   if (detection.effectiveRuleProfile !== null) {
     try {
+      // CSP-safe load of verified SaxonJS runtime (eval is blocked live)
+      await ensureSaxonRuntime(bundle.saxonRuntimeCode);
       const enFindings = runEn16931Schematron(safe.xmlString, detection, bundle);
       officialFindings.push(...enFindings);
     } catch {

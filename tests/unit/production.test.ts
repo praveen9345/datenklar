@@ -88,6 +88,9 @@ describe('Netlify Static Production: Readiness, Netlify Drop Files & Mollie Conf
     const headers = fs.readFileSync(path.join(root, 'public/_headers'), 'utf-8');
     expect(headers).toContain('Strict-Transport-Security');
     expect(headers).toContain('X-Content-Type-Options: nosniff');
+    // Regression 2026-12-20: validator worker evals hash-verified SaxonJS;
+    // without 'unsafe-eval' live schematron silently returns no findings.
+    expect(headers).toContain("script-src 'self' 'unsafe-eval' 'wasm-unsafe-eval' blob:");
 
     const indexHtml = fs.readFileSync(path.join(root, 'index.html'), 'utf-8');
     expect(indexHtml).not.toContain('data-netlify'); // Cloudflare Pages: no Netlify Forms

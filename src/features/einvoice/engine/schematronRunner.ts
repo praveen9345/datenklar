@@ -124,6 +124,43 @@ function ensureWorkerDomEnvironment(): void {
   }
 }
 
+function resolveSaxonRuntime(): SaxonJsRuntimeApi {
+  const api = (globalThis as Record<string, unknown>).SaxonJS as
+    | SaxonJsRuntimeApi
+    | undefined;
+  if (!api || typeof api.transform !== 'function') {
+    throw new Error('SaxonJS browser runtime failed to initialize');
+  }
+  cachedSaxonRuntime = api;
+  return api;
+}
+
+/**
+ * Load the SHA-256-verified SaxonJS runtime.
+ *
+ * SaxonJS2.rt.js is a sloppy-mode classic script (implicit globals such as
+ * `Resources`), so it cannot be loaded as an ES module / Blob import, and
+ * the validator worker is a module worker without importScripts. The only
+ * CSP-compatible route is eval() of the hash-verified bytes, which requires
+ * 'unsafe-eval' in script-src (see public/_headers). Without it, live
+ * schematron silently produced no output: valid files showed "not ready"
+ * and faulty files showed 0 official errors, while local tests (no CSP)
+ * passed. Guarded by the production-CSP e2e test.
+ */
+export async function ensureSaxonRuntime(
+  saxonRuntimeCode: string
+): Promise<SaxonJsRuntimeApi> {
+  if (cachedSaxonRuntime) {
+    return cachedSaxonRuntime;
+  }
+  ensureWorkerDomEnvironment();
+  const g = globalThis as Record<string, unknown>;
+  if (!g.SaxonJS) {
+    (0, eval)(saxonRuntimeCode);
+  }
+  return resolveSaxonRuntime();
+}
+
 export function getSaxonRuntime(saxonRuntimeCode: string): SaxonJsRuntimeApi {
   if (cachedSaxonRuntime) {
     return cachedSaxonRuntime;
@@ -131,15 +168,11 @@ export function getSaxonRuntime(saxonRuntimeCode: string): SaxonJsRuntimeApi {
   ensureWorkerDomEnvironment();
   const g = globalThis as Record<string, unknown>;
   if (!g.SaxonJS) {
-    // Evaluate verified SaxonJS2.rt.js inside worker scope after SHA-256 verification
+    // Sync path for tests / pre-loaded runtime; browser pipeline must call
+    // ensureSaxonRuntime() first because production CSP blocks eval().
     (0, eval)(saxonRuntimeCode);
   }
-  const api = g.SaxonJS as SaxonJsRuntimeApi | undefined;
-  if (!api || typeof api.transform !== 'function') {
-    throw new Error('SaxonJS browser runtime failed to initialize');
-  }
-  cachedSaxonRuntime = api;
-  return api;
+  return resolveSaxonRuntime();
 }
 
 function normalizeSvrlFlag(flagRaw: string | null): FindingSeverity {

@@ -19,7 +19,7 @@
     "dropzoneHint": "Max 5 MB per file · Free during launch phase: up to 10,000 lines and 50 e-invoices at once (later Free plan: 1 e-invoice up to 100 lines)",
     "selectedFileLabel": "Selected file:",
     "clearSelectedFile": "Clear selection",
-    "sampleHint": "Fictional sample e-invoices created in your browser — no network requests:",
+    "sampleHint": "Fictional sample pack created in your browser — load it or download the XML, no network requests:",
     "loadSampleValid": "Load valid sample XRechnung",
     "loadSampleFaulty": "Load faulty XML (missing BT-10)",
     "targetLabel": "Which rules should we check against?",
@@ -72,7 +72,11 @@
     "pdfSelectedHint": "ZUGFeRD/Factur-X PDF detected: on start, the e-invoice data inside it is read and checked on your PC — no upload.",
     "extractedFromPdfTitle": "Extracted from PDF (ZUGFeRD/Factur-X)",
     "extractedFromPdf": "The validated document is the embedded invoice XML “{{attachment}}”, extracted locally from the PDF “{{pdf}}”. The visible PDF rendering was not validated.",
-    "extractedFromPdfShort": "XML extracted from PDF: {{attachment}}"
+    "extractedFromPdfShort": "XML extracted from PDF: {{attachment}}",
+    "loadSampleBrDe18": "Load faulty XML (BR-DE-18 Skonto)",
+    "loadSampleBrCo15": "Load faulty XML (BR-CO-15 gross total)",
+    "downloadSample": "Download XML",
+    "samplePackNote": "Each faulty file contains exactly one isolated defect and triggers only the named rule — ideal for checking your own test cases and error messages."
   },
   "viewer": {
     "heading": "Open, view & print XRechnung & ZUGFeRD",
