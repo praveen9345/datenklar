@@ -768,7 +768,7 @@ export const GUIDE_ROUTES: readonly GuideRouteEntry[] = [
       "de-DE": "xrechnung-oeffnen-und-anzeigen-xml-lesbar-machen",
       "en-GB": "open-and-view-xrechnung-xml-readable"
     },
-    "updatedIso": "2026-12-18",
+    "updatedIso": "2026-12-20",
     "readingMinutes": 4,
     "titles": {
       "de-DE": "XRechnung öffnen und anzeigen: So machen Sie die XML-Datei lesbar",
