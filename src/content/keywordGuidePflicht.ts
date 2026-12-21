@@ -10,7 +10,7 @@ export const KEYWORD_GUIDE_PFLICHT_ARTICLES: readonly GuideArticle[] = [
       'en-GB': 'germany-e-invoice-mandate-deadlines',
     },
     publishedIso: '2026-12-18',
-    updatedIso: '2026-12-18',
+    updatedIso: '2026-12-21',
     readingMinutes: 5,
     targetWorkspaceTab: 'einvoice',
     emitHowToSchema: true,
@@ -23,7 +23,7 @@ export const KEYWORD_GUIDE_PFLICHT_ARTICLES: readonly GuideArticle[] = [
         metaDescription:
           'E-Rechnungspflicht: Empfang seit 1.1.2025 für alle, Versand ab 2027 über 800.000 € Vorjahresumsatz, ab 2028 für alle inländischen B2B. Formate und Checkliste.',
         keywords: ['E-Rechnung Pflicht Fristen', 'E-Rechnungspflicht 2025 2027 2028', '800.000 Euro Vorjahresumsatz E-Rechnung', 'XRechnung ZUGFeRD Pflichtformat', 'E-Rechnung empfangen Pflicht'],
-        excerpt: 'Seit dem 1. Januar 2025 muss jedes Unternehmen in Deutschland E-Rechnungen empfangen können. Für den Versand gelten zwei weitere Stichtage: 2027 für größere Unternehmen, 2028 für alle.',
+        excerpt: 'Seit dem 1. Januar 2025 muss jedes Unternehmen in Deutschland E-Rechnungen empfangen können. Für den Versand gelten zwei weitere Stichtage: 2027 für größere Unternehmen, 2028 für fast alle (Kleinunternehmer ausgenommen).',
         directAnswerHeading: 'Kurzantwort',
         directAnswer:
           'Die E-Rechnungspflicht (§ 14 UStG) läuft in drei Stufen: Seit 1. Januar 2025 müssen alle inländischen Unternehmen E-Rechnungen empfangen und verarbeiten können — eine Zustimmung des Empfängers ist dafür nicht nötig. Ab 1. Januar 2027 müssen Unternehmen mit mehr als 800.000 € Umsatz im Vorjahr (also 2026) E-Rechnungen versenden, ab 1. Januar 2028 alle inländischen B2B-Unternehmen. Als E-Rechnung zählt nur ein strukturiertes Format nach EN 16931 wie XRechnung oder ZUGFeRD ab Version 2.0.1; ein reines PDF ist keine E-Rechnung.',
@@ -32,7 +32,7 @@ export const KEYWORD_GUIDE_PFLICHT_ARTICLES: readonly GuideArticle[] = [
             heading: 'Die drei Stichtage: Empfang 2025, Versand 2027 und 2028',
             paragraphs: [
               'Die Empfangspflicht gilt bereits: Wer in Deutschland unternehmerisch tätig ist, muss seit 2025 eine eingehende XRechnung oder ZUGFeRD-Datei entgegennehmen, lesbar machen und archivieren können. Es genügt nicht, den Lieferanten um ein PDF zu bitten — für eine echte E-Rechnung braucht er Ihre Zustimmung nicht, und Sie dürfen sie nicht allein wegen des Formats zurückweisen.',
-              'Beim Versand gibt es Übergangsfristen. Bis Ende 2026 dürfen Rechnungen weiterhin auf Papier oder — mit Zustimmung des Empfängers — als sonstige elektronische Rechnung wie PDF gestellt werden. 2027 gilt das nur noch für Unternehmen mit höchstens 800.000 € Vorjahresumsatz; ab 2028 ist die strukturierte E-Rechnung für alle inländischen B2B-Umsätze Pflicht, auch für Kleinunternehmer.',
+              'Beim Versand gibt es Übergangsfristen. Bis Ende 2026 dürfen Rechnungen weiterhin auf Papier oder — mit Zustimmung des Empfängers — als sonstige elektronische Rechnung wie PDF gestellt werden. 2027 gilt das nur noch für Unternehmen mit höchstens 800.000 € Vorjahresumsatz; ab 2028 ist die strukturierte E-Rechnung für alle inländischen B2B-Umsätze Pflicht — außer für Kleinunternehmer nach § 19 UStG, die nach § 34a UStDV dauerhaft als sonstige Rechnung (Papier oder PDF) ausstellen dürfen, E-Rechnungen aber empfangen können müssen.',
             ],
             bullets: [
               'Maßgeblich für 2027 ist der Gesamtumsatz des Vorjahres 2026, nicht die Unternehmensgröße oder Mitarbeiterzahl.',
@@ -64,7 +64,7 @@ Nur ein PDF ohne eingebettete XML = keine E-Rechnung.`,
             heading: 'Wen die Pflicht betrifft — und wen nicht',
             paragraphs: [
               'Die Pflicht gilt für Umsätze zwischen inländischen Unternehmen (B2B), wenn Leistender und Empfänger in Deutschland ansässig sind und es sich um einen steuerbaren Umsatz handelt. Rechnungen an Privatkunden (B2C) und grenzüberschreitende Rechnungen fallen nicht darunter; für Letztere bereitet die EU mit ViDA eigene Regeln vor.',
-              'Ausgenommen sind außerdem Kleinbetragsrechnungen bis 250 € und Fahrausweise, die weiterhin als sonstige Rechnung ausgestellt werden dürfen, sowie bestimmte steuerfreie Umsätze nach § 4 Nr. 8 bis 29 UStG. Die Empfangspflicht ist davon unberührt: Auch wer selbst nur Kleinbetragsrechnungen schreibt, muss eingehende E-Rechnungen verarbeiten können.',
+              'Ausgenommen sind außerdem Umsätze von Kleinunternehmern nach § 19 UStG (§ 34a UStDV: immer sonstige Rechnung erlaubt, Empfangspflicht bleibt), Kleinbetragsrechnungen bis 250 € und Fahrausweise, die weiterhin als sonstige Rechnung ausgestellt werden dürfen, sowie bestimmte steuerfreie Umsätze nach § 4 Nr. 8 bis 29 UStG. Die Empfangspflicht ist davon unberührt: Auch wer selbst nur Kleinbetragsrechnungen schreibt, muss eingehende E-Rechnungen verarbeiten können.',
             ],
           },
           {
@@ -101,7 +101,8 @@ Nur ein PDF ohne eingebettete XML = keine E-Rechnung.`,
         ],
         faqHeading: 'Häufige Fragen zur E-Rechnungspflicht',
         faqs: [
-          { q: 'Muss ich als Kleinunternehmer auch E-Rechnungen versenden?', a: 'Ja, ab 1. Januar 2028 gilt die Versandpflicht für alle inländischen B2B-Umsätze, auch für Kleinunternehmer nach § 19 UStG. Empfangen können müssen Sie E-Rechnungen schon seit 2025. Nur Kleinbetragsrechnungen bis 250 € dürfen weiterhin als sonstige Rechnung ausgestellt werden.' },
+          { q: 'Muss ich als Kleinunternehmer auch E-Rechnungen versenden?', a: 'Nein. Kleinunternehmer nach § 19 UStG sind nach § 34a UStDV von der Ausstellungspflicht ausgenommen und dürfen auch nach 2028 Papier oder — mit Zustimmung — PDF als sonstige Rechnung senden. Empfangen können müssen Sie E-Rechnungen aber schon seit 2025; dafür genügt ein E-Mail-Postfach. Wechseln Sie zur Regelbesteuerung, gilt die Ausstellungspflicht ab dann.' },
+          { q: 'Leistung im Dezember 2026, Rechnung erst 2027 — geht noch PDF?', a: 'Nach BMF-FAQ (Stand 30. November 2026) und BMF-Schreiben vom 3. Dezember 2026 dürfen Leistungen aus 2025/2026 noch bis 30. Juni 2027 als sonstige Rechnung (Papier oder PDF mit Zustimmung) ausgestellt und übermittelt werden. Das ist eine Verwaltungsauffassung, kein Gesetz (§ 27 Abs. 38 UStG nennt den 31. Dezember 2026) — dokumentieren Sie den Fall und fragen Sie im Zweifel Ihren Steuerberater. Für Leistungen ab 2027 gilt die Erleichterung nicht.' },
           { q: 'Reicht eine PDF-Rechnung per E-Mail aus?', a: 'Nein. Ein reines PDF ist eine sonstige elektronische Rechnung und erfüllt die Pflicht nicht — bis Ende 2026 ist es mit Zustimmung des Empfängers noch erlaubt, danach nur noch für kleinere Unternehmen bis Ende 2027. Eine ZUGFeRD-Datei ist dagegen ein PDF mit eingebetteter XML und zählt als E-Rechnung.' },
           { q: 'Brauche ich Peppol oder ein staatliches Portal?', a: 'Nein, Deutschland hat keine zentrale Plattform und keine Meldepflicht. Der Versandweg wird mit dem Empfänger vereinbart, E-Mail ist üblich. Nur öffentliche Auftraggeber können Portale und eine Leitweg-ID vorgeben; Peppol ist ein freiwilliger zusätzlicher Kanal.' },
           { q: 'Was passiert, wenn eine E-Rechnung fehlerhaft ist?', a: 'Eine Rechnung, die die Format- oder Inhaltsanforderungen nicht erfüllt, gilt umsatzsteuerlich nicht als ordnungsgemäße Rechnung; der Vorsteuerabzug des Empfängers kann gefährdet sein. Korrigieren Sie die Stammdaten, stellen Sie die Rechnung neu aus und prüfen Sie die Datei vorher lokal auf Fehler.' },
@@ -119,7 +120,7 @@ Nur ein PDF ohne eingebettete XML = keine E-Rechnung.`,
         metaDescription:
           'Germany e-invoice mandate: receiving since 2025 for all, issuing from 2027 above €800k prior-year turnover, from 2028 for all domestic B2B. Formats, checklist.',
         keywords: ['Germany e-invoice mandate deadlines', 'E-Rechnung Pflicht 2025 2027 2028', '800000 euro turnover e-invoice Germany', 'XRechnung ZUGFeRD mandatory format', 'receive e-invoices Germany obligation'],
-        excerpt: 'Since 1 January 2025 every business in Germany must be able to receive e-invoices. Two more deadlines follow for issuing them: 2027 for larger businesses, 2028 for everyone.',
+        excerpt: 'Since 1 January 2025 every business in Germany must be able to receive e-invoices. Two more deadlines follow for issuing them: 2027 for larger businesses, 2028 for almost everyone (small businesses exempt).',
         directAnswerHeading: 'Direct Answer',
         directAnswer:
           'Germany’s e-invoice mandate (§ 14 UStG, the VAT Act) runs in three stages: since 1 January 2025 all domestic businesses must be able to receive and process e-invoices, and the recipient’s consent is not required. From 1 January 2027, businesses with more than €800,000 turnover in the previous year (2026) must issue e-invoices; from 1 January 2028 this applies to all domestic B2B businesses. Only a structured EN 16931 format such as XRechnung or ZUGFeRD from version 2.0.1 counts — a plain PDF is not an e-invoice.',
@@ -128,7 +129,7 @@ Nur ein PDF ohne eingebettete XML = keine E-Rechnung.`,
             heading: 'The Three Deadlines: Receiving 2025, Issuing 2027 and 2028',
             paragraphs: [
               'The receiving obligation already applies: any business operating in Germany must since 2025 accept an incoming XRechnung or ZUGFeRD file, make it readable and archive it. Asking the supplier for a PDF instead is not enough — a genuine e-invoice needs no consent from you, and you may not reject it just because of its format.',
-              'Issuing has transition periods. Until the end of 2026, paper invoices or — with the recipient’s consent — other electronic invoices such as PDFs remain allowed. In 2027 that only holds for businesses with at most €800,000 prior-year turnover; from 2028 the structured e-invoice is mandatory for all domestic B2B supplies.',
+              'Issuing has transition periods. Until the end of 2026, paper invoices or — with the recipient’s consent — other electronic invoices such as PDFs remain allowed. In 2027 that only holds for businesses with at most €800,000 prior-year turnover; from 2028 the structured e-invoice is mandatory for all domestic B2B supplies — except small businesses under § 19 UStG, who may permanently issue other invoices (paper or PDF) under § 34a UStDV but must still be able to receive e-invoices.',
             ],
             bullets: [
               'What matters for 2027 is total turnover in the previous year 2026, not company size or headcount.',
@@ -160,7 +161,7 @@ A PDF without embedded XML = not an e-invoice.`,
             heading: 'Who Is Covered — and Who Is Not',
             paragraphs: [
               'The mandate covers supplies between domestic businesses (B2B) where both supplier and recipient are established in Germany and the supply is taxable. Invoices to private consumers (B2C) and cross-border invoices are outside its scope; the EU is preparing separate rules for the latter under ViDA.',
-              'Also exempt are small-amount invoices up to €250 and transport tickets, which may still be issued as other invoices, plus certain VAT-exempt supplies under § 4 nos. 8 to 29 UStG. The receiving obligation is unaffected: even if you only issue small-amount invoices yourself, you must be able to process incoming e-invoices.',
+              'Also exempt are supplies by small businesses under § 19 UStG (§ 34a UStDV: other invoices always allowed, receiving duty remains), small-amount invoices up to €250 and transport tickets, which may still be issued as other invoices, plus certain VAT-exempt supplies under § 4 nos. 8 to 29 UStG. The receiving obligation is unaffected: even if you only issue small-amount invoices yourself, you must be able to process incoming e-invoices.',
             ],
           },
           {
@@ -197,7 +198,8 @@ A PDF without embedded XML = not an e-invoice.`,
         ],
         faqHeading: 'Frequently Asked Questions on the E-Invoice Mandate',
         faqs: [
-          { q: 'Do small businesses (Kleinunternehmer) also have to issue e-invoices?', a: 'Yes. From 1 January 2028 the issuing obligation covers all domestic B2B supplies, including small businesses under § 19 UStG. Receiving e-invoices has been mandatory since 2025. Only small-amount invoices up to €250 may still be issued as other invoices.' },
+          { q: 'Do small businesses (Kleinunternehmer) also have to issue e-invoices?', a: 'No. Small businesses under § 19 UStG are exempt from the issuing obligation under § 34a UStDV and may keep sending paper or — with consent — PDF as other invoices even after 2028. Receiving e-invoices has been mandatory since 2025, though; an email inbox is enough. If you switch to standard VAT taxation, the issuing obligation applies from then on.' },
+          { q: 'Supply in December 2026, invoice in 2027 — is PDF still allowed?', a: 'Under the BMF FAQ (as of 30 November 2026) and the BMF letter of 3 December 2026, supplies from 2025/2026 may still be issued and transmitted as other invoices (paper, or PDF with consent) until 30 June 2027. That is an administrative position, not statute (§ 27(38) UStG still says 31 December 2026) — document the case and ask your tax adviser if in doubt. The relief does not cover supplies from 2027.' },
           { q: 'Is a PDF invoice sent by email enough?', a: 'No. A plain PDF is an “other electronic invoice” and does not meet the mandate — it stays allowed with the recipient’s consent until the end of 2026, and for smaller businesses until the end of 2027. A ZUGFeRD file, by contrast, is a PDF with embedded XML and does count as an e-invoice.' },
           { q: 'Do I need Peppol or a government portal?', a: 'No. Germany has no central platform and no reporting obligation. The channel is agreed with the recipient, and email is common. Only public-sector customers may prescribe portals and a Leitweg-ID; Peppol is an optional extra channel.' },
           { q: 'What happens if an e-invoice is faulty?', a: 'An invoice that fails the format or content requirements is not a proper invoice for VAT purposes, which can put the recipient’s input VAT deduction at risk. Fix the master data, reissue the invoice, and validate the file locally for errors beforehand.' },

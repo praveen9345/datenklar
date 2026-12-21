@@ -751,15 +751,15 @@ export const GUIDE_ROUTES: readonly GuideRouteEntry[] = [
       "de-DE": "e-rechnung-pflicht-fristen-2025-2027-2028",
       "en-GB": "germany-e-invoice-mandate-deadlines"
     },
-    "updatedIso": "2026-12-18",
+    "updatedIso": "2026-12-21",
     "readingMinutes": 5,
     "titles": {
       "de-DE": "E-Rechnungspflicht in Deutschland: Fristen 2025, 2027 und 2028 einfach erklärt",
       "en-GB": "Germany E-Invoice Mandate: The 2025, 2027 and 2028 Deadlines Explained"
     },
     "excerpts": {
-      "de-DE": "Seit dem 1. Januar 2025 muss jedes Unternehmen in Deutschland E-Rechnungen empfangen können. Für den Versand gelten zwei weitere Stichtage: 2027 für größere Unternehmen, 2028 für alle.",
-      "en-GB": "Since 1 January 2025 every business in Germany must be able to receive e-invoices. Two more deadlines follow for issuing them: 2027 for larger businesses, 2028 for everyone."
+      "de-DE": "Seit dem 1. Januar 2025 muss jedes Unternehmen in Deutschland E-Rechnungen empfangen können. Für den Versand gelten zwei weitere Stichtage: 2027 für größere Unternehmen, 2028 für fast alle (Kleinunternehmer ausgenommen).",
+      "en-GB": "Since 1 January 2025 every business in Germany must be able to receive e-invoices. Two more deadlines follow for issuing them: 2027 for larger businesses, 2028 for almost everyone (small businesses exempt)."
     }
   },
   {
