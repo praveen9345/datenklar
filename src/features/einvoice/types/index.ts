@@ -64,6 +64,7 @@ export interface CorrectionGuideEntry {
   ruleId: string;
   source: FindingSource;
   title: string;
+  plainSummary: string;
   meaning: string;
   likelyCauses: string[];
   correctionSteps: string[];

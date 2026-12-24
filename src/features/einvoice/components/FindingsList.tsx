@@ -197,13 +197,13 @@ export function FindingsList({
                   <div className="pt-3 border-t border-slate-200 space-y-3 text-xs sm:text-sm">
                     <dl className="grid grid-cols-1 md:grid-cols-2 gap-3 rounded-lg bg-slate-50 p-3 text-xs">
                       <div>
-                        <dt className="font-semibold text-slate-500">{t('findings.locationLabel')}</dt>
+                        <dt className="font-semibold text-slate-600">{t('findings.locationLabel')}</dt>
                         <dd className="font-mono text-slate-900 break-all mt-0.5">
                           {finding.location || '-'}
                         </dd>
                       </div>
                       <div>
-                        <dt className="font-semibold text-slate-500">
+                        <dt className="font-semibold text-slate-600">
                           {t('findings.businessTermsLabel')}
                         </dt>
                         <dd className="font-mono text-slate-900 mt-0.5">
@@ -212,7 +212,7 @@ export function FindingsList({
                       </div>
                       {finding.testExpression && (
                         <div className="md:col-span-2">
-                          <dt className="font-semibold text-slate-500">
+                          <dt className="font-semibold text-slate-600">
                             {t('findings.testExprLabel')}
                           </dt>
                           <dd className="font-mono text-slate-700 break-all mt-0.5">
@@ -233,6 +233,13 @@ export function FindingsList({
 
                         {canViewCorrectionGuides ? (
                           <div className="space-y-2.5 text-xs sm:text-sm text-slate-800">
+                            <div>
+                              <p className="font-semibold text-slate-900">
+                                {t('findings.guidePlainLabel')}
+                              </p>
+                              <p className="mt-0.5 leading-relaxed">{guide.plainSummary}</p>
+                            </div>
+
                             <div>
                               <p className="font-semibold text-slate-900">
                                 {t('findings.guideMeaningLabel')}

@@ -140,36 +140,36 @@ export function EInvoiceSummaryHeader({
       {/* Summary Metadata Grid */}
       <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-2.5 rounded-xl border border-slate-200/90 bg-white/95 p-4 text-xs">
         <div>
-          <dt className="font-semibold text-slate-500">{t('einvoiceValidation:summary.profileLabel')}</dt>
+          <dt className="font-semibold text-slate-600">{t('einvoiceValidation:summary.profileLabel')}</dt>
           <dd className="font-bold text-slate-950 mt-0.5">
             {profileLabel} ({t('einvoiceValidation:summary.selectedTargetLabel')} {result.selectedProfile})
           </dd>
         </div>
         <div>
-          <dt className="font-semibold text-slate-500">{t('einvoiceValidation:summary.syntaxLabel')}</dt>
+          <dt className="font-semibold text-slate-600">{t('einvoiceValidation:summary.syntaxLabel')}</dt>
           <dd className="font-bold text-slate-950 mt-0.5">
             {syntaxLabel} · {t('einvoiceValidation:summary.documentTypeLabel')} {docTypeLabel}
           </dd>
         </div>
         <div>
-          <dt className="font-semibold text-slate-500">{t('einvoiceValidation:summary.bundleLabel')}</dt>
+          <dt className="font-semibold text-slate-600">{t('einvoiceValidation:summary.bundleLabel')}</dt>
           <dd className="font-bold text-slate-950 mt-0.5">
             {result.bundleManifest.bundleVersion} (XRechnung {result.bundleManifest.xrechnungVersion} · EN 16931{' '}
             {result.bundleManifest.cenSchematronVersion})
           </dd>
         </div>
         <div>
-          <dt className="font-semibold text-slate-500">{t('einvoiceValidation:summary.timestampLabel')}</dt>
+          <dt className="font-semibold text-slate-600">{t('einvoiceValidation:summary.timestampLabel')}</dt>
           <dd className="font-mono text-slate-900 mt-0.5">
             {result.validatedAtIso} ({result.durationMs} ms)
           </dd>
         </div>
         <div>
-          <dt className="font-semibold text-slate-500">{t('einvoiceValidation:summary.checksumLabel')}</dt>
+          <dt className="font-semibold text-slate-600">{t('einvoiceValidation:summary.checksumLabel')}</dt>
           <dd className="font-mono text-slate-800 break-all mt-0.5">{result.bundleManifest.sha256}</dd>
         </div>
         <div>
-          <dt className="font-semibold text-slate-500">{t('einvoiceValidation:summary.fileChecksumLabel')}</dt>
+          <dt className="font-semibold text-slate-600">{t('einvoiceValidation:summary.fileChecksumLabel')}</dt>
           <dd className="font-mono text-slate-800 break-all mt-0.5">{result.fileSha256}</dd>
         </div>
       </dl>

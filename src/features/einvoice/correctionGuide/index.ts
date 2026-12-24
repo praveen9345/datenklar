@@ -5,9 +5,102 @@ import type {
   RuleFinding,
 } from '../types';
 
-export const CORRECTION_GUIDE_VERSION = '2026-12-06.1';
+export const CORRECTION_GUIDE_VERSION = '2026-12-22.1';
 
-const REVIEWED_DATE = '2026-12-06';
+const REVIEWED_DATE = '2026-12-22';
+
+/**
+ * One plain-language sentence per curated rule, written for accounting
+ * staff without XML knowledge (LinkedIn feedback 2026-12-21: error codes
+ * must be understandable in plain language). Shown before the technical
+ * meaning; the rule itself is unchanged.
+ */
+const PLAIN_SUMMARIES: Record<string, { de: string; en: string }> = {
+  'BR-DE-1': {
+    de: 'Der Rechnung fehlt die Kennung, die sie als deutsche XRechnung ausweist – Ihr Programm muss diese Kennung automatisch mitschicken.',
+    en: 'The invoice is missing the identifier that marks it as a German XRechnung – your software must include it automatically.',
+  },
+  'BR-DE-2': {
+    de: 'Auf der Rechnung fehlt ein Ansprechpartner des Verkäufers mit Name, Telefon und E-Mail – diese Angaben in den Firmendaten ergänzen.',
+    en: 'The invoice has no seller contact person with name, phone and email – add these details to your company data.',
+  },
+  'BR-DE-15': {
+    de: 'Die Referenz des Kunden (bei Behörden die Leitweg-ID) fehlt – ohne sie kann der Empfänger die Rechnung nicht zuordnen und weist sie ab.',
+    en: 'The customer reference (the Leitweg-ID for public authorities) is missing – without it the recipient cannot assign the invoice and rejects it.',
+  },
+  'BR-DE-16': {
+    de: 'Ihre Umsatzsteuer-ID oder Steuernummer fehlt auf der Rechnung – sie gehört in die Firmendaten Ihres Rechnungsprogramms.',
+    en: 'Your VAT ID or tax number is missing from the invoice – it belongs in your invoicing software’s company data.',
+  },
+  'BR-DE-17': {
+    de: 'Die Rechnungsart (z. B. Rechnung oder Gutschrift) hat einen Code, den die XRechnung nicht erlaubt – im Programm die richtige Rechnungsart wählen.',
+    en: 'The invoice type (e.g. invoice or credit note) uses a code XRechnung does not allow – choose the correct invoice type in your software.',
+  },
+  'BR-DE-18': {
+    de: 'Die Skonto-Angabe in den Zahlungsbedingungen ist nicht in der vorgeschriebenen Schreibweise – Skonto-Tage und -Prozent im Programm korrekt hinterlegen.',
+    en: 'The early-payment discount (Skonto) in the payment terms is not written in the required format – store the discount days and percentage correctly in your software.',
+  },
+  'BR-DE-19': {
+    de: 'Für die SEPA-Überweisung fehlt eine gültige IBAN des Zahlungsempfängers – Bankverbindung in den Firmendaten prüfen.',
+    en: 'A valid IBAN for the SEPA credit transfer is missing – check the bank details in your company data.',
+  },
+  'BR-DE-21': {
+    de: 'Die Rechnung sagt nicht eindeutig, dass sie eine XRechnung in der aktuellen Version ist – Ihr Programm muss die aktuelle Kennung verwenden.',
+    en: 'The invoice does not clearly state that it is a current-version XRechnung – your software must use the current identifier.',
+  },
+  'BR-CO-10': {
+    de: 'Die Summe aller Rechnungspositionen stimmt nicht mit der angegebenen Zwischensumme überein – Positionen und Summen nachrechnen.',
+    en: 'The invoice lines do not add up to the stated subtotal – recalculate the lines and totals.',
+  },
+  'BR-CO-13': {
+    de: 'Der Nettogesamtbetrag passt nicht zu Positionen, Rabatten und Zuschlägen – die Berechnung im Programm prüfen.',
+    en: 'The total net amount does not match the lines, discounts and charges – check the calculation in your software.',
+  },
+  'BR-CO-14': {
+    de: 'Die ausgewiesene Umsatzsteuer insgesamt passt nicht zur Steueraufschlüsselung nach Steuersätzen – beide Angaben müssen gleich sein.',
+    en: 'The total VAT shown does not match the VAT breakdown by rate – both figures must be equal.',
+  },
+  'BR-CO-15': {
+    de: 'Der Bruttobetrag ist nicht Netto plus Umsatzsteuer – hier liegt ein Rechen- oder Rundungsfehler vor.',
+    en: 'The gross amount is not net plus VAT – there is a calculation or rounding error.',
+  },
+  'BR-CO-16': {
+    de: 'Der zu zahlende Betrag stimmt nicht: Brutto minus bereits gezahlte Beträge muss den Zahlbetrag ergeben.',
+    en: 'The amount due is wrong: gross minus amounts already paid must equal the amount payable.',
+  },
+  'BR-S-08': {
+    de: 'Die Bemessungsgrundlage für den Regelsteuersatz passt nicht zu den Positionen mit diesem Steuersatz.',
+    en: 'The taxable base for the standard VAT rate does not match the lines taxed at that rate.',
+  },
+  'BR-E-08': {
+    de: 'Bei steuerbefreiten Umsätzen (z. B. Kleinunternehmer) fehlen Bemessungsgrundlage oder der Befreiungsgrund auf der Rechnung.',
+    en: 'For VAT-exempt sales (e.g. small-business scheme) the taxable base or the exemption reason is missing.',
+  },
+  'BR-AE-08': {
+    de: 'Bei Reverse Charge (§ 13b UStG) passen Bemessungsgrundlage oder der Hinweis auf die Steuerschuldnerschaft des Empfängers nicht.',
+    en: 'For reverse charge (§ 13b UStG) the taxable base or the note that the recipient owes the VAT does not match.',
+  },
+  'TK-DECIMAL-LEXICAL': {
+    de: 'Ein Betrag steht mit deutschem Komma in der Datei – in der E-Rechnung müssen Beträge mit Punkt geschrieben werden, das macht Ihr Programm automatisch.',
+    en: 'An amount uses a German decimal comma in the file – e-invoice amounts must use a dot, which your software should do automatically.',
+  },
+  'TK-PL-IBAN-CHECKSUM': {
+    de: 'Die IBAN ist vermutlich falsch abgetippt – ihre Prüfziffer stimmt nicht, bitte die Bankverbindung kontrollieren.',
+    en: 'The IBAN was probably mistyped – its check digits do not match, so please verify the bank details.',
+  },
+  'TK-PL-DUE-BEFORE-ISSUE': {
+    de: 'Das Zahlungsziel liegt vor dem Rechnungsdatum – eines der beiden Daten ist falsch.',
+    en: 'The payment due date is before the invoice date – one of the two dates is wrong.',
+  },
+  'TK-PL-BUYER-REF-MISSING': {
+    de: 'Hinweis: Ohne Kundenreferenz (bei Behörden die Leitweg-ID) wird die Rechnung von öffentlichen Stellen abgewiesen.',
+    en: 'Note: without a customer reference (the Leitweg-ID for public authorities) public-sector recipients reject the invoice.',
+  },
+  XSD: {
+    de: 'Die Datei ist technisch falsch aufgebaut – das kann nur das Programm beheben, das die Rechnung erzeugt hat; bitte den Absender bzw. Software-Anbieter kontaktieren.',
+    en: 'The file is technically malformed – only the software that created it can fix this; please contact the sender or software provider.',
+  },
+};
 
 interface BilingualGuideTemplate {
   ruleId: string;
@@ -566,6 +659,7 @@ export function lookupCorrectionGuide(
     ruleId: tpl.ruleId,
     source: tpl.source,
     title: localized.title,
+    plainSummary: PLAIN_SUMMARIES[key]?.[locale === 'de-DE' ? 'de' : 'en'] ?? localized.meaning,
     meaning: localized.meaning,
     likelyCauses: localized.likelyCauses,
     correctionSteps: localized.correctionSteps,

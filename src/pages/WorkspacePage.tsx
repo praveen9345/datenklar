@@ -983,49 +983,49 @@ export default function WorkspacePage({ locale }: WorkspacePageProps) {
 
                     <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 tabular-nums">
                       <div className="p-4">
-                        <p className="text-[11px] font-semibold text-slate-500">{t('workspace:common.rowsLabel')}</p>
+                        <p className="text-[11px] font-semibold text-slate-600">{t('workspace:common.rowsLabel')}</p>
                         <p className="text-lg font-extrabold text-slate-950 mt-1">
                           {formatInteger(cleanupResult.changeLog.totalSourceRows, locale)}
                         </p>
                       </div>
                       <div className="p-4">
-                        <p className="text-[11px] font-semibold text-slate-500">{t('workspace:common.verifiedLabel')}</p>
+                        <p className="text-[11px] font-semibold text-slate-600">{t('workspace:common.verifiedLabel')}</p>
                         <p className="text-lg font-extrabold text-emerald-700 mt-1">
                           {formatInteger(cleanupResult.changeLog.verifiedCount, locale)}
                         </p>
                       </div>
                       <div className="p-4">
-                        <p className="text-[11px] font-semibold text-slate-500">{t('workspace:common.exceptionsLabel')}</p>
+                        <p className="text-[11px] font-semibold text-slate-600">{t('workspace:common.exceptionsLabel')}</p>
                         <p className="text-lg font-extrabold text-amber-700 mt-1">
                           {formatInteger(cleanupResult.changeLog.exceptionCount, locale)}
                         </p>
                       </div>
                       <div className="p-4">
-                        <p className="text-[11px] font-semibold text-slate-500">{t('workspace:common.duplicatesLabel')}</p>
+                        <p className="text-[11px] font-semibold text-slate-600">{t('workspace:common.duplicatesLabel')}</p>
                         <p className="text-lg font-extrabold text-slate-950 mt-1">
                           {formatInteger(cleanupResult.changeLog.duplicatesIsolated, locale)}
                         </p>
                       </div>
                       <div className="p-4">
-                        <p className="text-[11px] font-semibold text-slate-500">{t('workspace:common.sourceTotal')}</p>
+                        <p className="text-[11px] font-semibold text-slate-600">{t('workspace:common.sourceTotal')}</p>
                         <p className="text-sm font-mono font-bold text-slate-950 mt-1.5">
                           {formatCurrencyCents(cleanupResult.sourceAmountCents, locale, cleanupResult.columnDialects?.dominantCurrency)}
                         </p>
                       </div>
                       <div className="p-4">
-                        <p className="text-[11px] font-semibold text-slate-500">{t('workspace:common.outputTotal')}</p>
+                        <p className="text-[11px] font-semibold text-slate-600">{t('workspace:common.outputTotal')}</p>
                         <p className="text-sm font-mono font-bold text-emerald-700 mt-1.5">
                           {formatCurrencyCents(cleanupResult.outputAmountCents, locale, cleanupResult.columnDialects?.dominantCurrency)}
                         </p>
                       </div>
                       <div className="p-4">
-                        <p className="text-[11px] font-semibold text-slate-500">{t('workspace:common.excludedTotal')}</p>
+                        <p className="text-[11px] font-semibold text-slate-600">{t('workspace:common.excludedTotal')}</p>
                         <p className="text-sm font-mono font-bold text-amber-700 mt-1.5">
                           {formatCurrencyCents(cleanupResult.excludedAmountCents, locale, cleanupResult.columnDialects?.dominantCurrency)}
                         </p>
                       </div>
                       <div className="p-4">
-                        <p className="text-[11px] font-semibold text-slate-500">{t('workspace:common.difference')}</p>
+                        <p className="text-[11px] font-semibold text-slate-600">{t('workspace:common.difference')}</p>
                         <p className="text-sm font-mono font-bold text-slate-950 mt-1.5">
                           {formatCurrencyCents(cleanupResult.controlTotal.adjustedAmountDifferenceCents, locale, cleanupResult.columnDialects?.dominantCurrency)}
                         </p>
@@ -1042,16 +1042,16 @@ export default function WorkspacePage({ locale }: WorkspacePageProps) {
                       className="w-full flex items-center justify-between gap-3 px-5 py-3.5 text-left hover:bg-slate-50/70 transition-colors cursor-pointer rounded-xl"
                     >
                       <div className="flex items-center gap-2.5">
-                        <SlidersHorizontal className="h-4 w-4 text-slate-500" aria-hidden="true" />
+                        <SlidersHorizontal className="h-4 w-4 text-slate-600" aria-hidden="true" />
                         <span className="text-sm font-bold text-slate-900">
                           {t('workspace:cleanup.mappingHeading')}
                         </span>
-                        <span className="text-xs font-mono text-slate-500">
+                        <span className="text-xs font-mono text-slate-600">
                           ({mappedFieldCount}/{CLEANUP_FIELDS.length})
                         </span>
                       </div>
                       <ChevronDown
-                        className={`h-4 w-4 text-slate-500 transition-transform ${mappingOpen ? 'rotate-180' : ''}`}
+                        className={`h-4 w-4 text-slate-600 transition-transform ${mappingOpen ? 'rotate-180' : ''}`}
                         aria-hidden="true"
                       />
                     </button>
@@ -1115,7 +1115,7 @@ export default function WorkspacePage({ locale }: WorkspacePageProps) {
 
                       <div className="relative w-full sm:w-64">
                         <Search
-                          className="h-3.5 w-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                          className="h-3.5 w-3.5 text-slate-600 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
                           aria-hidden="true"
                         />
                         <input
@@ -1146,7 +1146,7 @@ export default function WorkspacePage({ locale }: WorkspacePageProps) {
                           <tbody className="divide-y divide-slate-100 tabular-nums">
                             {filteredVerifiedRows.slice(0, 150).map((row) => (
                               <tr key={row.rowId} className="hover:bg-slate-50/80 transition-colors">
-                                <td className="py-2.5 px-3 text-slate-400 font-mono text-xs">{row.sourceRowNumber}</td>
+                                <td className="py-2.5 px-3 text-slate-600 font-mono text-xs">{row.sourceRowNumber}</td>
                                 <td className="py-2.5 px-3 font-mono text-xs text-slate-800">{row.isoDate || '—'}</td>
                                 <td className="py-2.5 px-3 font-mono text-xs font-medium text-slate-900">{row.orderId || '—'}</td>
                                 <td className="py-2.5 px-3 text-slate-800">{row.customer || '—'}</td>
@@ -1578,7 +1578,7 @@ export default function WorkspacePage({ locale }: WorkspacePageProps) {
                         )}
                         <div className="relative w-full sm:w-52">
                           <Search
-                            className="h-3.5 w-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                            className="h-3.5 w-3.5 text-slate-600 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
                             aria-hidden="true"
                           />
                           <input
@@ -1628,7 +1628,7 @@ export default function WorkspacePage({ locale }: WorkspacePageProps) {
                         <tbody className="divide-y divide-slate-100 tabular-nums">
                           {filteredPdfRows.slice(0, 150).map((row) => (
                             <tr key={row.rowId} className={row.hasFlaggedCell ? 'bg-amber-50/40' : 'hover:bg-slate-50/80'}>
-                              <td className="py-2.5 px-3 text-slate-400 font-mono text-xs">{row.pageNumber}</td>
+                              <td className="py-2.5 px-3 text-slate-600 font-mono text-xs">{row.pageNumber}</td>
                               {row.cells.map((cell, idx) => (
                                 <td
                                   key={idx}
@@ -1832,7 +1832,7 @@ export default function WorkspacePage({ locale }: WorkspacePageProps) {
                         onClick={() => setReportMappingsOpen((v) => !v)}
                         className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer"
                       >
-                        <SlidersHorizontal className="h-3.5 w-3.5 text-slate-500" aria-hidden="true" />
+                        <SlidersHorizontal className="h-3.5 w-3.5 text-slate-600" aria-hidden="true" />
                         <span>{t('workspace:report.editFileMappings')}</span>
                       </button>
                     </div>
@@ -2106,7 +2106,7 @@ export default function WorkspacePage({ locale }: WorkspacePageProps) {
                         })
                       }
                       aria-label={t('common:feedback.starAria', { count: value })}
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-amber-500 hover:border-amber-300 hover:bg-amber-50 cursor-pointer shrink-0"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-amber-700 hover:border-amber-300 hover:bg-amber-50 cursor-pointer shrink-0"
                     >
                       <Star className="h-4 w-4 fill-amber-400" aria-hidden="true" />
                     </button>

@@ -415,7 +415,7 @@ export default function HomePage({ locale }: HomePageProps) {
             </Link>
           </div>
 
-          <Suspense fallback={<p className="text-sm text-slate-500">{t('common:loading')}</p>}>
+          <Suspense fallback={<p className="text-sm text-slate-600">{t('common:loading')}</p>}>
             {proofView === 'beforeAfter' ? (
               <BeforeAfterDemo locale={locale} />
             ) : proofView === 'caseStudy' ? (
@@ -548,7 +548,7 @@ export default function HomePage({ locale }: HomePageProps) {
                     <div className="mt-2.5 flex flex-wrap items-baseline gap-2">
                       {isPromo && plan.billingCycle === 'monthly' ? (
                         <>
-                          <del className="text-xl font-bold text-slate-500 line-through decoration-rose-600 decoration-2 tabular-nums">
+                          <del className="text-xl font-bold text-slate-600 line-through decoration-rose-600 decoration-2 tabular-nums">
                             {regularPrice}
                           </del>
                           <p className="text-3xl font-extrabold text-slate-950 tabular-nums">{zeroPrice}</p>
@@ -702,7 +702,7 @@ export default function HomePage({ locale }: HomePageProps) {
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5">
             <Link
               to={ROUTE_MAP.workspace[locale]}
-              className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white hover:bg-blue-500 transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-2 rounded-xl bg-blue-700 px-6 py-3.5 text-sm font-semibold text-white hover:bg-blue-800 transition-colors whitespace-nowrap"
             >
               <span>{t('homepage:finalCta.button')}</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

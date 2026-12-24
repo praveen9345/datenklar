@@ -751,7 +751,7 @@ export const GUIDE_ROUTES: readonly GuideRouteEntry[] = [
       "de-DE": "e-rechnung-pflicht-fristen-2025-2027-2028",
       "en-GB": "germany-e-invoice-mandate-deadlines"
     },
-    "updatedIso": "2026-12-21",
+    "updatedIso": "2026-12-24",
     "readingMinutes": 5,
     "titles": {
       "de-DE": "E-Rechnungspflicht in Deutschland: Fristen 2025, 2027 und 2028 einfach erklärt",

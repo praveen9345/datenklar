@@ -140,7 +140,7 @@ export default function PricingPage({ locale }: PricingPageProps) {
                         <>
                           <del
                             aria-label={t('regularPriceAria', { price: regularPrice })}
-                            className="text-2xl font-bold text-slate-500 line-through decoration-rose-600 decoration-2 tabular-nums"
+                            className="text-2xl font-bold text-slate-600 line-through decoration-rose-600 decoration-2 tabular-nums"
                           >
                             {regularPrice}
                           </del>

@@ -19,6 +19,7 @@ for (const lang of [
     again: 'Weitere Datei prüfen',
     valid: 'Technisch gültig',
     invalid: 'Technisch ungültig',
+    senderReply: 'Antwort an den Absender (fertig formuliert)',
   },
   {
     route: '/en/tool/e-invoice-validator',
@@ -26,6 +27,7 @@ for (const lang of [
     again: 'Validate another file',
     valid: 'Technically valid',
     invalid: 'Technically invalid',
+    senderReply: 'Reply to the sender (ready to send)',
   },
 ]) {
   test(`prod CSP ${lang.route}: all 4 samples validate with official findings`, async ({
@@ -40,6 +42,14 @@ for (const lang of [
       ).toBeVisible({ timeout: 60000 });
       if (sample.rule) {
         await expect(page.getByText(sample.rule).first()).toBeVisible();
+        // Sender-reply template appears only with official errors.
+        await expect(page.getByText(lang.senderReply)).toBeVisible();
+        await expect(page.locator('#einvoice-sender-reply-text')).toHaveValue(
+          new RegExp(sample.rule)
+        );
+        await expect(page.locator('#einvoice-copy-sender-reply')).toBeVisible();
+      } else {
+        await expect(page.locator('#einvoice-sender-reply-text')).toHaveCount(0);
       }
       await page.getByRole('button', { name: lang.again }).click();
       await expect(page.locator('#einvoice-load-sample-valid')).toBeVisible({

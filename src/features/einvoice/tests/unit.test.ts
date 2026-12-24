@@ -523,6 +523,9 @@ describe('E-Invoice Unit Tests: Correction Guides, Evidence Reports & Bundle SHA
     expect(brDe15De?.reviewed).toBe(true);
     expect(brDe15En?.reviewed).toBe(true);
     expect(brDe15De?.title).not.toBe(brDe15En?.title);
+    expect(brDe15De?.plainSummary).toContain('Leitweg-ID');
+    expect(brDe15En?.plainSummary).toContain('customer reference');
+    expect(brDe15De?.plainSummary).not.toBe(brDe15En?.plainSummary);
     expect(lookupCorrectionGuide('XSD-001', 'de-DE')?.ruleId).toBe('XSD');
     expect(lookupCorrectionGuide('NON_EXISTENT_RULE_999', 'de-DE')).toBeNull();
     for (const ruleId of ['BR-DE-16', 'BR-DE-18', 'BR-E-08', 'BR-AE-08']) {

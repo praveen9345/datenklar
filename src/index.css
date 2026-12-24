@@ -192,8 +192,19 @@
     letter-spacing: -0.02em;
   }
 
+  /* Colour-contrast rule (2026-12-24): never browser-default blue/purple links.
+     Visited keeps the same readable colour; utilities still override this base. */
+  a:visited {
+    color: inherit;
+  }
+
+  ::placeholder {
+    color: #475569;
+    opacity: 1;
+  }
+
   :focus-visible {
-    outline: 2px solid #1d4ed8;
+    outline: 3px solid #2563eb;
     outline-offset: 2px;
   }
 }

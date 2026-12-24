@@ -58,7 +58,7 @@ export function FaqSection({ previewLimit, guidesTo }: FaqSectionProps) {
                   >
                     <span>{item.q}</span>
                     <ChevronDown
-                      className={`h-4 w-4 shrink-0 text-slate-400 transition-transform duration-200 ${
+                      className={`h-4 w-4 shrink-0 text-slate-600 transition-transform duration-200 ${
                         isOpen ? 'rotate-180 text-blue-700' : ''
                       }`}
                       aria-hidden="true"

@@ -239,7 +239,7 @@ export default function ArticlePage({ locale }: ArticlePageProps) {
                           rel="noopener noreferrer"
                           className="inline-flex items-baseline gap-1.5 font-semibold text-blue-700 hover:underline min-w-0 max-w-full break-words [overflow-wrap:anywhere]"
                         >
-                          <span className="tabular-nums text-slate-500 font-mono text-xs shrink-0">[{idx + 1}]</span>
+                          <span className="tabular-nums text-slate-600 font-mono text-xs shrink-0">[{idx + 1}]</span>
                           <span className="break-words [overflow-wrap:anywhere]">{ref.title}</span>
                           <ExternalLink className="h-3.5 w-3.5 shrink-0 self-center" aria-hidden="true" />
                         </a>

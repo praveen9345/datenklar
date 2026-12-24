@@ -1079,7 +1079,7 @@ export default function EInvoiceValidatorPage({ locale }: EInvoiceValidatorPageP
                 </h2>
                 <dl className="space-y-3 text-xs">
                   <div>
-                    <dt className="font-semibold text-slate-500">
+                    <dt className="font-semibold text-slate-600">
                       {t('einvoice:workspace.supportedFormatsLabel')}
                     </dt>
                     <dd className="text-slate-900 mt-0.5 leading-relaxed">
@@ -1087,11 +1087,11 @@ export default function EInvoiceValidatorPage({ locale }: EInvoiceValidatorPageP
                     </dd>
                   </div>
                   <div>
-                    <dt className="font-semibold text-slate-500">{t('einvoice:workspace.maxSizeLabel')}</dt>
+                    <dt className="font-semibold text-slate-600">{t('einvoice:workspace.maxSizeLabel')}</dt>
                     <dd className="text-slate-900 mt-0.5">{t('einvoice:workspace.maxSizeValue')}</dd>
                   </div>
                   <div>
-                    <dt className="font-semibold text-slate-500">
+                    <dt className="font-semibold text-slate-600">
                       {t('einvoice:workspace.bundleVersionLabel')}
                     </dt>
                     <dd className="font-mono text-slate-900 mt-0.5">
@@ -1102,7 +1102,7 @@ export default function EInvoiceValidatorPage({ locale }: EInvoiceValidatorPageP
                   </div>
                   {manifestState.status === 'ready' && (
                     <div>
-                      <dt className="font-semibold text-slate-500">
+                      <dt className="font-semibold text-slate-600">
                         {t('einvoice:workspace.bundleChecksumLabel')}
                       </dt>
                       <dd className="font-mono text-slate-700 break-all mt-0.5">
@@ -1111,7 +1111,7 @@ export default function EInvoiceValidatorPage({ locale }: EInvoiceValidatorPageP
                     </div>
                   )}
                   <div>
-                    <dt className="font-semibold text-slate-500">{t('einvoice:workspace.privacySummaryLabel')}</dt>
+                    <dt className="font-semibold text-slate-600">{t('einvoice:workspace.privacySummaryLabel')}</dt>
                     <dd className="text-emerald-900 font-medium mt-0.5 leading-relaxed">
                       {t('einvoice:workspace.privacySummaryValue')}
                     </dd>

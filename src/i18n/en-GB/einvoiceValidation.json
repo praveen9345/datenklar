@@ -82,6 +82,7 @@
     "locationLabel": "XPath location",
     "testExprLabel": "Test expression",
     "businessTermsLabel": "Affected Business Terms",
+    "guidePlainLabel": "In plain terms (for accounting)",
     "guideMeaningLabel": "Meaning",
     "guideCausesLabel": "Likely causes",
     "guideStepsLabel": "Step-by-step fix",
@@ -180,5 +181,15 @@
     "activatePrompt": "Enter Pro or Team key",
     "activateBtn": "Unlock with key",
     "invalidKey": "That key does not look right. Please check the full key (e.g. TK1.pro.…)."
+  },
+  "senderReply": {
+    "heading": "Reply to the sender (ready to send)",
+    "intro": "Copy this email and send it to whoever issued the invoice. It lists the error codes in plain words and asks for a corrected invoice. Please check it and add your name before sending.",
+    "copyButton": "Copy email",
+    "copied": "Copied",
+    "copiedHint": "Copied — paste it into your email program, check it and send.",
+    "copyFailedHint": "Automatic copy did not work — the text is selected, please copy with Ctrl+C.",
+    "localNote": "Created only on your PC from the check result. TabKlar sends nothing.",
+    "textLabel": "Ready email to the sender with subject and body"
   }
 }

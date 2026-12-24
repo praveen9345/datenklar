@@ -208,7 +208,7 @@ export default function ServiceDetailPage({ locale, serviceType }: ServiceDetail
               <ul className="space-y-2.5 text-sm text-slate-600">
                 {unsuitableCases.map((c) => (
                   <li key={c} className="flex items-start gap-2.5">
-                    <XCircle className="h-4 w-4 text-slate-400 shrink-0 mt-0.5" aria-hidden="true" />
+                    <XCircle className="h-4 w-4 text-slate-600 shrink-0 mt-0.5" aria-hidden="true" />
                     <span>{c}</span>
                   </li>
                 ))}
@@ -234,7 +234,7 @@ export default function ServiceDetailPage({ locale, serviceType }: ServiceDetail
               <ul className="space-y-2.5 text-sm text-slate-600">
                 {exclusions.map((e) => (
                   <li key={e} className="flex items-start gap-2.5">
-                    <XCircle className="h-4 w-4 text-slate-400 shrink-0 mt-0.5" aria-hidden="true" />
+                    <XCircle className="h-4 w-4 text-slate-600 shrink-0 mt-0.5" aria-hidden="true" />
                     <span>{e}</span>
                   </li>
                 ))}
@@ -263,7 +263,7 @@ export default function ServiceDetailPage({ locale, serviceType }: ServiceDetail
           </div>
 
           {serviceType === 'excelCleanup' && (
-            <Suspense fallback={<p className="text-sm text-slate-500">{t('common:loading')}</p>}>
+            <Suspense fallback={<p className="text-sm text-slate-600">{t('common:loading')}</p>}>
               <DataQualityPreview locale={locale} />
             </Suspense>
           )}
@@ -274,7 +274,7 @@ export default function ServiceDetailPage({ locale, serviceType }: ServiceDetail
             <div className="flex flex-wrap gap-3 shrink-0">
               <Link
                 to={`${ROUTE_MAP.workspace[locale]}?tab=${workspaceTab}`}
-                className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-500 whitespace-nowrap"
+                className="inline-flex items-center gap-2 rounded-xl bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-800 whitespace-nowrap"
               >
                 <span>{isDe ? 'Werkzeug öffnen' : 'Open Workspace'}</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />

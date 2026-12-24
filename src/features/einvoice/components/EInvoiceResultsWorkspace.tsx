@@ -17,6 +17,7 @@ import { buildHtmlReportString, buildJsonReportString } from '../reports/reportB
 import { EInvoiceQuotaGate } from './EInvoiceQuotaGate';
 import { EInvoiceSummaryHeader } from './EInvoiceSummaryHeader';
 import { FindingsList, type IndexedRuleFinding } from './FindingsList';
+import { SenderReplyCard } from './SenderReplyCard';
 
 interface EInvoiceResultsWorkspaceProps {
   result: ValidationResult;
@@ -255,6 +256,9 @@ export function EInvoiceResultsWorkspace({
           </button>
         </div>
       </div>
+
+      {/* Pre-written reply to sender when official errors exist (local only) */}
+      <SenderReplyCard result={result} locale={locale} />
 
       {/* 8 Accessible Arrow-Key Navigable Tabs */}
       <div className="rounded-2xl border border-slate-200 bg-white shadow-xs overflow-hidden">

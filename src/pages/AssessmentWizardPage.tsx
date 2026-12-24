@@ -462,7 +462,7 @@ export default function AssessmentWizardPage({ locale }: AssessmentWizardPagePro
                       ? 'Optionale Dateimerkmale & Kennzahlen ergänzen'
                       : 'Add optional file characteristics & KPIs'}
                   </span>
-                  <ChevronDown className="h-4 w-4 text-slate-500 transition-transform group-open:rotate-180" aria-hidden="true" />
+                  <ChevronDown className="h-4 w-4 text-slate-600 transition-transform group-open:rotate-180" aria-hidden="true" />
                 </summary>
                 <div className="mt-4 pt-4 border-t border-slate-200 space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">

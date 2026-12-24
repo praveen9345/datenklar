@@ -89,7 +89,7 @@ export function BeforeAfterDemo({ locale }: BeforeAfterDemoProps) {
               <tbody className="divide-y divide-slate-200 tabular-nums">
                 {SYNTHETIC_RAW_ROWS.map((row) => (
                   <tr key={row.rowNumber} className="hover:bg-slate-50">
-                    <td className="py-2.5 px-3 text-slate-500">{row.rowNumber}</td>
+                    <td className="py-2.5 px-3 text-slate-600">{row.rowNumber}</td>
                     <td className="py-2.5 px-3 font-mono text-xs">{row.orderDate}</td>
                     <td className="py-2.5 px-3 font-mono text-xs">{row.orderId}</td>
                     <td className="py-2.5 px-3">{row.customerName}</td>
@@ -122,7 +122,7 @@ export function BeforeAfterDemo({ locale }: BeforeAfterDemoProps) {
               <tbody className="divide-y divide-slate-200 tabular-nums">
                 {SYNTHETIC_CLEAN_ROWS.map((row) => (
                   <tr key={row.rowNumber} className="hover:bg-slate-50">
-                    <td className="py-2.5 px-3 text-slate-500">{row.rowNumber}</td>
+                    <td className="py-2.5 px-3 text-slate-600">{row.rowNumber}</td>
                     <td className="py-2.5 px-3 font-mono text-xs">
                       {row.isoDate.includes('/') ? row.isoDate : formatDateLocalized(row.isoDate, locale)}
                     </td>
@@ -164,7 +164,7 @@ export function BeforeAfterDemo({ locale }: BeforeAfterDemoProps) {
               <tbody className="divide-y divide-slate-200 tabular-nums">
                 {exceptionRows.map((row) => (
                   <tr key={row.rowNumber} className="bg-amber-50/40">
-                    <td className="py-3 px-3 text-slate-500">{row.rowNumber}</td>
+                    <td className="py-3 px-3 text-slate-600">{row.rowNumber}</td>
                     <td className="py-3 px-3 font-mono text-xs">{row.orderId}</td>
                     <td className="py-3 px-3">{row.customerName}</td>
                     <td className="py-3 px-3 text-amber-900">

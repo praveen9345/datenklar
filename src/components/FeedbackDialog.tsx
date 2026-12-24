@@ -231,8 +231,8 @@ export function FeedbackDialog({ locale }: FeedbackDialogProps) {
                       aria-pressed={exact}
                       className={`inline-flex h-10 w-10 items-center justify-center rounded-lg border transition-colors cursor-pointer ${
                         selected
-                          ? 'border-amber-300 bg-amber-50 text-amber-600'
-                          : 'border-slate-200 bg-white text-slate-400 hover:text-slate-600'
+                          ? 'border-amber-300 bg-amber-50 text-amber-700'
+                          : 'border-slate-200 bg-white text-slate-600 hover:text-slate-950'
                       }`}
                     >
                       <Star className={`h-5 w-5 ${selected ? 'fill-amber-400' : ''}`} aria-hidden="true" />
@@ -296,7 +296,7 @@ export function FeedbackDialog({ locale }: FeedbackDialogProps) {
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder={t('feedback.messagePlaceholder')}
-                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400"
+                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-600"
               />
               <p className="text-xs text-slate-600">{t('feedback.privacyHint')}</p>
             </div>
@@ -313,7 +313,7 @@ export function FeedbackDialog({ locale }: FeedbackDialogProps) {
                 value={replyEmail}
                 onChange={(e) => setReplyEmail(e.target.value)}
                 placeholder={t('feedback.emailPlaceholder')}
-                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400"
+                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-600"
               />
             </div>
 

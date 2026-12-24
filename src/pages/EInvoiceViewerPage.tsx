@@ -105,9 +105,9 @@ export default function EInvoiceViewerPage({ locale }: { locale: SupportedLocale
               </dl>
             </div>
             <div className="grid sm:grid-cols-2 gap-6">
-              <section><h3 className="text-xs font-bold uppercase tracking-wide text-slate-500 mb-1">{t('viewer.seller')}</h3>
+              <section><h3 className="text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">{t('viewer.seller')}</h3>
                 {party(m.sellerName, m.sellerAddressLines, m.sellerPostcode, m.sellerCity, m.sellerCountryCode, m.sellerVatId)}</section>
-              <section><h3 className="text-xs font-bold uppercase tracking-wide text-slate-500 mb-1">{t('viewer.buyer')}</h3>
+              <section><h3 className="text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">{t('viewer.buyer')}</h3>
                 {party(m.buyerName, m.buyerAddressLines, m.buyerPostcode, m.buyerCity, m.buyerCountryCode, m.buyerVatId)}</section>
             </div>
             <div className="overflow-x-auto">
@@ -128,7 +128,7 @@ export default function EInvoiceViewerPage({ locale }: { locale: SupportedLocale
             </div>
             <div className="flex flex-wrap justify-between gap-6">
               <section className="text-sm text-slate-800">
-                <h3 className="text-xs font-bold uppercase tracking-wide text-slate-500 mb-1">{t('viewer.payment')}</h3>
+                <h3 className="text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">{t('viewer.payment')}</h3>
                 {m.iban && <p>{t('viewer.iban')}: <span className="tabular-nums">{m.iban}</span></p>}
                 {m.bic && <p>{t('viewer.bic')}: {m.bic}</p>}
               </section>

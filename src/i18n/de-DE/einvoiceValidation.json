@@ -82,6 +82,7 @@
     "locationLabel": "XPath-Fundstelle",
     "testExprLabel": "Prüfausdruck",
     "businessTermsLabel": "Betroffene Felder (BT/BG)",
+    "guidePlainLabel": "Einfach gesagt (für die Buchhaltung)",
     "guideMeaningLabel": "Bedeutung",
     "guideCausesLabel": "Häufige Ursachen",
     "guideStepsLabel": "Konkrete Korrekturschritte",
@@ -180,5 +181,15 @@
     "activatePrompt": "Pro- oder Team-Schlüssel eingeben",
     "activateBtn": "Mit Schlüssel freischalten",
     "invalidKey": "Dieser Schlüssel sieht nicht richtig aus. Bitte prüfen Sie den vollständigen Schlüssel (z. B. TK1.pro.…)."
+  },
+  "senderReply": {
+    "heading": "Antwort an den Absender (fertig formuliert)",
+    "intro": "Diese E-Mail können Sie kopieren und an den Rechnungssteller senden. Sie nennt die Fehlercodes in einfacher Sprache und bittet um eine korrigierte Rechnung. Bitte vor dem Senden kurz prüfen und Name ergänzen.",
+    "copyButton": "E-Mail kopieren",
+    "copied": "Kopiert",
+    "copiedHint": "Kopiert – jetzt in Ihr E-Mail-Programm einfügen, prüfen und senden.",
+    "copyFailedHint": "Automatisches Kopieren ging nicht – der Text ist markiert, bitte mit Strg+C kopieren.",
+    "localNote": "Wird nur auf Ihrem PC aus dem Prüfergebnis erstellt. TabKlar sendet nichts.",
+    "textLabel": "Fertige E-Mail an den Absender mit Betreff und Text"
   }
 }

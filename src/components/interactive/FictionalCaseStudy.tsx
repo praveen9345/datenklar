@@ -30,7 +30,7 @@ export function FictionalCaseStudy({ locale, compact = false }: FictionalCaseStu
             {t('example:caseStudy.heading')}
           </h2>
           <p className="text-sm text-slate-600 mt-1 max-w-2xl">{t('example:caseStudy.intro')}</p>
-          <p className="text-xs font-mono text-slate-500 mt-2 break-words">
+          <p className="text-xs font-mono text-slate-600 mt-2 break-words">
             {t('example:caseStudy.inputsLabel')}: shop-orders.csv · marketplace-orders.xlsx · refunds.csv
           </p>
         </div>

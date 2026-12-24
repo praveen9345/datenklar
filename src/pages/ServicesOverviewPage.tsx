@@ -80,7 +80,7 @@ export default function ServicesOverviewPage({ locale }: ServicesOverviewPagePro
                       >
                         {card.icon}
                       </span>
-                      <span className="text-xs font-mono font-semibold text-slate-500">
+                      <span className="text-xs font-mono font-semibold text-slate-600">
                         {t(`services:cards.${card.id}.tag`)}
                       </span>
                     </div>
@@ -130,7 +130,7 @@ export default function ServicesOverviewPage({ locale }: ServicesOverviewPagePro
             <div className="flex flex-wrap gap-3 shrink-0">
               <Link
                 to={ROUTE_MAP.workspace[locale]}
-                className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-500 whitespace-nowrap"
+                className="inline-flex items-center gap-2 rounded-xl bg-blue-700 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-800 whitespace-nowrap"
               >
                 <span>{isDe ? 'Werkzeug öffnen' : 'Open Workspace'}</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
