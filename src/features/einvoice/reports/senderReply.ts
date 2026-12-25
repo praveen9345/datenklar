@@ -37,14 +37,17 @@ function plainLine(finding: RuleFinding): string {
 
 export function buildSenderReply(
   result: ValidationResult,
-  locale: EInvoiceLocale
+  locale: EInvoiceLocale,
+  includeInvoiceRef = true
 ): SenderReplyTemplate | null {
   const errors = officialErrorFindings(result);
   if (errors.length === 0) return null;
 
   const de = locale === 'de-DE';
-  const invoiceNumber = result.extractedData?.invoiceNumber?.trim();
-  const issueDate = result.extractedData?.issueDate?.trim();
+  // Respect the preview privacy choice: no invoice number/date anywhere
+  // (incl. this copyable text) while the preview is hidden.
+  const invoiceNumber = includeInvoiceRef ? result.extractedData?.invoiceNumber?.trim() : undefined;
+  const issueDate = includeInvoiceRef ? result.extractedData?.issueDate?.trim() : undefined;
   const ref = invoiceNumber
     ? de
       ? `Rechnung ${invoiceNumber}${issueDate ? ` vom ${issueDate}` : ''}`

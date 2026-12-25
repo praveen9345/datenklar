@@ -147,14 +147,14 @@ export default function HomePage({ locale }: HomePageProps) {
               <div className="flex flex-wrap items-center gap-3.5 pt-1">
                 <Link
                   to={ROUTE_MAP.workspace[locale]}
-                  className="inline-flex items-center gap-2 rounded-xl bg-blue-700 px-6 py-3.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-800 transition-colors whitespace-nowrap"
+                  className="inline-flex max-w-full items-center justify-center gap-2 rounded-xl bg-blue-700 px-5 sm:px-6 py-3.5 text-center text-sm font-semibold text-white shadow-sm hover:bg-blue-800 transition-colors"
                 >
                   <span>{t('homepage:hero.primaryCta')}</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <Link
                   to={ROUTE_MAP.example[locale]}
-                  className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3.5 text-sm font-semibold text-slate-800 hover:bg-slate-50 transition-colors whitespace-nowrap"
+                  className="inline-flex max-w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3.5 text-center text-sm font-semibold text-slate-800 hover:bg-slate-50 transition-colors"
                 >
                   {t('homepage:hero.secondaryCta')}
                 </Link>
@@ -628,11 +628,11 @@ export default function HomePage({ locale }: HomePageProps) {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="max-w-2xl">
               <h2 id="home-guides-heading" className="text-2xl font-extrabold tracking-tight text-slate-950">
-                {isDe ? 'Praxisratgeber für Buchhaltung, Controlling & DSGVO' : 'Practical Guides for Finance, Ops & GDPR'}
+                {isDe ? 'E-Rechnungspflicht, XRechnung & DATEV: Praxisratgeber' : 'Practical Guides for Finance, Ops & GDPR'}
               </h2>
               <p className="text-sm text-slate-600 mt-1">
                 {isDe
-                  ? 'Anleitungen zu DATEV-CSVs, lokaler PDF-Extraktion, XRechnung-XML-Prüfung und sicheren Monatsabschlüssen.'
+                  ? 'Fristen 2025/2027/2028, XRechnung öffnen und prüfen, ZUGFeRD-PDFs, DATEV-CSVs und sichere Monatsabschlüsse – verständlich erklärt.'
                   : 'Guides covering European CSV dialects, confidential PDF extraction, XRechnung XML checks and safe monthly closes.'}
               </p>
             </div>
@@ -645,11 +645,23 @@ export default function HomePage({ locale }: HomePageProps) {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {[
-              GUIDE_ROUTES[0],
-              GUIDE_ROUTES[1],
-              GUIDE_ROUTES.find((a) => a.id === 'check-xrechnung-locally') ?? GUIDE_ROUTES[2],
-            ].map((article) => {
+            {(isDe
+              ? [
+                  'e-rechnung-pflicht-fristen',
+                  'e-rechnung-nicht-verschoben-dezember-2026',
+                  'check-xrechnung-locally',
+                  'xrechnung-oeffnen-anzeigen',
+                  'zugferd-pdf-pruefen',
+                  'datev-csv-excel-cleanup',
+                ]
+                  .map((id) => GUIDE_ROUTES.find((a) => a.id === id))
+                  .filter((a): a is (typeof GUIDE_ROUTES)[number] => Boolean(a))
+              : [
+                  GUIDE_ROUTES[0],
+                  GUIDE_ROUTES[1],
+                  GUIDE_ROUTES.find((a) => a.id === 'check-xrechnung-locally') ?? GUIDE_ROUTES[2],
+                ]
+            ).map((article) => {
               const content = { title: article.titles[locale], excerpt: article.excerpts[locale] };
               return (
                 <article

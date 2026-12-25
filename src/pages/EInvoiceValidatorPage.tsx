@@ -68,7 +68,7 @@ const SAMPLE_LABEL_KEYS = {
 } as const satisfies Record<SamplePackId, string>;
 
 export default function EInvoiceValidatorPage({ locale }: EInvoiceValidatorPageProps) {
-  const { t } = useTranslation(['einvoice', 'einvoiceValidation', 'einvoiceErrors', 'workspace']);
+  const { t } = useTranslation(['einvoice', 'einvoiceValidation', 'einvoiceErrors', 'workspace', 'faq']);
   const flags = getFeatureFlags();
   const { isProActive, isPromoUnlocked } = useLicenseState();
   const entitlements = getEInvoiceEntitlements(isProActive);
@@ -1176,6 +1176,24 @@ export default function EInvoiceValidatorPage({ locale }: EInvoiceValidatorPageP
               </p>
             </div>
           )}
+
+          {/* Visible FAQ: before/after generation, technical vs substantive
+              check (energy invoices), scope — same entries as homepage. */}
+          <section aria-labelledby="validator-faq-heading" className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 space-y-4">
+            <h2 id="validator-faq-heading" className="text-base sm:text-lg font-bold text-slate-950">
+              {t('faq:heading')}
+            </h2>
+            <div className="space-y-4">
+              {(t('faq:items', { returnObjects: true }) as Array<{ q: string; a: string }>)
+                .slice(0, 4)
+                .map((item) => (
+                  <div key={item.q} className="space-y-1">
+                    <h3 className="text-sm font-bold text-slate-900">{item.q}</h3>
+                    <p className="text-xs sm:text-sm leading-relaxed text-slate-700">{item.a}</p>
+                  </div>
+                ))}
+            </div>
+          </section>
 
           {/* Full Validation Results Workspace */}
           {displayedResult && (

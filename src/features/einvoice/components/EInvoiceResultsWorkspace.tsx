@@ -258,7 +258,7 @@ export function EInvoiceResultsWorkspace({
       </div>
 
       {/* Pre-written reply to sender when official errors exist (local only) */}
-      <SenderReplyCard result={result} locale={locale} />
+      <SenderReplyCard result={result} locale={locale} showPreview={showPreview} />
 
       {/* 8 Accessible Arrow-Key Navigable Tabs */}
       <div className="rounded-2xl border border-slate-200 bg-white shadow-xs overflow-hidden">

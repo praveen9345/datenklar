@@ -7,6 +7,7 @@ import { KEYWORD_GUIDE_PFLICHT_ARTICLES } from './keywordGuidePflicht';
 import { KEYWORD_GUIDE_VIEWER_ARTICLES } from './keywordGuideViewer';
 import { KEYWORD_GUIDE_ZUGFERD_ARTICLES } from './keywordGuideZugferd';
 import { WEEKLY_ARTICLE_20261218 } from './weeklyArticle20261218';
+import { WEEKLY_ARTICLE_20261225 } from './weeklyArticle20261225';
 
 export type GuideCategory = 'excel' | 'pdf' | 'reports' | 'einvoice' | 'privacy';
 
@@ -2862,6 +2863,7 @@ export const GUIDE_ARTICLES: readonly GuideArticle[] = [
   ...KEYWORD_GUIDE_VIEWER_ARTICLES,
   ...KEYWORD_GUIDE_ZUGFERD_ARTICLES,
   ...WEEKLY_ARTICLE_20261218,
+  ...WEEKLY_ARTICLE_20261225,
 ];
 
 export function getGuideById(id: string): GuideArticle | undefined {

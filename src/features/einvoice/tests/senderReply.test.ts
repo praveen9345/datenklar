@@ -67,4 +67,12 @@ describe('sender reply template', () => {
     expect(reply!.body).toContain('- BR-CO-15: Totals differ.');
     expect(officialErrorFindings(result([finding({}), finding({})]))).toHaveLength(1);
   });
+
+  it('omits invoice number/date when preview is hidden (privacy choice)', () => {
+    const reply = buildSenderReply(result([finding({})]), 'de-DE', false);
+    expect(reply).not.toBeNull();
+    expect(reply!.fullText).not.toContain('RE-2026-001');
+    expect(reply!.fullText).not.toContain('2026-12-01');
+    expect(reply!.fullText).toContain('BR-DE-15');
+  });
 });

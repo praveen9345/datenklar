@@ -12,12 +12,17 @@ import { buildSenderReply } from '../reports/senderReply';
 export function SenderReplyCard({
   result,
   locale,
+  showPreview = true,
 }: {
   result: ValidationResult;
   locale: EInvoiceLocale;
+  showPreview?: boolean;
 }) {
   const { t } = useTranslation(['einvoiceValidation']);
-  const reply = useMemo(() => buildSenderReply(result, locale), [result, locale]);
+  const reply = useMemo(
+    () => buildSenderReply(result, locale, showPreview),
+    [result, locale, showPreview]
+  );
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'failed'>('idle');
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
 

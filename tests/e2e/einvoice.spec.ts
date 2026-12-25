@@ -89,7 +89,8 @@ test.describe('E-Invoice Validator Full E2E Suite (Chromium)', () => {
 
     // Check extracted data tab
     await page.locator('#einvoice-tab-invoiceData').click();
-    await expect(page.getByText('RE-2026-1001')).toBeVisible();
+    // Sender-reply text also carries the number once preview is revealed; scope to the preview cell.
+    await expect(page.getByRole('cell', { name: 'RE-2026-1001' })).toBeVisible();
     await expect(page.getByText('Musterlieferant GmbH')).toBeVisible();
 
     // Check arithmetic tab
@@ -359,7 +360,8 @@ test.describe('E-Invoice Validator Full E2E Suite (Chromium)', () => {
     await page.locator('#einvoice-tab-invoiceData').click();
     await expect(page.getByText('RE-2026-1001')).toBeHidden();
     await page.getByRole('button', { name: 'Vorschau für diese Sitzung einblenden' }).click();
-    await expect(page.getByText('RE-2026-1001')).toBeVisible();
+    // Sender-reply text also carries the number once preview is revealed; scope to the preview cell.
+    await expect(page.getByRole('cell', { name: 'RE-2026-1001' })).toBeVisible();
 
     // Verify transient finding mark-as-corrected toggle & 640px (200% zoom equivalent) width overflow = 0
     await page.locator('#einvoice-tab-errors').click();

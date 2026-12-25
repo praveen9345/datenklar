@@ -6,8 +6,8 @@ import { translateRoutePath } from '../../src/i18n/routeMap';
 import { buildLocalizedSitemapXml, validateHreflangAndCanonical } from '../../src/i18n/sitemapAndHreflang';
 
 describe('SEO, llms.txt, Guides & Schema.org (anti-spam trimmed)', () => {
-  it('provides 47 bilingual guides with Answer-First blocks, HowTo steps, FAQs, and clean slug translation', () => {
-    expect(GUIDE_ARTICLES.length).toBe(47);
+  it('provides 48 bilingual guides with Answer-First blocks, HowTo steps, FAQs, and clean slug translation', () => {
+    expect(GUIDE_ARTICLES.length).toBe(48);
 
     for (const article of GUIDE_ARTICLES) {
       for (const locale of ['de-DE', 'en-GB'] as const) {
@@ -26,15 +26,15 @@ describe('SEO, llms.txt, Guides & Schema.org (anti-spam trimmed)', () => {
     }
   });
 
-  it('sitemap: 122 URLs, de/en/x-default hreflang only, no changefreq/priority, honest lastmod', () => {
+  it('sitemap: 124 URLs, de/en/x-default hreflang only, no changefreq/priority, honest lastmod', () => {
     const origin = 'https://tabklar.example';
     const xml = buildLocalizedSitemapXml(origin);
     const report = validateHreflangAndCanonical(origin, xml);
 
     expect(report.valid).toBe(true);
     expect(report.errors).toEqual([]);
-    expect(report.routePairCount).toBe(61);
-    expect(report.urlCount).toBe(122);
+    expect(report.routePairCount).toBe(62);
+    expect(report.urlCount).toBe(124);
     expect(xml).toContain('/de/ratgeber');
     expect(xml).toContain('/en/guides');
     expect(xml).toContain('/de/ratgeber/datev-csv-excel-bereinigen-ohne-cloud');
@@ -140,7 +140,7 @@ describe('SEO, llms.txt, Guides & Schema.org (anti-spam trimmed)', () => {
     const collection = seoGuidesHub.jsonLdScripts.find((s) => s['@type'] === 'CollectionPage');
     const listItems = (collection?.mainEntity as { itemListElement?: unknown[] } | undefined)?.itemListElement;
     expect(Array.isArray(listItems)).toBe(true);
-    expect(listItems?.length).toBe(47);
+    expect(listItems?.length).toBe(48);
 
     const seoHomeDe = computeSeoHeadData({
       routeKey: 'home',

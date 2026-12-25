@@ -812,6 +812,23 @@ export const GUIDE_ROUTES: readonly GuideRouteEntry[] = [
       "de-DE": "Drei Daten in vier Wochen: BMF-Erleichterung am 3. Dezember, ZUGFeRD 2.6 ab 4. Januar, Versandpflicht ab 1. Januar 2027. Wer sie verwechselt, rechnet im Januar falsch ab.",
       "en-GB": "Three dates in four weeks: BMF relief on 3 December, ZUGFeRD 2.6 from 4 January, the issuing mandate from 1 January 2027. Confuse them and January invoicing goes wrong."
     }
+  },
+{
+    "id": "eingangs-e-rechnung-archivieren-gobd-2027",
+    "slugs": {
+      "de-DE": "eingangs-e-rechnung-archivieren-gobd-8-jahre-xml",
+      "en-GB": "archive-incoming-e-invoices-germany-gobd-8-years-xml"
+    },
+    "updatedIso": "2026-12-25",
+    "readingMinutes": 6,
+    "titles": {
+      "de-DE": "Eingangs-E-Rechnung ab Januar 2027 archivieren: Die XML bleibt 8 Jahre, der Ausdruck reicht nicht",
+      "en-GB": "Archiving Incoming E-Invoices From January 2027: The XML Stays 8 Years, a Printout Is Not Enough"
+    },
+    "excerpts": {
+      "de-DE": "Versenden ist ab Januar 2027 die Pflicht der Großen — Archivieren ist ab dem ersten Eingang die Pflicht aller. Wer nur ausdruckt oder das PDF-Bild ablegt, löscht genau den Teil, der zählt.",
+      "en-GB": "Issuing becomes the big companies’ duty in January 2027 — archiving is everyone’s duty from the first invoice received. Print it or file only the PDF image and you delete the part that counts."
+    }
   }
 ];
 

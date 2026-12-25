@@ -24,7 +24,7 @@
       "description": "Wiederkehrende CSV- und Excel-Exporte mit einer gespeicherten Vorlage verbinden, Summen prüfen und Monatsberichte ohne Kopieren erstellen."
     },
     "einvoiceValidator": {
-      "title": "XRechnung & ZUGFeRD-PDF lokal prüfen | TabKlar",
+      "title": "XRechnung kostenlos & ZUGFeRD-PDF lokal prüfen | TabKlar",
       "description": "XRechnung (UBL/CII) und ZUGFeRD-PDF auf Ihrem PC prüfen – EN 16931 & BR-DE-Fehler verständlich erklärt, ohne Upload und ohne Konto."
     },
     "workspace": {
@@ -32,7 +32,7 @@
       "description": "In der Startphase kostenlos: Excel bis 100.000 Zeilen aufräumen, PDF in Excel übernehmen, Monatsberichte erstellen, E-Rechnungen prüfen – auf Ihrem PC."
     },
     "guides": {
-      "title": "Ratgeber: Excel, CSV, PDF, XRechnung & DSGVO | TabKlar",
+      "title": "Ratgeber: E-Rechnungspflicht, XRechnung & DATEV | TabKlar",
       "description": "Praxisanleitungen für DACH & EU: DATEV-CSVs bereinigen, PDF-Tabellen auslesen, XRechnung XML prüfen, Monatsberichte automatisieren und DSGVO wahren."
     },
     "assessment": {
@@ -60,7 +60,7 @@
       "description": "Ihre Vorgangsnummer wurde lokal erfasst. Sie erhalten zu Ihrer Team- oder Vorlagenanfrage in der Regel innerhalb von zwei Werktagen Rückmeldung."
     },
     "einvoiceViewer": {
-      "title": "XRechnung öffnen & anzeigen – Viewer | TabKlar",
+      "title": "XRechnung kostenlos öffnen & anzeigen | TabKlar",
       "description": "XRechnung-XML und ZUGFeRD-PDF lesbar öffnen, drucken und als CSV/Excel speichern – kostenlos, ohne Upload, direkt auf Ihrem PC."
     }
   }

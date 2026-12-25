@@ -26,8 +26,8 @@ describe('Netlify Static Production: Domain, Sitemap & Hreflang', () => {
 
     expect(validation.valid).toBe(true);
     expect(validation.errors).toEqual([]);
-    expect(validation.routePairCount).toBe(61);
-    expect(validation.urlCount).toBe(122);
+    expect(validation.routePairCount).toBe(62);
+    expect(validation.urlCount).toBe(124);
     expect(xml).toContain('<loc>https://tabklar.de/de/pdf-in-excel</loc>');
     expect(xml).toContain('<loc>https://tabklar.de/de/werkzeug/e-rechnung-pruefen</loc>');
     expect(xml).toContain('<loc>https://tabklar.de/en/tool/e-invoice-validator</loc>');
