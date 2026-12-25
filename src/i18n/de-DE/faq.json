@@ -2,6 +2,14 @@
   "heading": "Häufige Fragen zur Datenaufbereitung",
   "items": [
     {
+      "q": "Prüfung vor oder nach dem Erzeugen der E-Rechnung?",
+      "a": "Beides, an zwei Stellen: Vor dem Erzeugen prüft Ihr System die Quelldaten (Pflichtfelder, Summen, sichtbare Positionen). Nach dem Erzeugen prüft TabKlar die fertige XML bzw. ZUGFeRD-Datei gegen die offiziellen XRechnung- und EN-16931-Regeln und erklärt jeden Fehler in Klartext. So fällt ein Fehler auf, bevor der Empfänger ablehnt."
+    },
+    {
+      "q": "Ersetzt die technische Prüfung die fachliche Prüfung, z. B. bei Energierechnungen?",
+      "a": "Nein, sie ergänzt sie. TabKlar zeigt, ob die Datei technisch gültig ist. Ob Verbrauch, Zählerstand, Abrechnungszeitraum, vereinbarter Preis und Abschläge stimmen, ist die fachliche Prüfung in Ihrem Haus. Technisch gültig heißt nicht automatisch richtig zu bezahlen."
+    },
+    {
       "q": "Welche Dateien können direkt im Browser verarbeitet werden?",
       "a": "Excel (.xlsx), CSV/Text (.csv, .tsv, .txt), PDF und E-Rechnungen als XML oder ZUGFeRD-PDF. Makro-Dateien und unsichere XML-Dateien werden aus Sicherheitsgründen blockiert."
     },

@@ -25,6 +25,7 @@ export function buildLlmsTxt(origin: string): string {
 - PDF table to Excel (including local German/English OCR for scans): ${url(ROUTE_MAP.pdfToExcel['de-DE'])} (DE) · ${url(ROUTE_MAP.pdfToExcel['en-GB'])} (EN)
 - Monthly report merging with reusable JSON recipes: ${url(ROUTE_MAP.reportAutomation['de-DE'])} (DE) · ${url(ROUTE_MAP.reportAutomation['en-GB'])} (EN)
 - E-invoice checker for XRechnung 3.0 and EN 16931 (UBL 2.1 and CII D16B XML; ZUGFeRD/Factur-X PDF embedded XML is extracted and checked, the visual PDF part is not): ${url(ROUTE_MAP.einvoiceValidator['de-DE'])} (DE) · ${url(ROUTE_MAP.einvoiceValidator['en-GB'])} (EN)
+- Plain-language error explanations for BR-DE/BR-CO codes, a copy-ready correction email to the invoice sender when official errors exist (generated locally, TabKlar sends nothing), and the distinction that a technically valid e-invoice is not automatically correct to pay (order/price/quantity still need a business check).
 - E-invoice viewer: open XRechnung/ZUGFeRD readably, print, extract CSV/Excel locally (viewing is not validation): ${url(ROUTE_MAP.einvoiceViewer['de-DE'])} (DE) · ${url(ROUTE_MAP.einvoiceViewer['en-GB'])} (EN)
 - Workspace: ${url(ROUTE_MAP.workspace['de-DE'])} (DE) · ${url(ROUTE_MAP.workspace['en-GB'])} (EN)
 

@@ -2,6 +2,14 @@
   "heading": "Frequently asked questions",
   "items": [
     {
+      "q": "Check before or after generating the e-invoice?",
+      "a": "Both, in two places: before generation your system checks source data (mandatory fields, totals, visible lines). After generation TabKlar checks the finished XML or ZUGFeRD file against official XRechnung and EN 16931 rules and explains every error in plain language, so faults surface before the recipient rejects."
+    },
+    {
+      "q": "Does technical validation replace substantive checking, e.g. energy invoices?",
+      "a": "No, it complements it. TabKlar shows whether the file is technically valid. Whether consumption, meter reading, billing period, agreed price and instalments are right is your substantive check. Technically valid does not automatically mean correct to pay."
+    },
+    {
       "q": "Which files can be processed in the browser?",
       "a": "Excel (.xlsx), CSV/text (.csv, .tsv, .txt), PDFs, and e-invoices as XML or ZUGFeRD/Factur-X PDF. Macro files and unsafe XML are blocked for security."
     },
