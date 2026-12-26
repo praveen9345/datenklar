@@ -10,6 +10,10 @@
       "a": "Nein, sie ergänzt sie. TabKlar zeigt, ob die Datei technisch gültig ist. Ob Verbrauch, Zählerstand, Abrechnungszeitraum, vereinbarter Preis und Abschläge stimmen, ist die fachliche Prüfung in Ihrem Haus. Technisch gültig heißt nicht automatisch richtig zu bezahlen."
     },
     {
+      "q": "Warum weichen Positions-, Steuer- und Gesamtsumme um 1 Cent ab (Summen-Drift)?",
+      "a": "Einfach gesagt: Die Kopfsummen müssen exakt stimmen, ohne Toleranz – Positionssumme (BR-CO-10), Nettosumme (BR-CO-13), Gesamt-USt. (BR-CO-14), Bruttosumme (BR-CO-15) und Zahlbetrag (BR-CO-16) jeweils 0,00 € Differenz. Nur zwei Stellen dürfen runden: Menge × Preis je Position zeigt TabKlar als Hinweis mit ±0,02 €, und die USt. je Steuersatz (BR-CO-17) darf nach EN 16931 um weniger als 1,00 € abweichen. Drift entsteht meist, wenn ein System USt. je Position rundet und addiert, statt sie aus der Bemessungsgrundlage je Steuersatz zu rechnen. Bei ZUGFeRD gilt zusätzlich: Die XML entscheidet, nicht das sichtbare PDF – vergleichen Sie Rechnungsnummer, Gesamtbetrag, USt.-Satz und IBAN auf der PDF-Seite mit den XML-Werten und fordern Sie bei Abweichung eine korrigierte Fassung an."
+    },
+    {
       "q": "Welche Dateien können direkt im Browser verarbeitet werden?",
       "a": "Excel (.xlsx), CSV/Text (.csv, .tsv, .txt), PDF und E-Rechnungen als XML oder ZUGFeRD-PDF. Makro-Dateien und unsichere XML-Dateien werden aus Sicherheitsgründen blockiert."
     },

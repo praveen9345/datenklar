@@ -634,6 +634,21 @@ export function EInvoiceResultsWorkspace({
                   {t('einvoiceValidation:arithmetic.intro')}
                 </p>
               </div>
+              {result.arithmeticChecks.length > 0 && (() => {
+                const failed = result.arithmeticChecks.filter((c) => !c.passed);
+                const maxDiff = failed.reduce((m, c) => Math.max(m, Number(c.difference) || 0), 0);
+                const currency = result.arithmeticChecks[0]?.currency || 'EUR';
+                return (
+                  <div className="rounded-xl border border-slate-300 bg-slate-50 p-4 text-xs sm:text-sm text-slate-800 space-y-1.5">
+                    <p className="font-semibold">
+                      {failed.length === 0
+                        ? t('einvoiceValidation:arithmetic.driftOk')
+                        : t('einvoiceValidation:arithmetic.driftFail', { count: failed.length, max: maxDiff.toFixed(2), currency })}
+                    </p>
+                    <p>{t('einvoiceValidation:arithmetic.pdfXmlNote')}</p>
+                  </div>
+                );
+              })()}
               {result.arithmeticChecks.length === 0 ? (
                 <p className="text-sm text-slate-600">{t('einvoiceValidation:arithmetic.noChecks')}</p>
               ) : (

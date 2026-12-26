@@ -10,6 +10,10 @@
       "a": "No, it complements it. TabKlar shows whether the file is technically valid. Whether consumption, meter reading, billing period, agreed price and instalments are right is your substantive check. Technically valid does not automatically mean correct to pay."
     },
     {
+      "q": "Why do line, VAT and invoice totals differ by 1 cent (totals drift)?",
+      "a": "In plain terms: header totals must match exactly, with no tolerance — line total (BR-CO-10), net total (BR-CO-13), total VAT (BR-CO-14), gross total (BR-CO-15) and amount due (BR-CO-16) each 0.00 difference. Only two places may round: quantity × price per line is shown by TabKlar as an advisory within ±0.02, and VAT per rate category (BR-CO-17) may differ by less than 1.00 under EN 16931. Drift usually starts when a system rounds VAT per line and adds it up instead of computing it from the taxable base per rate. For ZUGFeRD, the XML decides, not the visible PDF — compare invoice number, total, VAT rate and IBAN on the PDF page with the XML values and ask for a corrected file if they differ."
+    },
+    {
       "q": "Which files can be processed in the browser?",
       "a": "Excel (.xlsx), CSV/text (.csv, .tsv, .txt), PDFs, and e-invoices as XML or ZUGFeRD/Factur-X PDF. Macro files and unsafe XML are blocked for security."
     },

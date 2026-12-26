@@ -144,7 +144,10 @@
       "status": "Status"
     },
     "passed": "Matched",
-    "failed": "Mismatch"
+    "failed": "Mismatch",
+    "driftOk": "In plain terms: all header totals match exactly (0.00 difference). Line quantity × price: advisory tolerance ±0.02; VAT per rate category: less than 1.00 (EN 16931).",
+    "driftFail": "In plain terms: {{count}} totals check(s) differ, largest difference {{max}} {{currency}}. Header totals (BR-CO-10/13/14/15/16) need exactly 0.00 — fix the calculation in the source system, not the header total by hand.",
+    "pdfXmlNote": "ZUGFeRD/Factur-X: the embedded XML is checked, not the visible PDF page. Compare number, total, VAT rate and IBAN on the page with the XML values; if they differ (PDF/XML drift), ask for a corrected file."
   },
   "privacyTab": {
     "heading": "Verifiable Local Execution Without Data Leakage",

@@ -144,7 +144,10 @@
       "status": "Status"
     },
     "passed": "Stimmt überein",
-    "failed": "Abweichung"
+    "failed": "Abweichung",
+    "driftOk": "Einfach gesagt: Alle Kopfsummen stimmen exakt (0,00 € Differenz). Positionsprüfung Menge × Preis: Hinweis-Toleranz ±0,02 €; USt. je Steuersatz: weniger als 1,00 € (EN 16931).",
+    "driftFail": "Einfach gesagt: {{count}} Summenprüfung(en) weichen ab, größte Differenz {{max}} {{currency}}. Kopfsummen (BR-CO-10/13/14/15/16) brauchen exakt 0,00 € – korrigieren Sie die Berechnung im Quellsystem, nicht die Kopfsumme von Hand.",
+    "pdfXmlNote": "ZUGFeRD/Factur-X: Geprüft wird die eingebettete XML, nicht das sichtbare PDF-Bild. Vergleichen Sie Nummer, Gesamtbetrag, USt.-Satz und IBAN auf der Seite mit den XML-Werten; bei Abweichung (PDF/XML-Drift) eine korrigierte Fassung anfordern."
   },
   "privacyTab": {
     "heading": "Nachweisbare lokale Verarbeitung ohne Datenabfluss",
