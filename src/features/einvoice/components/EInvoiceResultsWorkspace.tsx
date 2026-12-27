@@ -18,6 +18,7 @@ import { EInvoiceQuotaGate } from './EInvoiceQuotaGate';
 import { EInvoiceSummaryHeader } from './EInvoiceSummaryHeader';
 import { FindingsList, type IndexedRuleFinding } from './FindingsList';
 import { SenderReplyCard } from './SenderReplyCard';
+import { ActionPlanCard } from './ActionPlanCard';
 
 interface EInvoiceResultsWorkspaceProps {
   result: ValidationResult;
@@ -256,6 +257,8 @@ export function EInvoiceResultsWorkspace({
           </button>
         </div>
       </div>
+
+      <ActionPlanCard result={result} locale={locale} />
 
       {/* Pre-written reply to sender when official errors exist (local only) */}
       <SenderReplyCard result={result} locale={locale} showPreview={showPreview} />

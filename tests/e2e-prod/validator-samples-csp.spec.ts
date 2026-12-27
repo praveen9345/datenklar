@@ -20,6 +20,7 @@ for (const lang of [
     valid: 'Technisch gültig',
     invalid: 'Technisch ungültig',
     senderReply: 'Antwort an den Absender (fertig formuliert)',
+    actionPlan: 'Was jetzt zu tun ist – in dieser Reihenfolge',
   },
   {
     route: '/en/tool/e-invoice-validator',
@@ -28,6 +29,7 @@ for (const lang of [
     valid: 'Technically valid',
     invalid: 'Technically invalid',
     senderReply: 'Reply to the sender (ready to send)',
+    actionPlan: 'What to do now — in this order',
   },
 ]) {
   test(`prod CSP ${lang.route}: all 4 samples validate with official findings`, async ({
@@ -44,6 +46,7 @@ for (const lang of [
         await expect(page.getByText(sample.rule).first()).toBeVisible();
         // Sender-reply template appears only with official errors.
         await expect(page.getByText(lang.senderReply)).toBeVisible();
+        await expect(page.getByText(lang.actionPlan)).toBeVisible();
         await expect(page.locator('#einvoice-sender-reply-text')).toHaveValue(
           new RegExp(sample.rule)
         );

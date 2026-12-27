@@ -147,7 +147,7 @@
     "failed": "Mismatch",
     "driftOk": "In plain terms: all header totals match exactly (0.00 difference). Line quantity × price: advisory tolerance ±0.02; VAT per rate category: less than 1.00 (EN 16931).",
     "driftFail": "In plain terms: {{count}} totals check(s) differ, largest difference {{max}} {{currency}}. Header totals (BR-CO-10/13/14/15/16) need exactly 0.00 — fix the calculation in the source system, not the header total by hand.",
-    "pdfXmlNote": "ZUGFeRD/Factur-X: the embedded XML is checked, not the visible PDF page. Compare number, total, VAT rate and IBAN on the page with the XML values; if they differ (PDF/XML drift), ask for a corrected file."
+    "pdfXmlNote": "Separate from formal validation: ZUGFeRD/Factur-X — the embedded XML is checked, not the visible PDF page. Compare number, total, quantity, VAT rate and IBAN on the page with the XML values; if they differ (PDF/XML drift), do not pay and ask for a corrected file."
   },
   "privacyTab": {
     "heading": "Verifiable Local Execution Without Data Leakage",
@@ -194,5 +194,27 @@
     "copyFailedHint": "Automatic copy did not work — the text is selected, please copy with Ctrl+C.",
     "localNote": "Created only on your PC from the check result. TabKlar sends nothing.",
     "textLabel": "Ready email to the sender with subject and body"
+  },
+  "actionPlan": {
+    "heading": "What to do now — in this order",
+    "stepWrong": "1. What is wrong?",
+    "wrongText": "{{count}} official error(s): {{codes}}. Details are in the correction guide below.",
+    "stepWho": "2. Who corrects it?",
+    "whoText": "The invoice issuer corrects the source/master data in their system and issues a corrected invoice. Do not edit the received XML yourself; archive the original unchanged.",
+    "stepRecheck": "3. Re-check the new file.",
+    "recheckText": "Check the corrected file here again until no official errors remain.",
+    "stepRelease": "4. Only then release it.",
+    "releaseText": "Only after the re-check passes, do your substantive check and release for booking/payment.",
+    "byTypeHeading": "Short action recommendation by error type (for SMEs):",
+    "types": {
+      "totals": "Have totals recalculated in the source system (do not hand-edit the header total), then re-check the new file.",
+      "vat": "Have VAT category, rate and taxable base per rate corrected in the source system.",
+      "mandatory": "Have the missing mandatory detail (e.g. buyer reference, contact, reference) added in master data.",
+      "payment": "Clarify payment means/IBAN with the issuer and request a corrected invoice — do not pay a differing IBAN.",
+      "format": "Have format/profile fixed in the generating system; do not rebuild the file by hand.",
+      "other": "Give the error code to the issuer/software provider, correct in the source system, then re-check."
+    },
+    "pdfXmlHeading": "Separate from that: PDF/XML discrepancy (not a formal validation error)",
+    "pdfXmlText": "For ZUGFeRD/Factur-X, TabKlar checks the embedded XML. If the visible PDF differs from the XML on number, total, quantity, VAT or IBAN, treat that separately: do not pay, request a corrected file, keep both versions."
   }
 }

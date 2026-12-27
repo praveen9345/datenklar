@@ -147,7 +147,7 @@
     "failed": "Abweichung",
     "driftOk": "Einfach gesagt: Alle Kopfsummen stimmen exakt (0,00 € Differenz). Positionsprüfung Menge × Preis: Hinweis-Toleranz ±0,02 €; USt. je Steuersatz: weniger als 1,00 € (EN 16931).",
     "driftFail": "Einfach gesagt: {{count}} Summenprüfung(en) weichen ab, größte Differenz {{max}} {{currency}}. Kopfsummen (BR-CO-10/13/14/15/16) brauchen exakt 0,00 € – korrigieren Sie die Berechnung im Quellsystem, nicht die Kopfsumme von Hand.",
-    "pdfXmlNote": "ZUGFeRD/Factur-X: Geprüft wird die eingebettete XML, nicht das sichtbare PDF-Bild. Vergleichen Sie Nummer, Gesamtbetrag, USt.-Satz und IBAN auf der Seite mit den XML-Werten; bei Abweichung (PDF/XML-Drift) eine korrigierte Fassung anfordern."
+    "pdfXmlNote": "Getrennt davon (kein formaler Validierungsfehler): ZUGFeRD/Factur-X – geprüft wird die eingebettete XML, nicht das sichtbare PDF-Bild. Vergleichen Sie Nummer, Gesamtbetrag, Menge, USt.-Satz und IBAN auf der Seite mit den XML-Werten; bei Abweichung (PDF/XML-Drift) nicht zahlen und eine korrigierte Fassung anfordern."
   },
   "privacyTab": {
     "heading": "Nachweisbare lokale Verarbeitung ohne Datenabfluss",
@@ -194,5 +194,27 @@
     "copyFailedHint": "Automatisches Kopieren ging nicht – der Text ist markiert, bitte mit Strg+C kopieren.",
     "localNote": "Wird nur auf Ihrem PC aus dem Prüfergebnis erstellt. TabKlar sendet nichts.",
     "textLabel": "Fertige E-Mail an den Absender mit Betreff und Text"
+  },
+  "actionPlan": {
+    "heading": "Was jetzt zu tun ist – in dieser Reihenfolge",
+    "stepWrong": "1. Was ist falsch?",
+    "wrongText": "{{count}} offizielle Fehler: {{codes}}. Details stehen unten im Korrektur-Leitfaden.",
+    "stepWho": "2. Wer korrigiert?",
+    "whoText": "Der Rechnungssteller korrigiert die Quell-/Stammdaten in seinem System und stellt eine korrigierte Rechnung aus. Ändern Sie die erhaltene XML nicht selbst; Original unverändert archivieren.",
+    "stepRecheck": "3. Neue Datei erneut prüfen.",
+    "recheckText": "Prüfen Sie die korrigierte Datei hier erneut, bis keine offiziellen Fehler mehr stehen.",
+    "stepRelease": "4. Erst dann freigeben.",
+    "releaseText": "Erst nach bestandener Nachprüfung fachlich prüfen und zur Buchung/Zahlung freigeben.",
+    "byTypeHeading": "Kurze Handlungsempfehlung nach Fehlertyp (für KMU):",
+    "types": {
+      "totals": "Summen im Quellsystem neu berechnen lassen (nicht Kopfsumme von Hand ändern), dann neue Datei prüfen.",
+      "vat": "USt.-Kategorie, Satz und Bemessungsgrundlage je Satz im Quellsystem korrigieren lassen.",
+      "mandatory": "Fehlende Pflichtangabe (z. B. Leitweg-ID, Kontakt, Referenz) in den Stammdaten ergänzen lassen.",
+      "payment": "Zahlungsart/IBAN beim Aussteller klären und korrigierte Rechnung anfordern – nicht an abweichende IBAN zahlen.",
+      "format": "Format/Profil im erzeugenden System korrigieren lassen; Datei nicht von Hand umbauen.",
+      "other": "Fehlercode an Aussteller/Softwarebetreuer geben, Korrektur im Quellsystem, dann erneut prüfen."
+    },
+    "pdfXmlHeading": "Getrennt davon: PDF/XML-Abweichung (kein formaler Validierungsfehler)",
+    "pdfXmlText": "Bei ZUGFeRD/Factur-X prüft TabKlar die eingebettete XML. Weicht das sichtbare PDF bei Nummer, Gesamtbetrag, Menge, USt. oder IBAN von der XML ab, ist das getrennt zu klären: nicht zahlen, korrigierte Fassung anfordern, beide Fassungen aufbewahren."
   }
 }
