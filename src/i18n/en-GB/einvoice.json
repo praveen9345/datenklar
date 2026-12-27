@@ -7,7 +7,7 @@
     "secondaryLink": "Guide"
   },
   "workspace": {
-    "heading": "Check e-invoices on your PC (XRechnung & EN 16931)",
+    "heading": "E-invoice validator: check XRechnung & ZUGFeRD free",
     "supporting": "Choose an XML e-invoice or a ZUGFeRD/Factur-X PDF — TabKlar checks it on your PC against the official XRechnung and EN 16931 rules and explains every error. No upload.",
     "productStatement": "Technical check against the stated official rule sets (Bundle 2026-08-31 · XRechnung 3.0.2 · EN 16931 1.3.16), using fixed rules. No AI, no guessing, no file upload.",
     "localIndicator": "Your e-invoice stays on your PC and never leaves this device",

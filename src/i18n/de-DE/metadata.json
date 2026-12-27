@@ -24,8 +24,8 @@
       "description": "Wiederkehrende CSV- und Excel-Exporte mit einer gespeicherten Vorlage verbinden, Summen prüfen und Monatsberichte ohne Kopieren erstellen."
     },
     "einvoiceValidator": {
-      "title": "XRechnung kostenlos & ZUGFeRD-PDF lokal prüfen | TabKlar",
-      "description": "XRechnung (UBL/CII) und ZUGFeRD-PDF auf Ihrem PC prüfen – EN 16931 & BR-DE-Fehler verständlich erklärt, ohne Upload und ohne Konto."
+      "title": "E-Rechnung prüfen: XRechnung & ZUGFeRD-Validator | TabKlar",
+      "description": "E-Rechnung kostenlos prüfen: XRechnung-Validator (UBL/CII) und ZUGFeRD-PDF lokal auf Ihrem PC – EN 16931 & BR-DE-Fehler in Klartext, ohne Upload, ohne Konto."
     },
     "workspace": {
       "title": "Browser-Werkzeug: Excel, CSV, PDF & E-Rechnung | TabKlar",
