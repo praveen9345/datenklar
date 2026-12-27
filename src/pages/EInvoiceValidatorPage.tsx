@@ -1185,7 +1185,7 @@ export default function EInvoiceValidatorPage({ locale }: EInvoiceValidatorPageP
             </h2>
             <div className="space-y-4">
               {(t('faq:items', { returnObjects: true }) as Array<{ q: string; a: string }>)
-                .slice(0, 4)
+                .slice(0, 5)
                 .map((item) => (
                   <div key={item.q} className="space-y-1">
                     <h3 className="text-sm font-bold text-slate-900">{item.q}</h3>

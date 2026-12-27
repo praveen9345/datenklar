@@ -6,6 +6,10 @@
       "a": "Reihenfolge: 1. Was ist falsch (Fehlercode in Klartext)? 2. Der Rechnungssteller korrigiert Quell-/Stammdaten in seinem System und stellt eine korrigierte Rechnung aus – erhaltene XML nicht selbst ändern, Original unverändert archivieren. 3. Neue Datei erneut prüfen, bis keine offiziellen Fehler bleiben. 4. Erst dann fachlich prüfen und zur Buchung/Zahlung freigeben. TabKlar zeigt diese Reihenfolge plus kurze Handlungsempfehlung je Fehlertyp direkt im Prüfergebnis. Getrennt davon: Weicht bei ZUGFeRD das sichtbare PDF (Nummer, Betrag, Menge, USt., IBAN) von der eingebetteten XML ab, ist das kein formaler Validierungsfehler, aber ein Stopp-Grund – nicht zahlen, korrigierte Fassung anfordern."
     },
     {
+      "q": "Ist der E-Rechnungs-Validator kostenlos – gibt es ein Tageslimit?",
+      "a": "Ja, kostenlos und ohne Konto: XRechnung (UBL/CII) und ZUGFeRD-PDF werden lokal in Ihrem Browser geprüft, ohne Upload – deshalb gibt es kein Tageslimit wie bei Upload-Diensten (dort oft 10–20 Prüfungen pro Tag). In der Startphase sind bis zu 50 Dateien auf einmal und 10.000 Positionen je E-Rechnung freigeschaltet. Geprüft wird gegen XRechnung 3.0.2 (KoSIT-Konfiguration vom 31.08.2026) und EN 16931, Fehler in Klartext plus Handlungsempfehlung, wer korrigiert und wann freigegeben werden darf."
+    },
+    {
       "q": "Prüfung vor oder nach dem Erzeugen der E-Rechnung?",
       "a": "Beides, an zwei Stellen: Vor dem Erzeugen prüft Ihr System die Quelldaten (Pflichtfelder, Summen, sichtbare Positionen). Nach dem Erzeugen prüft TabKlar die fertige XML bzw. ZUGFeRD-Datei gegen die offiziellen XRechnung- und EN-16931-Regeln und erklärt jeden Fehler in Klartext. So fällt ein Fehler auf, bevor der Empfänger ablehnt."
     },

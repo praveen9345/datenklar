@@ -6,6 +6,10 @@
       "a": "Order: 1. What is wrong (error code in plain words)? 2. The issuer corrects source/master data in their system and issues a corrected invoice — do not edit the received XML yourself, archive the original unchanged. 3. Re-check the new file until no official errors remain. 4. Only then do your substantive check and release for booking/payment. TabKlar shows this order plus a short action recommendation by error type in the result. Separate from that: if a ZUGFeRD visible PDF (number, total, quantity, VAT, IBAN) differs from the embedded XML, that is not a formal validation error but a stop reason — do not pay, request a corrected file."
     },
     {
+      "q": "Is the e-invoice validator free — is there a daily limit?",
+      "a": "Yes, free and without an account: XRechnung (UBL/CII) and ZUGFeRD PDFs are checked locally in your browser, with no upload — so there is no daily limit like upload services impose (often 10–20 checks a day). During the launch phase up to 50 files at once and 10,000 lines per e-invoice are unlocked. Checks run against XRechnung 3.0.2 (KoSIT configuration of 31 Aug 2026) and EN 16931, with errors in plain language plus an action plan: who corrects, and when you may release."
+    },
+    {
       "q": "Check before or after generating the e-invoice?",
       "a": "Both, in two places: before generation your system checks source data (mandatory fields, totals, visible lines). After generation TabKlar checks the finished XML or ZUGFeRD file against official XRechnung and EN 16931 rules and explains every error in plain language, so faults surface before the recipient rejects."
     },
