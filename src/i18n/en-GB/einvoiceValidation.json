@@ -215,6 +215,8 @@
       "other": "Give the error code to the issuer/software provider, correct in the source system, then re-check."
     },
     "pdfXmlHeading": "Separate from that: PDF/XML discrepancy (not a formal validation error)",
-    "pdfXmlText": "For ZUGFeRD/Factur-X, TabKlar checks the embedded XML. If the visible PDF differs from the XML on number, total, quantity, VAT or IBAN, treat that separately: do not pay, request a corrected file, keep both versions."
+    "pdfXmlText": "For ZUGFeRD/Factur-X, TabKlar checks the embedded XML. If the visible PDF differs from the XML on number, total, quantity, VAT or IBAN, treat that separately: do not pay, request a corrected file, keep both versions.",
+    "formalHeading": "Separate from that: formal completeness (§§14/14a UStG) – not validation errors",
+    "formalText": "XML can pass EN 16931/XRechnung yet be formally incomplete, e.g. without service date BT-72. These are not official errors, but clarify before booking/payment: issuer corrects in the source system."
   }
 }

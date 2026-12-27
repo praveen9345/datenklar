@@ -2,6 +2,10 @@
   "heading": "Frequently asked questions",
   "items": [
     {
+      "q": "Can XML validate yet the invoice be formally incomplete?",
+      "a": "Yes. Example service date: BT-72 is optional in EN 16931, but §14(4) no.6 UStG requires the time of supply (BT-72, period BG-14 or line period BG-26; calendar month suffices). TabKlar therefore shows, separate from official validation errors, formal warnings on service date, full addresses of both parties (§14 no.1), seller tax/VAT ID (no.2), credit-note reference/reason and “Gutschrift” for self-billing (no.10), and the reverse-charge legal note (BT-120/BT-121, §14a/§13b) incl. buyer VAT ID BT-48 – each with rule, field and who corrects it. Not tax advice; clarify with issuer/tax adviser, do not edit XML yourself."
+    },
+    {
       "q": "Who corrects an e-invoice error — and when can I release it?",
       "a": "Order: 1. What is wrong (error code in plain words)? 2. The issuer corrects source/master data in their system and issues a corrected invoice — do not edit the received XML yourself, archive the original unchanged. 3. Re-check the new file until no official errors remain. 4. Only then do your substantive check and release for booking/payment. TabKlar shows this order plus a short action recommendation by error type in the result. Separate from that: if a ZUGFeRD visible PDF (number, total, quantity, VAT, IBAN) differs from the embedded XML, that is not a formal validation error but a stop reason — do not pay, request a corrected file."
     },

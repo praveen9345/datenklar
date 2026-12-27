@@ -12,7 +12,8 @@ export function ActionPlanCard({ result }: { result: ValidationResult; locale: E
   const errors = useMemo(() => officialErrorFindings(result), [result]);
   const groups = useMemo(() => buildActionPlan(result), [result]);
   const isCii = result.detectedFormat?.syntax === 'CII';
-  if (errors.length === 0 && !isCii) return null;
+  const formal = (result.plausibilityFindings || []).filter((f) => f.ruleId.startsWith('TK-FC-'));
+  if (errors.length === 0 && !isCii && formal.length === 0) return null;
   const codes = errors.map((f) => f.ruleId).join(', ');
   return (
     <section aria-labelledby="einvoice-action-plan-heading" className="rounded-2xl border border-blue-300 bg-blue-50 p-4 sm:p-5 space-y-3">
@@ -35,6 +36,15 @@ export function ActionPlanCard({ result }: { result: ValidationResult; locale: E
             {groups.map((g) => (
               <li key={g.category}><strong>{g.ruleIds.join(', ')}:</strong> {t(`einvoiceValidation:actionPlan.types.${g.category}`)}</li>
             ))}
+          </ul>
+        </div>
+      )}
+      {formal.length > 0 && (
+        <div className="rounded-xl border border-amber-400 bg-amber-50 p-3.5 text-xs sm:text-sm text-slate-900 leading-relaxed">
+          <p className="font-bold">{t('einvoiceValidation:actionPlan.formalHeading')}</p>
+          <p>{t('einvoiceValidation:actionPlan.formalText')}</p>
+          <ul className="list-disc pl-5 mt-1.5 space-y-1">
+            {formal.map((f) => (<li key={f.ruleId}><strong>{f.ruleId} ({f.businessTerms.join(', ')}):</strong> {f.message}</li>))}
           </ul>
         </div>
       )}

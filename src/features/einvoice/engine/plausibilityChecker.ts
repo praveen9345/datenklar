@@ -2,6 +2,7 @@ import type { EInvoiceLocale, RuleFinding } from '../types';
 import type { ArithmeticReconciliationResult } from './arithmeticReconciler';
 import type { CodeListData } from './bundleIntegrity';
 import type { CanonicalInvoiceModel } from './invoiceExtractor';
+import { runFormalCompletenessChecks } from './formalCompleteness';
 
 export function isValidIbanChecksum(rawIban: string): boolean {
   const normalized = rawIban.replace(/\s+/g, '').trim().toUpperCase();
@@ -209,5 +210,6 @@ export function runTabKlarPlausibilityChecks(
     }
   }
 
+  findings.push(...runFormalCompletenessChecks(model, locale));
   return findings;
 }

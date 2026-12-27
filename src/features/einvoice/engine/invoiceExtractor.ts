@@ -22,6 +22,7 @@ export interface CanonicalTaxSubtotal {
   categoryCode?: string;
   ratePercentLexical?: string;
   exemptionReasonCode?: string;
+  exemptionReasonText?: string;
   location: string;
 }
 
@@ -35,6 +36,8 @@ export interface CanonicalInvoiceLine {
   lineExtensionAmountLexical?: string;
   vatCategoryCode?: string;
   vatRatePercent?: string;
+  periodStart?: string;
+  periodEnd?: string;
   location: string;
   allowancesCharges: CanonicalAllowanceCharge[];
 }
@@ -58,6 +61,9 @@ export interface CanonicalInvoiceModel {
   buyerReference?: string;
   invoicePeriodStart?: string;
   invoicePeriodEnd?: string;
+  actualDeliveryDate?: string;
+  notes?: string[];
+  precedingInvoiceIds?: string[];
   sellerName?: string;
   sellerAddressLines?: string[];
   sellerCity?: string;
@@ -150,6 +156,10 @@ function extractUblModel(domDoc: XmlDocument, format: DetectedInvoiceFormat): Ca
   const buyerReference = firstTextNS(root, UBL_CBC_NS, 'BuyerReference');
 
   const invPeriod = firstChildNS(root, UBL_CAC_NS, 'InvoicePeriod');
+  const delivery = firstChildNS(root, UBL_CAC_NS, 'Delivery');
+  const actualDeliveryDate = firstTextNS(delivery, UBL_CBC_NS, 'ActualDeliveryDate');
+  const notes = directChildrenNS(root, UBL_CBC_NS, 'Note').map((n)=>(n.textContent??'').trim()).filter(Boolean);
+  const precedingInvoiceIds = directChildrenNS(root, UBL_CAC_NS, 'BillingReference').map((b)=>firstTextNS(firstChildNS(b, UBL_CAC_NS, 'InvoiceDocumentReference'), UBL_CBC_NS, 'ID')).filter(Boolean) as string[];
   const invoicePeriodStart = firstTextNS(invPeriod, UBL_CBC_NS, 'StartDate');
   const invoicePeriodEnd = firstTextNS(invPeriod, UBL_CBC_NS, 'EndDate');
 
@@ -285,6 +295,7 @@ function extractUblModel(domDoc: XmlDocument, format: DetectedInvoiceFormat): Ca
         categoryCode: firstTextNS(taxCat, UBL_CBC_NS, 'ID'),
         ratePercentLexical: firstTextNS(taxCat, UBL_CBC_NS, 'Percent'),
         exemptionReasonCode: firstTextNS(taxCat, UBL_CBC_NS, 'TaxExemptionReasonCode'),
+        exemptionReasonText: firstTextNS(taxCat, UBL_CBC_NS, 'TaxExemptionReason'),
         location: `/TaxTotal[${i + 1}]/TaxSubtotal[${j + 1}]`,
       });
     }
@@ -318,6 +329,9 @@ function extractUblModel(domDoc: XmlDocument, format: DetectedInvoiceFormat): Ca
     const classifiedTax = firstChildNS(item, UBL_CAC_NS, 'ClassifiedTaxCategory');
     const vatCategoryCode = firstTextNS(classifiedTax, UBL_CBC_NS, 'ID');
     const vatRatePercent = firstTextNS(classifiedTax, UBL_CBC_NS, 'Percent');
+    const linePeriod = firstChildNS(ln, UBL_CAC_NS, 'InvoicePeriod');
+    const periodStart = firstTextNS(linePeriod, UBL_CBC_NS, 'StartDate');
+    const periodEnd = firstTextNS(linePeriod, UBL_CBC_NS, 'EndDate');
     const price = firstChildNS(ln, UBL_CAC_NS, 'Price');
     const priceAmountLexical = firstTextNS(price, UBL_CBC_NS, 'PriceAmount');
     const baseQuantityLexical = firstTextNS(price, UBL_CBC_NS, 'BaseQuantity');
@@ -345,6 +359,8 @@ function extractUblModel(domDoc: XmlDocument, format: DetectedInvoiceFormat): Ca
       lineExtensionAmountLexical,
       vatCategoryCode,
       vatRatePercent,
+      periodStart,
+      periodEnd,
       location: `/${lineElName}[${i + 1}]`,
       allowancesCharges: lineAcs,
     });
@@ -362,6 +378,9 @@ function extractUblModel(domDoc: XmlDocument, format: DetectedInvoiceFormat): Ca
     buyerReference,
     invoicePeriodStart,
     invoicePeriodEnd,
+    actualDeliveryDate,
+    notes,
+    precedingInvoiceIds,
     sellerName,
     sellerAddressLines,
     sellerCity,
@@ -509,6 +528,10 @@ function extractCiiModel(domDoc: XmlDocument): CanonicalInvoiceModel {
     });
   }
 
+  const delivery = firstChildNS(sct, CII_RAM_NS, 'ApplicableHeaderTradeDelivery');
+  const actualDeliveryDate = getCiiDateValue(firstChildNS(firstChildNS(delivery, CII_RAM_NS, 'ActualDeliverySupplyChainEvent'), CII_RAM_NS, 'OccurrenceDateTime'));
+  const notes = exDoc ? directChildrenNS(exDoc, CII_RAM_NS, 'IncludedNote').map((n)=>firstTextNS(n, CII_RAM_NS, 'Content')).filter(Boolean) as string[] : [];
+  const precedingInvoiceIds = settlement ? directChildrenNS(settlement, CII_RAM_NS, 'InvoiceReferencedDocument').map((d)=>firstTextNS(d, CII_RAM_NS, 'IssuerAssignedID')).filter(Boolean) as string[] : [];
   const billingPeriod = firstChildNS(settlement, CII_RAM_NS, 'BillingSpecifiedPeriod');
   const invoicePeriodStart = getCiiDateValue(firstChildNS(billingPeriod, CII_RAM_NS, 'StartDateTime'));
   const invoicePeriodEnd = getCiiDateValue(firstChildNS(billingPeriod, CII_RAM_NS, 'EndDateTime'));
@@ -543,6 +566,7 @@ function extractCiiModel(domDoc: XmlDocument): CanonicalInvoiceModel {
       categoryCode: firstTextNS(tt, CII_RAM_NS, 'CategoryCode'),
       ratePercentLexical: firstTextNS(tt, CII_RAM_NS, 'RateApplicablePercent'),
       exemptionReasonCode: firstTextNS(tt, CII_RAM_NS, 'ExemptionReasonCode'),
+      exemptionReasonText: firstTextNS(tt, CII_RAM_NS, 'ExemptionReason'),
       location: `/ApplicableHeaderTradeSettlement/ApplicableTradeTax[${i + 1}]`,
     });
   }
@@ -593,6 +617,9 @@ function extractCiiModel(domDoc: XmlDocument): CanonicalInvoiceModel {
     const lineTax = firstChildNS(lineSet, CII_RAM_NS, 'ApplicableTradeTax');
     const vatCategoryCode = firstTextNS(lineTax, CII_RAM_NS, 'CategoryCode');
     const vatRatePercent = firstTextNS(lineTax, CII_RAM_NS, 'RateApplicablePercent');
+    const linePeriod = firstChildNS(lineSet, CII_RAM_NS, 'BillingSpecifiedPeriod');
+    const periodStart = getCiiDateValue(firstChildNS(linePeriod, CII_RAM_NS, 'StartDateTime'));
+    const periodEnd = getCiiDateValue(firstChildNS(linePeriod, CII_RAM_NS, 'EndDateTime'));
     const lineSum = firstChildNS(lineSet, CII_RAM_NS, 'SpecifiedTradeSettlementLineMonetarySummation');
     const lineExtensionAmountLexical = firstTextNS(lineSum, CII_RAM_NS, 'LineTotalAmount');
 
@@ -620,6 +647,8 @@ function extractCiiModel(domDoc: XmlDocument): CanonicalInvoiceModel {
       lineExtensionAmountLexical,
       vatCategoryCode,
       vatRatePercent,
+      periodStart,
+      periodEnd,
       location: `/IncludedSupplyChainTradeLineItem[${i + 1}]`,
       allowancesCharges: lineAcs,
     });
@@ -637,6 +666,9 @@ function extractCiiModel(domDoc: XmlDocument): CanonicalInvoiceModel {
     buyerReference,
     invoicePeriodStart,
     invoicePeriodEnd,
+    actualDeliveryDate,
+    notes,
+    precedingInvoiceIds,
     sellerName,
     sellerAddressLines,
     sellerCity,

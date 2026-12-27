@@ -2,6 +2,10 @@
   "heading": "Häufige Fragen zur Datenaufbereitung",
   "items": [
     {
+      "q": "Validiert die XML, kann die Rechnung trotzdem formell unvollständig sein?",
+      "a": "Ja. Beispiel Leistungsdatum: BT-72 ist in EN 16931 optional, § 14 Abs. 4 Nr. 6 UStG verlangt den Leistungszeitpunkt aber als Pflichtangabe (BT-72, Zeitraum BG-14 oder Positionszeitraum BG-26; Kalendermonat genügt). TabKlar zeigt deshalb getrennt von den offiziellen Validierungsfehlern formelle Hinweise zu Leistungsdatum, vollständiger Anschrift beider Seiten (§ 14 Nr. 1), Steuernummer/USt-IdNr. (Nr. 2), Gutschrift-Bezug/Grund und „Gutschrift“ bei Abrechnung durch den Empfänger (Nr. 10) sowie Reverse-Charge-Hinweis „Steuerschuldnerschaft des Leistungsempfängers“ (BT-120/BT-121, § 14a/§ 13b) inkl. Käufer-USt-IdNr. BT-48 – jeweils mit Regel, Feld und wer korrigiert. Keine Steuerberatung; im Zweifel Aussteller/Steuerberater klären, XML nicht selbst ändern."
+    },
+    {
       "q": "Wer korrigiert einen E-Rechnungsfehler – und wann darf ich freigeben?",
       "a": "Reihenfolge: 1. Was ist falsch (Fehlercode in Klartext)? 2. Der Rechnungssteller korrigiert Quell-/Stammdaten in seinem System und stellt eine korrigierte Rechnung aus – erhaltene XML nicht selbst ändern, Original unverändert archivieren. 3. Neue Datei erneut prüfen, bis keine offiziellen Fehler bleiben. 4. Erst dann fachlich prüfen und zur Buchung/Zahlung freigeben. TabKlar zeigt diese Reihenfolge plus kurze Handlungsempfehlung je Fehlertyp direkt im Prüfergebnis. Getrennt davon: Weicht bei ZUGFeRD das sichtbare PDF (Nummer, Betrag, Menge, USt., IBAN) von der eingebetteten XML ab, ist das kein formaler Validierungsfehler, aber ein Stopp-Grund – nicht zahlen, korrigierte Fassung anfordern."
     },
