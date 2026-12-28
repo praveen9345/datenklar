@@ -24,8 +24,8 @@
       "description": "Wiederkehrende CSV- und Excel-Exporte mit einer gespeicherten Vorlage verbinden, Summen prüfen und Monatsberichte ohne Kopieren erstellen."
     },
     "einvoiceValidator": {
-      "title": "E-Rechnung prüfen: XRechnung & ZUGFeRD-Validator | TabKlar",
-      "description": "E-Rechnung kostenlos prüfen: XRechnung-Validator (UBL/CII) und ZUGFeRD-PDF lokal auf Ihrem PC – EN 16931 & BR-DE-Fehler in Klartext, ohne Upload, ohne Konto."
+      "title": "E-Rechnung prüfen & anzeigen: XRechnung-Validator | TabKlar",
+      "description": "E-Rechnung kostenlos prüfen und anzeigen: XRechnung (UBL/CII) & ZUGFeRD-PDF lokal ohne Upload/Konto, kein Tageslimit, BR-DE-Fehler in Klartext."
     },
     "workspace": {
       "title": "Browser-Werkzeug: Excel, CSV, PDF & E-Rechnung | TabKlar",
@@ -60,8 +60,8 @@
       "description": "Ihre Vorgangsnummer wurde lokal erfasst. Sie erhalten zu Ihrer Team- oder Vorlagenanfrage in der Regel innerhalb von zwei Werktagen Rückmeldung."
     },
     "einvoiceViewer": {
-      "title": "XRechnung kostenlos öffnen & anzeigen | TabKlar",
-      "description": "XRechnung-XML und ZUGFeRD-PDF lesbar öffnen, drucken und als CSV/Excel speichern – kostenlos, ohne Upload, direkt auf Ihrem PC."
+      "title": "E-Rechnung anzeigen: XRechnung-Viewer kostenlos | TabKlar",
+      "description": "XRechnung-XML & ZUGFeRD-PDF kostenlos öffnen und lesbar anzeigen, drucken, CSV/Excel speichern – lokal im Browser, ohne Upload und ohne Konto."
     }
   }
 }

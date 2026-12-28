@@ -24,8 +24,8 @@
       "description": "Combine recurring CSV and Excel exports with a saved setup, verify control totals, and build monthly reports without manual work."
     },
     "einvoiceValidator": {
-      "title": "E-Invoice Validator: Check XRechnung & ZUGFeRD Free | TabKlar",
-      "description": "Check XRechnung 3.0 and EN 16931 e-invoices (XML or ZUGFeRD/Factur-X PDF) on your PC against the official rules — every error explained, no upload."
+      "title": "Check & View E-Invoice: XRechnung Validator Free | TabKlar",
+      "description": "Check and view e-invoices free: XRechnung (UBL/CII) & ZUGFeRD PDF locally, no upload or account, no daily limit, BR-DE errors in plain language."
     },
     "workspace": {
       "title": "Free Browser Tools: Excel, PDF & E-Invoices | TabKlar",
@@ -60,8 +60,8 @@
       "description": "Your reference ID has been recorded locally. We normally reply to Team & Custom requests or invoice enquiries within two working days."
     },
     "einvoiceViewer": {
-      "title": "Open & View XRechnung – Free Viewer | TabKlar",
-      "description": "Open XRechnung XML and ZUGFeRD PDFs readably, print them and save as CSV/Excel — free, no upload, right on your PC."
+      "title": "View E-Invoice: XRechnung Viewer Free Online | TabKlar",
+      "description": "Open and view XRechnung XML & ZUGFeRD PDF readably, print and save CSV/Excel – free in your browser, no upload and no account."
     }
   }
 }

@@ -2,6 +2,10 @@
   "heading": "Häufige Fragen zur Datenaufbereitung",
   "items": [
     {
+      "q": "Wie prüfe und zeige ich eine E-Rechnung kostenlos an?",
+      "a": "In 3 Schritten, ohne Upload und ohne Konto: 1. XRechnung-XML (UBL/CII) oder ZUGFeRD-/Factur-X-PDF oben auswählen. 2. TabKlar prüft lokal gegen XRechnung 3.0.2 (KoSIT 31.08.2026) und EN 16931 und erklärt jeden BR-DE-/BR-CO-Fehler in Klartext – kein Tageslimit, in der Startphase bis 50 Dateien auf einmal. 3. Rechnung lesbar anzeigen, drucken oder als CSV/Excel speichern; Original unverändert archivieren und Fehler vom Aussteller korrigieren lassen."
+    },
+    {
       "q": "Validiert die XML, kann die Rechnung trotzdem formell unvollständig sein?",
       "a": "Ja. Beispiel Leistungsdatum: BT-72 ist in EN 16931 optional, § 14 Abs. 4 Nr. 6 UStG verlangt den Leistungszeitpunkt aber als Pflichtangabe (BT-72, Zeitraum BG-14 oder Positionszeitraum BG-26; Kalendermonat genügt). TabKlar zeigt deshalb getrennt von den offiziellen Validierungsfehlern formelle Hinweise zu Leistungsdatum, vollständiger Anschrift beider Seiten (§ 14 Nr. 1), Steuernummer/USt-IdNr. (Nr. 2), Gutschrift-Bezug/Grund und „Gutschrift“ bei Abrechnung durch den Empfänger (Nr. 10) sowie Reverse-Charge-Hinweis „Steuerschuldnerschaft des Leistungsempfängers“ (BT-120/BT-121, § 14a/§ 13b) inkl. Käufer-USt-IdNr. BT-48 – jeweils mit Regel, Feld und wer korrigiert. Keine Steuerberatung; im Zweifel Aussteller/Steuerberater klären, XML nicht selbst ändern."
     },

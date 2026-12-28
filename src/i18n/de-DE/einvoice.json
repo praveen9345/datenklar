@@ -7,7 +7,7 @@
     "secondaryLink": "Ratgeber"
   },
   "workspace": {
-    "heading": "E-Rechnung prüfen: XRechnung & ZUGFeRD Validator kostenlos",
+    "heading": "E-Rechnung prüfen & anzeigen: XRechnung & ZUGFeRD-Validator kostenlos",
     "supporting": "XML-E-Rechnung oder ZUGFeRD-/Factur-X-PDF auswählen – TabKlar prüft sie auf Ihrem PC gegen die offiziellen XRechnung- und EN-16931-Regeln und erklärt jeden Fehler. Kein Upload.",
     "productStatement": "Technische Prüfung mit festen Regeln gegen die offiziellen Regelwerke (Bundle 2026-08-31 · XRechnung 3.0.2 · EN 16931 1.3.16). Keine KI, kein Raten und kein Datei-Upload.",
     "localIndicator": "Ihre E-Rechnung bleibt auf Ihrem PC und verlässt dieses Gerät nicht",
@@ -76,10 +76,11 @@
     "loadSampleBrDe18": "Fehlerhafte XML laden (BR-DE-18 Skonto)",
     "loadSampleBrCo15": "Fehlerhafte XML laden (BR-CO-15 Bruttobetrag)",
     "downloadSample": "XML herunterladen",
-    "samplePackNote": "Jede fehlerhafte Datei enthält genau einen isolierten Fehler und löst nur die genannte Regel aus — ideal, um eigene Testfälle und Fehlermeldungen zu prüfen."
+    "samplePackNote": "Jede fehlerhafte Datei enthält genau einen isolierten Fehler und löst nur die genannte Regel aus — ideal, um eigene Testfälle und Fehlermeldungen zu prüfen.",
+    "viewerLink": "Nur anzeigen? Zum kostenlosen E-Rechnung-Viewer (XRechnung öffnen & drucken)"
   },
   "viewer": {
-    "heading": "XRechnung & ZUGFeRD öffnen, anzeigen & drucken",
+    "heading": "E-Rechnung anzeigen: XRechnung & ZUGFeRD-Viewer kostenlos",
     "supporting": "XML- oder ZUGFeRD-PDF hier öffnen und als lesbare Rechnung sehen – Verkäufer, Käufer, Positionen, Summen und Zahlung. Alles auf Ihrem PC, ohne Upload und ohne Konto.",
     "localIndicator": "100 % lokal im Browser",
     "fileLabel": "E-Rechnung auswählen (XML oder ZUGFeRD-PDF, max. 5 MB)",

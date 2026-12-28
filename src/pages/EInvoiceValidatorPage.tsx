@@ -552,6 +552,9 @@ export default function EInvoiceValidatorPage({ locale }: EInvoiceValidatorPageP
             <p className="text-xs sm:text-sm font-medium text-slate-600">
               {t('einvoice:workspace.productStatement')}
             </p>
+            <p className="text-sm">
+              <Link className="font-semibold text-blue-800 underline" to={ROUTE_MAP.einvoiceViewer[locale]}>{t('einvoice:workspace.viewerLink')}</Link>
+            </p>
           </header>
 
           {/* Companion 4-Tool Workbench Switcher */}

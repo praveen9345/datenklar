@@ -2,6 +2,10 @@
   "heading": "Frequently asked questions",
   "items": [
     {
+      "q": "How do I check and view an e-invoice for free?",
+      "a": "In 3 steps, with no upload and no account: 1. Choose an XRechnung XML (UBL/CII) or ZUGFeRD/Factur-X PDF above. 2. TabKlar checks locally against XRechnung 3.0.2 (KoSIT 2026-08-31) and EN 16931 and explains every BR-DE/BR-CO error in plain language — no daily limit, up to 50 files at once in the launch phase. 3. View the invoice readably, print it or save CSV/Excel; archive the original unchanged and have the issuer correct any error."
+    },
+    {
       "q": "Can XML validate yet the invoice be formally incomplete?",
       "a": "Yes. Example service date: BT-72 is optional in EN 16931, but §14(4) no.6 UStG requires the time of supply (BT-72, period BG-14 or line period BG-26; calendar month suffices). TabKlar therefore shows, separate from official validation errors, formal warnings on service date, full addresses of both parties (§14 no.1), seller tax/VAT ID (no.2), credit-note reference/reason and “Gutschrift” for self-billing (no.10), and the reverse-charge legal note (BT-120/BT-121, §14a/§13b) incl. buyer VAT ID BT-48 – each with rule, field and who corrects it. Not tax advice; clarify with issuer/tax adviser, do not edit XML yourself."
     },
