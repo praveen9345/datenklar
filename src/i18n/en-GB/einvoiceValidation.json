@@ -215,8 +215,18 @@
       "other": "Give the error code to the issuer/software provider, correct in the source system, then re-check."
     },
     "pdfXmlHeading": "Separate from that: PDF/XML discrepancy (not a formal validation error)",
-    "pdfXmlText": "For ZUGFeRD/Factur-X, TabKlar checks the embedded XML. If the visible PDF differs from the XML on number, total, quantity, VAT or IBAN, treat that separately: do not pay, request a corrected file, keep both versions.",
+    "pdfXmlText": "For ZUGFeRD/Factur-X, TabKlar also compares the visible PDF page with the embedded XML — formats are normalised first (1,234.56 = 1234.56, IBAN with spaces = without), so only real differences are flagged. If the PDF truly differs from the XML on number, total or IBAN: do not pay, request a corrected file, keep both versions.",
     "formalHeading": "Separate from that: formal completeness (§§14/14a UStG) – not validation errors",
-    "formalText": "XML can pass EN 16931/XRechnung yet be formally incomplete, e.g. without service date BT-72. These are not official errors, but clarify before booking/payment: issuer corrects in the source system."
+    "formalText": "XML can pass EN 16931/XRechnung yet be formally incomplete, e.g. without service date BT-72. These are not official errors, but clarify before booking/payment: issuer corrects in the source system.",
+    "pdfXmlFields": {
+      "invoiceNumber": "Invoice number",
+      "payableAmount": "Amount due (BT-115)",
+      "taxInclusiveAmount": "Total incl. VAT (BT-112)",
+      "iban": "IBAN (BT-84)"
+    },
+    "pdfXmlMatch": "PDF and XML agree (XML: {{xml}}).",
+    "pdfXmlDiffers": "real difference — PDF: {{pdf}} · XML: {{xml}}.",
+    "pdfXmlNotFound": "not clearly found in the visible PDF text (XML: {{xml}}) — please compare manually; this does not prove an error.",
+    "pdfXmlDiffersAction": "The XML is authoritative. Ask the issuer to clarify/correct before paying."
   }
 }

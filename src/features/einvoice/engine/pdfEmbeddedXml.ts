@@ -34,6 +34,8 @@ export interface ExtractedEmbeddedXml {
   xmlBytes: Uint8Array;
   /** Size of the source PDF in bytes. */
   pdfSizeBytes: number;
+  /** Visible page text (first pages, capped) for PDF/XML comparison. */
+  pdfText: string;
 }
 
 export interface PdfAttachmentDescriptor {
@@ -178,10 +180,20 @@ export async function extractEmbeddedInvoiceXml(
           createSafeError('FILE_TOO_LARGE', 'file_gate', locale, { maxMb: 5 })
         );
       }
+      let pdfText = '';
+      try {
+        const pages = Math.min(pdfDoc.numPages, 3);
+        for (let i = 1; i <= pages && pdfText.length < 20000; i++) {
+          const page = await pdfDoc.getPage(i);
+          const tc = await page.getTextContent();
+          pdfText += tc.items.map((it) => ('str' in it ? it.str : '')).join(' ') + '\n';
+        }
+      } catch { pdfText = ''; }
       return {
         attachmentFilename: basename(selected.filename),
         xmlBytes: new Uint8Array(content),
         pdfSizeBytes: pdfBytes.byteLength,
+        pdfText: pdfText.slice(0, 20000),
       };
     })();
 

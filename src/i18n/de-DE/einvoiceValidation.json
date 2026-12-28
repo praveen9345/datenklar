@@ -215,8 +215,18 @@
       "other": "Fehlercode an Aussteller/Softwarebetreuer geben, Korrektur im Quellsystem, dann erneut prüfen."
     },
     "pdfXmlHeading": "Getrennt davon: PDF/XML-Abweichung (kein formaler Validierungsfehler)",
-    "pdfXmlText": "Bei ZUGFeRD/Factur-X prüft TabKlar die eingebettete XML. Weicht das sichtbare PDF bei Nummer, Gesamtbetrag, Menge, USt. oder IBAN von der XML ab, ist das getrennt zu klären: nicht zahlen, korrigierte Fassung anfordern, beide Fassungen aufbewahren.",
+    "pdfXmlText": "Bei ZUGFeRD/Factur-X vergleicht TabKlar zusätzlich die sichtbare PDF-Seite mit der eingebetteten XML – Formate werden vorher normalisiert (1.234,56 = 1234.56, IBAN mit Leerzeichen = ohne), damit nur echte Abweichungen auffallen. Weicht die PDF bei Nummer, Gesamtbetrag oder IBAN echt von der XML ab: nicht zahlen, korrigierte Fassung anfordern, beide Fassungen aufbewahren.",
     "formalHeading": "Getrennt davon: Formelle Vollständigkeit (§§ 14/14a UStG) – keine Validierungsfehler",
-    "formalText": "Die XML kann EN 16931/XRechnung bestehen und trotzdem formell unvollständig sein, z. B. ohne Leistungsdatum BT-72. Diese Hinweise sind keine offiziellen Fehler, aber vor Buchung/Zahlung zu klären: Aussteller korrigiert im Quellsystem."
+    "formalText": "Die XML kann EN 16931/XRechnung bestehen und trotzdem formell unvollständig sein, z. B. ohne Leistungsdatum BT-72. Diese Hinweise sind keine offiziellen Fehler, aber vor Buchung/Zahlung zu klären: Aussteller korrigiert im Quellsystem.",
+    "pdfXmlFields": {
+      "invoiceNumber": "Rechnungsnummer",
+      "payableAmount": "Zahlbetrag (BT-115)",
+      "taxInclusiveAmount": "Gesamtbetrag inkl. USt. (BT-112)",
+      "iban": "IBAN (BT-84)"
+    },
+    "pdfXmlMatch": "PDF und XML stimmen überein (XML: {{xml}}).",
+    "pdfXmlDiffers": "echte Abweichung – PDF: {{pdf}} · XML: {{xml}}.",
+    "pdfXmlNotFound": "im sichtbaren PDF-Text nicht eindeutig gefunden (XML: {{xml}}) – bitte manuell vergleichen, kein Fehlernachweis.",
+    "pdfXmlDiffersAction": "Maßgeblich ist die XML. Vor Zahlung Klärung/Korrektur beim Aussteller anfordern."
   }
 }

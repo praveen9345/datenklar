@@ -13,6 +13,7 @@ import type {
 import { SAFETY_LIMITS } from './safetyGate';
 import { createSafeError, SafeValidationException } from './safeErrors';
 import { extractEmbeddedInvoiceXml, isPdfInvoiceFile } from './pdfEmbeddedXml';
+import { comparePdfTextToXml } from './pdfXmlCompare';
 
 export interface EInvoiceRunCallbacks {
   onProgress?: (msg: WorkerProgressMessage) => void;
@@ -168,6 +169,7 @@ export function createEInvoiceWorkerClient(
     let effectiveFilename = params.file.name;
     let effectiveMimeType = params.file.type || '';
     let extractedFromPdf: ExtractedFromPdfInfo | undefined;
+    let pdfText = '';
     if (isPdfInvoiceFile(params.file.name, params.file.type || '')) {
       try {
         const extracted = await extractEmbeddedInvoiceXml(
@@ -184,6 +186,7 @@ export function createEInvoiceWorkerClient(
           extracted.xmlBytes.byteOffset,
           extracted.xmlBytes.byteOffset + extracted.xmlBytes.byteLength
         ) as ArrayBuffer;
+        pdfText = extracted.pdfText;
         effectiveFilename = extracted.attachmentFilename;
         effectiveMimeType = 'application/xml';
         extractedFromPdf = {
@@ -272,7 +275,10 @@ export function createEInvoiceWorkerClient(
           activeResolve = null;
           resolve({
             status: msg.status,
-            result: msg.result,
+            result:
+              msg.result && pdfText && msg.result.extractedData
+                ? { ...msg.result, pdfXmlComparison: comparePdfTextToXml(pdfText, msg.result.extractedData) }
+                : msg.result,
             error: msg.error,
             extractedFromPdf,
           });

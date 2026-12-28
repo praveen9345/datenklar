@@ -13,7 +13,9 @@ export function ActionPlanCard({ result }: { result: ValidationResult; locale: E
   const groups = useMemo(() => buildActionPlan(result), [result]);
   const isCii = result.detectedFormat?.syntax === 'CII';
   const formal = (result.plausibilityFindings || []).filter((f) => f.ruleId.startsWith('TK-FC-'));
-  if (errors.length === 0 && !isCii && formal.length === 0) return null;
+  const pdfXml = result.pdfXmlComparison || [];
+  const pdfXmlDiffers = pdfXml.some((c) => c.status === 'differs');
+  if (errors.length === 0 && !isCii && formal.length === 0 && pdfXml.length === 0) return null;
   const codes = errors.map((f) => f.ruleId).join(', ');
   return (
     <section aria-labelledby="einvoice-action-plan-heading" className="rounded-2xl border border-blue-300 bg-blue-50 p-4 sm:p-5 space-y-3">
@@ -51,6 +53,21 @@ export function ActionPlanCard({ result }: { result: ValidationResult; locale: E
       <div className="rounded-xl border border-slate-300 bg-white p-3.5 text-xs sm:text-sm text-slate-800 leading-relaxed">
         <p className="font-bold text-slate-950">{t('einvoiceValidation:actionPlan.pdfXmlHeading')}</p>
         <p>{t('einvoiceValidation:actionPlan.pdfXmlText')}</p>
+        {pdfXml.length > 0 && (
+          <ul className="list-disc pl-5 mt-1.5 space-y-1">
+            {pdfXml.map((c) => (
+              <li key={c.field}>
+                <strong>{t(`einvoiceValidation:actionPlan.pdfXmlFields.${c.field}`)}:</strong>{' '}
+                {c.status === 'match' && t('einvoiceValidation:actionPlan.pdfXmlMatch', { xml: c.xmlValue })}
+                {c.status === 'differs' && (
+                  <span className="font-semibold text-amber-900">{t('einvoiceValidation:actionPlan.pdfXmlDiffers', { pdf: c.pdfValue, xml: c.xmlValue })}</span>
+                )}
+                {c.status === 'not-found' && t('einvoiceValidation:actionPlan.pdfXmlNotFound', { xml: c.xmlValue })}
+              </li>
+            ))}
+          </ul>
+        )}
+        {pdfXmlDiffers && <p className="mt-1.5 font-semibold">{t('einvoiceValidation:actionPlan.pdfXmlDiffersAction')}</p>}
       </div>
     </section>
   );

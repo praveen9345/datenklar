@@ -224,6 +224,13 @@ export interface ResultCounts {
   totalFindings: number;
 }
 
+export interface PdfXmlFieldComparison {
+  field: 'invoiceNumber' | 'payableAmount' | 'taxInclusiveAmount' | 'iban';
+  xmlValue: string;
+  pdfValue?: string;
+  status: 'match' | 'differs' | 'not-found';
+}
+
 export interface ValidationResult {
   requestId: string;
   tabklarVersion: string;
@@ -252,6 +259,7 @@ export interface ValidationResult {
   arithmeticChecks: ArithmeticCheck[];
   codeListChecks: CodeListCheck[];
   extractedData?: ExtractedInvoiceData;
+  pdfXmlComparison?: PdfXmlFieldComparison[];
   validatedAtIso: string;
   durationMs: number;
   plausibilityChecksEnabled: boolean;
