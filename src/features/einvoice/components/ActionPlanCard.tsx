@@ -15,6 +15,8 @@ export function ActionPlanCard({ result }: { result: ValidationResult; locale: E
   const formal = (result.plausibilityFindings || []).filter((f) => f.ruleId.startsWith('TK-FC-'));
   const pdfXml = result.pdfXmlComparison || [];
   const pdfXmlDiffers = pdfXml.some((c) => c.status === 'differs');
+  const pdfXmlHardStop = pdfXml.some((c) => c.severity === 'hard-stop');
+  const pdfXmlWarningOnly = pdfXmlDiffers && !pdfXmlHardStop;
   if (errors.length === 0 && !isCii && formal.length === 0 && pdfXml.length === 0) return null;
   const codes = errors.map((f) => f.ruleId).join(', ');
   return (
@@ -59,15 +61,21 @@ export function ActionPlanCard({ result }: { result: ValidationResult; locale: E
               <li key={c.field}>
                 <strong>{t(`einvoiceValidation:actionPlan.pdfXmlFields.${c.field}`)}:</strong>{' '}
                 {c.status === 'match' && t('einvoiceValidation:actionPlan.pdfXmlMatch', { xml: c.xmlValue })}
-                {c.status === 'differs' && (
-                  <span className="font-semibold text-amber-900">{t('einvoiceValidation:actionPlan.pdfXmlDiffers', { pdf: c.pdfValue, xml: c.xmlValue })}</span>
+                {c.status === 'differs' && c.severity === 'hard-stop' && (
+                  <span className="font-bold text-red-900">{t('einvoiceValidation:actionPlan.pdfXmlHardStop', { pdf: c.pdfValue, xml: c.xmlValue })}</span>
+                )}
+                {c.status === 'differs' && c.severity !== 'hard-stop' && (
+                  <span className="font-semibold text-amber-900">{t('einvoiceValidation:actionPlan.pdfXmlWarning', { pdf: c.pdfValue, xml: c.xmlValue })}</span>
                 )}
                 {c.status === 'not-found' && t('einvoiceValidation:actionPlan.pdfXmlNotFound', { xml: c.xmlValue })}
               </li>
             ))}
           </ul>
         )}
-        {pdfXmlDiffers && <p className="mt-1.5 font-semibold">{t('einvoiceValidation:actionPlan.pdfXmlDiffersAction')}</p>}
+        {pdfXmlHardStop && (
+          <p role="alert" className="mt-2 rounded-lg border border-red-400 bg-red-50 p-3 font-bold text-red-950">{t('einvoiceValidation:actionPlan.pdfXmlHardStopAction')}</p>
+        )}
+        {pdfXmlWarningOnly && <p className="mt-1.5 font-semibold text-amber-950">{t('einvoiceValidation:actionPlan.pdfXmlWarningAction')}</p>}
       </div>
     </section>
   );

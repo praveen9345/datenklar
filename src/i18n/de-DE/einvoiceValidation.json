@@ -227,6 +227,10 @@
     "pdfXmlMatch": "PDF und XML stimmen überein (XML: {{xml}}).",
     "pdfXmlDiffers": "echte Abweichung – PDF: {{pdf}} · XML: {{xml}}.",
     "pdfXmlNotFound": "im sichtbaren PDF-Text nicht eindeutig gefunden (XML: {{xml}}) – bitte manuell vergleichen, kein Fehlernachweis.",
-    "pdfXmlDiffersAction": "Maßgeblich ist die XML. Vor Zahlung Klärung/Korrektur beim Aussteller anfordern."
+    "pdfXmlDiffersAction": "Maßgeblich ist die XML. Vor Zahlung Klärung/Korrektur beim Aussteller anfordern.",
+    "pdfXmlHardStop": "STOPP – echte Abweichung bei Zahlungsdaten: PDF: {{pdf}} · XML: {{xml}}.",
+    "pdfXmlWarning": "Warnung – echte Abweichung: PDF: {{pdf}} · XML: {{xml}}.",
+    "pdfXmlHardStopAction": "Harter Stopp: Nicht zahlen. IBAN oder Zahlbetrag weichen zwischen PDF und XML ab – erst muss eine Person klären, welcher Wert gilt, und der Aussteller eine korrigierte Fassung liefern. Maßgeblich ist die XML, aber ohne Klärung keine Zahlung freigeben.",
+    "pdfXmlWarningAction": "Warnung (kein harter Stopp): Maßgeblich ist die XML. Abweichung vor Buchung mit dem Aussteller klären / korrigierte Fassung anfordern."
   }
 }

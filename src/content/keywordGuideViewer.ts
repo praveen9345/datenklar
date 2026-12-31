@@ -57,7 +57,7 @@ export const KEYWORD_GUIDE_VIEWER_ARTICLES: readonly GuideArticle[] = [
             heading: 'ZUGFeRD: Das PDF-Bild ist nicht die XML',
             paragraphs: [
               'Bei ZUGFeRD/Factur-X zeigt das PDF ein lesbares Bild und enthält zusätzlich die XML. Beide Teile können auseinanderlaufen, etwa bei älterer PDF-Vorlage oder nur sichtbar korrigiertem Betrag. Maßgeblich für die Verarbeitung ist die eingebettete XML, nicht die PDF-Seite.',
-              'Vergleichen Sie Kernwerte beider Teile: Nummer, Gesamtbetrag, Steuer, IBAN im Bild gegen die XML-Felder. TabKlar extrahiert und prüft die XML lokal; die Vorschau zeigt deren Felder, prüft aber nicht die Übereinstimmung mit dem PDF-Bild. Bei Abweichungen Aussteller kontaktieren statt sichtbar zu zahlen.',
+              'Vergleichen Sie Kernwerte beider Teile: Nummer, Gesamtbetrag, Steuer, IBAN im Bild gegen die XML-Felder. TabKlar extrahiert und prüft die XML lokal; der Validator vergleicht zusätzlich das sichtbare PDF-Bild mit der XML (IBAN-/Zahlbetrag-Abweichung = harter Stopp). Bei Abweichungen Aussteller kontaktieren statt sichtbar zu zahlen.',
             ],
           },
         ],
@@ -133,7 +133,7 @@ export const KEYWORD_GUIDE_VIEWER_ARTICLES: readonly GuideArticle[] = [
             heading: 'ZUGFeRD: The PDF Image Is Not the XML',
             paragraphs: [
               'With ZUGFeRD/Factur-X the PDF shows a readable image and contains the XML. Both parts can diverge — older PDF template, or an amount corrected only visibly. Machine processing follows the embedded XML, not the PDF page.',
-              'Compare key values of both parts: number, total, tax, IBAN in the image against the XML fields. TabKlar extracts and validates the XML locally; its preview does not check the PDF image matches. If they differ, ask the issuer — do not just pay the visible amount.',
+              'Compare key values of both parts: number, total, tax, IBAN in the image against the XML fields. TabKlar extracts and validates the XML locally; the validator also compares the visible PDF image with the XML (IBAN/amount-due difference = hard stop). If they differ, ask the issuer — do not just pay the visible amount.',
             ],
           },
         ],

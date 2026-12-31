@@ -36,6 +36,15 @@ describe('pdfXmlCompare normalisation (Ali requirement)', () => {
     expect(byField.iban.status).toBe('differs');
     expect(normaliseIban(byField.iban.pdfValue!)).not.toBe(xml.iban);
   });
+  it('IBAN/payable mismatch is hard-stop, invoice number is warning (Ali 2026-12-30)', () => {
+    const pdf = 'Rechnungsnummer: RE-2026-9999 Zahlbetrag: 1.300,00 € IBAN: DE89 3704 0044 0532 0130 01';
+    const byField = Object.fromEntries(comparePdfTextToXml(pdf, xml).map((c) => [c.field, c]));
+    expect(byField.iban.severity).toBe('hard-stop');
+    expect(byField.payableAmount.severity).toBe('hard-stop');
+    expect(byField.invoiceNumber.severity).toBe('warning');
+    const ok = comparePdfTextToXml('Rechnungsnummer: RE-2026-0042 Zahlbetrag 1.234,56 IBAN: DE89 3704 0044 0532 0130 00', xml);
+    expect(ok.every((c) => c.severity === 'none')).toBe(true);
+  });
   it('absence is not-found, never a claimed mismatch', () => {
     const r = comparePdfTextToXml('Vielen Dank für Ihren Auftrag.', xml);
     expect(r.every((c) => c.status === 'not-found')).toBe(true);

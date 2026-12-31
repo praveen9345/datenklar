@@ -229,6 +229,10 @@ export interface PdfXmlFieldComparison {
   xmlValue: string;
   pdfValue?: string;
   status: 'match' | 'differs' | 'not-found';
+  /** Ali Kousha 2026-12-30: IBAN/payable-amount mismatch = hard stop
+   * (hold payment until a person picks the correct value);
+   * invoice-number mismatch = warning only. */
+  severity: 'hard-stop' | 'warning' | 'none';
 }
 
 export interface ValidationResult {

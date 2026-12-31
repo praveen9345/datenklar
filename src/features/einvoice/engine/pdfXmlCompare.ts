@@ -58,6 +58,14 @@ function labelledValue(text: string, labels: RegExp, valuePattern: RegExp): stri
   return v ? v[0].trim() : null;
 }
 
+export function pdfXmlSeverity(
+  field: PdfXmlFieldComparison['field'],
+  status: PdfXmlFieldComparison['status']
+): PdfXmlFieldComparison['severity'] {
+  if (status !== 'differs') return 'none';
+  return field === 'iban' || field === 'payableAmount' ? 'hard-stop' : 'warning';
+}
+
 export function comparePdfTextToXml(
   pdfText: string,
   xml: ExtractedInvoiceData
@@ -78,6 +86,7 @@ export function comparePdfTextToXml(
       xmlValue: xml.invoiceNumber,
       pdfValue: labelled ?? undefined,
       status: found ? 'match' : labelled ? 'differs' : 'not-found',
+      severity: 'none',
     });
   }
 
@@ -95,7 +104,7 @@ export function comparePdfTextToXml(
     const xmlNorm = normaliseAmount(xmlRaw);
     if (!xmlNorm) continue;
     if (amountsInPdf.has(xmlNorm)) {
-      out.push({ field, xmlValue: xmlRaw, status: 'match' });
+      out.push({ field, xmlValue: xmlRaw, status: 'match', severity: 'none' });
       continue;
     }
     const labelled = labelledValue(pdfText, label, /-?[\d][\d.\s  ]*(?:,\d{2})|-?\d+(?:[.,]\d{2})/);
@@ -105,6 +114,7 @@ export function comparePdfTextToXml(
       xmlValue: xmlRaw,
       pdfValue: labelledNorm ? labelled ?? undefined : undefined,
       status: labelledNorm && labelledNorm !== xmlNorm ? 'differs' : 'not-found',
+      severity: 'none',
     });
   }
 
@@ -114,7 +124,7 @@ export function comparePdfTextToXml(
       .map((c) => ({ raw: c.trim(), norm: normaliseIban(c) }))
       .filter((c) => c.norm.length >= 15 && c.norm.length <= 34);
     if (candidates.some((c) => c.norm === xmlNorm)) {
-      out.push({ field: 'iban', xmlValue: xml.iban, status: 'match' });
+      out.push({ field: 'iban', xmlValue: xml.iban, status: 'match', severity: 'none' });
     } else {
       const labelled = labelledValue(pdfText, /IBAN\s*[:]?/i, IBAN_TOKEN);
       const labelledNorm = labelled ? normaliseIban(labelled) : '';
@@ -123,8 +133,9 @@ export function comparePdfTextToXml(
         xmlValue: xml.iban,
         pdfValue: labelledNorm.length >= 15 ? labelled ?? undefined : undefined,
         status: labelledNorm.length >= 15 && labelledNorm !== xmlNorm ? 'differs' : 'not-found',
+        severity: 'none',
       });
     }
   }
-  return out;
+  return out.map((c) => ({ ...c, severity: pdfXmlSeverity(c.field, c.status) }));
 }

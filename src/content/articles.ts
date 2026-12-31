@@ -8,6 +8,7 @@ import { KEYWORD_GUIDE_VIEWER_ARTICLES } from './keywordGuideViewer';
 import { KEYWORD_GUIDE_ZUGFERD_ARTICLES } from './keywordGuideZugferd';
 import { WEEKLY_ARTICLE_20261218 } from './weeklyArticle20261218';
 import { WEEKLY_ARTICLE_20261225 } from './weeklyArticle20261225';
+import { DAILY_ARTICLE_20261231 } from './dailyArticle20261231';
 
 export type GuideCategory = 'excel' | 'pdf' | 'reports' | 'einvoice' | 'privacy';
 
@@ -2658,7 +2659,7 @@ export const GUIDE_ARTICLES: readonly GuideArticle[] = [
             heading: 'Grenzen der technischen Prüfung & ZUGFeRD/PDF-Status',
             paragraphs: [
               'Eine technische Prüfung ersetzt weder Steuer- noch Rechtsberatung und prüft keine individuellen Empfängerregeln, Peppol-Transportwege oder elektronische Signaturen.',
-              'ZUGFeRD- und Factur-X-PDF-Dateien: TabKlar extrahiert die eingebettete XML-Datei lokal im Browser und prüft sie vollständig; das sichtbare PDF-Bild (Sichtbeleg) wird nicht geprüft. PDFs ohne eingebettete XML werden mit klarem Hinweis abgelehnt.',
+              'ZUGFeRD- und Factur-X-PDF-Dateien: TabKlar extrahiert die eingebettete XML-Datei lokal im Browser und prüft sie vollständig; das sichtbare PDF-Bild wird zusätzlich mit der XML verglichen (Formate vorher normalisiert; IBAN-/Zahlbetrag-Abweichung = harter Stopp, Rechnungsnummer = Warnung). PDFs ohne eingebettete XML werden mit klarem Hinweis abgelehnt.',
             ],
           },
         ],
@@ -2814,7 +2815,7 @@ export const GUIDE_ARTICLES: readonly GuideArticle[] = [
           },
           {
             q: 'How are ZUGFeRD PDF files checked?',
-            a: 'TabKlar extracts the embedded XML from ZUGFeRD/Factur-X PDFs locally in your browser and validates it fully; the visible PDF rendering is not checked. PDFs without embedded XML are rejected with a clear message.',
+            a: 'TabKlar extracts the embedded XML from ZUGFeRD/Factur-X PDFs locally in your browser and validates it fully; the visible PDF page is also compared with the XML (formats normalised first; IBAN/amount-due difference = hard stop, invoice-number difference = warning). PDFs without embedded XML are rejected with a clear message.',
           },
           {
             q: 'Does a Technically valid status guarantee recipient acceptance?',
@@ -2864,6 +2865,7 @@ export const GUIDE_ARTICLES: readonly GuideArticle[] = [
   ...KEYWORD_GUIDE_ZUGFERD_ARTICLES,
   ...WEEKLY_ARTICLE_20261218,
   ...WEEKLY_ARTICLE_20261225,
+  ...DAILY_ARTICLE_20261231,
 ];
 
 export function getGuideById(id: string): GuideArticle | undefined {

@@ -829,6 +829,23 @@ export const GUIDE_ROUTES: readonly GuideRouteEntry[] = [
       "de-DE": "Versenden ist ab Januar 2027 die Pflicht der Großen — Archivieren ist ab dem ersten Eingang die Pflicht aller. Wer nur ausdruckt oder das PDF-Bild ablegt, löscht genau den Teil, der zählt.",
       "en-GB": "Issuing becomes the big companies’ duty in January 2027 — archiving is everyone’s duty from the first invoice received. Print it or file only the PDF image and you delete the part that counts."
     }
+  },
+  {
+    "id": "einvoice-warning-or-error-reject",
+    "slugs": {
+      "de-DE": "e-rechnung-warnung-oder-fehler-zurueckweisen",
+      "en-GB": "e-invoice-warning-or-error-reject-germany"
+    },
+    "updatedIso": "2026-12-31",
+    "readingMinutes": 5,
+    "titles": {
+      "de-DE": "E-Rechnung: Warnung oder Fehler – darf ich sie zurückweisen?",
+      "en-GB": "E-invoice: warning or error — may I reject it in Germany?"
+    },
+    "excerpts": {
+      "de-DE": "Eine Warnmeldung allein ist kein Ablehnungsgrund. Entscheidend ist, ob eine Pflichtangabe fehlt/falsch ist oder die Datei gar keine E-Rechnung ist.",
+      "en-GB": "A warning alone is no reason to reject. What matters is a missing/wrong mandatory detail or a file that is not an e-invoice at all."
+    }
   }
 ];
 

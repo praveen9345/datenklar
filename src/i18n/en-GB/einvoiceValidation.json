@@ -227,6 +227,10 @@
     "pdfXmlMatch": "PDF and XML agree (XML: {{xml}}).",
     "pdfXmlDiffers": "real difference — PDF: {{pdf}} · XML: {{xml}}.",
     "pdfXmlNotFound": "not clearly found in the visible PDF text (XML: {{xml}}) — please compare manually; this does not prove an error.",
-    "pdfXmlDiffersAction": "The XML is authoritative. Ask the issuer to clarify/correct before paying."
+    "pdfXmlDiffersAction": "The XML is authoritative. Ask the issuer to clarify/correct before paying.",
+    "pdfXmlHardStop": "STOP — real difference in payment data: PDF: {{pdf}} · XML: {{xml}}.",
+    "pdfXmlWarning": "Warning — real difference: PDF: {{pdf}} · XML: {{xml}}.",
+    "pdfXmlHardStopAction": "Hard stop: do not pay. The IBAN or amount due differs between PDF and XML — a person must first decide which value is correct and the issuer must provide a corrected file. The XML is authoritative, but do not release payment until this is clarified.",
+    "pdfXmlWarningAction": "Warning (not a hard stop): the XML is authoritative. Clarify the difference with the issuer / request a corrected file before booking."
   }
 }
