@@ -846,6 +846,23 @@ export const GUIDE_ROUTES: readonly GuideRouteEntry[] = [
       "de-DE": "Eine Warnmeldung allein ist kein Ablehnungsgrund. Entscheidend ist, ob eine Pflichtangabe fehlt/falsch ist oder die Datei gar keine E-Rechnung ist.",
       "en-GB": "A warning alone is no reason to reject. What matters is a missing/wrong mandatory detail or a file that is not an e-invoice at all."
     }
+  },
+  {
+    "id": "e-rechnung-800000-grenze-gesamtumsatz-2026",
+    "slugs": {
+      "de-DE": "e-rechnung-800000-euro-grenze-gesamtumsatz-berechnen",
+      "en-GB": "germany-e-invoice-800000-euro-threshold-total-turnover"
+    },
+    "updatedIso": "2027-01-01",
+    "readingMinutes": 6,
+    "titles": {
+      "de-DE": "E-Rechnung 2027: Die 800.000-Euro-Grenze richtig berechnen — Gesamtumsatz 2026, Organschaft, genau 800.000",
+      "en-GB": "Germany e-invoicing 2027: calculating the €800,000 threshold — 2026 total turnover, VAT groups, exactly €800,000"
+    },
+    "excerpts": {
+      "de-DE": "Seit heute gilt die Versandpflicht für die Großen. Ob Sie dazugehören, steht nicht in der BWA und nicht im Gewinn — sondern im Gesamtumsatz 2026 nach § 19 UStG.",
+      "en-GB": "The issuing mandate for larger businesses is live since today. Whether you are one of them is not in your profit figure — it is in your 2026 total turnover under § 19 UStG."
+    }
   }
 ];
 

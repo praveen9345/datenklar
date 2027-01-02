@@ -10,6 +10,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import type { EInvoiceLocale, ValidationClassification, ValidationResult } from '../types';
+import { overallBookingDecision } from '../reports/bookingGuidance';
 
 interface EInvoiceSummaryHeaderProps {
   result: ValidationResult;
@@ -122,6 +123,23 @@ export function EInvoiceSummaryHeader({
         </div>
 
         <p className="mt-2.5 text-sm text-slate-800 leading-relaxed">{classMeaning}</p>
+        <p
+          role="status"
+          className={`mt-2.5 rounded-lg border px-3 py-2 text-sm font-semibold ${
+            overallBookingDecision([...result.officialFindings, ...result.plausibilityFindings]) === 'proceed'
+              ? 'border-emerald-300 bg-emerald-50 text-emerald-950'
+              : overallBookingDecision([...result.officialFindings, ...result.plausibilityFindings]) === 'wait'
+                ? 'border-amber-300 bg-amber-50 text-amber-950'
+                : 'border-rose-300 bg-rose-50 text-rose-950'
+          }`}
+        >
+          {t(
+            `einvoiceValidation:summary.bookingDecision.${overallBookingDecision([
+              ...result.officialFindings,
+              ...result.plausibilityFindings,
+            ])}`
+          )}
+        </p>
       </div>
 
       {result.profileConflict && (

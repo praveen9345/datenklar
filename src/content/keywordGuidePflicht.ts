@@ -15,7 +15,7 @@ export const KEYWORD_GUIDE_PFLICHT_ARTICLES: readonly GuideArticle[] = [
     targetWorkspaceTab: 'einvoice',
     emitHowToSchema: true,
     howToDurationIso: 'PT5M',
-    relatedIds: ['check-xrechnung-locally', 'batch-check-received-einvoices-gdpr', 'br-de-15-leitweg-id-bt10'],
+    relatedIds: ['e-rechnung-800000-grenze-gesamtumsatz-2026', 'check-xrechnung-locally', 'batch-check-received-einvoices-gdpr', 'br-de-15-leitweg-id-bt10'],
     locales: {
       'de-DE': {
         title: 'E-Rechnungspflicht in Deutschland: Fristen 2025, 2027 und 2028 einfach erklärt',

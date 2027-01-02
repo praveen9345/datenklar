@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Check, ChevronDown, ChevronRight, RotateCcw } from 'lucide-react';
 import type { EInvoiceLocale, FindingSeverity, RuleFinding } from '../types';
 import { EInvoiceQuotaGate } from './EInvoiceQuotaGate';
+import { bookingDecisionForFinding } from '../reports/bookingGuidance';
 
 export interface IndexedRuleFinding {
   key: string;
@@ -192,6 +193,19 @@ export function FindingsList({
                 </div>
 
                 <p className="text-sm text-slate-900 leading-relaxed">{finding.message}</p>
+
+                <p
+                  role="status"
+                  className={`rounded-lg border px-3 py-2 text-sm font-semibold ${
+                    bookingDecisionForFinding(finding) === 'proceed'
+                      ? 'border-emerald-300 bg-emerald-50 text-emerald-950'
+                      : bookingDecisionForFinding(finding) === 'wait'
+                        ? 'border-amber-300 bg-amber-50 text-amber-950'
+                        : 'border-rose-300 bg-rose-50 text-rose-950'
+                  }`}
+                >
+                  {t('findings.bookingLabel')}: {t(`findings.booking.${bookingDecisionForFinding(finding)}`)}
+                </p>
 
                 {isExpanded && (
                   <div className="pt-3 border-t border-slate-200 space-y-3 text-xs sm:text-sm">

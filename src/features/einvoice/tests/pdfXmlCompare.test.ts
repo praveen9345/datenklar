@@ -45,6 +45,18 @@ describe('pdfXmlCompare normalisation (Ali requirement)', () => {
     const ok = comparePdfTextToXml('Rechnungsnummer: RE-2026-0042 Zahlbetrag 1.234,56 IBAN: DE89 3704 0044 0532 0130 00', xml);
     expect(ok.every((c) => c.severity === 'none')).toBe(true);
   });
+  it('two different seller VAT IDs = warning human check, both values shown (Ali 2026-12-31)', () => {
+    const withVat = { ...xml, sellerVatId: 'DE123456789' };
+    const diff = comparePdfTextToXml('USt-IdNr.: DE 987 654 321', withVat).find((c) => c.field === 'sellerVatId')!;
+    expect(diff.status).toBe('differs');
+    expect(diff.severity).toBe('warning');
+    expect(diff.pdfValue).toContain('987');
+    expect(diff.xmlValue).toBe('DE123456789');
+    const same = comparePdfTextToXml('USt-IdNr. DE123456789', withVat).find((c) => c.field === 'sellerVatId')!;
+    expect(same.status).toBe('match');
+    const absent = comparePdfTextToXml('Vielen Dank.', withVat).find((c) => c.field === 'sellerVatId')!;
+    expect(absent.status).toBe('not-found');
+  });
   it('absence is not-found, never a claimed mismatch', () => {
     const r = comparePdfTextToXml('Vielen Dank für Ihren Auftrag.', xml);
     expect(r.every((c) => c.status === 'not-found')).toBe(true);

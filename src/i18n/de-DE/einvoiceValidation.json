@@ -11,7 +11,12 @@
     "timestampLabel": "Prüfzeitpunkt",
     "checksumLabel": "Regelpaket SHA-256",
     "fileChecksumLabel": "Datei SHA-256",
-    "recipientNote": "Hinweis: Empfänger- oder branchenspezifische Annahmeregeln (z. B. Portal-Freitextvorgaben) werden nicht geprüft."
+    "recipientNote": "Hinweis: Empfänger- oder branchenspezifische Annahmeregeln (z. B. Portal-Freitextvorgaben) werden nicht geprüft.",
+    "bookingDecision": {
+      "proceed": "Buchungsentscheidung: Buchung kann weitergehen – nur offizielle Warnungen/Hinweise, keine Fehler. Warnung allein ist kein Ablehnungsgrund; inhaltliche Prüfung bleibt nötig.",
+      "wait": "Buchungsentscheidung: Warten – erst menschlich prüfen. Mindestens ein formeller/Plausibilitäts-Hinweis muss vor Buchung/Zahlung geklärt werden (siehe Warnungen unten).",
+      "stop": "Buchungsentscheidung: Nicht buchen/zahlen – offizielle Fehler vorliegen. Korrektur anfordern und erneut prüfen."
+    }
   },
   "classifications": {
     "TECHNICALLY_INVALID": "Technisch ungültig",
@@ -25,7 +30,7 @@
   "classificationMeanings": {
     "TECHNICALLY_INVALID": "Es liegen mindestens ein Schema-, EN-16931- oder XRechnung-Fehler (error/fatal) vor. Beheben Sie die aufgeführten Regelverstöße im Ausgangs-XML.",
     "NOT_READY_FOR_AUTOMATED_ACCEPTANCE": "Die technische Automationsbereitschaft ist eingeschränkt (z. B. Schema-Abweichung oder gewählter Profilkonflikt).",
-    "TECHNICALLY_VALID_WITH_WARNINGS": "Es liegen keine offiziellen Fehler vor, jedoch offizielle Warnungen oder TabKlar-Plausibilitätshinweise.",
+    "TECHNICALLY_VALID_WITH_WARNINGS": "Keine offiziellen Fehler, jedoch Warnungen/Hinweise. Jede Warnung unten sagt klar: „Buchung kann weitergehen“ (offizielle Warnung allein ist kein Ablehnungsgrund) oder „Warten – erst menschlich prüfen“ (formeller/Plausibilitäts-Hinweis, z. B. §§ 14/14a UStG).",
     "TECHNICALLY_VALID": "Keine Fehler oder Warnungen in den geprüften versionierten Regelwerken (XSD, EN 16931 / XRechnung 3.0) sowie exakten Summenprüfungen.",
     "RECIPIENT_REQUIREMENTS_UNKNOWN": "Die Basiskonformität wurde geprüft, zusätzliche empfängerspezifische Regeln konnten jedoch nicht bewertet werden.",
     "UNSUPPORTED_PROFILE": "Die angegebene Spezifikationskennung (BT-24) passt zu keinem der gebündelten KoSIT-Szenarien (z. B. Legacy ZUGFeRD 1.0 oder unbekannte Extension).",
@@ -90,7 +95,13 @@
     "guideReviewedLabel": "Kuratiert & geprüft am",
     "markCorrected": "In dieser Sitzung als behoben markieren",
     "unmarkCorrected": "Wieder als offen markieren",
-    "noGuideAvailable": "Für diese spezifische Regel-ID ist noch kein separater Korrektur-Leitfaden hinterlegt. Orientieren Sie sich an der offiziellen Meldung und XPath-Fundstelle."
+    "noGuideAvailable": "Für diese spezifische Regel-ID ist noch kein separater Korrektur-Leitfaden hinterlegt. Orientieren Sie sich an der offiziellen Meldung und XPath-Fundstelle.",
+    "bookingLabel": "Buchungsentscheidung",
+    "booking": {
+      "proceed": "Buchung kann weitergehen: Diese Warnung allein ist kein Ablehnungsgrund. Nach Ihrer üblichen inhaltlichen Prüfung (Leistung, Preis, IBAN) können Sie buchen/zahlen und den Absender auf den Hinweis aufmerksam machen.",
+      "wait": "Warten – erst menschlich prüfen: Vor Buchung/Zahlung muss eine Person diesen Hinweis klären (er kann eine Pflichtangabe / den Vorsteuerabzug betreffen). Erst nach Klärung oder Korrektur durch den Aussteller buchen.",
+      "stop": "Nicht buchen/zahlen: Offizieller Fehler. Erst korrigierte Rechnung vom Aussteller anfordern, erneut prüfen, dann freigeben."
+    }
   },
   "invoiceData": {
     "heading": "Extrahierte Rechnungsdaten (nur flüchtiger Arbeitsspeicher)",
@@ -222,7 +233,8 @@
       "invoiceNumber": "Rechnungsnummer",
       "payableAmount": "Zahlbetrag (BT-115)",
       "taxInclusiveAmount": "Gesamtbetrag inkl. USt. (BT-112)",
-      "iban": "IBAN (BT-84)"
+      "iban": "IBAN (BT-84)",
+      "sellerVatId": "USt-IdNr. des Ausstellers (BT-31)"
     },
     "pdfXmlMatch": "PDF und XML stimmen überein (XML: {{xml}}).",
     "pdfXmlDiffers": "echte Abweichung – PDF: {{pdf}} · XML: {{xml}}.",
@@ -231,6 +243,6 @@
     "pdfXmlHardStop": "STOPP – echte Abweichung bei Zahlungsdaten: PDF: {{pdf}} · XML: {{xml}}.",
     "pdfXmlWarning": "Warnung – echte Abweichung: PDF: {{pdf}} · XML: {{xml}}.",
     "pdfXmlHardStopAction": "Harter Stopp: Nicht zahlen. IBAN oder Zahlbetrag weichen zwischen PDF und XML ab – erst muss eine Person klären, welcher Wert gilt, und der Aussteller eine korrigierte Fassung liefern. Maßgeblich ist die XML, aber ohne Klärung keine Zahlung freigeben.",
-    "pdfXmlWarningAction": "Warnung (kein harter Stopp): Maßgeblich ist die XML. Abweichung vor Buchung mit dem Aussteller klären / korrigierte Fassung anfordern."
+    "pdfXmlWarningAction": "Warten – erst menschlich prüfen (Warnung, kein harter Stopp): Maßgeblich ist die XML. Abweichung vor Buchung mit dem Aussteller klären / korrigierte Fassung anfordern."
   }
 }

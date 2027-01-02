@@ -225,7 +225,7 @@ export interface ResultCounts {
 }
 
 export interface PdfXmlFieldComparison {
-  field: 'invoiceNumber' | 'payableAmount' | 'taxInclusiveAmount' | 'iban';
+  field: 'invoiceNumber' | 'payableAmount' | 'taxInclusiveAmount' | 'iban' | 'sellerVatId';
   xmlValue: string;
   pdfValue?: string;
   status: 'match' | 'differs' | 'not-found';

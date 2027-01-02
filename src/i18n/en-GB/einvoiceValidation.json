@@ -11,7 +11,12 @@
     "timestampLabel": "Validated at",
     "checksumLabel": "Bundle SHA-256",
     "fileChecksumLabel": "File SHA-256",
-    "recipientNote": "Limitation: recipient-specific or bespoke industry portal rules are not checked."
+    "recipientNote": "Limitation: recipient-specific or bespoke industry portal rules are not checked.",
+    "bookingDecision": {
+      "proceed": "Booking decision: booking can proceed — official warnings/hints only, no errors. A warning alone is no rejection ground; the substantive check still applies.",
+      "wait": "Booking decision: wait — human check first. At least one formal/plausibility hint must be clarified before booking/payment (see warnings below).",
+      "stop": "Booking decision: do not book/pay — official errors present. Request a correction and re-check."
+    }
   },
   "classifications": {
     "TECHNICALLY_INVALID": "Technically invalid",
@@ -25,7 +30,7 @@
   "classificationMeanings": {
     "TECHNICALLY_INVALID": "At least one XSD schema, EN 16931, or XRechnung error/fatal violation was found. Fix the reported findings in your source XML.",
     "NOT_READY_FOR_AUTOMATED_ACCEPTANCE": "Technical automation readiness is blocked (for example due to schema errors or a profile target conflict).",
-    "TECHNICALLY_VALID_WITH_WARNINGS": "No official errors, but one or more official warnings or extra TabKlar hints were raised.",
+    "TECHNICALLY_VALID_WITH_WARNINGS": "No official errors, but warnings/hints. Every warning below states clearly: “Booking can proceed” (an official warning alone is no rejection ground) or “Wait — human check first” (formal/plausibility hint, e.g. §§14/14a UStG).",
     "TECHNICALLY_VALID": "No errors or warnings across the bundled versioned rule sets (XSD, EN 16931 / XRechnung 3.0) and exact totals checks.",
     "RECIPIENT_REQUIREMENTS_UNKNOWN": "Base syntax conformance ran cleanly, while recipient-specific requirements could not be evaluated.",
     "UNSUPPORTED_PROFILE": "The declared specification identifier (BT-24) does not match any bundled KoSIT scenario (e.g. legacy ZUGFeRD 1.0 or unknown extension).",
@@ -90,7 +95,13 @@
     "guideReviewedLabel": "Reviewed",
     "markCorrected": "Mark as fixed in this session",
     "unmarkCorrected": "Mark as open again",
-    "noGuideAvailable": "No fix-it guide is mapped for this specific rule ID yet. Follow the official rule message and XPath location above."
+    "noGuideAvailable": "No fix-it guide is mapped for this specific rule ID yet. Follow the official rule message and XPath location above.",
+    "bookingLabel": "Booking decision",
+    "booking": {
+      "proceed": "Booking can proceed: this warning alone is no rejection ground. After your usual substantive check (supply, price, IBAN) you may book/pay and notify the sender of the hint.",
+      "wait": "Wait — human check first: a person must clarify this hint before booking/payment (it can affect a mandatory detail / input VAT). Book only after clarification or correction by the issuer.",
+      "stop": "Do not book/pay: official error. Request a corrected invoice from the issuer, re-check, then release."
+    }
   },
   "invoiceData": {
     "heading": "Extracted Invoice Data (Only while this page is open)",
@@ -222,7 +233,8 @@
       "invoiceNumber": "Invoice number",
       "payableAmount": "Amount due (BT-115)",
       "taxInclusiveAmount": "Total incl. VAT (BT-112)",
-      "iban": "IBAN (BT-84)"
+      "iban": "IBAN (BT-84)",
+      "sellerVatId": "Seller VAT ID (BT-31)"
     },
     "pdfXmlMatch": "PDF and XML agree (XML: {{xml}}).",
     "pdfXmlDiffers": "real difference — PDF: {{pdf}} · XML: {{xml}}.",
@@ -231,6 +243,6 @@
     "pdfXmlHardStop": "STOP — real difference in payment data: PDF: {{pdf}} · XML: {{xml}}.",
     "pdfXmlWarning": "Warning — real difference: PDF: {{pdf}} · XML: {{xml}}.",
     "pdfXmlHardStopAction": "Hard stop: do not pay. The IBAN or amount due differs between PDF and XML — a person must first decide which value is correct and the issuer must provide a corrected file. The XML is authoritative, but do not release payment until this is clarified.",
-    "pdfXmlWarningAction": "Warning (not a hard stop): the XML is authoritative. Clarify the difference with the issuer / request a corrected file before booking."
+    "pdfXmlWarningAction": "Wait — human check first (warning, not a hard stop): the XML is authoritative. Clarify the difference with the issuer / request a corrected file before booking."
   }
 }

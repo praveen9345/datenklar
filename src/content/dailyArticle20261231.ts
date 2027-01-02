@@ -11,7 +11,7 @@ export const DAILY_ARTICLE_20261231: readonly GuideArticle[] = [
       'en-GB': 'e-invoice-warning-or-error-reject-germany',
     },
     publishedIso: '2026-12-31',
-    updatedIso: '2026-12-31',
+    updatedIso: '2027-01-02',
     readingMinutes: 5,
     targetWorkspaceTab: 'einvoice',
     emitHowToSchema: true,
@@ -73,7 +73,8 @@ export const DAILY_ARTICLE_20261231: readonly GuideArticle[] = [
         faqs: [
           { q: 'Der Validator zeigt BR-DE-15. Ist die Rechnung ungültig?', a: 'BR-DE-15 heißt: Käuferreferenz (BT-10) fehlt. Zwischen Unternehmen ist das keine §-14-Pflichtangabe — buchen, zahlen, Absender hinweisen. Bei Behörden steht dort die Leitweg-ID; ohne sie kann die Rechnung praktisch abgelehnt werden.' },
           { q: 'Ein Cent Differenz bei BR-CO-15 — ablehnen?', a: 'Nicht automatisch. Prüfen Sie, ob alle Pflichtangaben stimmen, und melden Sie die Differenz dem Absender zur Korrektur.' },
-          { q: 'PDF und XML zeigen verschiedene Beträge oder IBAN. Was gilt?', a: 'Die XML ist die eigentliche Rechnung. Bei IBAN- oder Zahlbetrag-Abweichung gilt in TabKlar ein harter Stopp: nicht zahlen, bis eine Person klärt, welcher Wert gilt, und der Aussteller korrigiert. Eine abweichende Rechnungsnummer ist nur eine Warnung.' },
+          { q: 'PDF und XML zeigen verschiedene Beträge oder IBAN. Was gilt?', a: 'Die XML ist die eigentliche Rechnung. Bei IBAN- oder Zahlbetrag-Abweichung gilt in TabKlar ein harter Stopp: nicht zahlen, bis eine Person klärt, welcher Wert gilt, und der Aussteller korrigiert. Eine abweichende Rechnungsnummer ist nur eine Warnung. Zeigen PDF und XML zwei verschiedene USt-IdNr. des Ausstellers, zeigt TabKlar beide Werte mit Quelle (PDF/XML) als Warnung zur menschlichen Prüfung; fehlt USt-IdNr. und Steuernummer ganz, ist das ein formaler Fehler (§ 14 Abs. 4 Nr. 2 UStG).' },
+          { q: 'Warnung im Validator: Kann die Buchung weitergehen oder muss sie warten?', a: 'TabKlar sagt es bei jeder Warnung klar dazu: „Buchung kann weitergehen“ bei einer rein offiziellen Warnung (allein kein Ablehnungsgrund, inhaltliche Prüfung bleibt) und „Warten – erst menschlich prüfen“ bei formellen/Plausibilitäts-Hinweisen (z. B. §§ 14/14a UStG, PDF≠XML), die eine Pflichtangabe oder den Vorsteuerabzug betreffen können. Bei offiziellen Fehlern gilt: nicht buchen/zahlen, Korrektur anfordern.' },
           { q: 'Muss ich E-Rechnungen überhaupt annehmen?', a: 'Ja, seit 1.1.2025 müssen inländische Unternehmen E-Rechnungen empfangen können. Ausstellen müssen ab 1.1.2027 Unternehmen über 800.000 € Vorjahresumsatz, ab 2028 fast alle.' },
         ],
         referencesHeading: 'Quellen',
@@ -136,7 +137,8 @@ export const DAILY_ARTICLE_20261231: readonly GuideArticle[] = [
         faqs: [
           { q: 'The validator shows BR-DE-15. Is the invoice invalid?', a: 'BR-DE-15 means the buyer reference (BT-10) is missing. Between businesses that is not a §14 mandatory detail — book, pay, tell the sender. For public buyers the Leitweg-ID goes there and its absence can lead to practical rejection.' },
           { q: 'One cent difference on BR-CO-15 — reject?', a: 'Not automatically. Check the mandatory details and report the difference to the issuer for correction.' },
-          { q: 'PDF and XML show different amounts or IBAN. What counts?', a: 'The XML is the actual invoice. For an IBAN or amount-due difference TabKlar shows a hard stop: do not pay until a person decides which value is correct and the issuer corrects it. A differing invoice number is only a warning.' },
+          { q: 'PDF and XML show different amounts or IBAN. What counts?', a: 'The XML is the actual invoice. For an IBAN or amount-due difference TabKlar shows a hard stop: do not pay until a person decides which value is correct and the issuer corrects it. A differing invoice number is only a warning. If PDF and XML show two different seller VAT IDs, TabKlar shows both values with their source (PDF/XML) as a warning for a human check; if both VAT ID and tax number are missing entirely, that is a formal error (§ 14 (4) no. 2 UStG).' },
+          { q: 'Validator warning: can booking proceed or must it wait?', a: 'TabKlar states it on every warning: “Booking can proceed” for a purely official warning (no rejection ground on its own, substantive check still applies) and “Wait — human check first” for formal/plausibility hints (e.g. §§14/14a UStG, PDF≠XML) that can affect a mandatory detail or input VAT. For official errors: do not book/pay, request a correction.' },
           { q: 'Must I accept e-invoices at all?', a: 'Yes — since 1 Jan 2025 German businesses must be able to receive e-invoices. Issuing becomes mandatory from 1 Jan 2027 above €800,000 prior-year turnover, and for almost all from 2028.' },
         ],
       },

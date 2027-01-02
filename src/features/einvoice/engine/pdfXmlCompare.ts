@@ -137,5 +137,29 @@ export function comparePdfTextToXml(
       });
     }
   }
+  if (xml.sellerVatId) {
+    // Ali Kousha 2026-12-31: two different tax IDs (PDF vs XML) = human
+    // check (warning, both values source-labelled); a missing VAT/tax ID
+    // is already a formal-completeness error, not handled here.
+    const norm = (v: string) => v.replace(/[\s.\-]/g, '').toUpperCase();
+    const xmlNorm = norm(xml.sellerVatId);
+    if (norm(pdfText).includes(xmlNorm)) {
+      out.push({ field: 'sellerVatId', xmlValue: xml.sellerVatId, status: 'match', severity: 'none' });
+    } else {
+      const labelled = labelledValue(
+        pdfText,
+        /(?:USt[-\s]?IdNr\.?|Umsatzsteuer[-\s]?Identifikationsnummer|VAT\s*(?:ID|No\.?|number))\s*[:#]?/i,
+        /[A-Za-z]{2}[\s.\-]?\d[\d\s.\-]{6,14}\d/
+      );
+      const labelledNorm = labelled ? norm(labelled) : '';
+      out.push({
+        field: 'sellerVatId',
+        xmlValue: xml.sellerVatId,
+        pdfValue: labelledNorm.length >= 8 ? labelled ?? undefined : undefined,
+        status: labelledNorm.length >= 8 && labelledNorm !== xmlNorm ? 'differs' : 'not-found',
+        severity: 'none',
+      });
+    }
+  }
   return out.map((c) => ({ ...c, severity: pdfXmlSeverity(c.field, c.status) }));
 }
